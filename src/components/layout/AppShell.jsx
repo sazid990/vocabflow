@@ -1,0 +1,333 @@
+import React, { useState, useEffect } from 'react';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import {
+  Home,
+  BookOpen,
+  Compass,
+  RotateCcw,
+  Gamepad2,
+  User,
+  Sun,
+  Moon,
+  Flame,
+  Zap,
+} from 'lucide-react';
+import { useTheme } from '../../context/useTheme';
+import { useAuth } from '../../context/useAuth';
+import { storageService } from '../../services/storageService';
+import { sfxService } from '../../services/sfxService';
+import { getMilestoneProgress } from '../../constants/milestones';
+import { MilestoneMedal } from '../common/MilestoneMedal';
+import { AnnouncementBanner } from '../common/AnnouncementBanner';
+import { MilestonesModal } from '../modals/MilestonesModal';
+import { StreakModal } from '../modals/StreakModal';
+
+export function AppShell() {
+  const { isDark, toggleTheme } = useTheme();
+  const { dataVersion } = useAuth();
+  const location = useLocation();
+  const [isMilestonesOpen, setIsMilestonesOpen] = useState(false);
+  const [isStreakOpen, setIsStreakOpen] = useState(false);
+  const [stats, setStats] = useState({
+    streak: 0,
+    xp: 0,
+    milestoneNumber: 1,
+    wordsCount: 0,
+    longestStreak: 0,
+    rescuesAvailable: 1,
+    studyDates: [],
+    rescuedDates: [],
+  });
+
+  const refreshStats = () => {
+    Promise.all([
+      storageService.getUserStats(),
+      storageService.getLearnedWordsCount(),
+    ]).then(([userStats, learnedCount]) => {
+      const wordsCount = Math.max(learnedCount, userStats?.totalWordsStudied || 0);
+      const prog = getMilestoneProgress(wordsCount);
+      setStats({
+        streak: userStats?.streak || 0,
+        xp: userStats?.xp || 0,
+        milestoneNumber: prog.current.number,
+        wordsCount,
+        longestStreak: userStats?.longestStreak || userStats?.streak || 0,
+        rescuesAvailable: userStats?.rescuesAvailable ?? 1,
+        studyDates: userStats?.studyDates || [],
+        rescuedDates: userStats?.rescuedDates || [],
+      });
+    }).catch(() => {});
+  };
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([
+      storageService.getUserStats(),
+      storageService.getLearnedWordsCount(),
+    ]).then(([userStats, learnedCount]) => {
+      if (active && userStats) {
+        const wordsCount = Math.max(learnedCount, userStats?.totalWordsStudied || 0);
+        const prog = getMilestoneProgress(wordsCount);
+        setStats({
+          streak: userStats?.streak || 0,
+          xp: userStats?.xp || 0,
+          milestoneNumber: prog.current.number,
+          wordsCount,
+          longestStreak: userStats?.longestStreak || userStats?.streak || 0,
+          rescuesAvailable: userStats?.rescuesAvailable ?? 1,
+          studyDates: userStats?.studyDates || [],
+          rescuedDates: userStats?.rescuedDates || [],
+        });
+      }
+    }).catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [location.pathname, dataVersion]);
+
+  const navItems = [
+    { to: '/home', label: 'Home', icon: Home },
+    { to: '/stories', label: 'Stories', icon: BookOpen },
+    { to: '/explore', label: 'Explore', icon: Compass },
+    { to: '/review', label: 'Review', icon: RotateCcw },
+    { to: '/challenges', label: 'Challenges', icon: Gamepad2 },
+    { to: '/profile', label: 'Profile', icon: User },
+  ];
+
+  return (
+    <div className="min-h-screen bg-[var(--bg)] flex transition-colors">
+      {/* ─── Desktop Left Sidebar (Visible on lg: screens >= 1024px) ─── */}
+      <aside className="hidden lg:flex flex-col w-64 shrink-0 bg-[var(--surface)] border-r border-[var(--border)] sticky top-0 h-screen p-5 justify-between select-none z-30 transition-colors">
+        <div className="space-y-6">
+          {/* Logo & Tagline */}
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 shrink-0 aspect-square rounded-full overflow-hidden bg-[#F8F7F4] border border-black/10 dark:border-white/15 shadow-sm select-none">
+              <img
+                src="/logo-mark.png"
+                alt="VocabFlow"
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <div className="min-w-0 flex-1">
+              <h1 className="text-lg font-black text-[var(--text)] tracking-tight leading-none truncate">
+                VocabFlow
+              </h1>
+              <p className="text-xs text-[var(--text-muted)] font-medium mt-0.5 truncate">Spoken English A0–C1</p>
+            </div>
+          </div>
+
+          {/* Navigation Links */}
+          <nav className="space-y-1.5">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => sfxService.playTap()}
+                  className={({ isActive }) =>
+                    `flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold transition-all ${
+                      isActive
+                        ? 'bg-[var(--primary)] text-white shadow-xs'
+                        : 'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-hover)]'
+                    }`
+                  }
+                >
+                  <Icon className="w-5 h-5 shrink-0" />
+                  <span>{item.label}</span>
+                </NavLink>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* Sidebar Footer: Streak, XP & Quick Theme Switcher */}
+        <div className="pt-4 border-t border-[var(--border-light)] space-y-3">
+          <div className="grid grid-cols-3 gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                sfxService.playTap();
+                setIsStreakOpen(true);
+              }}
+              className="flex items-center gap-1 px-2 py-1.5 rounded-xl bg-[#FEF3E2] dark:bg-[#3D260D]/60 border border-[#F0D4A8] dark:border-[#6B4416] text-[#9A5B13] dark:text-[#F3BA6A] text-xs font-bold justify-center hover:scale-105 transition-all cursor-pointer"
+              title="View Streak Calendar"
+            >
+              <Flame className="w-3.5 h-3.5 fill-[#D97706] text-[#D97706]" />
+              <span>{stats.streak}d</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                sfxService.playTap();
+                setIsMilestonesOpen(true);
+              }}
+              className="flex items-center gap-1.5 px-2 py-1.5 rounded-xl bg-[#EDF1F7] dark:bg-[#1E2B3D] border border-[#C4D2E4] dark:border-[#384F6E] text-[#1B365D] dark:text-[#D6E4F5] text-xs font-bold justify-center hover:scale-105 transition-all cursor-pointer"
+              title="View Milestones"
+            >
+              <MilestoneMedal number={stats.milestoneNumber} unlocked size="sm" />
+              <span>M{stats.milestoneNumber}</span>
+            </button>
+
+            <div
+              className="flex items-center gap-1 px-2 py-1.5 rounded-xl bg-[var(--primary-subtle)] border border-[var(--primary)]/20 text-[var(--primary-text)] text-xs font-bold justify-center"
+              title="Total XP"
+            >
+              <Zap className="w-3.5 h-3.5 fill-[var(--primary-text)]" />
+              <span>{stats.xp}</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              sfxService.playTap();
+              toggleTheme();
+            }}
+            className="w-full flex items-center justify-between p-2.5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] text-xs font-bold text-[var(--text)] hover:border-[var(--primary)] transition-all touch-target cursor-pointer"
+          >
+            <div className="flex items-center gap-2">
+              {isDark ? <Moon className="w-4 h-4 text-blue-400" /> : <Sun className="w-4 h-4 text-amber-500" />}
+              <span>{isDark ? 'Crisp Dark' : 'Warm Paper'}</span>
+            </div>
+            <span className="text-[10px] text-[var(--text-muted)] font-normal uppercase">Switch</span>
+          </button>
+        </div>
+      </aside>
+
+      {/* ─── Main Content Workspace ─── */}
+      <div className="flex-1 flex flex-col min-h-screen min-w-0">
+        <AnnouncementBanner />
+        {/* Mobile Sticky Top Header (< 1024px) */}
+        <header className="lg:hidden sticky top-0 z-40 bg-[var(--surface)]/95 backdrop-blur-md border-b border-[var(--border)] px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 transition-colors">
+          <div className="flex items-center gap-2 min-w-0 flex-1">
+            <div className="w-9 h-9 shrink-0 aspect-square rounded-full overflow-hidden bg-[#F8F7F4] border border-black/10 dark:border-white/15 shadow-xs select-none">
+              <img
+                src="/logo-mark.png"
+                alt="VocabFlow"
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <div className="min-w-0 flex-1">
+              <h1 className="text-sm sm:text-base font-extrabold text-[var(--text)] tracking-tight leading-none truncate">
+                VocabFlow
+              </h1>
+              <p className="text-[10px] text-[var(--text-muted)] font-medium truncate">Spoken English A0–C1</p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+            {/* Streak Pill */}
+            <button
+              type="button"
+              onClick={() => {
+                sfxService.playTap();
+                setIsStreakOpen(true);
+              }}
+              className="shrink-0 flex items-center gap-1 px-2 py-1 rounded-full bg-[#FEF3E2] dark:bg-[#3D260D]/60 border border-[#F0D4A8] dark:border-[#6B4416] text-[#9A5B13] dark:text-[#F3BA6A] text-xs font-bold hover:scale-105 transition-all cursor-pointer"
+              title="Daily Streak & Rescues"
+            >
+              <Flame className="w-3.5 h-3.5 shrink-0 fill-[#D97706] text-[#D97706] animate-pulse" />
+              <span>{stats.streak}</span>
+            </button>
+
+            {/* Milestone Pill */}
+            <button
+              type="button"
+              onClick={() => {
+                sfxService.playTap();
+                setIsMilestonesOpen(true);
+              }}
+              className="shrink-0 flex items-center gap-1 px-2 py-1 rounded-full bg-[#EDF1F7] dark:bg-[#1E2B3D] border border-[#C4D2E4] dark:border-[#384F6E] text-[#1B365D] dark:text-[#D6E4F5] text-xs font-bold hover:scale-105 transition-all cursor-pointer"
+              title="Curriculum Milestones"
+            >
+              <MilestoneMedal number={stats.milestoneNumber} unlocked size="sm" />
+              <span>M{stats.milestoneNumber}</span>
+            </button>
+
+            {/* XP Pill */}
+            <div
+              className="shrink-0 flex items-center gap-1 px-2 py-1 rounded-full bg-[var(--primary-subtle)] border border-[var(--primary)]/20 text-[var(--primary-text)] text-xs font-bold"
+              title="Experience Points"
+            >
+              <Zap className="w-3.5 h-3.5 shrink-0 fill-[var(--primary-text)]" />
+              <span>{stats.xp}</span>
+            </div>
+
+            {/* Light / Dark Mode Toggle */}
+            <button
+              type="button"
+              onClick={() => {
+                sfxService.playTap();
+                toggleTheme();
+              }}
+              className="shrink-0 p-1.5 rounded-xl text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-hover)] transition-colors touch-target flex items-center justify-center cursor-pointer"
+              title={isDark ? 'Switch to Classic Off-White' : 'Switch to Dark Mode'}
+            >
+              {isDark ? <Sun className="w-4 h-4 shrink-0 text-amber-400" /> : <Moon className="w-4 h-4 shrink-0" />}
+            </button>
+          </div>
+        </header>
+
+        {/* Tab Page Content */}
+        <main className="flex-1 px-4 py-4 lg:py-8 lg:px-8 xl:px-10 max-w-md lg:max-w-[1520px] w-full mx-auto pb-24 lg:pb-8 overflow-y-auto">
+          <Outlet context={{ refreshStats }} />
+        </main>
+
+        {/* Mobile Fixed Bottom Navigation Bar (< 1024px) */}
+        <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--surface)]/95 backdrop-blur-md border-t border-[var(--border)] transition-colors">
+          <div className="max-w-md mx-auto flex items-center justify-around px-1.5 py-1.5 pb-safe">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => sfxService.playTap()}
+                  className={({ isActive }) =>
+                    `flex-1 min-w-0 flex flex-col items-center justify-center py-1 px-0.5 rounded-2xl transition-all duration-200 touch-target relative select-none ${
+                      isActive
+                        ? 'text-[var(--primary-text)] font-bold scale-105'
+                        : 'text-[var(--text-muted)] font-medium hover:text-[var(--text)]'
+                    }`
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      <div
+                        className={`p-1 rounded-xl shrink-0 transition-colors ${
+                          isActive ? 'bg-[var(--primary-subtle)]' : ''
+                        }`}
+                      >
+                        <Icon className="w-4.5 h-4.5 sm:w-5 sm:h-5 shrink-0" />
+                      </div>
+                      <span className="text-[10px] sm:text-[11px] tracking-tight mt-0.5 truncate max-w-full">
+                        {item.label}
+                      </span>
+                      {isActive && (
+                        <div className="absolute -bottom-1 w-1.5 h-1.5 shrink-0 aspect-square rounded-full bg-[var(--primary)]" />
+                      )}
+                    </>
+                  )}
+                </NavLink>
+              );
+            })}
+          </div>
+        </nav>
+      </div>
+
+      {/* ─── Global Modals ─── */}
+      <MilestonesModal
+        isOpen={isMilestonesOpen}
+        onClose={() => setIsMilestonesOpen(false)}
+        wordsCount={stats.wordsCount}
+      />
+      <StreakModal
+        isOpen={isStreakOpen}
+        onClose={() => setIsStreakOpen(false)}
+        userStats={stats}
+      />
+    </div>
+  );
+}

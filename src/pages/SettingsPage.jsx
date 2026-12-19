@@ -1,0 +1,739 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
+import {
+  ArrowLeft,
+  User,
+  Sliders,
+  Volume2,
+  Database,
+  Sun,
+  Moon,
+  Check,
+  Download,
+  Upload,
+  RotateCcw,
+  Play,
+} from 'lucide-react';
+import { Card } from '../components/common/Card';
+import { CloudAccountCard } from '../components/account/CloudAccountCard';
+import { useTheme } from '../context/useTheme';
+import { useAuth } from '../context/useAuth';
+import { storageService } from '../services/storageService';
+import { ttsService } from '../services/ttsService';
+import { sfxService } from '../services/sfxService';
+
+export function SettingsPage() {
+  const navigate = useNavigate();
+  const { theme, setTheme } = useTheme();
+  const { dataVersion, user } = useAuth();
+  const fileInputRef = useRef(null);
+
+  // States
+  const [profile, setProfile] = useState({ displayName: '' });
+  const [preferences, setPreferences] = useState({
+    startingLevel: 'A0',
+    dailyGoal: 20,
+    listeningExercises: true,
+    autoPlayAudio: true,
+    soundEffects: true,
+    bengaliAssist: true,
+    motivationalCheers: true,
+  });
+  const [speech, setSpeech] = useState({ rate: 0.85, accent: 'en-US' });
+  const [saveStatus, setSaveStatus] = useState('');
+  const [showResetModal, setShowResetModal] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    async function loadSettings() {
+      try {
+        const [userProf, userPrefs, speechSettings, userStats] = await Promise.all([
+          storageService.getUserProfile(),
+          storageService.getUserPreferences(),
+          storageService.getSpeechSettings(),
+          storageService.getUserStats(),
+        ]);
+        if (active) {
+          setProfile(userProf);
+          setPreferences({
+            ...userPrefs,
+            bengaliAssist: userPrefs?.bengaliAssist ?? true,
+            dailyGoal: userStats.dailyGoal || userPrefs.dailyGoal || 20,
+          });
+          setSpeech(speechSettings);
+        }
+      } catch {
+        // Fallback defaults
+      }
+    }
+    loadSettings();
+    return () => {
+      active = false;
+    };
+  }, [dataVersion]);
+
+  const showSavedNotice = () => {
+    setSaveStatus('Saved!');
+    setTimeout(() => setSaveStatus(''), 2000);
+  };
+
+  const handleProfileChange = async (displayName) => {
+    const updated = await storageService.updateUserProfile({ displayName });
+    setProfile(updated);
+    showSavedNotice();
+  };
+
+  const handlePrefToggle = async (key) => {
+    const newVal = !preferences[key];
+    if (key === 'soundEffects') {
+      sfxService.setSfxEnabled(newVal);
+      if (newVal) {
+        sfxService.playCorrect({ force: true });
+      }
+    } else {
+      sfxService.playTap();
+    }
+    const updated = await storageService.updateUserPreferences({ [key]: newVal });
+    setPreferences(updated);
+    showSavedNotice();
+  };
+
+  const handleStartingLevelChange = async (startingLevel) => {
+    sfxService.playTap();
+    const updated = await storageService.updateUserPreferences({ startingLevel });
+    setPreferences(updated);
+    showSavedNotice();
+  };
+
+  const handleGoalChange = async (newGoal) => {
+    sfxService.playTap();
+    await storageService.updateUserStats({ dailyGoal: newGoal });
+    const updated = await storageService.updateUserPreferences({ dailyGoal: newGoal });
+    setPreferences(updated);
+    showSavedNotice();
+  };
+
+  const handleSpeechChange = async (updates) => {
+    sfxService.playTap();
+    ttsService.setSettings(updates);
+    const updated = await storageService.updateSpeechSettings(updates);
+    setSpeech(updated);
+    showSavedNotice();
+  };
+
+  const handleTestSpeech = () => {
+    ttsService.speak('Hello! Welcome to VocabFlow. Great to practice with you!', {
+      rate: speech.rate,
+      accent: speech.accent,
+    });
+  };
+
+  const handleExportBackup = async () => {
+    sfxService.playTap();
+    try {
+      const data = await storageService.exportAllData();
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `vocabflow-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      alert('Failed to export backup.');
+    }
+  };
+
+  const handleImportFile = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    try {
+      const reader = new FileReader();
+      reader.onload = async (evt) => {
+        try {
+          const parsed = JSON.parse(evt.target.result);
+          await storageService.importBackupData(parsed);
+          alert('Backup restored successfully! The page will now reload.');
+          window.location.reload();
+        } catch (err) {
+          alert(`Invalid backup file: ${err.message}`);
+        }
+      };
+      reader.readAsText(file);
+    } catch {
+      alert('Could not read file.');
+    }
+  };
+
+  const handleResetConfirmed = async () => {
+    await storageService.resetAllData();
+    setShowResetModal(false);
+    navigate('/home');
+    window.location.reload();
+  };
+
+  return (
+    <div className="space-y-6 max-w-4xl mx-auto pb-12">
+      {/* ─── Top Navigation Bar ─── */}
+      <div className="flex items-center justify-between gap-4 border-b border-[var(--border-light)] pb-4">
+        <button
+          type="button"
+          onClick={() => {
+            sfxService.playTap();
+            navigate('/profile');
+          }}
+          className="flex items-center gap-2 px-3 py-2 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] text-xs lg:text-sm font-bold text-[var(--text)] hover:border-[var(--primary)] transition-all touch-target cursor-pointer"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Profile</span>
+        </button>
+
+        <div className="text-center">
+          <h1 className="text-lg lg:text-xl font-black text-[var(--text)] tracking-tight">
+            Settings & Preferences
+          </h1>
+          <p className="text-xs text-[var(--text-muted)] font-bengali">
+            অ্যাপ সেটিংস ও ব্যক্তিগত পছন্দ
+          </p>
+        </div>
+
+        <div className="w-20 text-right">
+          {saveStatus && (
+            <span className="text-xs font-bold text-[#1B365D] dark:text-[#BFD7FF] animate-pulse">
+              ✓ {saveStatus}
+            </span>
+          )}
+        </div>
+      </div>
+
+      {/* ─── Section 1: Profile & Account ─── */}
+      <Card className="p-5 lg:p-6 space-y-4">
+        <div className="flex items-center gap-3 border-b border-[var(--border-light)] pb-3">
+          <div className="w-9 h-9 rounded-xl bg-[var(--primary-subtle)] text-[var(--primary-text)] flex items-center justify-center">
+            <User className="w-4 h-4" />
+          </div>
+          <div>
+            <h2 className="text-sm lg:text-base font-bold text-[var(--text)]">Profile & Account</h2>
+            <p className="text-xs text-[var(--text-muted)]">Your learner identity and offline mode</p>
+          </div>
+        </div>
+
+        <div className="space-y-4 pt-1">
+          {/* Display Name Input */}
+          <div className="space-y-1.5">
+            <label className="text-xs font-bold text-[var(--text)] block">
+              Learner Display Name
+            </label>
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={profile.displayName}
+                onChange={(e) => setProfile({ ...profile, displayName: e.target.value })}
+                onBlur={(e) => handleProfileChange(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    sfxService.playTap();
+                    handleProfileChange(profile.displayName);
+                    e.currentTarget.blur();
+                  }
+                }}
+                maxLength={24}
+                className="flex-1 px-3.5 py-2 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] text-sm font-semibold text-[var(--text)] focus:border-[var(--primary)] focus:outline-hidden"
+                placeholder={user?.displayName || 'Learner'}
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  sfxService.playTap();
+                  handleProfileChange(profile.displayName);
+                }}
+                className="px-4 py-2 rounded-xl bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white text-xs font-bold touch-target transition-all cursor-pointer shrink-0"
+              >
+                Save
+              </button>
+            </div>
+            <p className="text-[11px] text-[var(--text-muted)]">
+              This name appears on your profile and milestone certificates.
+            </p>
+          </div>
+
+          {/* Cloud Sync & Google Account Card */}
+          <CloudAccountCard
+            showNameEditor={false}
+            onDisplayNameUpdated={(prof) => setProfile(prof)}
+          />
+        </div>
+      </Card>
+
+      {/* ─── Section 2: Learning & Audio Controls ─── */}
+      <Card className="p-5 lg:p-6 space-y-5">
+        <div className="flex items-center gap-3 border-b border-[var(--border-light)] pb-3">
+          <div className="w-9 h-9 rounded-xl bg-[var(--secondary-subtle)] text-[var(--secondary)] flex items-center justify-center">
+            <Sliders className="w-4 h-4" />
+          </div>
+          <div>
+            <h2 className="text-sm lg:text-base font-bold text-[var(--text)]">Learning & Controls</h2>
+            <p className="text-xs text-[var(--text-muted)]">Configure daily pace and exercise types</p>
+          </div>
+        </div>
+
+        {/* Daily Study Goal */}
+        <div className="space-y-2">
+          <label className="text-xs font-bold text-[var(--text)] block">
+            Daily Study Goal
+          </label>
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              { count: 10, label: '10 words', pace: 'Relaxed' },
+              { count: 20, label: '20 words', pace: 'Standard' },
+              { count: 30, label: '30 words', pace: 'Intense' },
+            ].map((item) => (
+              <button
+                key={item.count}
+                type="button"
+                onClick={() => handleGoalChange(item.count)}
+                className={`p-3 rounded-2xl border text-center transition-all touch-target select-none cursor-pointer ${
+                  preferences.dailyGoal === item.count
+                    ? 'bg-[var(--primary-subtle)] border-[var(--primary)] text-[var(--primary-text)] font-bold ring-1 ring-[var(--primary)]'
+                    : 'bg-[var(--surface-hover)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'
+                }`}
+              >
+                <span className="block text-sm font-extrabold">{item.count}</span>
+                <span className="block text-[10px] mt-0.5">{item.pace}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Starting CEFR Level */}
+        <div className="space-y-2">
+          <label className="text-xs font-bold text-[var(--text)] block">
+            Curriculum Starting Level
+          </label>
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+            {['A0', 'A1', 'A2', 'B1', 'B2', 'C1'].map((lvl) => (
+              <button
+                key={lvl}
+                type="button"
+                onClick={() => handleStartingLevelChange(lvl)}
+                className={`py-2 px-3 rounded-xl border text-xs font-bold transition-all touch-target select-none cursor-pointer ${
+                  preferences.startingLevel === lvl
+                    ? 'bg-[var(--primary)] text-white shadow-xs'
+                    : 'bg-[var(--surface-hover)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'
+                }`}
+              >
+                {lvl}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Learning Toggles */}
+        <div className="space-y-3 pt-2">
+          {/* Listening Exercises */}
+          <div className="flex items-center justify-between p-3 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border-light)]">
+            <div className="space-y-0.5 pr-2">
+              <span className="text-xs font-bold text-[var(--text)] block">Listening Exercises</span>
+              <p className="text-[11px] text-[var(--text-muted)]">
+                Include audio-based listening comprehension mini-games in micro-batches
+              </p>
+            </div>
+            <button
+              type="button"
+              aria-label="Toggle Listening Exercises"
+              onClick={() => handlePrefToggle('listeningExercises')}
+              className={`w-12 h-7 rounded-full p-1 transition-colors cursor-pointer shrink-0 ${
+                preferences.listeningExercises ? 'bg-[var(--primary)]' : 'bg-gray-300 dark:bg-gray-700'
+              }`}
+            >
+              <div
+                className={`w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+                  preferences.listeningExercises ? 'translate-x-5' : 'translate-x-0'
+                }`}
+              />
+            </button>
+          </div>
+
+          {/* Auto-play Audio */}
+          <div className="flex items-center justify-between p-3 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border-light)]">
+            <div className="space-y-0.5 pr-2">
+              <span className="text-xs font-bold text-[var(--text)] block">Auto-Play Audio</span>
+              <p className="text-[11px] text-[var(--text-muted)]">
+                Automatically pronounce words during exercises and preview cards
+              </p>
+            </div>
+            <button
+              type="button"
+              aria-label="Toggle Auto-Play Audio"
+              onClick={() => handlePrefToggle('autoPlayAudio')}
+              className={`w-12 h-7 rounded-full p-1 transition-colors cursor-pointer shrink-0 ${
+                preferences.autoPlayAudio ? 'bg-[var(--primary)]' : 'bg-gray-300 dark:bg-gray-700'
+              }`}
+            >
+              <div
+                className={`w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+                  preferences.autoPlayAudio ? 'translate-x-5' : 'translate-x-0'
+                }`}
+              />
+            </button>
+          </div>
+
+          {/* Sound Effects (SFX) + Preview Panel */}
+          <div className="p-3 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border-light)] space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="space-y-0.5 pr-2">
+                <span className="text-xs font-bold text-[var(--text)] block">Sound Effects (SFX)</span>
+                <p className="text-[11px] text-[var(--text-muted)]">
+                  Synthesized chimes for button taps, answers, matches, and completion chords
+                </p>
+                <p className="text-[11px] text-[var(--text-muted)] pt-0.5">
+                  iPhone users: ensure the physical Silent/Ring switch on the side is OFF for sound effects.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => handlePrefToggle('soundEffects')}
+                className={`w-12 h-7 rounded-full p-1 transition-colors cursor-pointer shrink-0 ${
+                  preferences.soundEffects ? 'bg-[var(--primary)]' : 'bg-gray-300 dark:bg-gray-700'
+                }`}
+                aria-label="Toggle Sound Effects"
+              >
+                <div
+                  className={`w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+                    preferences.soundEffects ? 'translate-x-5' : 'translate-x-0'
+                  }`}
+                />
+              </button>
+            </div>
+
+            {/* Compact Preview Sounds Row */}
+            <div className="pt-2.5 border-t border-[var(--border-light)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)] shrink-0">
+                Preview Sounds
+              </span>
+              <div className="grid grid-cols-4 gap-1.5 sm:flex sm:items-center">
+                <button
+                  type="button"
+                  onClick={() => sfxService.playTap({ force: true })}
+                  className="px-2.5 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[11px] font-bold text-[var(--text)] hover:bg-[var(--surface-hover)] hover:border-[var(--primary)]/50 active:scale-95 transition-all cursor-pointer touch-target"
+                >
+                  Tap
+                </button>
+                <button
+                  type="button"
+                  onClick={() => sfxService.playCorrect({ force: true })}
+                  className="px-2.5 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[11px] font-bold text-[var(--text)] hover:bg-[var(--surface-hover)] hover:border-[var(--primary)]/50 active:scale-95 transition-all cursor-pointer touch-target"
+                >
+                  Correct
+                </button>
+                <button
+                  type="button"
+                  onClick={() => sfxService.playWrong({ force: true })}
+                  className="px-2.5 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[11px] font-bold text-[var(--text)] hover:bg-[var(--surface-hover)] hover:border-[var(--primary)]/50 active:scale-95 transition-all cursor-pointer touch-target"
+                >
+                  Wrong
+                </button>
+                <button
+                  type="button"
+                  onClick={() => sfxService.playComplete({ force: true })}
+                  className="px-2.5 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[11px] font-bold text-[var(--text)] hover:bg-[var(--surface-hover)] hover:border-[var(--primary)]/50 active:scale-95 transition-all cursor-pointer touch-target"
+                >
+                  Complete
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Bengali Subtitles & Assists */}
+          <div className="flex items-center justify-between p-3 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border-light)]">
+            <div className="space-y-0.5 pr-2">
+              <span className="text-xs font-bold text-[var(--text)]">Bengali Subtitles & Assists</span>
+              <p className="text-[11px] text-[var(--text-muted)] font-bengali">
+                প্রতিটি শব্দের সাথে বাংলা অর্থ ও উদাহরণ বাক্য প্রদর্শন
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => handlePrefToggle('bengaliAssist')}
+              className={`w-12 h-7 rounded-full p-1 transition-colors cursor-pointer shrink-0 ${
+                preferences.bengaliAssist ? 'bg-[var(--primary)]' : 'bg-gray-300 dark:bg-gray-700'
+              }`}
+            >
+              <div
+                className={`w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+                  preferences.bengaliAssist ? 'translate-x-5' : 'translate-x-0'
+                }`}
+              />
+            </button>
+          </div>
+
+          {/* Motivational Cheers */}
+          <div className="flex items-center justify-between p-3 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border-light)]">
+            <div className="space-y-0.5 pr-2">
+              <span className="text-xs font-bold text-[var(--text)]">Motivational Cheers & Animations</span>
+              <p className="text-[11px] text-[var(--text-muted)] font-bengali">
+                মাইলফলক অর্জন ও সেশন সমাপ্তিতে উৎসাহমূলক বার্তা প্রদর্শন
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => handlePrefToggle('motivationalCheers')}
+              className={`w-12 h-7 rounded-full p-1 transition-colors cursor-pointer shrink-0 ${
+                preferences.motivationalCheers ? 'bg-[var(--primary)]' : 'bg-gray-300 dark:bg-gray-700'
+              }`}
+            >
+              <div
+                className={`w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+                  preferences.motivationalCheers ? 'translate-x-5' : 'translate-x-0'
+                }`}
+              />
+            </button>
+          </div>
+        </div>
+      </Card>
+
+      {/* ─── Section 3: Voice & Appearance ─── */}
+      <Card className="p-5 lg:p-6 space-y-5">
+        <div className="flex items-center gap-3 border-b border-[var(--border-light)] pb-3">
+          <div className="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 flex items-center justify-center">
+            <Volume2 className="w-4 h-4" />
+          </div>
+          <div>
+            <h2 className="text-sm lg:text-base font-bold text-[var(--text)]">Voice & Appearance</h2>
+            <p className="text-xs text-[var(--text-muted)]">Theme mode and speech synthesizer controls</p>
+          </div>
+        </div>
+
+        {/* Theme Switcher */}
+        <div className="space-y-2">
+          <label className="text-xs font-bold text-[var(--text)] block">
+            Visual Reading Palette
+          </label>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                sfxService.playTap();
+                setTheme('light');
+              }}
+              className={`flex items-center justify-between p-3.5 rounded-2xl border text-xs font-bold transition-all touch-target select-none cursor-pointer ${
+                theme === 'light'
+                  ? 'bg-amber-50/60 border-[var(--primary)] text-[var(--primary-text)] ring-2 ring-[var(--primary-subtle)] shadow-xs'
+                  : 'bg-[var(--surface-hover)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <Sun className="w-4 h-4 text-amber-500" />
+                <span>Warm Paper</span>
+              </div>
+              {theme === 'light' && <Check className="w-4 h-4 text-[var(--primary-text)]" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                sfxService.playTap();
+                setTheme('dark');
+              }}
+              className={`flex items-center justify-between p-3.5 rounded-2xl border text-xs font-bold transition-all touch-target select-none cursor-pointer ${
+                theme === 'dark'
+                  ? 'bg-slate-800 border-[var(--primary)] text-white ring-2 ring-[var(--primary-subtle)] shadow-xs'
+                  : 'bg-[var(--surface-hover)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <Moon className="w-4 h-4 text-blue-400" />
+                <span>Crisp Dark</span>
+              </div>
+              {theme === 'dark' && <Check className="w-4 h-4 text-blue-400" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Voice Accent: US Female vs UK Male */}
+        <div className="space-y-2">
+          <label className="text-xs font-bold text-[var(--text)] block">
+            Voice Accent & Gender
+          </label>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => handleSpeechChange({ accent: 'en-US' })}
+              className={`p-3 rounded-2xl border text-left transition-all touch-target select-none cursor-pointer ${
+                speech.accent === 'en-US'
+                  ? 'bg-[var(--primary-subtle)] border-[var(--primary)] text-[var(--primary-text)] font-bold ring-1 ring-[var(--primary)]'
+                  : 'bg-[var(--surface-hover)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'
+              }`}
+            >
+              <span className="block text-xs font-bold">🇺🇸 US English</span>
+              <span className="block text-[10px] text-[var(--text-muted)] mt-0.5">Female / Natural</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleSpeechChange({ accent: 'en-GB' })}
+              className={`p-3 rounded-2xl border text-left transition-all touch-target select-none cursor-pointer ${
+                speech.accent === 'en-GB'
+                  ? 'bg-[var(--primary-subtle)] border-[var(--primary)] text-[var(--primary-text)] font-bold ring-1 ring-[var(--primary)]'
+                  : 'bg-[var(--surface-hover)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'
+              }`}
+            >
+              <span className="block text-xs font-bold">🇬🇧 UK English</span>
+              <span className="block text-[10px] text-[var(--text-muted)] mt-0.5">Male / Oxford</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Speech Speed & Test Button */}
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <label className="text-xs font-bold text-[var(--text)]">
+              Pronunciation Speed
+            </label>
+            <span className="text-xs font-bold text-[var(--primary-text)] font-mono">
+              {speech.rate}x
+            </span>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              { rate: 0.6, label: '0.6x Slow' },
+              { rate: 0.85, label: '0.85x Ideal' },
+              { rate: 1.0, label: '1.0x Normal' },
+            ].map((item) => (
+              <button
+                key={item.rate}
+                type="button"
+                onClick={() => handleSpeechChange({ rate: item.rate })}
+                className={`py-2 px-3 rounded-xl border text-xs font-bold transition-all touch-target cursor-pointer ${
+                  speech.rate === item.rate
+                    ? 'bg-[var(--primary)] text-white shadow-xs'
+                    : 'bg-[var(--surface-hover)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={handleTestSpeech}
+            className="w-full mt-2 py-2.5 px-4 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] text-xs font-bold text-[var(--text)] hover:border-[var(--primary)] flex items-center justify-center gap-2 transition-all cursor-pointer"
+          >
+            <Play className="w-3.5 h-3.5 text-[var(--primary-text)]" />
+            <span>Test Voice Pronunciation</span>
+          </button>
+        </div>
+      </Card>
+
+      {/* ─── Section 4: Data & Storage Management ─── */}
+      <Card className="p-5 lg:p-6 space-y-4">
+        <div className="flex items-center gap-3 border-b border-[var(--border-light)] pb-3">
+          <div className="w-9 h-9 rounded-xl bg-[var(--primary-subtle)] text-[var(--primary-text)] flex items-center justify-center">
+            <Database className="w-4 h-4" />
+          </div>
+          <div>
+            <h2 className="text-sm lg:text-base font-bold text-[var(--text)]">Data & Storage</h2>
+            <p className="text-xs text-[var(--text-muted)]">Backup JSON, restore progress, or reset</p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          {/* Export JSON */}
+          <button
+            type="button"
+            onClick={handleExportBackup}
+            className="p-3.5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] hover:border-[var(--primary)] text-left flex items-center gap-3 transition-all cursor-pointer touch-target"
+          >
+            <div className="w-9 h-9 rounded-xl bg-[var(--primary-subtle)] text-[var(--primary-text)] flex items-center justify-center shrink-0">
+              <Download className="w-4 h-4" />
+            </div>
+            <div>
+              <span className="text-xs font-bold text-[var(--text)] block">Export Backup JSON</span>
+              <span className="text-[10px] text-[var(--text-muted)]">Save all progress to file</span>
+            </div>
+          </button>
+
+          {/* Import JSON */}
+          <button
+            type="button"
+            onClick={() => {
+              sfxService.playTap();
+              fileInputRef.current?.click();
+            }}
+            className="p-3.5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] hover:border-[var(--primary)] text-left flex items-center gap-3 transition-all cursor-pointer touch-target"
+          >
+            <div className="w-9 h-9 rounded-xl bg-[#EDF1F7] dark:bg-[#1E2B3D] text-[#1B365D] dark:text-[#D6E4F5] flex items-center justify-center shrink-0">
+              <Upload className="w-4 h-4" />
+            </div>
+            <div>
+              <span className="text-xs font-bold text-[var(--text)] block">Import Backup JSON</span>
+              <span className="text-[10px] text-[var(--text-muted)]">Restore from existing file</span>
+            </div>
+          </button>
+          <input
+            type="file"
+            ref={fileInputRef}
+            onChange={handleImportFile}
+            accept=".json,application/json"
+            className="hidden"
+          />
+        </div>
+
+        {/* Reset Progress Danger Area */}
+        <div className="pt-3 border-t border-[var(--border-light)]">
+          <button
+            type="button"
+            onClick={() => {
+              sfxService.playTap();
+              setShowResetModal(true);
+            }}
+            className="w-full py-3 px-4 rounded-2xl bg-[#FAF0F0] dark:bg-[#2E1B1B] border border-[#E3BCBC] dark:border-[#5C3131] text-[#8C2D2D] dark:text-[#F0A8A8] text-xs font-bold flex items-center justify-center gap-2 hover:bg-[#F5E1E1] transition-all cursor-pointer"
+          >
+            <RotateCcw className="w-4 h-4" />
+            <span>Reset All Learning Progress</span>
+          </button>
+        </div>
+      </Card>
+
+      {/* ─── Confirm Reset Modal ─── */}
+      {showResetModal && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="w-full max-w-sm rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 space-y-4 shadow-xl text-center">
+            <div className="w-12 h-12 rounded-2xl bg-[#FAF0F0] dark:bg-[#2E1B1B] text-[#8C2D2D] dark:text-[#F0A8A8] flex items-center justify-center mx-auto">
+              <RotateCcw className="w-6 h-6" />
+            </div>
+            <div className="space-y-1">
+              <h3 className="text-base font-bold text-[var(--text)]">Reset All Data?</h3>
+              <p className="text-xs text-[var(--text-muted)]">
+                This will delete all completed batches, review intervals, XP, and streak records. This action cannot be undone.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => {
+                  sfxService.playTap();
+                  setShowResetModal(false);
+                }}
+                className="py-2.5 px-3 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] text-xs font-bold text-[var(--text)] cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleResetConfirmed}
+                className="py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer"
+              >
+                Yes, Reset All
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

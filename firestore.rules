@@ -1,0 +1,370 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: users
+    // Document ID: {uid} (Firebase Auth UID)
+    // Purpose: Lightweight learner profile summary for the owner and /admin dashboard.
+    // Access: get by owner or verified admin; list by verified admin only;
+    //         create/update by owner only; delete denied.
+    // Fields (15 required + 1 optional, no extraneous fields allowed):
+    //   - uid: string (required, immutable, must equal path {uid} and request.auth.uid)
+    //   - email: string (required, <= 254 chars, must match auth token email case-insensitively or '' if token has no email claim)
+    //   - displayName: string (required, 1..100 chars)
+    //   - customName: string (required, 0..100 chars; '' when no custom name is set)
+    //   - photoURL: string | null (required, if string must be http(s):// URL and <= 2048 chars)
+    //   - customPhotoURL: string | null (optional for legacy 15-field docs; if string must be data:image/jpeg;base64,... and <= 35000 chars)
+    //   - xp: number (required, 0..100000000)
+    //   - streak: number (required, 0..100000)
+    //   - bestStreak: number (required, 0..100000)
+    //   - completedUnitsCount: number (required, 0..10000)
+    //   - completedBatchesCount: number (required, 0..40000)
+    //   - masteredWordsCount: number (required, 0..100000)
+    //   - weakWordsCount: number (required, 0..100000)
+    //   - createdAt: number (required, epoch ms 0..request.time+24h; on update must be <= existing createdAt*)
+    //   - lastActiveAt: number (required, epoch ms 0..request.time+24h)
+    //   - updatedAt: number (required, epoch ms 0..request.time+24h)
+    //   *Note: cloudSyncService.js sets profile.createdAt = Math.min(local, cloud) during
+    //    cross-device merges while writing existingCreatedAt to users/{uid} on the merge
+    //    sync, then sends profile.createdAt on subsequent 0-read background pushes. Allowing
+    //    <= resource.data.createdAt preserves sync compatibility while blocking forward jumps.
+    //
+    // Subcollection: users/{uid}/sync
+    // Document ID: progress (fixed singleton document)
+    // Purpose: Private full serialized learning state + user preferences.
+    // Access: owner get/create/update only; list and delete denied.
+    // Fields (12 required + 1 optional, no extraneous fields allowed):
+    //   - stats: map (required, <= 30 keys; validated numeric/date/list bounds when keys exist)
+    //   - batches: list (required, <= 5000 items)
+    //   - stories: list (required, <= 5000 items)
+    //   - srs: map (required, <= 10000 keys)
+    //   - weakWords: list (required, <= 10000 items)
+    //   - bookmarks: list (required, <= 10000 items)
+    //   - speech: map (required, <= 10 keys; rate/pitch/accent/voiceUri validated when present)
+    //   - challenges: map (required, <= 100 keys)
+    //   - profile: map (required, <= 15 keys; displayName/avatarInitials/startingLevel/customPhotoURL/customPhotoUpdatedAt/timestamps validated when present)
+    //   - preferences: map (required, <= 20 keys; theme/dailyGoal/startingLevel/booleans validated when present)
+    //   - customName: string (required, 0..100 chars)
+    //   - customPhotoURL: string | null (optional for legacy 12-field docs; if string must be data:image/jpeg;base64,... and <= 35000 chars)
+    //   - updatedAt: number (required, epoch ms 0..request.time+24h)
+    //
+    // Collection: appConfig
+    // Document ID: global (fixed singleton document)
+    // Purpose: Public global announcement banner read on startup (including Guest/Offline Mode).
+    // Access: public get (explicit requirement); list denied; create/update by verified admin only; delete denied.
+    // Fields (all 4 required, no extraneous fields allowed):
+    //   - announcementActive: bool (required)
+    //   - announcementText: string (required, 0..500 chars)
+    //   - updatedAt: number (required, epoch ms 0..request.time+24h)
+    //   - updatedBy: string | null (required, must be null or the non-PII label 'Admin')
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        'email' in request.auth.token &&
+        'email_verified' in request.auth.token &&
+        request.auth.token.email == 'ah957053191@gmail.com' &&
+        request.auth.token.email_verified == true;
+    }
+
+    function uidMatchesPath(data, userId) {
+      return data.uid is string && data.uid == userId && data.uid == request.auth.uid;
+    }
+
+    function uidNotModified() {
+      return request.resource.data.uid == resource.data.uid;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function validStringLength(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidUrl(url) {
+      return url is string &&
+        url.size() <= 2048 &&
+        (url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
+    function isValidCustomPhotoDataUrl(val) {
+      return val is string &&
+        val.size() <= 35000 &&
+        val.matches("^data:image/jpeg;base64,[A-Za-z0-9+/=]+$");
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() <= 254 &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function matchesAuthEmail(emailVal) {
+      return ('email' in request.auth.token && request.auth.token.email is string)
+        ? (emailVal is string &&
+           emailVal.lower() == request.auth.token.email.lower() &&
+           isValidEmail(emailVal))
+        : (emailVal == '');
+    }
+
+    function isBoundedNumber(val, minVal, maxVal) {
+      return val is number && val >= minVal && val <= maxVal;
+    }
+
+    // Allows offline/past epoch ms and up to 24h client clock skew while blocking negatives/far-future values.
+    function isValidEpochMs(val) {
+      return val is number &&
+        val >= 0 &&
+        val <= request.time.toMillis() + 86400000;
+    }
+
+    function isValidList(val, maxSize) {
+      return val is list && val.size() <= maxSize;
+    }
+
+    function isValidCefrLevel(val) {
+      return val in ['A0', 'A1', 'A2', 'B1', 'B2', 'C1'];
+    }
+
+    // ===============================================================
+    // Domain Validators (called in BOTH create and update)
+    // ===============================================================
+
+    function isValidUserSummary(data, userId) {
+      let requiredFields = [
+        'uid',
+        'email',
+        'displayName',
+        'customName',
+        'photoURL',
+        'xp',
+        'streak',
+        'bestStreak',
+        'completedUnitsCount',
+        'completedBatchesCount',
+        'masteredWordsCount',
+        'weakWordsCount',
+        'createdAt',
+        'lastActiveAt',
+        'updatedAt'
+      ];
+      let allowedFields = [
+        'uid',
+        'email',
+        'displayName',
+        'customName',
+        'photoURL',
+        'customPhotoURL',
+        'xp',
+        'streak',
+        'bestStreak',
+        'completedUnitsCount',
+        'completedBatchesCount',
+        'masteredWordsCount',
+        'weakWordsCount',
+        'createdAt',
+        'lastActiveAt',
+        'updatedAt'
+      ];
+      return hasRequiredFields(requiredFields) &&
+        hasOnlyAllowedFields(allowedFields) &&
+        uidMatchesPath(data, userId) &&
+        matchesAuthEmail(data.email) &&
+        validStringLength(data.displayName, 1, 100) &&
+        validStringLength(data.customName, 0, 100) &&
+        (data.photoURL == null || isValidUrl(data.photoURL)) &&
+        (!('customPhotoURL' in data) || data.customPhotoURL == null || isValidCustomPhotoDataUrl(data.customPhotoURL)) &&
+        isBoundedNumber(data.xp, 0, 100000000) &&
+        isBoundedNumber(data.streak, 0, 100000) &&
+        isBoundedNumber(data.bestStreak, 0, 100000) &&
+        isBoundedNumber(data.completedUnitsCount, 0, 10000) &&
+        isBoundedNumber(data.completedBatchesCount, 0, 40000) &&
+        isBoundedNumber(data.masteredWordsCount, 0, 100000) &&
+        isBoundedNumber(data.weakWordsCount, 0, 100000) &&
+        isValidEpochMs(data.createdAt) &&
+        isValidEpochMs(data.lastActiveAt) &&
+        isValidEpochMs(data.updatedAt);
+    }
+
+    function isValidStatsMap(stats) {
+      return stats is map &&
+        stats.size() <= 30 &&
+        (!('xp' in stats) || isBoundedNumber(stats.xp, 0, 100000000)) &&
+        (!('streak' in stats) || isBoundedNumber(stats.streak, 0, 100000)) &&
+        (!('longestStreak' in stats) || isBoundedNumber(stats.longestStreak, 0, 100000)) &&
+        (!('lastActiveDate' in stats) || stats.lastActiveDate == null || validStringLength(stats.lastActiveDate, 0, 20)) &&
+        (!('studyDates' in stats) || isValidList(stats.studyDates, 10000)) &&
+        (!('rescuedDates' in stats) || isValidList(stats.rescuedDates, 5000)) &&
+        (!('rescuesAvailable' in stats) || isBoundedNumber(stats.rescuesAvailable, 0, 10)) &&
+        (!('dailyGoal' in stats) || isBoundedNumber(stats.dailyGoal, 1, 1000)) &&
+        (!('todayWordsCount' in stats) || isBoundedNumber(stats.todayWordsCount, 0, 100000)) &&
+        (!('todayDate' in stats) || stats.todayDate == null || validStringLength(stats.todayDate, 0, 20)) &&
+        (!('reviewsTodayCount' in stats) || isBoundedNumber(stats.reviewsTodayCount, 0, 100000)) &&
+        (!('reviewsTodayDate' in stats) || stats.reviewsTodayDate == null || validStringLength(stats.reviewsTodayDate, 0, 20)) &&
+        (!('totalWordsStudied' in stats) || isBoundedNumber(stats.totalWordsStudied, 0, 100000)) &&
+        (!('milestone' in stats) || validStringLength(stats.milestone, 0, 10) || isBoundedNumber(stats.milestone, 0, 1000)) &&
+        (!('updatedAt' in stats) || isValidEpochMs(stats.updatedAt));
+    }
+
+    function isValidSpeechMap(speech) {
+      return speech is map &&
+        speech.size() <= 10 &&
+        (!('rate' in speech) || isBoundedNumber(speech.rate, 0.1, 4.0)) &&
+        (!('pitch' in speech) || isBoundedNumber(speech.pitch, 0.0, 4.0)) &&
+        (!('voiceUri' in speech) || speech.voiceUri == null || validStringLength(speech.voiceUri, 0, 300)) &&
+        (!('accent' in speech) || validStringLength(speech.accent, 2, 20));
+    }
+
+    function isValidProfileMap(profile) {
+      return profile is map &&
+        profile.size() <= 15 &&
+        (!('displayName' in profile) || validStringLength(profile.displayName, 0, 100)) &&
+        (!('avatarInitials' in profile) || validStringLength(profile.avatarInitials, 0, 10)) &&
+        (!('startingLevel' in profile) || isValidCefrLevel(profile.startingLevel)) &&
+        (!('customPhotoURL' in profile) || profile.customPhotoURL == null || isValidCustomPhotoDataUrl(profile.customPhotoURL)) &&
+        (!('customPhotoUpdatedAt' in profile) || isValidEpochMs(profile.customPhotoUpdatedAt)) &&
+        (!('createdAt' in profile) || isValidEpochMs(profile.createdAt)) &&
+        (!('updatedAt' in profile) || isValidEpochMs(profile.updatedAt));
+    }
+
+    function isValidPreferencesMap(prefs) {
+      return prefs is map &&
+        prefs.size() <= 20 &&
+        (!('dailyGoal' in prefs) || isBoundedNumber(prefs.dailyGoal, 1, 1000)) &&
+        (!('listeningExercises' in prefs) || prefs.listeningExercises is bool) &&
+        (!('autoPlayAudio' in prefs) || prefs.autoPlayAudio is bool) &&
+        (!('soundEffects' in prefs) || prefs.soundEffects is bool) &&
+        (!('bengaliAssist' in prefs) || prefs.bengaliAssist is bool) &&
+        (!('motivationalCheers' in prefs) || prefs.motivationalCheers is bool) &&
+        (!('startingLevel' in prefs) || isValidCefrLevel(prefs.startingLevel)) &&
+        (!('theme' in prefs) || prefs.theme in ['light', 'dark']) &&
+        (!('updatedAt' in prefs) || isValidEpochMs(prefs.updatedAt));
+    }
+
+    function isValidProgressDoc(data) {
+      let requiredFields = [
+        'stats',
+        'batches',
+        'stories',
+        'srs',
+        'weakWords',
+        'bookmarks',
+        'speech',
+        'challenges',
+        'profile',
+        'preferences',
+        'customName',
+        'updatedAt'
+      ];
+      let allowedFields = [
+        'stats',
+        'batches',
+        'stories',
+        'srs',
+        'weakWords',
+        'bookmarks',
+        'speech',
+        'challenges',
+        'profile',
+        'preferences',
+        'customName',
+        'customPhotoURL',
+        'updatedAt'
+      ];
+      return hasRequiredFields(requiredFields) &&
+        hasOnlyAllowedFields(allowedFields) &&
+        isValidStatsMap(data.stats) &&
+        isValidList(data.batches, 5000) &&
+        isValidList(data.stories, 5000) &&
+        data.srs is map && data.srs.size() <= 10000 &&
+        isValidList(data.weakWords, 10000) &&
+        isValidList(data.bookmarks, 10000) &&
+        isValidSpeechMap(data.speech) &&
+        data.challenges is map && data.challenges.size() <= 100 &&
+        isValidProfileMap(data.profile) &&
+        isValidPreferencesMap(data.preferences) &&
+        validStringLength(data.customName, 0, 100) &&
+        (!('customPhotoURL' in data) || data.customPhotoURL == null || isValidCustomPhotoDataUrl(data.customPhotoURL)) &&
+        isValidEpochMs(data.updatedAt);
+    }
+
+    function isValidGlobalConfig(data) {
+      let fields = [
+        'announcementActive',
+        'announcementText',
+        'updatedAt',
+        'updatedBy'
+      ];
+      return hasRequiredFields(fields) &&
+        hasOnlyAllowedFields(fields) &&
+        data.announcementActive is bool &&
+        validStringLength(data.announcementText, 0, 500) &&
+        isValidEpochMs(data.updatedAt) &&
+        (data.updatedBy == null || data.updatedBy == 'Admin');
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Lightweight learner summary (PII: email) — owner or verified admin get; admin-only list
+    match /users/{uid} {
+      allow get: if isOwner(uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isOwner(uid) && isValidUserSummary(request.resource.data, uid);
+      allow update: if isOwner(uid) &&
+        isValidUserSummary(request.resource.data, uid) &&
+        uidNotModified() &&
+        request.resource.data.createdAt <= resource.data.createdAt;
+      allow delete: if false;
+
+      // Private full learning state — strictly owner-only (parallel Promise.all write on first sync,
+      // so no parent exists() check is applied here to avoid race conditions)
+      match /sync/progress {
+        allow get: if isOwner(uid);
+        allow list: if false;
+        allow create: if isOwner(uid) && isValidProgressDoc(request.resource.data);
+        allow update: if isOwner(uid) && isValidProgressDoc(request.resource.data);
+        allow delete: if false;
+      }
+    }
+
+    // Global announcement banner — explicitly public read for Guest/Offline Mode startup;
+    // writes restricted to verified admin only
+    match /appConfig/global {
+      allow get: if true;
+      allow list: if false;
+      allow create: if isAdmin() && isValidGlobalConfig(request.resource.data);
+      allow update: if isAdmin() && isValidGlobalConfig(request.resource.data);
+      allow delete: if false;
+    }
+
+    // Default deny all other collections and documents
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

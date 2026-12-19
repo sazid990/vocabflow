@@ -1,0 +1,3134 @@
+[
+  {
+    "unit_id": "u001",
+    "unit_num": 1,
+    "batch_index": 0,
+    "category": "Animals & Nature",
+    "title": "Unit 1: Animals & Nature",
+    "title_bn": "ইউনিট 1: প্রাণী ও প্রকৃতি",
+    "word_ids": [
+      "w0001",
+      "w0002",
+      "w0003",
+      "w0004",
+      "w0005"
+    ],
+    "words": [
+      "Bird",
+      "Cloud",
+      "Cow",
+      "Crow",
+      "Duck"
+    ],
+    "meanings": [
+      "পাখি",
+      "মেঘ",
+      "গরু",
+      "কাক",
+      "হাঁস"
+    ]
+  },
+  {
+    "unit_id": "u001",
+    "unit_num": 1,
+    "batch_index": 1,
+    "category": "Animals & Nature",
+    "title": "Unit 1: Animals & Nature",
+    "title_bn": "ইউনিট 1: প্রাণী ও প্রকৃতি",
+    "word_ids": [
+      "w0006",
+      "w0007",
+      "w0008",
+      "w0009",
+      "w0010"
+    ],
+    "words": [
+      "Earth",
+      "Flower",
+      "Goat",
+      "Grass",
+      "Horse"
+    ],
+    "meanings": [
+      "পৃথিবী / মাটি",
+      "ফুল",
+      "ছাগল",
+      "ঘাস",
+      "ঘোড়া"
+    ]
+  },
+  {
+    "unit_id": "u001",
+    "unit_num": 1,
+    "batch_index": 2,
+    "category": "Animals & Nature",
+    "title": "Unit 1: Animals & Nature",
+    "title_bn": "ইউনিট 1: প্রাণী ও প্রকৃতি",
+    "word_ids": [
+      "w0011",
+      "w0012",
+      "w0013",
+      "w0014",
+      "w0015"
+    ],
+    "words": [
+      "Lake",
+      "Mountain",
+      "Rain",
+      "River",
+      "Rose"
+    ],
+    "meanings": [
+      "হ্রদ / বিল",
+      "পাহাড় / পর্বত",
+      "বৃষ্টি",
+      "নদী",
+      "গোলাপ"
+    ]
+  },
+  {
+    "unit_id": "u001",
+    "unit_num": 1,
+    "batch_index": 3,
+    "category": "Animals & Nature",
+    "title": "Unit 1: Animals & Nature",
+    "title_bn": "ইউনিট 1: প্রাণী ও প্রকৃতি",
+    "word_ids": [
+      "w0016",
+      "w0017",
+      "w0018",
+      "w0019",
+      "w0020"
+    ],
+    "words": [
+      "Sea",
+      "Sheep",
+      "Tree",
+      "Wind",
+      "Arm"
+    ],
+    "meanings": [
+      "সমুদ্র / সাগর",
+      "ভেড়া",
+      "গাছ / বৃক্ষ",
+      "বাতাস / বায়ু",
+      "বাহু / হাত"
+    ]
+  },
+  {
+    "unit_id": "u002",
+    "unit_num": 2,
+    "batch_index": 0,
+    "category": "Body & Health",
+    "title": "Unit 2: Body & Health",
+    "title_bn": "ইউনিট 2: শরীর ও স্বাস্থ্য",
+    "word_ids": [
+      "w0021",
+      "w0022",
+      "w0023",
+      "w0024",
+      "w0025"
+    ],
+    "words": [
+      "Back",
+      "Blood",
+      "Ear",
+      "Eye",
+      "Feet"
+    ],
+    "meanings": [
+      "পিঠ",
+      "রক্ত",
+      "কান",
+      "চোখ",
+      "পা দুটো"
+    ]
+  },
+  {
+    "unit_id": "u002",
+    "unit_num": 2,
+    "batch_index": 1,
+    "category": "Body & Health",
+    "title": "Unit 2: Body & Health",
+    "title_bn": "ইউনিট 2: শরীর ও স্বাস্থ্য",
+    "word_ids": [
+      "w0026",
+      "w0027",
+      "w0028",
+      "w0029",
+      "w0030"
+    ],
+    "words": [
+      "Finger",
+      "Foot",
+      "Hand",
+      "Head",
+      "Leg"
+    ],
+    "meanings": [
+      "আঙুল",
+      "পায়ের পাতা (একটি)",
+      "হাত",
+      "মাথা",
+      "পা"
+    ]
+  },
+  {
+    "unit_id": "u002",
+    "unit_num": 2,
+    "batch_index": 2,
+    "category": "Body & Health",
+    "title": "Unit 2: Body & Health",
+    "title_bn": "ইউনিট 2: শরীর ও স্বাস্থ্য",
+    "word_ids": [
+      "w0031",
+      "w0032",
+      "w0033",
+      "w0034",
+      "w0035"
+    ],
+    "words": [
+      "Mouth",
+      "Neck",
+      "Nose",
+      "Shoulder",
+      "Stomach"
+    ],
+    "meanings": [
+      "মুখ",
+      "ঘাড় / গলা",
+      "নাক",
+      "কাঁধ",
+      "পেট"
+    ]
+  },
+  {
+    "unit_id": "u002",
+    "unit_num": 2,
+    "batch_index": 3,
+    "category": "Body & Health",
+    "title": "Unit 2: Body & Health",
+    "title_bn": "ইউনিট 2: শরীর ও স্বাস্থ্য",
+    "word_ids": [
+      "w0036",
+      "w0037",
+      "w0038",
+      "w0039",
+      "w0040"
+    ],
+    "words": [
+      "Teeth",
+      "Tongue",
+      "Tooth",
+      "Community",
+      "Free"
+    ],
+    "meanings": [
+      "দাঁতগুলো",
+      "জিভ",
+      "দাঁত (একটি)",
+      "সম্প্রদায়",
+      "মুক্ত"
+    ]
+  },
+  {
+    "unit_id": "u003",
+    "unit_num": 3,
+    "batch_index": 0,
+    "category": "Clothes & Style",
+    "title": "Unit 3: Clothes & Style",
+    "title_bn": "ইউনিট 3: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0041",
+      "w0042",
+      "w0043",
+      "w0044",
+      "w0045"
+    ],
+    "words": [
+      "Living",
+      "Remember",
+      "Act",
+      "Face",
+      "Family girl"
+    ],
+    "meanings": [
+      "জীবন্ত",
+      "মনে রাখা",
+      "আচরণ করা",
+      "মুখোমুখি হওয়া",
+      "ঘরোয়া মেয়ে"
+    ]
+  },
+  {
+    "unit_id": "u003",
+    "unit_num": 3,
+    "batch_index": 1,
+    "category": "Clothes & Style",
+    "title": "Unit 3: Clothes & Style",
+    "title_bn": "ইউনিট 3: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0046",
+      "w0047",
+      "w0048",
+      "w0049",
+      "w0050"
+    ],
+    "words": [
+      "Right",
+      "Think",
+      "Cap",
+      "Coat",
+      "Hat"
+    ],
+    "meanings": [
+      "সঠিক",
+      "ভাবা",
+      "টুপি (ক্যাপ)",
+      "কোট",
+      "টুপি (চওড়া)"
+    ]
+  },
+  {
+    "unit_id": "u003",
+    "unit_num": 3,
+    "batch_index": 2,
+    "category": "Clothes & Style",
+    "title": "Unit 3: Clothes & Style",
+    "title_bn": "ইউনিট 3: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0051",
+      "w0052",
+      "w0053",
+      "w0054",
+      "w0055"
+    ],
+    "words": [
+      "Jacket",
+      "Pants",
+      "Pocket",
+      "Shirt",
+      "Shoes"
+    ],
+    "meanings": [
+      "জ্যাকেট",
+      "প্যান্ট",
+      "পকেট",
+      "শার্ট / জামা",
+      "জুতো"
+    ]
+  },
+  {
+    "unit_id": "u003",
+    "unit_num": 3,
+    "batch_index": 3,
+    "category": "Clothes & Style",
+    "title": "Unit 3: Clothes & Style",
+    "title_bn": "ইউনিট 3: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0056",
+      "w0057",
+      "w0058",
+      "w0059",
+      "w0060"
+    ],
+    "words": [
+      "Socks",
+      "Gray",
+      "Round",
+      "Black",
+      "Blue"
+    ],
+    "meanings": [
+      "মোজা",
+      "ধূসর",
+      "গোল / গোলাকার",
+      "কালো",
+      "নীল"
+    ]
+  },
+  {
+    "unit_id": "u004",
+    "unit_num": 4,
+    "batch_index": 0,
+    "category": "Colors & Visuals",
+    "title": "Unit 4: Colors & Visuals",
+    "title_bn": "ইউনিট 4: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0061",
+      "w0062",
+      "w0063",
+      "w0064",
+      "w0065"
+    ],
+    "words": [
+      "Brown",
+      "Gold",
+      "Green",
+      "Orange",
+      "Pink"
+    ],
+    "meanings": [
+      "বাদামি",
+      "সোনালি / সোনা",
+      "সবুজ",
+      "কমলা",
+      "গোলাপি"
+    ]
+  },
+  {
+    "unit_id": "u004",
+    "unit_num": 4,
+    "batch_index": 1,
+    "category": "Colors & Visuals",
+    "title": "Unit 4: Colors & Visuals",
+    "title_bn": "ইউনিট 4: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0066",
+      "w0067",
+      "w0068",
+      "w0069",
+      "w0070"
+    ],
+    "words": [
+      "Purple",
+      "Red",
+      "White",
+      "Yellow",
+      "Problem"
+    ],
+    "meanings": [
+      "বেগুনি",
+      "লাল",
+      "সাদা",
+      "হলুদ",
+      "সমস্যা"
+    ]
+  },
+  {
+    "unit_id": "u004",
+    "unit_num": 4,
+    "batch_index": 2,
+    "category": "Colors & Visuals",
+    "title": "Unit 4: Colors & Visuals",
+    "title_bn": "ইউনিট 4: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0071",
+      "w0072",
+      "w0073",
+      "w0074",
+      "w0075"
+    ],
+    "words": [
+      "Stand",
+      "Control",
+      "Light",
+      "For example",
+      "Good luck"
+    ],
+    "meanings": [
+      "অবস্থান / মত",
+      "নিয়ন্ত্রণ",
+      "আলো",
+      "উদাহরণস্বরূপ",
+      "শুভকামনা"
+    ]
+  },
+  {
+    "unit_id": "u004",
+    "unit_num": 4,
+    "batch_index": 3,
+    "category": "Colors & Visuals",
+    "title": "Unit 4: Colors & Visuals",
+    "title_bn": "ইউনিট 4: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0076",
+      "w0077",
+      "w0078",
+      "w0079",
+      "w0080"
+    ],
+    "words": [
+      "I see",
+      "No problem",
+      "Bad",
+      "Beautiful",
+      "Big"
+    ],
+    "meanings": [
+      "আমি বুঝতে পেরেছি",
+      "কোনো সমস্যা নেই",
+      "খারাপ",
+      "সুন্দর",
+      "বড়"
+    ]
+  },
+  {
+    "unit_id": "u005",
+    "unit_num": 5,
+    "batch_index": 0,
+    "category": "Core Adjectives",
+    "title": "Unit 5: Core Adjectives",
+    "title_bn": "ইউনিট 5: দরকারি বিশেষণ",
+    "word_ids": [
+      "w0081",
+      "w0082",
+      "w0083",
+      "w0084",
+      "w0085"
+    ],
+    "words": [
+      "Clean",
+      "Cold",
+      "Different",
+      "Dirty",
+      "Easy"
+    ],
+    "meanings": [
+      "পরিষ্কার",
+      "ঠান্ডা",
+      "ভিন্ন / আলাদা",
+      "নোংরা",
+      "সহজ"
+    ]
+  },
+  {
+    "unit_id": "u005",
+    "unit_num": 5,
+    "batch_index": 1,
+    "category": "Core Adjectives",
+    "title": "Unit 5: Core Adjectives",
+    "title_bn": "ইউনিট 5: দরকারি বিশেষণ",
+    "word_ids": [
+      "w0086",
+      "w0087",
+      "w0088",
+      "w0089",
+      "w0090"
+    ],
+    "words": [
+      "Fast",
+      "Full",
+      "Good",
+      "Hard",
+      "Hot"
+    ],
+    "meanings": [
+      "দ্রুত",
+      "পূর্ণ / ভরা",
+      "ভালো",
+      "কঠিন / শক্ত",
+      "গরম"
+    ]
+  },
+  {
+    "unit_id": "u005",
+    "unit_num": 5,
+    "batch_index": 2,
+    "category": "Core Adjectives",
+    "title": "Unit 5: Core Adjectives",
+    "title_bn": "ইউনিট 5: দরকারি বিশেষণ",
+    "word_ids": [
+      "w0091",
+      "w0092",
+      "w0093",
+      "w0094",
+      "w0095"
+    ],
+    "words": [
+      "New",
+      "Poor",
+      "Rich",
+      "Sad",
+      "Safe"
+    ],
+    "meanings": [
+      "নতুন",
+      "দরিদ্র",
+      "ধনী",
+      "দুঃখী / মন খারাপ",
+      "নিরাপদ"
+    ]
+  },
+  {
+    "unit_id": "u005",
+    "unit_num": 5,
+    "batch_index": 3,
+    "category": "Core Adjectives",
+    "title": "Unit 5: Core Adjectives",
+    "title_bn": "ইউনিট 5: দরকারি বিশেষণ",
+    "word_ids": [
+      "w0096",
+      "w0097",
+      "w0098",
+      "w0099",
+      "w0100"
+    ],
+    "words": [
+      "Same",
+      "Short",
+      "Slow",
+      "Small",
+      "Tall"
+    ],
+    "meanings": [
+      "একই",
+      "খাটো / সংক্ষিপ্ত",
+      "ধীর",
+      "ছোট",
+      "লম্বা"
+    ]
+  },
+  {
+    "unit_id": "u006",
+    "unit_num": 6,
+    "batch_index": 0,
+    "category": "Daily Actions",
+    "title": "Unit 6: Daily Actions",
+    "title_bn": "ইউনিট 6: দৈনন্দিন কর্মতৎপরতা",
+    "word_ids": [
+      "w0101",
+      "w0102",
+      "w0103",
+      "w0104",
+      "w0105"
+    ],
+    "words": [
+      "Early",
+      "Night",
+      "Hello",
+      "Name",
+      "Ask"
+    ],
+    "meanings": [
+      "আগেভাগে",
+      "রাত",
+      "হ্যালো / শুভেচ্ছা",
+      "নাম",
+      "জিজ্ঞাসা করা / প্রশ্ন করা"
+    ]
+  },
+  {
+    "unit_id": "u006",
+    "unit_num": 6,
+    "batch_index": 1,
+    "category": "Daily Actions",
+    "title": "Unit 6: Daily Actions",
+    "title_bn": "ইউনিট 6: দৈনন্দিন কর্মতৎপরতা",
+    "word_ids": [
+      "w0106",
+      "w0107",
+      "w0108",
+      "w0109",
+      "w0110"
+    ],
+    "words": [
+      "Begin",
+      "Bring",
+      "Brush",
+      "Cry",
+      "Drive"
+    ],
+    "meanings": [
+      "শুরু করা",
+      "আনা / নিয়ে আসা",
+      "ব্রাশ করা / দাঁত মাজা",
+      "কাঁদা / কান্না করা",
+      "গাড়ি চালানো"
+    ]
+  },
+  {
+    "unit_id": "u006",
+    "unit_num": 6,
+    "batch_index": 2,
+    "category": "Daily Actions",
+    "title": "Unit 6: Daily Actions",
+    "title_bn": "ইউনিট 6: দৈনন্দিন কর্মতৎপরতা",
+    "word_ids": [
+      "w0111",
+      "w0112",
+      "w0113",
+      "w0114",
+      "w0115"
+    ],
+    "words": [
+      "Find",
+      "Finish",
+      "Grow",
+      "Hold",
+      "Leave"
+    ],
+    "meanings": [
+      "খুঁজে পাওয়া",
+      "শেষ করা / সম্পন্ন করা",
+      "বৃদ্ধি পাওয়া / বড় হওয়া",
+      "ধরা / আঁকড়ে থাকা",
+      "ত্যাগ করা / রওনা হওয়া"
+    ]
+  },
+  {
+    "unit_id": "u006",
+    "unit_num": 6,
+    "batch_index": 3,
+    "category": "Daily Actions",
+    "title": "Unit 6: Daily Actions",
+    "title_bn": "ইউনিট 6: দৈনন্দিন কর্মতৎপরতা",
+    "word_ids": [
+      "w0116",
+      "w0117",
+      "w0118",
+      "w0119",
+      "w0120"
+    ],
+    "words": [
+      "Lose",
+      "Meet",
+      "Pay",
+      "Play",
+      "Put"
+    ],
+    "meanings": [
+      "হারানো",
+      "সাক্ষাৎ করা / দেখা করা",
+      "পরিশোধ করা / টাকা দেওয়া",
+      "খেলা করা / বাজানো",
+      "রাখা / স্থাপন করা"
+    ]
+  },
+  {
+    "unit_id": "u007",
+    "unit_num": 7,
+    "batch_index": 0,
+    "category": "Daily Verbs",
+    "title": "Unit 7: Daily Verbs",
+    "title_bn": "ইউনিট 7: নিত্যদিনের ক্রিয়াপদ",
+    "word_ids": [
+      "w0121",
+      "w0122",
+      "w0123",
+      "w0124",
+      "w0125"
+    ],
+    "words": [
+      "Send",
+      "Sing",
+      "Study",
+      "Tell",
+      "Try"
+    ],
+    "meanings": [
+      "পাঠানো / প্রেরণ করা",
+      "গান গাওয়া",
+      "অধ্যয়ন করা / পড়াশোনা করা",
+      "বলা / গল্প শোনানো",
+      "চেষ্টা করা"
+    ]
+  },
+  {
+    "unit_id": "u007",
+    "unit_num": 7,
+    "batch_index": 1,
+    "category": "Daily Verbs",
+    "title": "Unit 7: Daily Verbs",
+    "title_bn": "ইউনিট 7: নিত্যদিনের ক্রিয়াপদ",
+    "word_ids": [
+      "w0126",
+      "w0127",
+      "w0128",
+      "w0129",
+      "w0130"
+    ],
+    "words": [
+      "Understand",
+      "Wake",
+      "Win",
+      "Work",
+      "Come"
+    ],
+    "meanings": [
+      "বোঝা / অনুধাবন করা",
+      "জাগ্রত হওয়া / ঘুম ভাঙা",
+      "জয়ী হওয়া / জেতা",
+      "কাজ করা / শ্রম দেওয়া",
+      "আসা"
+    ]
+  },
+  {
+    "unit_id": "u007",
+    "unit_num": 7,
+    "batch_index": 2,
+    "category": "Daily Verbs",
+    "title": "Unit 7: Daily Verbs",
+    "title_bn": "ইউনিট 7: নিত্যদিনের ক্রিয়াপদ",
+    "word_ids": [
+      "w0131",
+      "w0132",
+      "w0133",
+      "w0134",
+      "w0135"
+    ],
+    "words": [
+      "Drink",
+      "Eat",
+      "Give",
+      "Go",
+      "Hear"
+    ],
+    "meanings": [
+      "পান করা",
+      "খাওয়া",
+      "দেওয়া",
+      "যাওয়া",
+      "শোনা (সাধারণভাবে)"
+    ]
+  },
+  {
+    "unit_id": "u007",
+    "unit_num": 7,
+    "batch_index": 3,
+    "category": "Daily Verbs",
+    "title": "Unit 7: Daily Verbs",
+    "title_bn": "ইউনিট 7: নিত্যদিনের ক্রিয়াপদ",
+    "word_ids": [
+      "w0136",
+      "w0137",
+      "w0138",
+      "w0139",
+      "w0140"
+    ],
+    "words": [
+      "Help",
+      "Know",
+      "Like",
+      "Listen",
+      "Make"
+    ],
+    "meanings": [
+      "সাহায্য করা",
+      "জানা / চেনা",
+      "পছন্দ করা",
+      "মনোযোগ দিয়ে শোনা",
+      "তৈরি করা"
+    ]
+  },
+  {
+    "unit_id": "u008",
+    "unit_num": 8,
+    "batch_index": 0,
+    "category": "Daily Verbs",
+    "title": "Unit 8: Daily Verbs",
+    "title_bn": "ইউনিট 8: নিত্যদিনের ক্রিয়াপদ",
+    "word_ids": [
+      "w0141",
+      "w0142",
+      "w0143",
+      "w0144",
+      "w0145"
+    ],
+    "words": [
+      "Need",
+      "Open",
+      "Run",
+      "Sit",
+      "Sleep"
+    ],
+    "meanings": [
+      "প্রয়োজন হওয়া",
+      "খোলা",
+      "দৌড়ানো",
+      "বসা",
+      "ঘুমানো"
+    ]
+  },
+  {
+    "unit_id": "u008",
+    "unit_num": 8,
+    "batch_index": 1,
+    "category": "Daily Verbs",
+    "title": "Unit 8: Daily Verbs",
+    "title_bn": "ইউনিট 8: নিত্যদিনের ক্রিয়াপদ",
+    "word_ids": [
+      "w0146",
+      "w0147",
+      "w0148",
+      "w0149",
+      "w0150"
+    ],
+    "words": [
+      "Speak",
+      "Stop",
+      "Take",
+      "Walk",
+      "Want"
+    ],
+    "meanings": [
+      "কথা বলা",
+      "থামা / বন্ধ করা",
+      "নেওয়া",
+      "হাঁটা",
+      "চাওয়া"
+    ]
+  },
+  {
+    "unit_id": "u008",
+    "unit_num": 8,
+    "batch_index": 2,
+    "category": "Daily Verbs",
+    "title": "Unit 8: Daily Verbs",
+    "title_bn": "ইউনিট 8: নিত্যদিনের ক্রিয়াপদ",
+    "word_ids": [
+      "w0151",
+      "w0152",
+      "w0153",
+      "w0154",
+      "w0155"
+    ],
+    "words": [
+      "Write",
+      "April",
+      "August",
+      "December",
+      "February"
+    ],
+    "meanings": [
+      "লেখা",
+      "এপ্রিল",
+      "আগস্ট",
+      "ডিসেম্বর",
+      "ফেব্রুয়ারি"
+    ]
+  },
+  {
+    "unit_id": "u008",
+    "unit_num": 8,
+    "batch_index": 3,
+    "category": "Daily Verbs",
+    "title": "Unit 8: Daily Verbs",
+    "title_bn": "ইউনিট 8: নিত্যদিনের ক্রিয়াপদ",
+    "word_ids": [
+      "w0156",
+      "w0157",
+      "w0158",
+      "w0159",
+      "w0160"
+    ],
+    "words": [
+      "January",
+      "July",
+      "June",
+      "March",
+      "May"
+    ],
+    "meanings": [
+      "জানুয়ারি",
+      "জুলাই",
+      "জুন",
+      "মার্চ",
+      "মে"
+    ]
+  },
+  {
+    "unit_id": "u009",
+    "unit_num": 9,
+    "batch_index": 0,
+    "category": "Descriptive Adjectives",
+    "title": "Unit 9: Descriptive Adjectives",
+    "title_bn": "ইউনিট 9: বর্ণনামূলক বিশেষণ",
+    "word_ids": [
+      "w0161",
+      "w0162",
+      "w0163",
+      "w0164",
+      "w0165"
+    ],
+    "words": [
+      "November",
+      "October",
+      "September",
+      "Watch",
+      "Bright"
+    ],
+    "meanings": [
+      "নভেম্বর",
+      "অক্টোবর",
+      "সেপ্টেম্বর",
+      "হাতঘড়ি",
+      "উজ্জ্বল / বুদ্ধিমান"
+    ]
+  },
+  {
+    "unit_id": "u009",
+    "unit_num": 9,
+    "batch_index": 1,
+    "category": "Descriptive Adjectives",
+    "title": "Unit 9: Descriptive Adjectives",
+    "title_bn": "ইউনিট 9: বর্ণনামূলক বিশেষণ",
+    "word_ids": [
+      "w0166",
+      "w0167",
+      "w0168",
+      "w0169",
+      "w0170"
+    ],
+    "words": [
+      "Busy",
+      "Cheap",
+      "Cool",
+      "False",
+      "Fat"
+    ],
+    "meanings": [
+      "ব্যস্ত",
+      "সস্তা / কমদামি",
+      "শীতল / মনোরম ঠান্ডা",
+      "মিথ্যা / অসত্য",
+      "মোটা / স্থূল"
+    ]
+  },
+  {
+    "unit_id": "u009",
+    "unit_num": 9,
+    "batch_index": 2,
+    "category": "Descriptive Adjectives",
+    "title": "Unit 9: Descriptive Adjectives",
+    "title_bn": "ইউনিট 9: বর্ণনামূলক বিশেষণ",
+    "word_ids": [
+      "w0171",
+      "w0172",
+      "w0173",
+      "w0174",
+      "w0175"
+    ],
+    "words": [
+      "High",
+      "Kind",
+      "Long",
+      "Low",
+      "Nice"
+    ],
+    "meanings": [
+      "উঁচু / উচ্চ",
+      "দয়ালু / সদয়",
+      "দীর্ঘ / লম্বা",
+      "নিচু / কম",
+      "চমৎকার / সুন্দর"
+    ]
+  },
+  {
+    "unit_id": "u009",
+    "unit_num": 9,
+    "batch_index": 3,
+    "category": "Descriptive Adjectives",
+    "title": "Unit 9: Descriptive Adjectives",
+    "title_bn": "ইউনিট 9: বর্ণনামূলক বিশেষণ",
+    "word_ids": [
+      "w0176",
+      "w0177",
+      "w0178",
+      "w0179",
+      "w0180"
+    ],
+    "words": [
+      "Soft",
+      "Strong",
+      "Thick",
+      "Thin",
+      "True"
+    ],
+    "meanings": [
+      "নরম / কোমল",
+      "শক্তিশালী / মজবুত",
+      "পুরু / ঘন",
+      "পাতলা / কৃশ",
+      "সত্য / সঠিক"
+    ]
+  },
+  {
+    "unit_id": "u010",
+    "unit_num": 10,
+    "batch_index": 0,
+    "category": "Family & People",
+    "title": "Unit 10: Family & People",
+    "title_bn": "ইউনিট 10: পরিবার ও সমাজ",
+    "word_ids": [
+      "w0181",
+      "w0182",
+      "w0183",
+      "w0184",
+      "w0185"
+    ],
+    "words": [
+      "Ugly",
+      "Warm",
+      "Young",
+      "Human",
+      "No service"
+    ],
+    "meanings": [
+      "কুৎসিত / দৃষ্টিকটু",
+      "উষ্ণ / আরামদায়ক গরম",
+      "তরুণ / অল্পবয়সী",
+      "মানুষ",
+      "নেটওয়ার্ক নেই"
+    ]
+  },
+  {
+    "unit_id": "u010",
+    "unit_num": 10,
+    "batch_index": 1,
+    "category": "Family & People",
+    "title": "Unit 10: Family & People",
+    "title_bn": "ইউনিট 10: পরিবার ও সমাজ",
+    "word_ids": [
+      "w0186",
+      "w0187",
+      "w0188",
+      "w0189",
+      "w0190"
+    ],
+    "words": [
+      "Support",
+      "Turn into",
+      "Wrong",
+      "Student",
+      "Pull"
+    ],
+    "meanings": [
+      "সমর্থন",
+      "রূপান্তরিত হওয়া",
+      "ভুল",
+      "ছাত্র / শিক্ষার্থী",
+      "টানা / নিজের দিকে টানা"
+    ]
+  },
+  {
+    "unit_id": "u010",
+    "unit_num": 10,
+    "batch_index": 2,
+    "category": "Family & People",
+    "title": "Unit 10: Family & People",
+    "title_bn": "ইউনিট 10: পরিবার ও সমাজ",
+    "word_ids": [
+      "w0191",
+      "w0192",
+      "w0193",
+      "w0194",
+      "w0195"
+    ],
+    "words": [
+      "Push",
+      "Lost",
+      "Aunt",
+      "Baby",
+      "Boy"
+    ],
+    "meanings": [
+      "ঠেলা দেওয়া / ধাক্কা দেওয়া",
+      "হারানো",
+      "চাচী / মামী / খালা",
+      "শিশু / বাচ্চা",
+      "ছেলে / বালক"
+    ]
+  },
+  {
+    "unit_id": "u010",
+    "unit_num": 10,
+    "batch_index": 3,
+    "category": "Family & People",
+    "title": "Unit 10: Family & People",
+    "title_bn": "ইউনিট 10: পরিবার ও সমাজ",
+    "word_ids": [
+      "w0196",
+      "w0197",
+      "w0198",
+      "w0199",
+      "w0200"
+    ],
+    "words": [
+      "Brother",
+      "Child",
+      "Children",
+      "Daughter",
+      "Family"
+    ],
+    "meanings": [
+      "ভাই",
+      "শিশু / সন্তান",
+      "শিশুরা",
+      "মেয়ে / কন্যা",
+      "পরিবার"
+    ]
+  },
+  {
+    "unit_id": "u011",
+    "unit_num": 11,
+    "batch_index": 0,
+    "category": "Family & People",
+    "title": "Unit 11: Family & People",
+    "title_bn": "ইউনিট 11: পরিবার ও সমাজ",
+    "word_ids": [
+      "w0201",
+      "w0202",
+      "w0203",
+      "w0204",
+      "w0205"
+    ],
+    "words": [
+      "Father",
+      "Girl",
+      "Grandfather",
+      "Grandmother",
+      "Husband"
+    ],
+    "meanings": [
+      "বাবা",
+      "মেয়ে / বালিকা",
+      "দাদা / নানা",
+      "দাদী / নানী",
+      "স্বামী"
+    ]
+  },
+  {
+    "unit_id": "u011",
+    "unit_num": 11,
+    "batch_index": 1,
+    "category": "Family & People",
+    "title": "Unit 11: Family & People",
+    "title_bn": "ইউনিট 11: পরিবার ও সমাজ",
+    "word_ids": [
+      "w0206",
+      "w0207",
+      "w0208",
+      "w0209",
+      "w0210"
+    ],
+    "words": [
+      "Man",
+      "Mother",
+      "Neighbor",
+      "Parent",
+      "Parents"
+    ],
+    "meanings": [
+      "পুরুষ / মানুষ",
+      "মা",
+      "প্রতিবেশী",
+      "পিতা / মাতা",
+      "বাবা-মা / পিতা-মাতা"
+    ]
+  },
+  {
+    "unit_id": "u011",
+    "unit_num": 11,
+    "batch_index": 2,
+    "category": "Family & People",
+    "title": "Unit 11: Family & People",
+    "title_bn": "ইউনিট 11: পরিবার ও সমাজ",
+    "word_ids": [
+      "w0211",
+      "w0212",
+      "w0213",
+      "w0214",
+      "w0215"
+    ],
+    "words": [
+      "People",
+      "Person",
+      "Sister",
+      "Son",
+      "Wife"
+    ],
+    "meanings": [
+      "মানুষজন / জনগণ",
+      "ব্যক্তি",
+      "বোন",
+      "ছেলে / পুত্র",
+      "স্ত্রী"
+    ]
+  },
+  {
+    "unit_id": "u011",
+    "unit_num": 11,
+    "batch_index": 3,
+    "category": "Family & People",
+    "title": "Unit 11: Family & People",
+    "title_bn": "ইউনিট 11: পরিবার ও সমাজ",
+    "word_ids": [
+      "w0216",
+      "w0217",
+      "w0218",
+      "w0219",
+      "w0220"
+    ],
+    "words": [
+      "Woman",
+      "Ant",
+      "Frog",
+      "Apple",
+      "Banana"
+    ],
+    "meanings": [
+      "মহিলা / নারী",
+      "পিঁপড়া",
+      "ব্যাঙ",
+      "আপেল",
+      "কলা"
+    ]
+  },
+  {
+    "unit_id": "u012",
+    "unit_num": 12,
+    "batch_index": 0,
+    "category": "Food & Drinks",
+    "title": "Unit 12: Food & Drinks",
+    "title_bn": "ইউনিট 12: খাবার ও পানীয়",
+    "word_ids": [
+      "w0221",
+      "w0222",
+      "w0223",
+      "w0224",
+      "w0225"
+    ],
+    "words": [
+      "Beef",
+      "Bread",
+      "Breakfast",
+      "Chicken",
+      "Coffee"
+    ],
+    "meanings": [
+      "গরুর মাংস",
+      "পাউরুটি",
+      "সকালের নাশতা",
+      "মুরগি / মুরগির মাংস",
+      "কফি"
+    ]
+  },
+  {
+    "unit_id": "u012",
+    "unit_num": 12,
+    "batch_index": 1,
+    "category": "Food & Drinks",
+    "title": "Unit 12: Food & Drinks",
+    "title_bn": "ইউনিট 12: খাবার ও পানীয়",
+    "word_ids": [
+      "w0226",
+      "w0227",
+      "w0228",
+      "w0229",
+      "w0230"
+    ],
+    "words": [
+      "Egg",
+      "Fish",
+      "Fruit",
+      "Juice",
+      "Lunch"
+    ],
+    "meanings": [
+      "ডিম",
+      "মাছ",
+      "ফল",
+      "ফলের রস",
+      "দুপুরের খাবার"
+    ]
+  },
+  {
+    "unit_id": "u012",
+    "unit_num": 12,
+    "batch_index": 2,
+    "category": "Food & Drinks",
+    "title": "Unit 12: Food & Drinks",
+    "title_bn": "ইউনিট 12: খাবার ও পানীয়",
+    "word_ids": [
+      "w0231",
+      "w0232",
+      "w0233",
+      "w0234",
+      "w0235"
+    ],
+    "words": [
+      "Mango",
+      "Meat",
+      "Milk",
+      "Oil",
+      "Potato"
+    ],
+    "meanings": [
+      "আম",
+      "মাংস",
+      "দুধ",
+      "তেল",
+      "আলু"
+    ]
+  },
+  {
+    "unit_id": "u012",
+    "unit_num": 12,
+    "batch_index": 3,
+    "category": "Food & Drinks",
+    "title": "Unit 12: Food & Drinks",
+    "title_bn": "ইউনিট 12: খাবার ও পানীয়",
+    "word_ids": [
+      "w0236",
+      "w0237",
+      "w0238",
+      "w0239",
+      "w0240"
+    ],
+    "words": [
+      "Rice",
+      "Salt",
+      "Tea",
+      "Tomato",
+      "Water"
+    ],
+    "meanings": [
+      "ভাত / চাল",
+      "লবণ",
+      "চা",
+      "টমেটো",
+      "পানি / জল"
+    ]
+  },
+  {
+    "unit_id": "u013",
+    "unit_num": 13,
+    "batch_index": 0,
+    "category": "Food & Kitchen",
+    "title": "Unit 13: Food & Kitchen",
+    "title_bn": "ইউনিট 13: রান্নাঘর ও মশলা",
+    "word_ids": [
+      "w0241",
+      "w0242",
+      "w0243",
+      "w0244",
+      "w0245"
+    ],
+    "words": [
+      "Boil",
+      "Bottle",
+      "Bowl",
+      "Butter",
+      "Cook"
+    ],
+    "meanings": [
+      "সিদ্ধ করা / ফুটানো",
+      "বোতল",
+      "বাটি",
+      "মাখন",
+      "রান্না করা / পাচক"
+    ]
+  },
+  {
+    "unit_id": "u013",
+    "unit_num": 13,
+    "batch_index": 1,
+    "category": "Food & Kitchen",
+    "title": "Unit 13: Food & Kitchen",
+    "title_bn": "ইউনিট 13: রান্নাঘর ও মশলা",
+    "word_ids": [
+      "w0246",
+      "w0247",
+      "w0248",
+      "w0249",
+      "w0250"
+    ],
+    "words": [
+      "Cut",
+      "Fork",
+      "Fry",
+      "Knife",
+      "Onion"
+    ],
+    "meanings": [
+      "কাটা",
+      "কাঁটাচামচ",
+      "ভাজা",
+      "ছুরি",
+      "পেঁয়াজ"
+    ]
+  },
+  {
+    "unit_id": "u013",
+    "unit_num": 13,
+    "batch_index": 2,
+    "category": "Food & Kitchen",
+    "title": "Unit 13: Food & Kitchen",
+    "title_bn": "ইউনিট 13: রান্নাঘর ও মশলা",
+    "word_ids": [
+      "w0251",
+      "w0252",
+      "w0253",
+      "w0254",
+      "w0255"
+    ],
+    "words": [
+      "Pan",
+      "Plate",
+      "Pot",
+      "Soup",
+      "Spoon"
+    ],
+    "meanings": [
+      "কড়াই / ফ্রাইপ্যান",
+      "থালা / প্লেট",
+      "হাঁড়ি / পাত্র",
+      "স্যুপ",
+      "চামচ"
+    ]
+  },
+  {
+    "unit_id": "u013",
+    "unit_num": 13,
+    "batch_index": 3,
+    "category": "Food & Kitchen",
+    "title": "Unit 13: Food & Kitchen",
+    "title_bn": "ইউনিট 13: রান্নাঘর ও মশলা",
+    "word_ids": [
+      "w0256",
+      "w0257",
+      "w0258",
+      "w0259",
+      "w0260"
+    ],
+    "words": [
+      "Wash",
+      "City",
+      "Own",
+      "Group",
+      "Video off"
+    ],
+    "meanings": [
+      "ধোয়া / পরিষ্কার করা",
+      "শহর",
+      "নিজের করে নেওয়া (দায়িত্ব নেওয়া)",
+      "গ্রুপ (অনলাইন)",
+      "ভিডিও বন্ধ রাখা"
+    ]
+  },
+  {
+    "unit_id": "u014",
+    "unit_num": 14,
+    "batch_index": 0,
+    "category": "Greetings & Basics",
+    "title": "Unit 14: Greetings & Basics",
+    "title_bn": "ইউনিট 14: অভিবাদন ও প্রাথমিক কথাবার্তা",
+    "word_ids": [
+      "w0261",
+      "w0262",
+      "w0263",
+      "w0264",
+      "w0265"
+    ],
+    "words": [
+      "First time",
+      "Let it go",
+      "Local",
+      "Show",
+      "Window"
+    ],
+    "meanings": [
+      "প্রথমবার",
+      "ছেড়ে দেওয়া",
+      "স্থানীয়",
+      "দেখানো",
+      "জানালার পাশের"
+    ]
+  },
+  {
+    "unit_id": "u014",
+    "unit_num": 14,
+    "batch_index": 1,
+    "category": "Greetings & Basics",
+    "title": "Unit 14: Greetings & Basics",
+    "title_bn": "ইউনিট 14: অভিবাদন ও প্রাথমিক কথাবার্তা",
+    "word_ids": [
+      "w0266",
+      "w0267",
+      "w0268",
+      "w0269",
+      "w0270"
+    ],
+    "words": [
+      "Alright",
+      "Bye",
+      "Excuse me",
+      "Good afternoon",
+      "Good evening"
+    ],
+    "meanings": [
+      "সব ঠিক আছে",
+      "বিদায় (অনানুষ্ঠানিক)",
+      "মাফ করবেন",
+      "শুভ দুপুর",
+      "শুভ সন্ধ্যা"
+    ]
+  },
+  {
+    "unit_id": "u014",
+    "unit_num": 14,
+    "batch_index": 2,
+    "category": "Greetings & Basics",
+    "title": "Unit 14: Greetings & Basics",
+    "title_bn": "ইউনিট 14: অভিবাদন ও প্রাথমিক কথাবার্তা",
+    "word_ids": [
+      "w0271",
+      "w0272",
+      "w0273",
+      "w0274",
+      "w0275"
+    ],
+    "words": [
+      "Good morning",
+      "Good night",
+      "Hi",
+      "No",
+      "Of course"
+    ],
+    "meanings": [
+      "শুভ সকাল",
+      "শুভ রাত্রি",
+      "ওহে / হ্যালো",
+      "না",
+      "অবশ্যই"
+    ]
+  },
+  {
+    "unit_id": "u014",
+    "unit_num": 14,
+    "batch_index": 3,
+    "category": "Greetings & Basics",
+    "title": "Unit 14: Greetings & Basics",
+    "title_bn": "ইউনিট 14: অভিবাদন ও প্রাথমিক কথাবার্তা",
+    "word_ids": [
+      "w0276",
+      "w0277",
+      "w0278",
+      "w0279",
+      "w0280"
+    ],
+    "words": [
+      "Okay",
+      "Pardon",
+      "Please",
+      "See you",
+      "Sure"
+    ],
+    "meanings": [
+      "ঠিক আছে",
+      "ক্ষমা করবেন (পুনরায় বলার অনুরোধ)",
+      "দয়া করে",
+      "আবার দেখা হবে",
+      "অবশ্যই / নিশ্চয়ই"
+    ]
+  },
+  {
+    "unit_id": "u015",
+    "unit_num": 15,
+    "batch_index": 0,
+    "category": "House & Living",
+    "title": "Unit 15: House & Living",
+    "title_bn": "ইউনিট 15: বাড়ি ও গৃহস্থালি",
+    "word_ids": [
+      "w0281",
+      "w0282",
+      "w0283",
+      "w0284",
+      "w0285"
+    ],
+    "words": [
+      "Thank you",
+      "Thanks",
+      "Welcome",
+      "Yes",
+      "Believe"
+    ],
+    "meanings": [
+      "ধন্যবাদ",
+      "ধন্যবাদ",
+      "স্বাগতম",
+      "হ্যাঁ",
+      "বিশ্বাস করা"
+    ]
+  },
+  {
+    "unit_id": "u015",
+    "unit_num": 15,
+    "batch_index": 1,
+    "category": "House & Living",
+    "title": "Unit 15: House & Living",
+    "title_bn": "ইউনিট 15: বাড়ি ও গৃহস্থালি",
+    "word_ids": [
+      "w0286",
+      "w0287",
+      "w0288",
+      "w0289",
+      "w0290"
+    ],
+    "words": [
+      "Best friends",
+      "Check-in",
+      "Order",
+      "Reason",
+      "Close"
+    ],
+    "meanings": [
+      "সবচেয়ে ভালো বন্ধু",
+      "রেজিস্ট্রে শন করে থাকা শুরু করা",
+      "অর্ডার করা",
+      "কারণ",
+      "বন্ধ করা"
+    ]
+  },
+  {
+    "unit_id": "u015",
+    "unit_num": 15,
+    "batch_index": 2,
+    "category": "House & Living",
+    "title": "Unit 15: House & Living",
+    "title_bn": "ইউনিট 15: বাড়ি ও গৃহস্থালি",
+    "word_ids": [
+      "w0291",
+      "w0292",
+      "w0293",
+      "w0294",
+      "w0295"
+    ],
+    "words": [
+      "Door",
+      "Over",
+      "Room",
+      "Well",
+      "Bedroom"
+    ],
+    "meanings": [
+      "দরজা",
+      "শেষ",
+      "ঘর",
+      "ভালো / সঠিকভাবে",
+      "শোবার ঘর"
+    ]
+  },
+  {
+    "unit_id": "u015",
+    "unit_num": 15,
+    "batch_index": 3,
+    "category": "House & Living",
+    "title": "Unit 15: House & Living",
+    "title_bn": "ইউনিট 15: বাড়ি ও গৃহস্থালি",
+    "word_ids": [
+      "w0296",
+      "w0297",
+      "w0298",
+      "w0299",
+      "w0300"
+    ],
+    "words": [
+      "Home",
+      "House",
+      "Key",
+      "Lock",
+      "Soap"
+    ],
+    "meanings": [
+      "গৃহ / আবাস",
+      "বাড়ি / ঘর",
+      "চাবি",
+      "তালা",
+      "সাবান"
+    ]
+  },
+  {
+    "unit_id": "u016",
+    "unit_num": 16,
+    "batch_index": 0,
+    "category": "House & Objects",
+    "title": "Unit 16: House & Objects",
+    "title_bn": "ইউনিট 16: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0301",
+      "w0302",
+      "w0303",
+      "w0304",
+      "w0305"
+    ],
+    "words": [
+      "Towel",
+      "Bag",
+      "Bed",
+      "Book",
+      "Bus"
+    ],
+    "meanings": [
+      "তোয়ালে / গামছা",
+      "ব্যাগ",
+      "বিছানা",
+      "বই",
+      "বাস"
+    ]
+  },
+  {
+    "unit_id": "u016",
+    "unit_num": 16,
+    "batch_index": 1,
+    "category": "House & Objects",
+    "title": "Unit 16: House & Objects",
+    "title_bn": "ইউনিট 16: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0306",
+      "w0307",
+      "w0308",
+      "w0309",
+      "w0310"
+    ],
+    "words": [
+      "Car",
+      "Cat",
+      "Dog",
+      "Floor",
+      "Pen"
+    ],
+    "meanings": [
+      "গাড়ি",
+      "বিড়াল",
+      "কুকুর",
+      "মেঝে",
+      "কলম"
+    ]
+  },
+  {
+    "unit_id": "u016",
+    "unit_num": 16,
+    "batch_index": 2,
+    "category": "House & Objects",
+    "title": "Unit 16: House & Objects",
+    "title_bn": "ইউনিট 16: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0311",
+      "w0312",
+      "w0313",
+      "w0314",
+      "w0315"
+    ],
+    "words": [
+      "Phone",
+      "Roof",
+      "Star",
+      "Sun",
+      "Mind"
+    ],
+    "meanings": [
+      "ফোন",
+      "ছাদ",
+      "তারা / নক্ষত্র",
+      "সূর্য",
+      "মন"
+    ]
+  },
+  {
+    "unit_id": "u016",
+    "unit_num": 16,
+    "batch_index": 3,
+    "category": "House & Objects",
+    "title": "Unit 16: House & Objects",
+    "title_bn": "ইউনিট 16: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0316",
+      "w0317",
+      "w0318",
+      "w0319",
+      "w0320"
+    ],
+    "words": [
+      "Pond",
+      "Because",
+      "Call",
+      "Chair",
+      "Found"
+    ],
+    "meanings": [
+      "পুকুর",
+      "কারণ",
+      "কল / ফোন",
+      "চেয়ার / বসার আসন",
+      "পাওয়া"
+    ]
+  },
+  {
+    "unit_id": "u017",
+    "unit_num": 17,
+    "batch_index": 0,
+    "category": "Leadership & Influence",
+    "title": "Unit 17: Leadership & Influence",
+    "title_bn": "ইউনিট 17: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0321",
+      "w0322",
+      "w0323",
+      "w0324",
+      "w0325"
+    ],
+    "words": [
+      "Friends",
+      "One at a time",
+      "Read",
+      "Said",
+      "Sorry"
+    ],
+    "meanings": [
+      "বন্ধু",
+      "একবারে একটি করে",
+      "পড়া",
+      "বলল",
+      "দুঃখিত"
+    ]
+  },
+  {
+    "unit_id": "u017",
+    "unit_num": 17,
+    "batch_index": 1,
+    "category": "Leadership & Influence",
+    "title": "Unit 17: Leadership & Influence",
+    "title_bn": "ইউনিট 17: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0326",
+      "w0327",
+      "w0328",
+      "w0329",
+      "w0330"
+    ],
+    "words": [
+      "Start over",
+      "Start small",
+      "Team",
+      "Tell me a story",
+      "Together"
+    ],
+    "meanings": [
+      "নতুন করে শুরু করা",
+      "ছোট থেকে শুরু করা",
+      "দল / একসাথে",
+      "একটা গল্প বলো",
+      "একসাথে"
+    ]
+  },
+  {
+    "unit_id": "u017",
+    "unit_num": 17,
+    "batch_index": 2,
+    "category": "Leadership & Influence",
+    "title": "Unit 17: Leadership & Influence",
+    "title_bn": "ইউনিট 17: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0331",
+      "w0332",
+      "w0333",
+      "w0334",
+      "w0335"
+    ],
+    "words": [
+      "Wait",
+      "Happy",
+      "Mean well",
+      "Question",
+      "Story"
+    ],
+    "meanings": [
+      "অপেক্ষা করা",
+      "সুখী",
+      "ভালো চাওয়া",
+      "প্রশ্ন",
+      "গল্প"
+    ]
+  },
+  {
+    "unit_id": "u017",
+    "unit_num": 17,
+    "batch_index": 3,
+    "category": "Leadership & Influence",
+    "title": "Unit 17: Leadership & Influence",
+    "title_bn": "ইউনিট 17: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0336",
+      "w0337",
+      "w0338",
+      "w0339",
+      "w0340"
+    ],
+    "words": [
+      "Take off",
+      "Buy",
+      "Report",
+      "Look",
+      "Future"
+    ],
+    "meanings": [
+      "প্লেন ছোটা",
+      "কেনা",
+      "প্রতিবেদন / রিপোর্ট",
+      "চেহারা বা স্টাইল",
+      "ভবিষ্যৎ"
+    ]
+  },
+  {
+    "unit_id": "u018",
+    "unit_num": 18,
+    "batch_index": 0,
+    "category": "Numbers & Quantities",
+    "title": "Unit 18: Numbers & Quantities",
+    "title_bn": "ইউনিট 18: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0341",
+      "w0342",
+      "w0343",
+      "w0344",
+      "w0345"
+    ],
+    "words": [
+      "Friend",
+      "Goodbye",
+      "Moon",
+      "Number",
+      "Paper"
+    ],
+    "meanings": [
+      "বন্ধু",
+      "বিদায়",
+      "চাঁদ",
+      "নম্বর",
+      "কাগজ"
+    ]
+  },
+  {
+    "unit_id": "u018",
+    "unit_num": 18,
+    "batch_index": 1,
+    "category": "Numbers & Quantities",
+    "title": "Unit 18: Numbers & Quantities",
+    "title_bn": "ইউনিট 18: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0346",
+      "w0347",
+      "w0348",
+      "w0349",
+      "w0350"
+    ],
+    "words": [
+      "Rise",
+      "Deal",
+      "Love",
+      "Table",
+      "Eight"
+    ],
+    "meanings": [
+      "ওঠা / উদিত হওয়া",
+      "চুক্তি",
+      "ভালোবাসা",
+      "টেবিল",
+      "আট"
+    ]
+  },
+  {
+    "unit_id": "u018",
+    "unit_num": 18,
+    "batch_index": 2,
+    "category": "Numbers & Quantities",
+    "title": "Unit 18: Numbers & Quantities",
+    "title_bn": "ইউনিট 18: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0351",
+      "w0352",
+      "w0353",
+      "w0354",
+      "w0355"
+    ],
+    "words": [
+      "Eighteen",
+      "Eighty",
+      "Eleven",
+      "Fifteen",
+      "Fifty"
+    ],
+    "meanings": [
+      "আঠারো",
+      "আশি",
+      "এগারো",
+      "পনেরো",
+      "পঞ্চাশ"
+    ]
+  },
+  {
+    "unit_id": "u018",
+    "unit_num": 18,
+    "batch_index": 3,
+    "category": "Numbers & Quantities",
+    "title": "Unit 18: Numbers & Quantities",
+    "title_bn": "ইউনিট 18: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0356",
+      "w0357",
+      "w0358",
+      "w0359",
+      "w0360"
+    ],
+    "words": [
+      "Five",
+      "Forty",
+      "Four",
+      "Fourteen",
+      "Half"
+    ],
+    "meanings": [
+      "পাঁচ",
+      "চল্লিশ",
+      "চার",
+      "চৌদ্দ",
+      "অর্ধেক"
+    ]
+  },
+  {
+    "unit_id": "u019",
+    "unit_num": 19,
+    "batch_index": 0,
+    "category": "Numbers & Quantities",
+    "title": "Unit 19: Numbers & Quantities",
+    "title_bn": "ইউনিট 19: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0361",
+      "w0362",
+      "w0363",
+      "w0364",
+      "w0365"
+    ],
+    "words": [
+      "Hundred",
+      "Million",
+      "Nine",
+      "Nineteen",
+      "Ninety"
+    ],
+    "meanings": [
+      "একশ / শত",
+      "মিলিয়ন / দশ লাখ",
+      "নয়",
+      "উনিশ",
+      "নব্বই"
+    ]
+  },
+  {
+    "unit_id": "u019",
+    "unit_num": 19,
+    "batch_index": 1,
+    "category": "Numbers & Quantities",
+    "title": "Unit 19: Numbers & Quantities",
+    "title_bn": "ইউনিট 19: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0366",
+      "w0367",
+      "w0368",
+      "w0369",
+      "w0370"
+    ],
+    "words": [
+      "One",
+      "Second",
+      "Seven",
+      "Seventeen",
+      "Seventy"
+    ],
+    "meanings": [
+      "এক",
+      "দ্বিতীয়",
+      "সাত",
+      "সতেরো",
+      "সত্তর"
+    ]
+  },
+  {
+    "unit_id": "u019",
+    "unit_num": 19,
+    "batch_index": 2,
+    "category": "Numbers & Quantities",
+    "title": "Unit 19: Numbers & Quantities",
+    "title_bn": "ইউনিট 19: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0371",
+      "w0372",
+      "w0373",
+      "w0374",
+      "w0375"
+    ],
+    "words": [
+      "Six",
+      "Sixteen",
+      "Sixty",
+      "Ten",
+      "Third"
+    ],
+    "meanings": [
+      "ছয়",
+      "ষোলো",
+      "ষাট",
+      "দশ",
+      "তৃতীয়"
+    ]
+  },
+  {
+    "unit_id": "u019",
+    "unit_num": 19,
+    "batch_index": 3,
+    "category": "Numbers & Quantities",
+    "title": "Unit 19: Numbers & Quantities",
+    "title_bn": "ইউনিট 19: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0376",
+      "w0377",
+      "w0378",
+      "w0379",
+      "w0380"
+    ],
+    "words": [
+      "Thirteen",
+      "Thirty",
+      "Thousand",
+      "Three",
+      "Total"
+    ],
+    "meanings": [
+      "তেরো",
+      "ত্রিশ",
+      "হাজার",
+      "তিন",
+      "মোট"
+    ]
+  },
+  {
+    "unit_id": "u020",
+    "unit_num": 20,
+    "batch_index": 0,
+    "category": "Prepositions & Directions",
+    "title": "Unit 20: Prepositions & Directions",
+    "title_bn": "ইউনিট 20: দিকনির্দেশনা ও অবস্থান",
+    "word_ids": [
+      "w0381",
+      "w0382",
+      "w0383",
+      "w0384",
+      "w0385"
+    ],
+    "words": [
+      "Twelve",
+      "Twenty",
+      "Two",
+      "Zero",
+      "All"
+    ],
+    "meanings": [
+      "বারো",
+      "কুড়ি / বিশ",
+      "দুই",
+      "শূন্য",
+      "সব / সবাই"
+    ]
+  },
+  {
+    "unit_id": "u020",
+    "unit_num": 20,
+    "batch_index": 1,
+    "category": "Prepositions & Directions",
+    "title": "Unit 20: Prepositions & Directions",
+    "title_bn": "ইউনিট 20: দিকনির্দেশনা ও অবস্থান",
+    "word_ids": [
+      "w0386",
+      "w0387",
+      "w0388",
+      "w0389",
+      "w0390"
+    ],
+    "words": [
+      "Both",
+      "Few",
+      "Many",
+      "Much",
+      "Get up"
+    ],
+    "meanings": [
+      "উভয়",
+      "অল্প / কয়েকটি",
+      "অনেক",
+      "অনেক / বেশি",
+      "বিছানা ছেড়ে ওঠা"
+    ]
+  },
+  {
+    "unit_id": "u020",
+    "unit_num": 20,
+    "batch_index": 2,
+    "category": "Prepositions & Directions",
+    "title": "Unit 20: Prepositions & Directions",
+    "title_bn": "ইউনিট 20: দিকনির্দেশনা ও অবস্থান",
+    "word_ids": [
+      "w0391",
+      "w0392",
+      "w0393",
+      "w0394",
+      "w0395"
+    ],
+    "words": [
+      "Put on",
+      "Turn off",
+      "Turn on",
+      "Thought",
+      "At"
+    ],
+    "meanings": [
+      "পরিধান করা / গায়ে দেওয়া",
+      "বন্ধ করা",
+      "চালু করা",
+      "চিন্তা",
+      "এ / স্থানে / সময়ে"
+    ]
+  },
+  {
+    "unit_id": "u020",
+    "unit_num": 20,
+    "batch_index": 3,
+    "category": "Prepositions & Directions",
+    "title": "Unit 20: Prepositions & Directions",
+    "title_bn": "ইউনিট 20: দিকনির্দেশনা ও অবস্থান",
+    "word_ids": [
+      "w0396",
+      "w0397",
+      "w0398",
+      "w0399",
+      "w0400"
+    ],
+    "words": [
+      "Between",
+      "Down",
+      "Far",
+      "In",
+      "Left"
+    ],
+    "meanings": [
+      "দুইয়ের মাঝে",
+      "নিচে",
+      "দূরে",
+      "মধ্যে / ভেতরে",
+      "বাম / বাঁয়ে"
+    ]
+  },
+  {
+    "unit_id": "u021",
+    "unit_num": 21,
+    "batch_index": 0,
+    "category": "Pronouns & Grammar",
+    "title": "Unit 21: Pronouns & Grammar",
+    "title_bn": "ইউনিট 21: সর্বনাম ও ব্যাকরণ",
+    "word_ids": [
+      "w0401",
+      "w0402",
+      "w0403",
+      "w0404",
+      "w0405"
+    ],
+    "words": [
+      "Near",
+      "On",
+      "Under",
+      "Up",
+      "Am"
+    ],
+    "meanings": [
+      "কাছে / নিকটে",
+      "উপরে",
+      "নিচে / তলে",
+      "উপরে / উঁচুতে",
+      "হই (হওয়া)"
+    ]
+  },
+  {
+    "unit_id": "u021",
+    "unit_num": 21,
+    "batch_index": 1,
+    "category": "Pronouns & Grammar",
+    "title": "Unit 21: Pronouns & Grammar",
+    "title_bn": "ইউনিট 21: সর্বনাম ও ব্যাকরণ",
+    "word_ids": [
+      "w0406",
+      "w0407",
+      "w0408",
+      "w0409",
+      "w0410"
+    ],
+    "words": [
+      "Are",
+      "Be",
+      "Can",
+      "Could",
+      "Did"
+    ],
+    "meanings": [
+      "হন / হও / হয়",
+      "হওয়া / থাকা",
+      "পারা",
+      "পারত / পারতাম",
+      "করেছিল"
+    ]
+  },
+  {
+    "unit_id": "u021",
+    "unit_num": 21,
+    "batch_index": 2,
+    "category": "Pronouns & Grammar",
+    "title": "Unit 21: Pronouns & Grammar",
+    "title_bn": "ইউনিট 21: সর্বনাম ও ব্যাকরণ",
+    "word_ids": [
+      "w0411",
+      "w0412",
+      "w0413",
+      "w0414",
+      "w0415"
+    ],
+    "words": [
+      "Do",
+      "Does",
+      "Had",
+      "Has",
+      "Have"
+    ],
+    "meanings": [
+      "করা",
+      "করে (একবচন)",
+      "ছিল (অতীত)",
+      "আছে (একবচন)",
+      "আছে / নেওয়া"
+    ]
+  },
+  {
+    "unit_id": "u021",
+    "unit_num": 21,
+    "batch_index": 3,
+    "category": "Pronouns & Grammar",
+    "title": "Unit 21: Pronouns & Grammar",
+    "title_bn": "ইউনিট 21: সর্বনাম ও ব্যাকরণ",
+    "word_ids": [
+      "w0416",
+      "w0417",
+      "w0418",
+      "w0419",
+      "w0420"
+    ],
+    "words": [
+      "He",
+      "Her",
+      "Him",
+      "His",
+      "I"
+    ],
+    "meanings": [
+      "সে / তিনি (পুরুষ)",
+      "তাকে / তার (মহিলা)",
+      "তাকে (পুরুষ)",
+      "তার (পুরুষ)",
+      "আমি"
+    ]
+  },
+  {
+    "unit_id": "u022",
+    "unit_num": 22,
+    "batch_index": 0,
+    "category": "Pronouns & Grammar",
+    "title": "Unit 22: Pronouns & Grammar",
+    "title_bn": "ইউনিট 22: সর্বনাম ও ব্যাকরণ",
+    "word_ids": [
+      "w0421",
+      "w0422",
+      "w0423",
+      "w0424",
+      "w0425"
+    ],
+    "words": [
+      "Is",
+      "It",
+      "Me",
+      "Must",
+      "My"
+    ],
+    "meanings": [
+      "হয় / আছে",
+      "এটা / এটি",
+      "আমাকে",
+      "অবশ্যই",
+      "আমার"
+    ]
+  },
+  {
+    "unit_id": "u022",
+    "unit_num": 22,
+    "batch_index": 1,
+    "category": "Pronouns & Grammar",
+    "title": "Unit 22: Pronouns & Grammar",
+    "title_bn": "ইউনিট 22: সর্বনাম ও ব্যাকরণ",
+    "word_ids": [
+      "w0426",
+      "w0427",
+      "w0428",
+      "w0429",
+      "w0430"
+    ],
+    "words": [
+      "Our",
+      "She",
+      "Should",
+      "That",
+      "Their"
+    ],
+    "meanings": [
+      "আমাদের",
+      "সে / তিনি (মহিলা)",
+      "উচিত",
+      "ওই / ওইটি",
+      "তাদের"
+    ]
+  },
+  {
+    "unit_id": "u022",
+    "unit_num": 22,
+    "batch_index": 2,
+    "category": "Pronouns & Grammar",
+    "title": "Unit 22: Pronouns & Grammar",
+    "title_bn": "ইউনিট 22: সর্বনাম ও ব্যাকরণ",
+    "word_ids": [
+      "w0431",
+      "w0432",
+      "w0433",
+      "w0434",
+      "w0435"
+    ],
+    "words": [
+      "Them",
+      "These",
+      "They",
+      "This",
+      "Those"
+    ],
+    "meanings": [
+      "তাদেরকে",
+      "এইগুলো",
+      "তারা / এরা",
+      "এই / এটি",
+      "ওইগুলো"
+    ]
+  },
+  {
+    "unit_id": "u022",
+    "unit_num": 22,
+    "batch_index": 3,
+    "category": "Pronouns & Grammar",
+    "title": "Unit 22: Pronouns & Grammar",
+    "title_bn": "ইউনিট 22: সর্বনাম ও ব্যাকরণ",
+    "word_ids": [
+      "w0436",
+      "w0437",
+      "w0438",
+      "w0439",
+      "w0440"
+    ],
+    "words": [
+      "Us",
+      "Was",
+      "We",
+      "Were",
+      "Would"
+    ],
+    "meanings": [
+      "আমাদেরকে",
+      "ছিল / ছিলেন",
+      "আমরা",
+      "ছিলে / ছিলেন",
+      "করতাম / করতেন"
+    ]
+  },
+  {
+    "unit_id": "u023",
+    "unit_num": 23,
+    "batch_index": 0,
+    "category": "Question Words",
+    "title": "Unit 23: Question Words",
+    "title_bn": "ইউনিট 23: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0441",
+      "w0442",
+      "w0443",
+      "w0444",
+      "w0445"
+    ],
+    "words": [
+      "You",
+      "Your",
+      "How",
+      "How far",
+      "How long"
+    ],
+    "meanings": [
+      "তুমি / আপনি",
+      "তোমার / আপনার",
+      "কীভাবে / কেমন",
+      "কত দূরে",
+      "কতক্ষণ / কতদিন"
+    ]
+  },
+  {
+    "unit_id": "u023",
+    "unit_num": 23,
+    "batch_index": 1,
+    "category": "Question Words",
+    "title": "Unit 23: Question Words",
+    "title_bn": "ইউনিট 23: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0446",
+      "w0447",
+      "w0448",
+      "w0449",
+      "w0450"
+    ],
+    "words": [
+      "How many",
+      "How much",
+      "What",
+      "When",
+      "Where"
+    ],
+    "meanings": [
+      "কতগুলো / কতজন",
+      "কতটুকু / কত দাম",
+      "কী",
+      "কখন",
+      "কোথায়"
+    ]
+  },
+  {
+    "unit_id": "u023",
+    "unit_num": 23,
+    "batch_index": 2,
+    "category": "Question Words",
+    "title": "Unit 23: Question Words",
+    "title_bn": "ইউনিট 23: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0451",
+      "w0452",
+      "w0453",
+      "w0454",
+      "w0455"
+    ],
+    "words": [
+      "Which",
+      "Who",
+      "Whom",
+      "Whose",
+      "Why"
+    ],
+    "meanings": [
+      "কোনটি",
+      "কে / কারা",
+      "কাকে",
+      "কার",
+      "কেন"
+    ]
+  },
+  {
+    "unit_id": "u023",
+    "unit_num": 23,
+    "batch_index": 3,
+    "category": "Question Words",
+    "title": "Unit 23: Question Words",
+    "title_bn": "ইউনিট 23: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0456",
+      "w0457",
+      "w0458",
+      "w0459",
+      "w0460"
+    ],
+    "words": [
+      "Again",
+      "Here",
+      "Maybe",
+      "Really",
+      "Still"
+    ],
+    "meanings": [
+      "আবার",
+      "এখানে",
+      "হয়তো",
+      "সত্যিই / প্রকৃতপক্ষে",
+      "এখনও / শান্ত"
+    ]
+  },
+  {
+    "unit_id": "u024",
+    "unit_num": 24,
+    "batch_index": 0,
+    "category": "Rural Life & Village",
+    "title": "Unit 24: Rural Life & Village",
+    "title_bn": "ইউনিট 24: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0461",
+      "w0462",
+      "w0463",
+      "w0464",
+      "w0465"
+    ],
+    "words": [
+      "There",
+      "Too",
+      "Usually",
+      "Very",
+      "Excuse"
+    ],
+    "meanings": [
+      "সেখানে / ওইখানে",
+      "খুবই / ও / অতিরিক্ত",
+      "সাধারণত",
+      "খুব / অত্যন্ত",
+      "অজুহাত"
+    ]
+  },
+  {
+    "unit_id": "u024",
+    "unit_num": 24,
+    "batch_index": 1,
+    "category": "Rural Life & Village",
+    "title": "Unit 24: Rural Life & Village",
+    "title_bn": "ইউনিট 24: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0466",
+      "w0467",
+      "w0468",
+      "w0469",
+      "w0470"
+    ],
+    "words": [
+      "Life",
+      "Real",
+      "See",
+      "Talk",
+      "University"
+    ],
+    "meanings": [
+      "জীবন",
+      "বাস্তব",
+      "দেখা",
+      "কথা",
+      "বিশ্ববিদ্যালয়"
+    ]
+  },
+  {
+    "unit_id": "u024",
+    "unit_num": 24,
+    "batch_index": 2,
+    "category": "Rural Life & Village",
+    "title": "Unit 24: Rural Life & Village",
+    "title_bn": "ইউনিট 24: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0471",
+      "w0472",
+      "w0473",
+      "w0474",
+      "w0475"
+    ],
+    "words": [
+      "Late night",
+      "Blackboard",
+      "Body",
+      "Let go",
+      "Old"
+    ],
+    "meanings": [
+      "রাত গভীর পর্যন্ত",
+      "ব্ল্যাকবোর্ড / লেখার বোর্ড",
+      "দেহ",
+      "ছেড়ে দেওয়া",
+      "পুরনো"
+    ]
+  },
+  {
+    "unit_id": "u024",
+    "unit_num": 24,
+    "batch_index": 3,
+    "category": "Rural Life & Village",
+    "title": "Unit 24: Rural Life & Village",
+    "title_bn": "ইউনিট 24: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0476",
+      "w0477",
+      "w0478",
+      "w0479",
+      "w0480"
+    ],
+    "words": [
+      "Show up",
+      "Middle",
+      "Through",
+      "Stay",
+      "Take care"
+    ],
+    "meanings": [
+      "উপস্থিত হওয়া",
+      "মাঝখানে / মধ্যবর্তী",
+      "মধ্য দিয়ে",
+      "থাকা",
+      "নিজের খেয়াল রাখা"
+    ]
+  },
+  {
+    "unit_id": "u025",
+    "unit_num": 25,
+    "batch_index": 0,
+    "category": "Time & Calendar",
+    "title": "Unit 25: Time & Calendar",
+    "title_bn": "ইউনিট 25: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0481",
+      "w0482",
+      "w0483",
+      "w0484",
+      "w0485"
+    ],
+    "words": [
+      "Cricket",
+      "Football",
+      "Movie",
+      "Music",
+      "Feel"
+    ],
+    "meanings": [
+      "ক্রিকেট",
+      "ফুটবল",
+      "চলচ্চিত্র / সিনেমা",
+      "সঙ্গীত / গান",
+      "অনুভব করা"
+    ]
+  },
+  {
+    "unit_id": "u025",
+    "unit_num": 25,
+    "batch_index": 1,
+    "category": "Time & Calendar",
+    "title": "Unit 25: Time & Calendar",
+    "title_bn": "ইউনিট 25: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0486",
+      "w0487",
+      "w0488",
+      "w0489",
+      "w0490"
+    ],
+    "words": [
+      "Heart",
+      "Past",
+      "Will",
+      "Ever",
+      "First"
+    ],
+    "meanings": [
+      "হৃদয়",
+      "অতীত",
+      "ইচ্ছাশক্তি",
+      "কখনও",
+      "প্রথম"
+    ]
+  },
+  {
+    "unit_id": "u025",
+    "unit_num": 25,
+    "batch_index": 2,
+    "category": "Time & Calendar",
+    "title": "Unit 25: Time & Calendar",
+    "title_bn": "ইউনিট 25: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0491",
+      "w0492",
+      "w0493",
+      "w0494",
+      "w0495"
+    ],
+    "words": [
+      "Following",
+      "History",
+      "Too long",
+      "Afternoon",
+      "Always"
+    ],
+    "meanings": [
+      "অনুসরণ করা",
+      "ইতিহাস",
+      "অনেক বেশি সময়",
+      "বিকেল",
+      "সবসময়"
+    ]
+  },
+  {
+    "unit_id": "u025",
+    "unit_num": 25,
+    "batch_index": 3,
+    "category": "Time & Calendar",
+    "title": "Unit 25: Time & Calendar",
+    "title_bn": "ইউনিট 25: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0496",
+      "w0497",
+      "w0498",
+      "w0499",
+      "w0500"
+    ],
+    "words": [
+      "Day",
+      "Evening",
+      "Hour",
+      "Late",
+      "Later"
+    ],
+    "meanings": [
+      "দিন",
+      "সন্ধ্যা",
+      "ঘণ্টা",
+      "দেরি",
+      "পরে"
+    ]
+  },
+  {
+    "unit_id": "u026",
+    "unit_num": 26,
+    "batch_index": 0,
+    "category": "Time & Calendar",
+    "title": "Unit 26: Time & Calendar",
+    "title_bn": "ইউনিট 26: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0501",
+      "w0502",
+      "w0503",
+      "w0504",
+      "w0505"
+    ],
+    "words": [
+      "Midnight",
+      "Monday",
+      "Month",
+      "Morning",
+      "Never"
+    ],
+    "meanings": [
+      "মধ্যরাত",
+      "সোমবার",
+      "মাস",
+      "সকাল",
+      "কখনো না"
+    ]
+  },
+  {
+    "unit_id": "u026",
+    "unit_num": 26,
+    "batch_index": 1,
+    "category": "Time & Calendar",
+    "title": "Unit 26: Time & Calendar",
+    "title_bn": "ইউনিট 26: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0506",
+      "w0507",
+      "w0508",
+      "w0509",
+      "w0510"
+    ],
+    "words": [
+      "Noon",
+      "Now",
+      "Often",
+      "Saturday",
+      "Season"
+    ],
+    "meanings": [
+      "দুপুর",
+      "এখন",
+      "প্রায়ই",
+      "শনিবার",
+      "ঋতু"
+    ]
+  },
+  {
+    "unit_id": "u026",
+    "unit_num": 26,
+    "batch_index": 2,
+    "category": "Time & Calendar",
+    "title": "Unit 26: Time & Calendar",
+    "title_bn": "ইউনিট 26: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0511",
+      "w0512",
+      "w0513",
+      "w0514",
+      "w0515"
+    ],
+    "words": [
+      "Soon",
+      "Summer",
+      "Thursday",
+      "Today",
+      "Tomorrow"
+    ],
+    "meanings": [
+      "শীঘ্রই",
+      "গ্রীষ্মকাল",
+      "বৃহস্পতিবার",
+      "আজ",
+      "আগামীকাল"
+    ]
+  },
+  {
+    "unit_id": "u026",
+    "unit_num": 26,
+    "batch_index": 3,
+    "category": "Time & Calendar",
+    "title": "Unit 26: Time & Calendar",
+    "title_bn": "ইউনিট 26: ব্যবহারিক শব্দভাণ্ডার",
+    "word_ids": [
+      "w0516",
+      "w0517",
+      "w0518",
+      "w0519",
+      "w0520"
+    ],
+    "words": [
+      "Tuesday",
+      "Wednesday",
+      "Week",
+      "Winter",
+      "Year"
+    ],
+    "meanings": [
+      "মঙ্গলবার",
+      "বুধবার",
+      "সপ্তাহ",
+      "শীতকাল",
+      "বছর"
+    ]
+  },
+  {
+    "unit_id": "u027",
+    "unit_num": 27,
+    "batch_index": 0,
+    "category": "Travel & Places",
+    "title": "Unit 27: Travel & Places",
+    "title_bn": "ইউনিট 27: ভ্রমণ ও দর্শনীয় স্থান",
+    "word_ids": [
+      "w0521",
+      "w0522",
+      "w0523",
+      "w0524",
+      "w0525"
+    ],
+    "words": [
+      "Yesterday",
+      "Already",
+      "Yet",
+      "Bank",
+      "Bicycle"
+    ],
+    "meanings": [
+      "গতকাল",
+      "ইতিমধ্যে",
+      "এখনো না",
+      "ব্যাংক",
+      "সাইকেল"
+    ]
+  },
+  {
+    "unit_id": "u027",
+    "unit_num": 27,
+    "batch_index": 1,
+    "category": "Travel & Places",
+    "title": "Unit 27: Travel & Places",
+    "title_bn": "ইউনিট 27: ভ্রমণ ও দর্শনীয় স্থান",
+    "word_ids": [
+      "w0526",
+      "w0527",
+      "w0528",
+      "w0529",
+      "w0530"
+    ],
+    "words": [
+      "Boat",
+      "Bridge",
+      "Country",
+      "Market",
+      "Park"
+    ],
+    "meanings": [
+      "নৌকা",
+      "সেতু / ব্রিজ",
+      "দেশ / রাষ্ট্র",
+      "বাজার",
+      "উদ্যান / পার্ক"
+    ]
+  },
+  {
+    "unit_id": "u027",
+    "unit_num": 27,
+    "batch_index": 2,
+    "category": "Travel & Places",
+    "title": "Unit 27: Travel & Places",
+    "title_bn": "ইউনিট 27: ভ্রমণ ও দর্শনীয় স্থান",
+    "word_ids": [
+      "w0531",
+      "w0532",
+      "w0533",
+      "w0534",
+      "w0535"
+    ],
+    "words": [
+      "Plane",
+      "Road",
+      "School",
+      "Ship",
+      "Shop"
+    ],
+    "meanings": [
+      "বিমান / উড়োজাহাজ",
+      "রাস্তা / পথ",
+      "বিদ্যালয় / স্কুল",
+      "জাহাজ",
+      "দোকান"
+    ]
+  },
+  {
+    "unit_id": "u027",
+    "unit_num": 27,
+    "batch_index": 3,
+    "category": "Travel & Places",
+    "title": "Unit 27: Travel & Places",
+    "title_bn": "ইউনিট 27: ভ্রমণ ও দর্শনীয় স্থান",
+    "word_ids": [
+      "w0536",
+      "w0537",
+      "w0538",
+      "w0539",
+      "w0540"
+    ],
+    "words": [
+      "Station",
+      "Street",
+      "Ticket",
+      "Town",
+      "Train"
+    ],
+    "meanings": [
+      "স্টেশন",
+      "রাস্তা / সড়ক",
+      "টিকিট",
+      "শহর / মফস্বল",
+      "ট্রেন / রেলগাড়ি"
+    ]
+  }
+]

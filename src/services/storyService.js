@@ -1,0 +1,286 @@
+/**
+ * storyService.js — Offline-first Story & Conversion Bridge utilities for Phase 3.
+ *
+ * Helpers for:
+ *   - Lazy-loading Full-Unit 20-word Capstone Stories (A0_capstones.js).
+ *   - Normalizing text & computing normalized Levenshtein / fuzzy string similarity.
+ *   - Validating BN→EN Conversion Bridge answers (Word Tiles, Typing, or Voice) offline.
+ *   - Highlighting target words inline in story sentences safely with word boundaries.
+ *   - Shuffling word-tile arrays with unique IDs.
+ */
+
+let _capstonesByUnitCache = null;
+
+async function loadA0CapstonesMap() {
+  if (_capstonesByUnitCache) return _capstonesByUnitCache;
+  try {
+    const mod = await import('../data/stories/A0_capstones.js');
+    const data = mod?.A0_CAPSTONES || mod?.default || [];
+    const map = new Map();
+    if (Array.isArray(data)) {
+      data.forEach((story) => {
+        if (!story?.unit_id) return;
+        const list = map.get(story.unit_id) || [];
+        list.push(story);
+        map.set(story.unit_id, list);
+      });
+      for (const [uid, list] of map.entries()) {
+        list.sort((a, b) => (a.capstone_index || 0) - (b.capstone_index || 0));
+        map.set(uid, list);
+      }
+    } else if (data && typeof data === 'object') {
+      Object.entries(data).forEach(([uid, list]) => {
+        if (Array.isArray(list)) map.set(uid, list);
+      });
+    }
+    _capstonesByUnitCache = map;
+    return _capstonesByUnitCache;
+  } catch (err) {
+    console.warn('Failed loading A0 capstone stories:', err);
+    return new Map();
+  }
+}
+
+/**
+ * Lazy-load all Full-Unit Capstone Stories for a given unitId (e.g. "u001").
+ * Returns [] cleanly for levels/units without capstones yet.
+ */
+export async function getUnitCapstoneStories(unitId) {
+  if (!unitId) return [];
+  const map = await loadA0CapstonesMap();
+  return map.get(unitId) || [];
+}
+
+/**
+ * Lazy-load a specific Full-Unit Capstone Story (capstoneIndex 0 or 1).
+ * Returns null cleanly if unavailable.
+ */
+export async function getUnitCapstoneStory(unitId, capstoneIndex = 0) {
+  const list = await getUnitCapstoneStories(unitId);
+  return (
+    list.find((s) => s.capstone_index === capstoneIndex) ||
+    list[capstoneIndex] ||
+    null
+  );
+}
+
+/** Normalize a string to lowercase, strip punctuation, and collapse whitespace. */
+export function normalizeText(text = '') {
+  return String(text)
+    .toLowerCase()
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** Standard Levenshtein edit distance between two normalized strings. */
+function levenshteinDistance(a = '', b = '') {
+  if (a === b) return 0;
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+
+  const prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const curr = [i];
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      curr[j] = Math.min(
+        curr[j - 1] + 1,
+        prev[j] + 1,
+        prev[j - 1] + cost
+      );
+    }
+    for (let j = 0; j <= b.length; j++) {
+      prev[j] = curr[j];
+    }
+  }
+  return prev[b.length];
+}
+
+/** Normalized string similarity in [0, 1]. */
+export function computeSimilarity(a = '', b = '') {
+  const normA = normalizeText(a);
+  const normB = normalizeText(b);
+  if (!normA && !normB) return 1;
+  const maxLen = Math.max(normA.length, normB.length);
+  if (maxLen === 0) return 1;
+  return 1 - levenshteinDistance(normA, normB) / maxLen;
+}
+
+/**
+ * Validate a user-assembled or spoken/typed answer against a ConversionPrompt.
+ * Returns { passed: boolean, matchType: 'exact'|'variant'|'fuzzy'|'fail', missingKeywords: string[], tooShort?: boolean }.
+ *
+ * Strategy (100% offline, no network):
+ *   1. Exact match against expected_en (normalized) → pass.
+ *   2. Match against any accepted_variant (normalized) → pass.
+ *   3. Otherwise check WHOLE-WORD presence of ALL required_keywords AND verify
+ *      sufficient normalized similarity (≥ 0.68 against expected or any variant,
+ *      tolerating minor article slips like missing "the"/"a") and reasonable length
+ *      so fragmented keyword-only submissions like "bird tree" do not falsely pass.
+ */
+export function validateConversionAnswer(userAnswer = '', conversionPrompt) {
+  if (!conversionPrompt) {
+    return { passed: false, matchType: 'fail', missingKeywords: [] };
+  }
+
+  const userNorm = normalizeText(userAnswer);
+  if (!userNorm) {
+    return {
+      passed: false,
+      matchType: 'fail',
+      missingKeywords: conversionPrompt.required_keywords || [],
+    };
+  }
+
+  const expectedNorm = normalizeText(conversionPrompt.expected_en);
+  if (userNorm === expectedNorm) {
+    return { passed: true, matchType: 'exact', missingKeywords: [] };
+  }
+
+  const variants = conversionPrompt.accepted_variants || [];
+  for (const variant of variants) {
+    if (userNorm === normalizeText(variant)) {
+      return { passed: true, matchType: 'variant', missingKeywords: [] };
+    }
+  }
+
+  const keywords = conversionPrompt.required_keywords || [];
+  const missingKeywords = keywords.filter((kw) => {
+    const cleanKw = normalizeText(kw);
+    if (!cleanKw) return false;
+    const escapedKw = cleanKw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return !new RegExp(`\\b${escapedKw}\\b`, 'i').test(userNorm);
+  });
+
+  if (missingKeywords.length > 0) {
+    return { passed: false, matchType: 'fail', missingKeywords };
+  }
+
+  // All required keywords exist; verify sentence completeness vs reference candidates
+  const candidates = [conversionPrompt.expected_en, ...variants].filter(Boolean);
+  const bestSimilarity = Math.max(...candidates.map((c) => computeSimilarity(userNorm, c)));
+  const minReferenceWords = Math.min(
+    ...candidates.map((c) => normalizeText(c).split(' ').filter(Boolean).length)
+  );
+  const userWordCount = userNorm.split(' ').filter(Boolean).length;
+  const maxAllowedWords =
+    Math.max(...candidates.map((c) => normalizeText(c).split(' ').filter(Boolean).length)) + 2;
+
+  const hasReasonableLength =
+    userWordCount >= Math.max(3, minReferenceWords - 1) && userWordCount <= maxAllowedWords;
+
+  if (bestSimilarity >= 0.68 && hasReasonableLength) {
+    return { passed: true, matchType: 'fuzzy', missingKeywords: [] };
+  }
+
+  return {
+    passed: false,
+    matchType: 'fail',
+    missingKeywords: [],
+    tooShort: userWordCount < Math.max(3, minReferenceWords - 1),
+  };
+}
+
+/** Shuffle an array copy using Fisher–Yates without mutating the input array. */
+export function shuffleArray(arr = []) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+/**
+ * Build a uniquely keyed tile set for a conversion prompt.
+ * Guarantees duplicate words (e.g. two "the" tiles) remain independently clickable.
+ */
+export function buildTileSet(conversionPrompt) {
+  if (!conversionPrompt) return [];
+  const tiles = (conversionPrompt.word_tiles || []).map((word, idx) => ({
+    id: `tile_${idx}_${word}`,
+    word,
+  }));
+  return shuffleArray(tiles);
+}
+
+/**
+ * Highlight target words in a story line.
+ * Returns an array of { text: string, isHighlight: boolean } segments.
+ * Matching is case-insensitive and whole-word bounded so substrings never falsely highlight.
+ */
+export function highlightTargetWords(sentence = '', targetWords = []) {
+  if (!sentence || !targetWords.length) {
+    return [{ text: sentence, isHighlight: false }];
+  }
+
+  const cleanedTargets = targetWords
+    .map((w) => String(w || '').replace(/\s*\(.*?\)/g, '').trim())
+    .filter(Boolean);
+
+  if (cleanedTargets.length === 0) {
+    return [{ text: sentence, isHighlight: false }];
+  }
+
+  // Sort longer phrases first so multi-word phrases win over shorter substrings
+  const escaped = cleanedTargets
+    .sort((a, b) => b.length - a.length)
+    .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+
+  const pattern = new RegExp(`\\b(${escaped.join('|')})\\b`, 'gi');
+
+  const segments = [];
+  let lastIndex = 0;
+  let match;
+
+  while ((match = pattern.exec(sentence)) !== null) {
+    if (match.index > lastIndex) {
+      segments.push({ text: sentence.slice(lastIndex, match.index), isHighlight: false });
+    }
+    segments.push({ text: match[0], isHighlight: true });
+    lastIndex = match.index + match[0].length;
+  }
+  if (lastIndex < sentence.length) {
+    segments.push({ text: sentence.slice(lastIndex), isHighlight: false });
+  }
+
+  return segments.length > 0 ? segments : [{ text: sentence, isHighlight: false }];
+}
+
+/**
+ * Compute completed batch counts (0..3) and next incomplete batch index for a unit.
+ */
+export function getUnitBatchProgress(unitId, completedBatches = []) {
+  const completedSet =
+    completedBatches instanceof Set ? completedBatches : new Set(completedBatches || []);
+  const indices = [0, 1, 2, 3];
+  const completedCount = indices.filter((idx) => completedSet.has(`${unitId}_b${idx}`)).length;
+  const nextIncompleteBatchIndex = indices.find((idx) => !completedSet.has(`${unitId}_b${idx}`));
+
+  return {
+    completedCount,
+    totalCount: 4,
+    allDone: completedCount === 4,
+    nextIncompleteBatchIndex: nextIncompleteBatchIndex ?? 0,
+  };
+}
+
+/**
+ * Micro-batch stories unlock once their specific batch vocabulary is completed.
+ */
+export function isBatchStoryUnlocked(unitId, batchIndex, completedBatches = []) {
+  if (!unitId) return false;
+  const completedSet =
+    completedBatches instanceof Set ? completedBatches : new Set(completedBatches || []);
+  return completedSet.has(`${unitId}_b${batchIndex}`);
+}
+
+/**
+ * Full-unit capstone stories unlock only once all 4 batches of that unit are completed.
+ */
+export function isCapstoneStoryUnlocked(unitId, completedBatches = []) {
+  if (!unitId) return false;
+  return getUnitBatchProgress(unitId, completedBatches).allDone;
+}

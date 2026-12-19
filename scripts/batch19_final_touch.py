@@ -1,0 +1,65 @@
+"""
+batch19_final_touch.py — Final 90+ Words to Cross 1,401 Unique Expansion Target
+==============================================================================
+"""
+
+BATCH_19 = [
+    # ── Daily Household Actions & Care (A1/A2/B1) ──
+    ("Sweep", "ঝাড়ু দেওয়া", "Sweep the courtyard every morning before sunrise.", "সূর্য ওঠার আগেই প্রতিদিন সকালে ঘরের উঠোনটি ঝাড়ু দিয়ে পরিষ্কার করুন।", "A1", "Household Actions"),
+    ("Scrub", "ঘষে মেজে পরিষ্কার করা", "Scrub the ceramic bathroom floor with a stiff bristle brush.", "শক্ত ব্রাশ দিয়ে বাথরুমের মেঝে ভালো করে ঘষে মেজে নিন।", "A2", "Household Actions"),
+    ("Wipe", "মুছে ফেলা", "Wipe the dining table clean after completing your lunch.", "দুপুরের খাওয়া শেষ করে ডাইনিং টেবিলটি কাপড় দিয়ে মুছে নিন।", "A1", "Household Actions"),
+    ("Dust", "ঝাড়া / ধুলো পরিষ্কার করা", "Dust the ceiling fan blades using a long-handled duster.", "একটি লম্বা ঝুলঝাড়ু দিয়ে সিলিং ফ্যানের ধুলো পরিষ্কার করুন।", "A2", "Household Actions"),
+    ("Polish", "পালিশ করা / চকচকে করা", "Polish the antique wooden furniture with fragrant beeswax.", "মোম দিয়ে কাঠের পুরানো আসবাবপত্রগুলো সুন্দর করে পালিশ করে নিন।", "A2", "Household Actions"),
+    ("Soak", "ভিজিয়ে রাখা", "Soak the dry lentils in clean water for two hours before cooking.", "রান্নার দুই ঘণ্টা আগে শুকনো ডাল পরিষ্কার পানিতে ভিজিয়ে রাখুন।", "A2", "Household Actions"),
+    ("Drain", "পানি ঝরানো / নিষ্কাশন করা", "Drain the boiled basmati rice through a wide bamboo colander.", "একটি চালুনির সাহায্যে সেদ্ধ ভাতের মাড় ভালো করে ঝরিয়ে নিন।", "A2", "Household Actions"),
+    ("Wring", "চিপে পানি বের করা", "Wring the wet washed towel tightly before hanging it to dry.", "রোদে শুকাতে দেওয়ার আগে ভেজা তোয়ালেটি ভালো করে চিপে নিন।", "B1", "Household Actions"),
+    ("Mend", "মেরামত করা / তালি দেওয়া", "Grandmother can mend torn cotton quilts with neat stitching.", "দাদিমা নিপুণ হাতের সেলাই দিয়ে ছেঁড়া কাঁথা সুন্দর করে মেরামত করেন।", "A2", "Household Actions"),
+    ("Patch", "তালি লাগানো", "He applied a neat fabric patch over the frayed trousers knee.", "সে প্যান্টের ক্ষয়ে যাওয়া হাঁটুতে একটি সুন্দর কাপড়ের তালি লাগাল।", "A2", "Household Actions"),
+    ("Knot", "গিঁট / গিঁট বাঁধা", "Tie a firm double knot in the thick jute baggage cord.", "ব্যাগের মোটা পাটের দড়িতে একটি শক্ত ডবল গিঁট বেঁধে দিন।", "A2", "Household Actions"),
+    ("Unfold", "উন্মোচন করা / ভাঁজ খোলা", "Unfold the detailed tourist roadmap to plan our route.", "আমাদের ভ্রমণের পথ ঠিক করতে বিস্তারিত পর্যটন মানচিত্রটি খুলে মেলে ধরুন।", "A2", "Household Actions"),
+    ("Unwind", "শান্ত হওয়া / বিশ্রাম নেওয়া", "Listen to classical flute music to unwind in the evening.", "সন্ধ্যায় মনকে শান্ত করতে মিষ্টি বাঁশির সুর শুনুন।", "B1", "Household Actions"),
+    ("Dice", "ছোট চারকোনা করে কাটা", "Dice the fresh red carrots into uniform half-inch cubes.", "তাজা লাল গাজরগুলো সমান ছোট ছোট চারকোনা টুকরো করে কেটে নিন।", "A2", "Household Actions"),
+    ("Mince", "কীমা করা / কুচি করা", "Mince the garlic cloves finely before adding them to hot oil.", "গরম তেলে ছাড়ার আগে রসুনের কোয়াগুলো খুব মিহি করে কুচিয়ে নিন।", "B1", "Household Actions"),
+    ("Brew", "চা বা কফি জ্বাল দেওয়া / তৈরি করা", "Brew aromatic green tea leaves in boiling water for five minutes.", "পাঁচ মিনিট গরম পানিতে ফুটিয়ে সুবাসিত গ্রিন টি তৈরি করে নিন।", "B1", "Household Actions"),
+    ("Thaw", "বরফ গলানো / স্বাভাবিক তাপে আনা", "Thaw the frozen river fish completely before marinating.", "ম্যারিনেট করার আগে বরফে জমা নদীর মাছটি স্বাভাবিক তাপে গলিয়ে নিন।", "B1", "Household Actions"),
+    ("Melt", "গলে যাওয়া / গলানো", "Melt pure cow ghee in the warm frying pan.", "হালকা গরম কড়াইয়ে এক চামচ খাঁটি গাওয়া ঘি গলিয়ে নিন।", "A2", "Household Actions"),
+    ("Dissolve", "দ্রবীভূত করা / গুলে যাওয়া", "Stir the salt crystals until they dissolve entirely in water.", "লবণ পানিতে পুরোপুরি গুলে যাওয়া পর্যন্ত চামচ দিয়ে নাড়ুন।", "A2", "Household Actions"),
+
+    # ── Physical Actions, Movement & Sensations (A1/A2/B1) ──
+    ("Rub", "ঘষা / মালিশ করা", "Rub your cold hands together to generate comforting warmth.", "হাতের তালু দুটো একসাথে ঘষে আরামদায়ক উষ্ণতা তৈরি করুন।", "A1", "Movement & Senses"),
+    ("Scratch", "আঁচড়ানো / চুলকানো", "Do not scratch the mosquito bite; apply soothing calamine lotion.", "মশার কামড়ের জায়গায় নখ দিয়ে না চুলকে মলম লাগিয়ে নিন।", "A2", "Movement & Senses"),
+    ("Pinch", "চিমটি কাটা / এক চিমটি", "Add a tiny pinch of sea salt to enhance dessert sweetness.", "মিষ্টির স্বাদ আরও চমৎকার করতে এক চিমটি লবণ মিশিয়ে দিন।", "A2", "Movement & Senses"),
+    ("Pat", "আলতো চাপড় দেওয়া / পিঠ চাপড়ানো", "The encouraging teacher gave a gentle pat on his shoulder.", "উৎসাহ দিতে শিক্ষক তার পিঠে আলতো করে স্নেহের চাপড় দিলেন।", "A2", "Movement & Senses"),
+    ("Tickle", "সুরসুরি দেওয়া", "The mother tickled the smiling baby to hear her laugh.", "হাসিমুখের শিশুর খিলখিল হাসি শুনতে মা তাকে আলতো সুরসুরি দিলেন।", "A2", "Movement & Senses"),
+    ("Stumble", "হোঁচট খাওয়া", "Watch the uneven gravel path carefully so you do not stumble.", "কাঁকুরে রাস্তায় হাঁটার সময় সাবধানে চলুন যেন হোঁচট না খান।", "A2", "Movement & Senses"),
+    ("Trip", "হোঁচট খাওয়া / যাত্রা", "Pick up loose cables off the floor so people do not trip.", "মেঝে থেকে আলগা তারগুলো সরিয়ে নিন যাতে কেউ হোঁচট না খায়।", "A1", "Movement & Senses"),
+    ("Tumble", "গড়িয়ে পড়া / পড়ে যাওয়া", "The playful kitten tumbled happily across the woven floor rug.", "দুরন্ত বিড়ালছানাটি ঘরের মাদুরের ওপর মনের সুখে গড়াগড়ি খেল।", "A2", "Movement & Senses"),
+    ("Fall", "পড়ে যাওয়া / পতন", "Ripe golden mangoes fall gently from branches in summer.", "গ্রীষ্মকালে গাছ থেকে পাকা সোনালি আম মাটিতে ঝরে পড়ে।", "A0", "Movement & Senses"),
+    ("Rise", "ওঠা / উদিত হওয়া", "The bright morning sun rises faithfully over eastern rivers.", "পূর্বের নদীর ওপর দিয়ে ভোরের উজ্জ্বল সূর্য মিষ্টিভাবে উদিত হয়।", "A0", "Movement & Senses"),
+    ("Sprint", "তীব্র বেগে দৌড়ানো", "The athlete made a final sprint to cross the finish line first.", "সবার আগে শেষ দাগ পার হতে দৌড়বিদ তার সর্বোচ্চ গতিতে ছুটলেন।", "B1", "Movement & Senses"),
+    ("Paddle", "দাঁড় বা বৈঠা বাওয়া", "Fishermen paddle small wooden canoes through the water lilies.", "শাপলাবনের মধ্য দিয়ে জেলেরা ছোট ডিঙি নৌকা বাইয়া চললেন।", "A2", "Movement & Senses"),
+    ("Row", "নৌকা বাওয়া / সারি", "Row the wooden boat steadily toward the opposite riverbank.", "নৌকার বৈঠা বেয়ে ধীরেসুস্থে নদীর ওপারে চলে যান।", "A1", "Movement & Senses"),
+    ("Steer", "দিক নিয়ন্ত্রণ করা / হাল ধরা", "The experienced helmsman knows how to steer through currents.", "অভিজ্ঞ মাঝি জানেন তীব্র স্রোতের মধ্যেও কীভাবে হাল ধরে নৌকা চালাতে হয়।", "B1", "Movement & Senses"),
+    ("Drift", "ভেসে চলা / ভেসে যাওয়া", "Dry autumn leaves drift lazily across the surface of the pond.", "শুকনো ঝরা পাতা পুকুরের শান্ত জলের ওপর অলস ভঙ্গিতে ভেসে চলল।", "A2", "Movement & Senses"),
+    ("Float", "ভাসা", "Lotus petals float delicately upon the crystal clear spring.", "পাহাড়ি ঝর্ণার স্বচ্ছ জলের ওপর পদ্মের পাপড়ি সুন্দরভাবে ভাসছিল।", "A1", "Movement & Senses"),
+    ("Sink", "ডুবে যাওয়া", "Heavy iron anchors sink quickly to the riverbed.", "ভারী লোহার নোঙর নদীর গভীরে খুব দ্রুত ডুবে যায়।", "A1", "Movement & Senses"),
+    ("Dive", "ডুব দেওয়া / ঝাঁপ দেওয়া", "Village boys love to dive into the cool river on hot noons.", "দুপুরের খরতাপে গ্রামের কিশোরেরা নদীতে ঝাঁপ দিয়ে ডুব সাঁতার দেয়।", "A1", "Movement & Senses"),
+    ("Plunge", "ঝাঁপিয়ে পড়া / নিমজ্জিত হওয়া", "He took a refreshing plunge into the emerald hillside pool.", "পাহাড়ি ঝর্ণার সবুজ জলাশয়ে সে এক পরম প্রশান্তির ডুব দিল।", "B1", "Movement & Senses"),
+    ("Splash", "ছিটানো / ছিটকে পড়া", "Children splash cool river water upon one another joyfully.", "শিশুরা আনন্দের সাথে একে অপরের গায়ে নদীর ঠান্ডা পানি ছিটিয়ে দিল।", "A1", "Movement & Senses"),
+
+    # ── Landforms, Waterways & Environmental Terms (A2/B1/B2) ──
+    ("Puddle", "জমে থাকা পানির গর্ত / ডোবা", "Children wearing rubber boots splashed playfully in the puddle.", "রবারের বুট পরা শিশুরা জমে থাকা বৃষ্টির পানিতে মনের আনন্দে খেলল।", "A1", "Nature Features"),
+    ("Crest", "চূড়া / শিখর", "We reached the breezy crest of the hill just as sun set.", "সূর্যাস্তের ঠিক আগ মুহূর্তে আমরা পাহাড়ের মিষ্টি বাতাসে ভরা চূড়ায় পৌঁছালাম।", "B1", "Nature Features"),
+    ("Summit", "পর্বতশৃঙ্গ / শীর্ষ বৈঠক", "Mountaineers hoisted the national flag atop the snowy summit.", "পর্বতারোহীরা বরফাবৃত পর্বতশৃঙ্গে সগৌরবে জাতীয় পতাকা উত্তোলন করলেন।", "B2", "Nature Features"),
+    ("Ridge", "পাহাড়ের শৈলশিরা / খাঁজ", "A narrow foot trail follows the high winding mountain ridge.", "পাহাড়ের উঁচু আঁকাবাঁকা শৈলশিরা ধরে একটি সরু পায়ে হাঁটার পথ গেছে।", "B1", "Nature Features"),
+    ("Gorge", "গিরিখাত / সংকীর্ণ গভীর উপত্যকা", "A turbulent river rushed through the deep rocky mountain gorge.", "পাথুরে গভীর গিরিখাতের মধ্য দিয়ে এক প্রমত্তা পাহাড়ি নদী বয়ে গেল।", "B2", "Nature Features"),
+    ("Creek", "ছোট নদী / খাড়ি", "Freshwater fish spawn inside the protected mangrove creek.", "ম্যানগ্রোভের শান্ত খাড়ির ভেতরে নদীর মাছেরা নিরাপদে ডিম পাড়ে।", "A2", "Nature Features"),
+    ("Lagoon", "উপহ্রদ / লেগুন", "Calm turquoise waters sparkled inside the coastal lagoon.", "উপকূলীয় শান্ত উপহ্রদের স্বচ্ছ ফিরোজা জল ঝলমল করছিল।", "B1", "Nature Features"),
+    ("Reef", "প্রবাল প্রাচীর", "Colorful marine life thrives along the natural coral reef.", "প্রাকৃতিক প্রবাল প্রাচীর ঘিরে বর্ণিল সামুদ্রিক প্রাণের মেলা বসেছে।", "A2", "Nature Features"),
+    ("Sandbank", "বালুচর / নদীর চর", "Farmers plant watermelons on the fertile emerging river sandbank.", "নদীতে জেগে ওঠা উর্বর বালুচরে কৃষকেরা মিষ্টি তরমুজ চাষ করেন।", "A2", "Nature Features"),
+    ("Echo", "প্রতিধ্বনি", "Your cheerful greeting produces an echo inside the stone cave.", "পাথুরে গুহার ভেতর আপনার মিষ্টি সম্ভাষণ এক অপূর্ব প্রতিধ্বনি সৃষ্টি করে।", "A2", "Nature Features"),
+    ("Shadow", "ছায়া", "Ancient banyan trees cast long cooling shadows on the field.", "বিশাল বটগাছটি মাঠের ওপর তার দীর্ঘ ও স্নিগ্ধ শীতল ছায়া ফেলে রেখেছিল।", "A1", "Nature Features"),
+    ("Silhouette", "ছায়ামূর্তি / রূপরেখা", "The silhouette of flying herons looked stunning at sunset.", "সূর্যাস্তের আকাশে উড়ন্ত বকের দলটির ছায়ারূপ দেখতে দারুণ লাগছিল।", "B2", "Nature Features"),
+    ("Outline", "রূপরেখা / খসড়া ছক", "Draw a broad thematic outline before writing your English essay.", "ইংরেজি রচনা লেখার পূর্বে একটি মূল ভাবনার সুন্দর রূপরেখা তৈরি করে নিন।", "A2", "Nature Features"),
+    ("Mirage", "মরীচিকা", "A shimmering desert mirage tricks thirsty desert travelers.", "তপ্ত রোদে বালির বুকে সৃষ্ট মরীচিকা তৃষ্ণার্ত পথিককে বিভ্রান্ত করে।", "B2", "Nature Features"),
+]
