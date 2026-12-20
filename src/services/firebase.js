@@ -4,7 +4,15 @@
  * persistence is unavailable (e.g. older iOS Safari / private browsing).
  */
 import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getAuth, GoogleAuthProvider } from 'firebase/auth';
+import {
+  initializeAuth,
+  getAuth,
+  indexedDBLocalPersistence,
+  browserLocalPersistence,
+  browserPopupRedirectResolver,
+  setPersistence,
+  GoogleAuthProvider,
+} from 'firebase/auth';
 import {
   initializeFirestore,
   getFirestore,
@@ -34,11 +42,23 @@ let app = null;
 let auth = null;
 let db = null;
 let googleProvider = null;
+let authPersistenceReady = Promise.resolve();
 
 if (isFirebaseConfigured) {
   try {
     app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
-    auth = getAuth(app);
+    try {
+      auth = initializeAuth(app, {
+        persistence: [indexedDBLocalPersistence, browserLocalPersistence],
+        popupRedirectResolver: browserPopupRedirectResolver,
+      });
+    } catch {
+      // Fallback when Auth is already initialized (e.g. Vite HMR)
+      auth = getAuth(app);
+      authPersistenceReady = setPersistence(auth, indexedDBLocalPersistence).catch(() =>
+        setPersistence(auth, browserLocalPersistence).catch(() => {})
+      );
+    }
 
     googleProvider = new GoogleAuthProvider();
     googleProvider.setCustomParameters({ prompt: 'select_account' });
@@ -63,4 +83,4 @@ if (isFirebaseConfigured) {
 }
 
 export const firebaseEnabled = Boolean(app && auth && db && googleProvider);
-export { app, auth, db, googleProvider };
+export { app, auth, db, googleProvider, authPersistenceReady };

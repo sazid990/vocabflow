@@ -2,52 +2,92 @@
  * storyService.js — Offline-first Story & Conversion Bridge utilities for Phase 3.
  *
  * Helpers for:
- *   - Lazy-loading Full-Unit 20-word Capstone Stories (A0_capstones.js).
+ *   - Lazy-loading Full-Unit 20-word Capstone Stories (A0_capstones.js, A1_capstones.js).
  *   - Normalizing text & computing normalized Levenshtein / fuzzy string similarity.
  *   - Validating BN→EN Conversion Bridge answers (Word Tiles, Typing, or Voice) offline.
  *   - Highlighting target words inline in story sentences safely with word boundaries.
  *   - Shuffling word-tile arrays with unique IDs.
  */
 
-let _capstonesByUnitCache = null;
+export const STORY_ENABLED_LEVELS = ['A0', 'A1'];
 
-async function loadA0CapstonesMap() {
-  if (_capstonesByUnitCache) return _capstonesByUnitCache;
+export function isStoryLevelAvailable(level) {
+  return STORY_ENABLED_LEVELS.includes(level);
+}
+
+const CAPSTONE_LOADERS = {
+  A0: () => import('../data/stories/A0_capstones.js').then((m) => m?.A0_CAPSTONES || m?.default || []),
+  A1: () => import('../data/stories/A1_capstones.js').then((m) => m?.A1_CAPSTONES || m?.default || []),
+};
+
+const _capstonesArrayCache = new Map();
+const _capstonesByUnitCache = new Map();
+
+function inferLevelFromUnitId(unitId) {
+  const num = parseInt(String(unitId || '').replace(/\D/g, ''), 10);
+  if (!Number.isFinite(num)) return null;
+  if (num >= 1 && num <= 27) return 'A0';
+  if (num >= 28 && num <= 65) return 'A1';
+  return null;
+}
+
+async function loadCapstonesForLevelInternal(level) {
+  if (!level || !CAPSTONE_LOADERS[level]) {
+    return { list: [], map: new Map() };
+  }
+  if (_capstonesByUnitCache.has(level)) {
+    return {
+      list: _capstonesArrayCache.get(level) || [],
+      map: _capstonesByUnitCache.get(level),
+    };
+  }
   try {
-    const mod = await import('../data/stories/A0_capstones.js');
-    const data = mod?.A0_CAPSTONES || mod?.default || [];
+    const data = await CAPSTONE_LOADERS[level]();
+    const list = Array.isArray(data) ? data : [];
     const map = new Map();
     if (Array.isArray(data)) {
       data.forEach((story) => {
         if (!story?.unit_id) return;
-        const list = map.get(story.unit_id) || [];
-        list.push(story);
-        map.set(story.unit_id, list);
+        const unitList = map.get(story.unit_id) || [];
+        unitList.push(story);
+        map.set(story.unit_id, unitList);
       });
-      for (const [uid, list] of map.entries()) {
-        list.sort((a, b) => (a.capstone_index || 0) - (b.capstone_index || 0));
-        map.set(uid, list);
+      for (const [uid, unitList] of map.entries()) {
+        unitList.sort((a, b) => (a.capstone_index || 0) - (b.capstone_index || 0));
+        map.set(uid, unitList);
       }
     } else if (data && typeof data === 'object') {
-      Object.entries(data).forEach(([uid, list]) => {
-        if (Array.isArray(list)) map.set(uid, list);
+      Object.entries(data).forEach(([uid, unitList]) => {
+        if (Array.isArray(unitList)) map.set(uid, unitList);
       });
     }
-    _capstonesByUnitCache = map;
-    return _capstonesByUnitCache;
+    _capstonesArrayCache.set(level, list);
+    _capstonesByUnitCache.set(level, map);
+    return { list, map };
   } catch (err) {
-    console.warn('Failed loading A0 capstone stories:', err);
-    return new Map();
+    console.warn(`Failed loading ${level} capstone stories:`, err);
+    return { list: [], map: new Map() };
   }
 }
 
 /**
- * Lazy-load all Full-Unit Capstone Stories for a given unitId (e.g. "u001").
+ * Lazy-load all Full-Unit Capstone Stories for a CEFR level (e.g. "A0", "A1").
+ * Returns [] cleanly for levels without capstones yet.
+ */
+export async function getCapstonesForLevel(level) {
+  const { list } = await loadCapstonesForLevelInternal(level);
+  return list;
+}
+
+/**
+ * Lazy-load all Full-Unit Capstone Stories for a given unitId (e.g. "u001", "u028").
  * Returns [] cleanly for levels/units without capstones yet.
  */
-export async function getUnitCapstoneStories(unitId) {
+export async function getUnitCapstoneStories(unitId, level = null) {
   if (!unitId) return [];
-  const map = await loadA0CapstonesMap();
+  const resolvedLevel = level || inferLevelFromUnitId(unitId);
+  if (!resolvedLevel) return [];
+  const { map } = await loadCapstonesForLevelInternal(resolvedLevel);
   return map.get(unitId) || [];
 }
 
@@ -55,8 +95,8 @@ export async function getUnitCapstoneStories(unitId) {
  * Lazy-load a specific Full-Unit Capstone Story (capstoneIndex 0 or 1).
  * Returns null cleanly if unavailable.
  */
-export async function getUnitCapstoneStory(unitId, capstoneIndex = 0) {
-  const list = await getUnitCapstoneStories(unitId);
+export async function getUnitCapstoneStory(unitId, capstoneIndex = 0, level = null) {
+  const list = await getUnitCapstoneStories(unitId, level);
   return (
     list.find((s) => s.capstone_index === capstoneIndex) ||
     list[capstoneIndex] ||

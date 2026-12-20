@@ -18,8 +18,10 @@ import { vocabService } from '../services/vocabService';
 import { storageService } from '../services/storageService';
 import { sfxService } from '../services/sfxService';
 import {
+  getCapstonesForLevel,
   getUnitBatchProgress,
   isBatchStoryUnlocked,
+  isStoryLevelAvailable,
 } from '../services/storyService';
 
 const CEFR_LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1'];
@@ -35,19 +37,26 @@ export function StoriesPage() {
   const [expandedUnitId, setExpandedUnitId] = useState('u001');
   const [isLoading, setIsLoading] = useState(true);
 
-  const a0Units = useMemo(() => vocabService.getUnitsByLevel('A0'), []);
+  const levelUnits = useMemo(
+    () => vocabService.getUnitsByLevel(selectedLevel),
+    [selectedLevel]
+  );
+
+  const selectedLevelHasStories = isStoryLevelAvailable(selectedLevel);
 
   useEffect(() => {
+    if (!selectedLevelHasStories) {
+      return;
+    }
     let active = true;
     Promise.all([
-      vocabService.getStoriesForLevel('A0'),
-      import('../data/stories/A0_capstones.js'),
+      vocabService.getStoriesForLevel(selectedLevel),
+      getCapstonesForLevel(selectedLevel),
       storageService.getCompletedStories(),
       storageService.getCompletedBatches(),
     ])
-      .then(([loadedStories, capstonesMod, doneStories, doneBatches]) => {
+      .then(([loadedStories, loadedCaps, doneStories, doneBatches]) => {
         if (active) {
-          const loadedCaps = capstonesMod?.A0_CAPSTONES || capstonesMod?.default || [];
           setStories(Array.isArray(loadedStories) ? loadedStories : []);
           setCapstones(Array.isArray(loadedCaps) ? loadedCaps : []);
           setCompletedStories(Array.isArray(doneStories) ? doneStories : []);
@@ -61,17 +70,28 @@ export function StoriesPage() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [selectedLevel, selectedLevelHasStories]);
+
+  const handleSelectLevel = (lvl) => {
+    sfxService.playTap();
+    setSelectedLevel(lvl);
+    setSearchQuery('');
+    if (isStoryLevelAvailable(lvl)) {
+      setIsLoading(true);
+      const nextUnits = vocabService.getUnitsByLevel(lvl);
+      setExpandedUnitId(nextUnits[0]?.id || null);
+    }
+  };
 
   const completedBatchesSet = useMemo(
     () => new Set(completedBatches || []),
     [completedBatches]
   );
 
-  // Group A0 batch episodes & full-unit capstones by unit_id
+  // Group selected level batch episodes & full-unit capstones by unit_id
   const unitGroups = useMemo(() => {
     const map = new Map();
-    a0Units.forEach((u) => {
+    levelUnits.forEach((u) => {
       map.set(u.id, { unit: u, episodes: [], capstones: [] });
     });
 
@@ -117,10 +137,21 @@ export function StoriesPage() {
           : null;
       })
       .filter(Boolean);
-  }, [a0Units, stories, capstones, searchQuery]);
+  }, [levelUnits, stories, capstones, searchQuery]);
 
   const totalStories = stories.length + capstones.length;
-  const completedCount = completedStories.length;
+  const completedCount = useMemo(() => {
+    const doneSet = new Set(completedStories);
+    let count = 0;
+    stories.forEach((ep) => {
+      if (doneSet.has(`${ep.unit_id}_b${ep.batch_index}`)) count += 1;
+    });
+    capstones.forEach((cp, idx) => {
+      if (doneSet.has(`${cp.unit_id}_c${cp.capstone_index ?? idx}`)) count += 1;
+    });
+    return count;
+  }, [stories, capstones, completedStories]);
+  const fallbackTotal = selectedLevel === 'A1' ? 228 : 162;
 
   return (
     <div className="space-y-5">
@@ -157,10 +188,7 @@ export function StoriesPage() {
               type="button"
               role="tab"
               aria-selected={isActive}
-              onClick={() => {
-                sfxService.playTap();
-                setSelectedLevel(lvl);
-              }}
+              onClick={() => handleSelectLevel(lvl)}
               className={`px-3 py-1.5 lg:px-4 lg:py-2 rounded-xl text-xs lg:text-sm font-bold transition-all whitespace-nowrap touch-target select-none cursor-pointer ${
                 isActive
                   ? 'bg-[var(--primary)] text-white shadow-xs'
@@ -173,8 +201,8 @@ export function StoriesPage() {
         })}
       </div>
 
-      {selectedLevel !== 'A0' ? (
-        /* ─── A1–C1 Coming Soon State Card ─── */
+      {!selectedLevelHasStories ? (
+        /* ─── A2–C1 Coming Soon State Card ─── */
         <Card
           data-testid="level-coming-soon-card"
           className="p-6 sm:p-8 text-center space-y-5 bg-[var(--surface)] border border-[var(--border)]"
@@ -191,21 +219,26 @@ export function StoriesPage() {
               Level {selectedLevel} Stories Coming Soon
             </h3>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] font-bengali leading-relaxed">
-              বর্তমানে <strong className="text-[var(--primary-text)]">Level A0</strong>-এর ১৬২টি বাস্তব গল্প ও সহজ গ্রামার চালু রয়েছে। ধাপে ধাপে <strong className="text-[var(--text)]">{selectedLevel}</strong> স্তরের গল্প ও স্পিকিং অনুশীলন যুক্ত হবে।
+              বর্তমানে <strong className="text-[var(--primary-text)]">Level A0</strong> (১৬২টি গল্প) এবং <strong className="text-[var(--primary-text)]">Level A1</strong> (২২৮টি গল্প) চালু রয়েছে। ধাপে ধাপে <strong className="text-[var(--text)]">{selectedLevel}</strong> স্তরের গল্প ও স্পিকিং অনুশীলন যুক্ত হবে।
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 max-w-md mx-auto pt-1">
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-2.5 max-w-xl mx-auto pt-1">
             <button
               type="button"
-              onClick={() => {
-                sfxService.playTap();
-                setSelectedLevel('A0');
-              }}
+              onClick={() => handleSelectLevel('A0')}
               className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 touch-target cursor-pointer transition-all"
             >
               <BookOpen className="w-4 h-4" />
               <span>Explore A0 Stories</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSelectLevel('A1')}
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[var(--primary-subtle)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--primary-text)] text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 touch-target cursor-pointer transition-all"
+            >
+              <BookOpen className="w-4 h-4" />
+              <span>Explore A1 Stories</span>
             </button>
             <Link
               to="/"
@@ -224,20 +257,20 @@ export function StoriesPage() {
             <div className="flex items-center justify-between gap-2 text-xs lg:text-sm">
               <span className="font-bold text-[var(--text)] flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4 text-[var(--primary-text)]" />
-                <span>A0 Story Episodes Progress</span>
+                <span>{selectedLevel} Story Episodes Progress</span>
               </span>
               <span className="font-bold font-mono text-[var(--primary-text)]">
-                {completedCount} / {totalStories || 162}
+                {completedCount} / {totalStories || fallbackTotal}
               </span>
             </div>
             <ProgressBar
               value={completedCount}
-              max={totalStories || 162}
+              max={totalStories || fallbackTotal}
               color="primary"
               height="h-2.5"
             />
             <p className="text-[11px] text-[var(--text-muted)]">
-              27 units • Complete each vocabulary batch to unlock its story (+25 XP), and finish all 4 batches to unlock both 20-word unit stories (+40 XP).
+              {levelUnits.length} units • Complete each vocabulary batch to unlock its story (+25 XP), and finish all 4 batches to unlock both 20-word unit stories (+40 XP).
             </p>
           </Card>
 
@@ -594,10 +627,10 @@ export function StoriesPage() {
           {/* ─── Future Levels Notice ─── */}
           <div className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-dashed border-[var(--border)] text-center space-y-1">
             <span className="text-xs font-bold text-[var(--primary-text)] block">
-              Levels A1–C1 Stories Coming Soon
+              Levels A2–C1 Stories Coming Soon
             </span>
             <p className="text-[11px] text-[var(--text-muted)] font-bengali">
-              বর্তমানে লেভেল A0-এর ২৭টি ইউনিটের ১৬২টি গল্প (১০৮টি ব্যাচ গল্প ও ৫৪টি পূর্ণ ইউনিট গল্প) ও স্পিকিং অনুশীলন চালু রয়েছে। পরবর্তী ধাপগুলোতে A1 থেকে C1 যুক্ত হবে।
+              বর্তমানে লেভেল A0 (১৬২টি গল্প: ১০৮টি ব্যাচ + ৫৪টি পূর্ণ ইউনিট) এবং লেভেল A1 (২২৮টি গল্প: ১৫২টি ব্যাচ + ৭৬টি পূর্ণ ইউনিট) চালু রয়েছে। পরবর্তী ধাপগুলোতে A2 থেকে C1 যুক্ত হবে।
             </p>
           </div>
         </>

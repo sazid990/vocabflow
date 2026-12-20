@@ -1,10 +1,10 @@
-// Auto-generated lazy-loaded A0 Full-Unit Capstone Stories (54 stories: 2 per unit across 27 A0 units)
+// Lazy-loaded A0 Full-Unit Capstone Stories (54 stories: 2 per unit across 27 A0 units)
 export const A0_CAPSTONES = [
   {
     "unit_id": "u001",
     "capstone_index": 0,
-    "episode_title_en": "Unit 1 Story 1: A Walk Through Nature",
-    "episode_title_bn": "ইউনিট ১ গল্প ১: প্রকৃতির মাঝে পথচলা",
+    "episode_title_en": "Unit 1 Story 1: A Big Cloud and Green Grass",
+    "episode_title_bn": "ইউনিট ১ গল্প ১: বড় মেঘ ও সবুজ ঘাস",
     "target_words": [
       "Bird",
       "Cloud",
@@ -29,189 +29,173 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, I look at the big white cloud and see good rain on the earth.",
-        "bn": "প্রথমে আমি ওপরের বড় সাদা মেঘের দিকে তাকাই এবং মাটির ওপর সুন্দর বৃষ্টি হতে দেখি।",
+        "en": "I see a big white cloud and cool rain.",
+        "bn": "আমি একটি বড় সাদা মেঘ এবং ঠান্ডা বৃষ্টি দেখি।",
         "used_words": [
           "Cloud",
-          "Earth",
           "Rain"
         ]
       },
       {
-        "en": "Then a small bird and a black crow go near a big tree with a white flower and one rose.",
-        "bn": "তারপর একটি ছোট পাখি ও একটি কালো কাক ফুল আর গোলাপ ফোটা বড় গাছটির কাছে যায়।",
+        "en": "That earth is wet, and green grass is soft.",
+        "bn": "ওই মাটি ভেজা, এবং সবুজ ঘাস নরম।",
+        "used_words": [
+          "Earth",
+          "Grass"
+        ]
+      },
+      {
+        "en": "A white bird, a black crow, and a small duck see a pink rose and a yellow flower.",
+        "bn": "একটি সাদা পাখি, একটি কালো কাক এবং একটি ছোট হাঁস একটি গোলাপি গোলাপ ও একটি হলুদ ফুল দেখে।",
         "used_words": [
           "Bird",
           "Crow",
-          "Flower",
+          "Duck",
           "Rose",
-          "Tree"
+          "Flower"
         ]
       },
       {
-        "en": "Now my arm is near the grass, and a cow, a goat, and a white sheep like this grass.",
-        "bn": "এখন আমার হাত ঘাসের কাছে, আর একটি গরু, একটি ছাগল ও একটি সাদা ভেড়া মনের সুখে ঘাস পছন্দ করছে।",
+        "en": "There is a cow, a goat, a horse, and a white sheep here.",
+        "bn": "এখানে একটি গরু, একটি ছাগল, একটি ঘোড়া এবং একটি সাদা ভেড়া আছে।",
         "used_words": [
           "Cow",
           "Goat",
-          "Grass",
-          "Sheep",
-          "Arm"
-        ]
-      },
-      {
-        "en": "By the small lake, a duck goes in the lake.",
-        "bn": "ছোট হ্রদের পাশে হাঁসটি হ্রদের জলে নেমে সাঁতার কাটে।",
-        "used_words": [
-          "Duck",
-          "Lake"
-        ]
-      },
-      {
-        "en": "Near the river and the big mountain, one horse goes by the tree, and wind is on the sea!",
-        "bn": "নদী ও বড় পাহাড়ের কাছে একটি ঘোড়া গাছের পাশ দিয়ে এগিয়ে চলে, আর বিশাল সমুদ্রের ওপর দারুণ বাতাস বইছে!",
-        "used_words": [
           "Horse",
-          "Mountain",
-          "River",
-          "Sea",
+          "Sheep"
+        ]
+      },
+      {
+        "en": "This tree, the lake, the river, the mountain, and the sea are big. That wind is cool, and here is an arm.",
+        "bn": "এই গাছটি, হ্রদটি, নদীটি, পাহাড়টি এবং সমুদ্রটি বড়। ওই বাতাসটি ঠান্ডা, এবং এখানে একটি বাহু আছে।",
+        "used_words": [
           "Tree",
-          "Wind"
+          "Lake",
+          "River",
+          "Mountain",
+          "Sea",
+          "Wind",
+          "Arm"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "পুরো গল্পটি \"a\", \"the\", \"and\", \"my\", \"near / by\" এবং \"is / There is\" জোড়া দিয়ে একটি বাস্তব ভ্রমণের মতো করে সাজানো হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "শুধু Unit 1-এ শেখা নিয়ম (a/the, and, I/we/they, am/is/are, this/that/here/there) দিয়েই পুরো ২০ শব্দের গল্পটি সাজানো।",
       "rules_used": [
         {
-          "rule_bn": "একটি জিনিস বোঝাতে \"a\" ও দুটো জোড়া দিতে \"and\"",
-          "en": "a small bird and a black crow",
-          "bn": "একটি ছোট পাখি এবং একটি কালো কাক"
+          "rule_bn": "a / the ও and",
+          "en": "A white bird and a black crow.",
+          "bn": "একটি সাদা পাখি ও একটি কালো কাক।"
         },
         {
-          "rule_bn": "নির্দিষ্ট জায়গা বা জিনিস দেখাতে \"the\" ও \"my\"",
-          "en": "Now my arm is near the grass.",
-          "bn": "এখন আমার হাত ঘাসের কাছে।"
+          "rule_bn": "Subject + Verb",
+          "en": "I see a big white cloud.",
+          "bn": "আমি একটি বড় সাদা মেঘ দেখি।"
         },
         {
-          "rule_bn": "পাশে বা কাছে অবস্থান বোঝাতে \"near / by\"",
-          "en": "By the small lake ... Near the river",
-          "bn": "ছোট হ্রদের পাশে ... নদীর কাছে"
+          "rule_bn": "is ও are",
+          "en": "The lake and the sea are big.",
+          "bn": "হ্রদ ও সমুদ্র বড়।"
         },
         {
-          "rule_bn": "\"কোথায় কী আছে\" বলতে \"is\"",
-          "en": "Wind is on the sea.",
-          "bn": "সমুদ্রের ওপর বাতাস আছে।"
+          "rule_bn": "this / that / here / there",
+          "en": "There is a cow here.",
+          "bn": "এখানে একটি গরু আছে।"
         }
       ],
-      "easy_tip_bn": "প্রথমে \"First\", মাঝে \"Then / Now\", আর শেষে \"and ...\" বসালেই আলাদা বাক্যগুলো সুন্দর গল্প হয়ে যায়!"
+      "easy_tip_bn": "Unit 1 পর্যন্ত শুধু সহজ নাম, is/are আর here/there দিয়েই সুন্দর গল্প হয়!"
     },
     "conversions": [
       {
-        "prompt_bn": "গরু, ছাগল ও ভেড়া ঘাসের কাছে আছে।",
-        "expected_en": "The cow, goat, and sheep are near the grass.",
+        "prompt_bn": "একটি সাদা পাখি ও একটি কালো কাক আছে।",
+        "expected_en": "There is a white bird and a black crow.",
         "accepted_variants": [
-          "A cow, a goat, and a sheep are by the grass."
+          "A white bird and a black crow are here."
         ],
         "required_keywords": [
-          "cow",
-          "goat",
-          "sheep"
-        ],
-        "word_tiles": [
-          "The",
-          "cow",
-          "goat",
-          "and",
-          "sheep",
-          "are",
-          "near",
-          "the",
-          "grass",
-          "horse",
-          "lake"
-        ]
-      },
-      {
-        "prompt_bn": "হাঁসটি হ্রদে যায় এবং পাখিটি গাছে আছে।",
-        "expected_en": "The duck goes in the lake and the bird is on the tree.",
-        "accepted_variants": [
-          "A duck goes to the lake and a bird is in the tree."
-        ],
-        "required_keywords": [
-          "duck",
-          "lake",
-          "bird"
-        ],
-        "word_tiles": [
-          "The",
-          "duck",
-          "goes",
-          "in",
-          "the",
-          "lake",
-          "and",
-          "the",
           "bird",
+          "crow"
+        ],
+        "word_tiles": [
+          "There",
           "is",
-          "on",
-          "the",
-          "tree",
+          "a",
+          "white",
+          "bird",
+          "and",
+          "a",
+          "black",
           "crow",
-          "wind"
+          "duck",
+          "cloud"
         ]
       },
       {
-        "prompt_bn": "আমি নদী, পাহাড় ও বড় সমুদ্র দেখি।",
-        "expected_en": "I see the river, mountain, and big sea.",
+        "prompt_bn": "এই গাছটি ও ওই পাহাড়টি বড়।",
+        "expected_en": "This tree and that mountain are big.",
         "accepted_variants": [
-          "I can see the river, the mountain, and the sea."
+          "This tree and the mountain are big."
         ],
         "required_keywords": [
-          "river",
+          "tree",
+          "mountain"
+        ],
+        "word_tiles": [
+          "This",
+          "tree",
+          "and",
+          "that",
           "mountain",
+          "are",
+          "big",
+          "lake",
           "sea"
+        ]
+      },
+      {
+        "prompt_bn": "আমি একটি লাল গোলাপ ও সবুজ ঘাস দেখি।",
+        "expected_en": "I see a red rose and green grass.",
+        "accepted_variants": [
+          "I see a rose and green grass."
+        ],
+        "required_keywords": [
+          "rose",
+          "grass"
         ],
         "word_tiles": [
           "I",
           "see",
-          "the",
-          "river",
-          "mountain",
+          "a",
+          "red",
+          "rose",
           "and",
-          "big",
-          "sea",
-          "earth",
-          "flower"
+          "green",
+          "grass",
+          "goat",
+          "cow"
         ]
       },
       {
-        "prompt_bn": "মেঘে বৃষ্টি আছে এবং একটি গোলাপ গাছের কাছে আছে।",
-        "expected_en": "Rain is in the cloud and a rose is near the tree.",
+        "prompt_bn": "এখানে একটি ঘোড়া ও একটি ভেড়া আছে।",
+        "expected_en": "Here is a horse and a sheep.",
         "accepted_variants": [
-          "The cloud has rain and one rose is by the tree."
+          "There is a horse and a sheep here."
         ],
         "required_keywords": [
-          "rain",
-          "cloud",
-          "rose"
+          "horse",
+          "sheep"
         ],
         "word_tiles": [
-          "Rain",
+          "Here",
           "is",
-          "in",
-          "the",
-          "cloud",
+          "a",
+          "horse",
           "and",
           "a",
-          "rose",
-          "is",
-          "near",
-          "the",
-          "tree",
+          "sheep",
           "arm",
-          "duck"
+          "wind"
         ]
       }
     ]
@@ -219,8 +203,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u001",
     "capstone_index": 1,
-    "episode_title_en": "Unit 1 Story 2: Evening by the Sea and Mountain",
-    "episode_title_bn": "ইউনিট ১ গল্প ২: পাহাড় ও সমুদ্রের ধারে বিকেল",
+    "episode_title_en": "Unit 1 Story 2: The River and the Rose",
+    "episode_title_bn": "ইউনিট ১ গল্প ২: নদী ও গোলাপ",
     "target_words": [
       "Bird",
       "Cloud",
@@ -245,184 +229,171 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, we go with a horse on the earth by the river and the small lake.",
-        "bn": "প্রথমে আমরা একটি ঘোড়া নিয়ে মাটির পথ ধরে নদী ও ছোট হ্রদের পাশ দিয়ে যাই।",
+        "en": "Here is a small red rose and a white flower.",
+        "bn": "এখানে একটি ছোট লাল গোলাপ এবং একটি সাদা ফুল আছে।",
+        "used_words": [
+          "Rose",
+          "Flower"
+        ]
+      },
+      {
+        "en": "There is soft earth, green grass, and a tall tree.",
+        "bn": "ওখানে নরম মাটি, সবুজ ঘাস এবং একটি উঁচু গাছ আছে।",
         "used_words": [
           "Earth",
-          "Horse",
-          "Lake",
-          "River"
-        ]
-      },
-      {
-        "en": "I have a small flower and a good rose in my arm near the big mountain.",
-        "bn": "বড় পাহাড়ের কাছে আমার হাতে একটি ছোট ফুল ও একটি সুন্দর গোলাপ থাকে।",
-        "used_words": [
-          "Flower",
-          "Mountain",
-          "Rose",
-          "Arm"
-        ]
-      },
-      {
-        "en": "Then a cloud with rain goes to the big sea, and good wind is here.",
-        "bn": "তারপর বৃষ্টির মেঘ বড় সমুদ্রের দিকে যায়, আর এখানে মৃদু বাতাস বইতে থাকে।",
-        "used_words": [
-          "Cloud",
-          "Rain",
-          "Sea",
-          "Wind"
-        ]
-      },
-      {
-        "en": "Now my cow, goat, and white sheep look at the good grass near the tree.",
-        "bn": "এখন আমার গরু, ছাগল ও সাদা ভেড়া গাছের কাছের সবুজ ঘাসের দিকে তাকায়।",
-        "used_words": [
-          "Cow",
-          "Goat",
           "Grass",
-          "Sheep",
           "Tree"
         ]
       },
       {
-        "en": "By that tree, a bird, a black crow, and a small duck like the wind and the earth.",
-        "bn": "ওই গাছটির পাশে পাখি, কালো কাক ও ছোট হাঁস এই বাতাস আর প্রকৃতি উপভোগ করে।",
+        "en": "We see a duck, a cow, a goat, a horse, and a sheep.",
+        "bn": "আমরা একটি হাঁস, একটি গরু, একটি ছাগল, একটি ঘোড়া ও একটি ভেড়া দেখি।",
+        "used_words": [
+          "Duck",
+          "Cow",
+          "Goat",
+          "Horse",
+          "Sheep"
+        ]
+      },
+      {
+        "en": "A white bird and a black crow see a gray cloud and rain.",
+        "bn": "একটি সাদা পাখি ও একটি কালো কাক একটি ধূসর মেঘ ও বৃষ্টি দেখে।",
         "used_words": [
           "Bird",
           "Crow",
-          "Duck",
-          "Earth",
-          "Tree",
-          "Wind"
+          "Cloud",
+          "Rain"
+        ]
+      },
+      {
+        "en": "This lake, that river, the big mountain, and the blue sea are calm, and cool wind cools an arm.",
+        "bn": "এই হ্রদ, ওই নদী, বড় পাহাড় ও নীল সমুদ্র শান্ত, এবং ঠান্ডা বাতাস একটি বাহুকে জুড়িয়ে দেয়।",
+        "used_words": [
+          "Lake",
+          "River",
+          "Mountain",
+          "Sea",
+          "Wind",
+          "Arm"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "গল্পটির প্রতিটি অংশ \"we / I\", \"have\", \"by / near\" ও \"and\" দিয়ে পরপর বাস্তব ঘটনার মতো যুক্ত হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "কোনো অজানা নিয়ম ছাড়াই শুধু Unit 1-এর ৬টি সহজ নিয়ম দিয়ে তৈরি একটি বাস্তব প্রকৃতির গল্প।",
       "rules_used": [
         {
-          "rule_bn": "নিজের কাছে আছে বলতে \"I have\"",
-          "en": "I have a small flower and a good rose in my arm.",
-          "bn": "আমার হাতে একটি ফুল ও গোলাপ আছে।"
+          "rule_bn": "Here is / There is",
+          "en": "Here is a small red rose.",
+          "bn": "এখানে একটি ছোট লাল গোলাপ আছে।"
         },
         {
-          "rule_bn": "পাশে যাওয়া বোঝাতে \"go by\"",
-          "en": "We go with a horse by the river.",
-          "bn": "আমরা ঘোড়া নিয়ে নদীর পাশ দিয়ে যাই।"
+          "rule_bn": "We see ...",
+          "en": "We see a duck and a cow.",
+          "bn": "আমরা একটি হাঁস ও একটি গরু দেখি।"
         },
         {
-          "rule_bn": "অবস্থান চেনাতে \"near\" ও \"on\"",
-          "en": "on the earth ... near the tree",
-          "bn": "মাটির ওপর ... গাছের কাছে"
+          "rule_bn": "this / that",
+          "en": "This lake and that river.",
+          "bn": "এই হ্রদ এবং ওই নদী।"
         },
         {
-          "rule_bn": "তালিকা জোড়া দিতে \"and\"",
-          "en": "my cow, goat, and white sheep",
-          "bn": "আমার গরু, ছাগল ও সাদা ভেড়া"
+          "rule_bn": "am / is / are",
+          "en": "The sea is calm.",
+          "bn": "সমুদ্রটি শান্ত।"
         }
       ],
-      "easy_tip_bn": "হাতে থাকলে বলো \"I have ... in my arm\", আর একসাথে হাঁটতে গেলে \"go with ...\"!"
+      "easy_tip_bn": "একই সহজ বাক্য বারবার বললেই ইংরেজি বলার ভয় চলে যায়!"
     },
     "conversions": [
       {
-        "prompt_bn": "আমার হাতে একটি ফুল ও একটি গোলাপ আছে।",
-        "expected_en": "I have a flower and a rose in my arm.",
+        "prompt_bn": "এখানে একটি ছোট লাল গোলাপ আছে।",
+        "expected_en": "Here is a small red rose.",
         "accepted_variants": [
-          "In my arm I have a flower and a rose."
+          "There is a small red rose here."
         ],
         "required_keywords": [
-          "flower",
-          "rose",
-          "arm"
+          "here",
+          "rose"
         ],
         "word_tiles": [
-          "I",
-          "have",
+          "Here",
+          "is",
           "a",
-          "flower",
-          "and",
-          "a",
+          "small",
+          "red",
           "rose",
-          "in",
-          "my",
-          "arm",
-          "grass",
-          "cloud"
+          "lake",
+          "wind"
         ]
       },
       {
-        "prompt_bn": "ঘোড়া ও ছাগল নদীর কাছে আছে।",
-        "expected_en": "The horse and goat are near the river.",
+        "prompt_bn": "আমরা একটি গরু ও একটি ছাগল দেখি।",
+        "expected_en": "We see a cow and a goat.",
         "accepted_variants": [
-          "A horse and a goat are by the river."
+          "We see a goat and a cow."
         ],
         "required_keywords": [
-          "horse",
-          "goat",
-          "river"
-        ],
-        "word_tiles": [
-          "The",
-          "horse",
-          "and",
-          "goat",
-          "are",
-          "near",
-          "the",
-          "river",
           "cow",
-          "sea"
-        ]
-      },
-      {
-        "prompt_bn": "বাতাস ও বৃষ্টি সমুদ্রে যায়।",
-        "expected_en": "Wind and rain go to the sea.",
-        "accepted_variants": [
-          "The wind and rain go to the sea."
-        ],
-        "required_keywords": [
-          "wind",
-          "rain",
-          "sea"
+          "goat"
         ],
         "word_tiles": [
-          "Wind",
+          "We",
+          "see",
+          "a",
+          "cow",
           "and",
-          "rain",
-          "go",
-          "to",
-          "the",
-          "sea",
-          "mountain",
-          "lake"
+          "a",
+          "goat",
+          "horse",
+          "crow"
         ]
       },
       {
-        "prompt_bn": "কাক, হাঁস ও ভেড়া বড় গাছটির কাছে আছে।",
-        "expected_en": "The crow, duck, and sheep are near the big tree.",
+        "prompt_bn": "ওই নদীটি ও এই হ্রদটি শান্ত।",
+        "expected_en": "That river and this lake are calm.",
         "accepted_variants": [
-          "A crow, duck, and sheep are by the big tree."
+          "This lake and that river are calm."
         ],
         "required_keywords": [
-          "crow",
-          "duck",
-          "sheep"
+          "river",
+          "lake"
+        ],
+        "word_tiles": [
+          "That",
+          "river",
+          "and",
+          "this",
+          "lake",
+          "are",
+          "calm",
+          "sea",
+          "rain"
+        ]
+      },
+      {
+        "prompt_bn": "মেঘটি ধূসর এবং বৃষ্টি ঠান্ডা।",
+        "expected_en": "The cloud is gray and the rain is cool.",
+        "accepted_variants": [
+          "The cloud is gray, and rain is cool."
+        ],
+        "required_keywords": [
+          "cloud",
+          "rain"
         ],
         "word_tiles": [
           "The",
-          "crow",
-          "duck",
+          "cloud",
+          "is",
+          "gray",
           "and",
-          "sheep",
-          "are",
-          "near",
           "the",
-          "big",
+          "rain",
+          "is",
+          "cool",
           "tree",
-          "earth",
-          "bird"
+          "arm"
         ]
       }
     ]
@@ -430,8 +401,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u002",
     "capstone_index": 0,
-    "episode_title_en": "Unit 2 Story 1: Getting Ready From Head to Foot",
-    "episode_title_bn": "ইউনিট ২ গল্প ১: মাথা থেকে পা পর্যন্ত সুস্থ শরীর",
+    "episode_title_en": "Unit 2 Story 1: Body and Free Community",
+    "episode_title_bn": "ইউনিট ২ গল্প ১: শরীর ও মুক্ত সম্প্রদায়",
     "target_words": [
       "Back",
       "Blood",
@@ -456,311 +427,100 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, I look at my head, one eye, one ear, and my small nose.",
-        "bn": "প্রথমে আমি আমার মাথা, চোখ, কান ও ছোট নাকের দিকে খেয়াল করি।",
+        "en": "A head has an eye, an ear, a nose, and a mouth.",
+        "bn": "একটি মাথায় একটি চোখ, একটি কান, একটি নাক ও একটি মুখ আছে।",
         "used_words": [
-          "Ear",
-          "Eye",
           "Head",
-          "Nose"
+          "Eye",
+          "Ear",
+          "Nose",
+          "Mouth"
         ]
       },
       {
-        "en": "In my mouth, I have a tongue, one big tooth, and good white teeth.",
-        "bn": "আমার মুখের ভেতরে আছে জিভ, একটি বড় দাঁত ও সুন্দর সাদা দাঁতগুলো।",
+        "en": "A tongue is in the mouth near clean white teeth and one bright tooth.",
+        "bn": "একটি জিভ মুখের ভেতরে পরিষ্কার সাদা দাঁত ও একটি উজ্জ্বল দাঁতের কাছে আছে।",
         "used_words": [
+          "Tongue",
           "Mouth",
           "Teeth",
-          "Tongue",
           "Tooth"
         ]
       },
       {
-        "en": "Then I see my neck on my shoulder, and my back and stomach are good.",
-        "bn": "তারপর কাঁধের ওপরে ঘাড় দেখি; আমার পিঠ ও পেটও একদম সুস্থ আছে।",
+        "en": "The neck is by the shoulder, and blood is in the back and stomach.",
+        "bn": "ঘাড়টি কাঁধের পাশে, এবং রক্ত পিঠ ও পেটের ভেতরে আছে।",
         "used_words": [
-          "Back",
           "Neck",
           "Shoulder",
+          "Blood",
+          "Back",
           "Stomach"
         ]
       },
       {
-        "en": "Now my arm, hand, and finger are good, and there is no blood on my hand.",
-        "bn": "এখন আমার বাহু, হাত ও আঙুল সুস্থ; হাতে কোনো রক্ত বা আঘাত নেই।",
+        "en": "A finger is on the hand, and a foot and two feet are at the leg.",
+        "bn": "একটি আঙুল হাতের ওপর, এবং একটি পায়ের পাতা ও দুটি পা পায়ের কাছে আছে।",
         "used_words": [
-          "Blood",
           "Finger",
-          "Hand"
-        ]
-      },
-      {
-        "en": "With my leg, one foot, and two feet on the grass, I go near our free community by the river!",
-        "bn": "পা ও পায়ের পাতা দিয়ে ঘাসের ওপর হেঁটে আমি নদীর ধারের মুক্ত সম্প্রদায়ের কাছে যাই!",
-        "used_words": [
-          "Feet",
+          "Hand",
           "Foot",
-          "Leg",
-          "Community",
-          "Free"
-        ]
-      }
-    ],
-    "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "শরীরের প্রতিটি অংশ ওপর থেকে নিচে সাজিয়ে \"I have\", \"in / on\", \"no\" ও \"our\" ব্যবহার করে গল্পটি গড়া হয়েছে।",
-      "rules_used": [
-        {
-          "rule_bn": "\"আমার আছে\" বলতে \"I have\" ও দুটি পায়ে \"two feet\"",
-          "en": "I have a tongue, one big tooth, and white teeth.",
-          "bn": "আমার জিভ, একটি বড় দাঁত ও সাদা দাঁত রয়েছে।"
-        },
-        {
-          "rule_bn": "একেবারেই নেই বলতে \"no\" ও ওপরে বোঝাতে \"on\"",
-          "en": "There is no blood on my hand.",
-          "bn": "আমার হাতে কোনো রক্ত নেই।"
-        },
-        {
-          "rule_bn": "অবস্থা জানাতে \"My ... is / are good\"",
-          "en": "My back and stomach are good.",
-          "bn": "আমার পিঠ ও পেট ভালো আছে।"
-        },
-        {
-          "rule_bn": "আমাদের সমাজ বলতে \"our\"",
-          "en": "near our free community",
-          "bn": "আমাদের মুক্ত সম্প্রদায়ের কাছে"
-        }
-      ],
-      "easy_tip_bn": "\"head -> shoulder -> hand -> leg -> feet\" ক্রমে সাজালে শরীরের কথা খুব সুন্দর গল্প হয়ে ওঠে!"
-    },
-    "conversions": [
-      {
-        "prompt_bn": "আমার মাথায় চোখ, কান ও নাক আছে।",
-        "expected_en": "My head has an eye, an ear, and a nose.",
-        "accepted_variants": [
-          "I have an eye, an ear, and a nose on my head."
-        ],
-        "required_keywords": [
-          "head",
-          "nose",
-          "eye"
-        ],
-        "word_tiles": [
-          "My",
-          "head",
-          "has",
-          "an",
-          "eye",
-          "an",
-          "ear",
-          "and",
-          "a",
-          "nose",
-          "ear",
-          "hand"
-        ]
-      },
-      {
-        "prompt_bn": "আমার কাঁধ, পিঠ ও পেট ভালো আছে।",
-        "expected_en": "My shoulder, back, and stomach are good.",
-        "accepted_variants": [
-          "My back, shoulder, and stomach are good."
-        ],
-        "required_keywords": [
-          "shoulder",
-          "back",
-          "stomach"
-        ],
-        "word_tiles": [
-          "My",
-          "shoulder",
-          "back",
-          "and",
-          "stomach",
-          "are",
-          "good",
-          "neck",
-          "blood"
-        ]
-      },
-      {
-        "prompt_bn": "আমার হাতে আঙুল ও মুখে দাঁত ও জিভ আছে।",
-        "expected_en": "My hand has a finger, and my mouth has teeth and a tongue.",
-        "accepted_variants": [
-          "A finger is on my hand, and teeth and tongue are in my mouth."
-        ],
-        "required_keywords": [
-          "finger",
-          "teeth",
-          "tongue"
-        ],
-        "word_tiles": [
-          "My",
-          "hand",
-          "has",
-          "a",
-          "finger",
-          "and",
-          "my",
-          "mouth",
-          "has",
-          "teeth",
-          "and",
-          "a",
-          "tongue",
-          "tooth",
-          "leg"
-        ]
-      },
-      {
-        "prompt_bn": "আমাদের মুক্ত সম্প্রদায় পায়ের পাতা ও পায়ে হাঁটে।",
-        "expected_en": "Our free community can go on foot and feet.",
-        "accepted_variants": [
-          "Our free community goes on leg, foot, and feet."
-        ],
-        "required_keywords": [
-          "free",
-          "community",
-          "foot"
-        ],
-        "word_tiles": [
-          "Our",
-          "free",
-          "community",
-          "can",
-          "go",
-          "on",
-          "foot",
-          "and",
-          "feet",
-          "feet",
-          "arm"
-        ]
-      }
-    ]
-  },
-  {
-    "unit_id": "u002",
-    "capstone_index": 1,
-    "episode_title_en": "Unit 2 Story 2: Morning Care in Our Community",
-    "episode_title_bn": "ইউনিট ২ গল্প ২: আমাদের সমাজে সকালের যত্ন",
-    "target_words": [
-      "Back",
-      "Blood",
-      "Ear",
-      "Eye",
-      "Feet",
-      "Finger",
-      "Foot",
-      "Hand",
-      "Head",
-      "Leg",
-      "Mouth",
-      "Neck",
-      "Nose",
-      "Shoulder",
-      "Stomach",
-      "Teeth",
-      "Tongue",
-      "Tooth",
-      "Community",
-      "Free"
-    ],
-    "story_lines": [
-      {
-        "en": "First, our free community is by the big mountain and the river.",
-        "bn": "প্রথমে আমাদের মুক্ত সম্প্রদায় বড় পাহাড় ও নদীর পাশের সুন্দর পরিবেশে জেগে ওঠে।",
-        "used_words": [
-          "Community",
-          "Free"
-        ]
-      },
-      {
-        "en": "There I see a horse on the grass with a black leg, one foot, and two feet.",
-        "bn": "সেখানে আমি ঘাসের ওপর কালো পা ও দুটো পায়ের পাতাসমেত একটি ঘোড়া দেখি।",
-        "used_words": [
           "Feet",
-          "Foot",
           "Leg"
         ]
       },
       {
-        "en": "Then I look at the head, neck, back, and shoulder near the mouth.",
-        "bn": "তারপর ঘোড়াটির মাথা, ঘাড়, পিঠ ও কাঁধ লক্ষ্য করি।",
+        "en": "Here we have a happy free community with warm friends.",
+        "bn": "এখানে উষ্ণ বন্ধুদের নিয়ে আমাদের একটি সুখী মুক্ত সম্প্রদায় আছে।",
         "used_words": [
-          "Back",
-          "Head",
-          "Mouth",
-          "Neck",
-          "Shoulder"
-        ]
-      },
-      {
-        "en": "It has an eye, an ear, a nose, and a tongue near white teeth and one small tooth.",
-        "bn": "তার চোখ, কান, নাক এবং সাদা দাঁত ও জিভ রয়েছে।",
-        "used_words": [
-          "Ear",
-          "Eye",
-          "Nose",
-          "Teeth",
-          "Tongue",
-          "Tooth"
-        ]
-      },
-      {
-        "en": "Now a small bird is by my hand and finger, my stomach is good, blood is in my arm, and our community is good!",
-        "bn": "এখন আমার হাত ও আঙুলের পাশে একটি ছোট পাখি বসে; আমরা সবাই সুস্থ ও আনন্দে আছি!",
-        "used_words": [
-          "Blood",
-          "Finger",
-          "Hand",
-          "Stomach",
+          "Free",
           "Community"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "অন্যের শরীর বা প্রাণীর ক্ষেত্রে \"It has\", আর নিজেদের বেলায় \"I / our\" ব্যবহার দেখানো হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "Unit 1–2 পর্যন্ত শেখা সব নিয়ম (in/on/at, near/with/by, have/has, plural -s) এখানে একসাথে বসেছে।",
       "rules_used": [
         {
-          "rule_bn": "প্রাণীর আছে বলতে \"It has\"",
-          "en": "It has an eye, an ear, a nose.",
-          "bn": "ওর চোখ, কান ও নাক আছে।"
+          "rule_bn": "in / on / at",
+          "en": "A tongue is in the mouth.",
+          "bn": "একটি জিভ মুখের ভেতরে।"
         },
         {
-          "rule_bn": "স্বরধ্বনির আগে \"an\"",
-          "en": "an eye, an ear",
-          "bn": "একটি চোখ, একটি কান"
+          "rule_bn": "near / with / by",
+          "en": "The neck is by the shoulder.",
+          "bn": "ঘাড়টি কাঁধের পাশে।"
         },
         {
-          "rule_bn": "একবচন বনাম বহুবচন",
-          "en": "white teeth and one small tooth",
-          "bn": "সাদা দাঁতগুলো ও একটি ছোট দাঁত"
+          "rule_bn": "have / has",
+          "en": "A head has an eye and an ear.",
+          "bn": "মাথায় একটি চোখ ও কান আছে।"
         },
         {
-          "rule_bn": "\"our\" দিয়ে সবার কথা বলা",
-          "en": "Our free community is by the river.",
-          "bn": "আমাদের মুক্ত সম্প্রদায় নদীর পাশে।"
+          "rule_bn": "Plural -s",
+          "en": "Two feet and warm friends.",
+          "bn": "দুটি পা ও উষ্ণ বন্ধুরা।"
         }
       ],
-      "easy_tip_bn": "নিজের কিছু বললে \"I have\", আর ঘোড়া বা প্রাণীর কিছু বললেই \"It has\" বসাবে!"
+      "easy_tip_bn": "\"can\" এখনো আসেনি — তাই এখানে শুধু আছে/দেখি/থাকে দিয়ে সহজ বাক্য!"
     },
     "conversions": [
       {
-        "prompt_bn": "ঘোড়াটির চোখ, কান ও গলা আছে।",
-        "expected_en": "The horse has an eye, an ear, and a neck.",
+        "prompt_bn": "একটি মাথায় চোখ, কান ও নাক আছে।",
+        "expected_en": "A head has an eye, an ear, and a nose.",
         "accepted_variants": [
-          "That horse has an eye, ear, and neck."
+          "The head has an eye, an ear, and a nose."
         ],
         "required_keywords": [
-          "horse",
-          "neck",
-          "eye"
+          "head",
+          "eye",
+          "ear",
+          "nose"
         ],
         "word_tiles": [
-          "The",
-          "horse",
+          "A",
+          "head",
           "has",
           "an",
           "eye",
@@ -768,82 +528,270 @@ export const A0_CAPSTONES = [
           "ear",
           "and",
           "a",
-          "neck",
-          "ear",
-          "mouth"
+          "nose",
+          "hand",
+          "foot"
         ]
       },
       {
-        "prompt_bn": "আমার দাঁতগুলো সাদা ও একটি দাঁত ছোট।",
-        "expected_en": "My teeth are white and one tooth is small.",
+        "prompt_bn": "আঙুলটি হাতের ওপর আছে।",
+        "expected_en": "The finger is on the hand.",
         "accepted_variants": [
-          "I have white teeth and one small tooth."
+          "A finger is on the hand."
         ],
         "required_keywords": [
-          "teeth",
-          "tooth"
+          "finger",
+          "on",
+          "hand"
         ],
         "word_tiles": [
-          "My",
-          "teeth",
-          "are",
-          "white",
-          "and",
-          "one",
-          "tooth",
+          "The",
+          "finger",
           "is",
-          "small",
+          "on",
+          "the",
+          "hand",
+          "leg",
+          "neck"
+        ]
+      },
+      {
+        "prompt_bn": "জিভটি দাঁতের কাছে আছে।",
+        "expected_en": "The tongue is near the teeth.",
+        "accepted_variants": [
+          "A tongue is near the teeth."
+        ],
+        "required_keywords": [
           "tongue",
+          "near",
+          "teeth"
+        ],
+        "word_tiles": [
+          "The",
+          "tongue",
+          "is",
+          "near",
+          "the",
+          "teeth",
+          "tooth",
           "mouth"
         ]
       },
       {
-        "prompt_bn": "আমার হাত, আঙুল ও কাঁধে কোনো রক্ত নেই।",
-        "expected_en": "There is no blood on my hand, finger, and shoulder.",
+        "prompt_bn": "আমরা একটি মুক্ত সম্প্রদায়ে থাকি।",
+        "expected_en": "We live in a free community.",
         "accepted_variants": [
-          "My hand, finger, and shoulder have no blood."
+          "We are in a free community."
         ],
         "required_keywords": [
-          "blood",
+          "free",
+          "community"
+        ],
+        "word_tiles": [
+          "We",
+          "live",
+          "in",
+          "a",
+          "free",
+          "community",
+          "back",
+          "stomach"
+        ]
+      }
+    ]
+  },
+  {
+    "unit_id": "u002",
+    "capstone_index": 1,
+    "episode_title_en": "Unit 2 Story 2: Head to Feet Care",
+    "episode_title_bn": "ইউনিট ২ গল্প ২: মাথা থেকে পায়ের যত্ন",
+    "target_words": [
+      "Back",
+      "Blood",
+      "Ear",
+      "Eye",
+      "Feet",
+      "Finger",
+      "Foot",
+      "Hand",
+      "Head",
+      "Leg",
+      "Mouth",
+      "Neck",
+      "Nose",
+      "Shoulder",
+      "Stomach",
+      "Teeth",
+      "Tongue",
+      "Tooth",
+      "Community",
+      "Free"
+    ],
+    "story_lines": [
+      {
+        "en": "Here is a happy friend in a free community.",
+        "bn": "এখানে একটি মুক্ত সম্প্রদায়ে একজন খুশি বন্ধু আছে।",
+        "used_words": [
+          "Free",
+          "Community"
+        ]
+      },
+      {
+        "en": "The friend has a clean head, a bright eye, an ear, a nose, and a mouth.",
+        "bn": "বন্ধুটির একটি পরিষ্কার মাথা, উজ্জ্বল চোখ, একটি কান, একটি নাক ও একটি মুখ আছে।",
+        "used_words": [
+          "Head",
+          "Eye",
+          "Ear",
+          "Nose",
+          "Mouth"
+        ]
+      },
+      {
+        "en": "Clean teeth, one strong tooth, and a pink tongue are in the mouth.",
+        "bn": "পরিষ্কার দাঁত, একটি শক্ত দাঁত ও একটি গোলাপি জিভ মুখের ভেতরে আছে।",
+        "used_words": [
+          "Teeth",
+          "Tooth",
+          "Tongue",
+          "Mouth"
+        ]
+      },
+      {
+        "en": "The neck, the shoulder, the back, and the stomach have red blood inside.",
+        "bn": "ঘাড়, কাঁধ, পিঠ ও পেটের ভেতরে লাল রক্ত আছে।",
+        "used_words": [
+          "Neck",
+          "Shoulder",
+          "Back",
+          "Stomach",
+          "Blood"
+        ]
+      },
+      {
+        "en": "A hand with a finger is near the leg, and a foot and feet rest on soft grass.",
+        "bn": "আঙুলসহ একটি হাত পায়ের কাছে আছে, এবং একটি পায়ের পাতা ও পা নরম ঘাসের ওপর বিশ্রাম নেয়।",
+        "used_words": [
+          "Hand",
+          "Finger",
+          "Leg",
+          "Foot",
+          "Feet"
+        ]
+      }
+    ],
+    "unitGrammarRecap": {
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "প্রিপোজিশন (in / on / near / with) এবং have/has দিয়ে সহজ শরীরের বর্ণনা।",
+      "rules_used": [
+        {
+          "rule_bn": "has / have",
+          "en": "The friend has a clean head.",
+          "bn": "বন্ধুটির একটি পরিষ্কার মাথা আছে।"
+        },
+        {
+          "rule_bn": "in / on",
+          "en": "Feet rest on soft grass.",
+          "bn": "পা নরম ঘাসের ওপর বিশ্রাম নেয়।"
+        },
+        {
+          "rule_bn": "with",
+          "en": "A hand with a finger.",
+          "bn": "আঙুলসহ একটি হাত।"
+        },
+        {
+          "rule_bn": "a / an / the",
+          "en": "An ear and a nose.",
+          "bn": "একটি কান এবং একটি নাক।"
+        }
+      ],
+      "easy_tip_bn": "\"an eye\" এবং \"an ear\" — স্বরধ্বনির আগে \"an\"!"
+    },
+    "conversions": [
+      {
+        "prompt_bn": "একটি হাত ও একটি আঙুল এখানে আছে।",
+        "expected_en": "A hand and a finger are here.",
+        "accepted_variants": [
+          "Here is a hand and a finger."
+        ],
+        "required_keywords": [
           "hand",
           "finger"
         ],
         "word_tiles": [
-          "There",
-          "is",
-          "no",
-          "blood",
-          "on",
-          "my",
+          "A",
           "hand",
-          "finger",
           "and",
-          "shoulder",
-          "shoulder",
-          "back"
+          "a",
+          "finger",
+          "are",
+          "here",
+          "foot",
+          "head"
         ]
       },
       {
-        "prompt_bn": "আমাদের পায়ের পাতা, পা ও পেট ভালো আছে।",
-        "expected_en": "My foot, leg, and stomach are good.",
+        "prompt_bn": "লাল রক্ত পেটের ভেতরে আছে।",
+        "expected_en": "Red blood is in the stomach.",
         "accepted_variants": [
-          "My feet, leg, and stomach are good."
+          "Blood is in the stomach."
         ],
         "required_keywords": [
-          "foot",
-          "leg",
+          "blood",
           "stomach"
         ],
         "word_tiles": [
-          "My",
-          "foot",
-          "leg",
-          "and",
+          "Red",
+          "blood",
+          "is",
+          "in",
+          "the",
           "stomach",
+          "back",
+          "neck"
+        ]
+      },
+      {
+        "prompt_bn": "একটি ঘাড় ও একটি কাঁধ ভালো আছে।",
+        "expected_en": "A neck and a shoulder are good.",
+        "accepted_variants": [
+          "The neck and the shoulder are good."
+        ],
+        "required_keywords": [
+          "neck",
+          "shoulder"
+        ],
+        "word_tiles": [
+          "A",
+          "neck",
+          "and",
+          "a",
+          "shoulder",
           "are",
           "good",
-          "feet",
-          "community"
+          "ear",
+          "eye"
+        ]
+      },
+      {
+        "prompt_bn": "দাঁতগুলো পরিষ্কার এবং সাদা।",
+        "expected_en": "The teeth are clean and white.",
+        "accepted_variants": [
+          "Teeth are clean and white."
+        ],
+        "required_keywords": [
+          "teeth",
+          "clean"
+        ],
+        "word_tiles": [
+          "The",
+          "teeth",
+          "are",
+          "clean",
+          "and",
+          "white",
+          "tooth",
+          "free"
         ]
       }
     ]
@@ -851,8 +799,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u003",
     "capstone_index": 0,
-    "episode_title_en": "Unit 3 Story 1: Dressing Up for the Wind",
-    "episode_title_bn": "ইউনিট ৩ গল্প ১: বাইরে যাওয়ার পোশাক পরা",
+    "episode_title_en": "Unit 3 Story 1: Ready in Clean Clothes",
+    "episode_title_bn": "ইউনিট ৩ গল্প ১: পরিষ্কার পোশাকে প্রস্তুত",
     "target_words": [
       "Living",
       "Remember",
@@ -877,181 +825,179 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, remember we can think right and act good in blue jeans.",
-        "bn": "প্রথমে মনে রেখো, নীল জিন্স পরে আমরা সঠিক ভাবতে ও ভালো আচরণ করতে পারি।",
-        "used_words": [
-          "Remember",
-          "Act",
-          "Jeans",
-          "Right",
-          "Think"
-        ]
-      },
-      {
-        "en": "She sees a living bird near the gray cloud and faces the wind.",
-        "bn": "সে ধূসর মেঘের পাশে জীবন্ত পাখি দেখে ও মৃদু বাতাসের মুখোমুখি হয়।",
+        "en": "A living bird sits near blue jeans and gray socks.",
+        "bn": "একটি জীবন্ত পাখি নীল জিন্স ও ধূসর মোজার কাছে বসে।",
         "used_words": [
           "Living",
-          "Gray"
-        ]
-      },
-      {
-        "en": "Then we have a black coat, a white hat, and a round blue cap.",
-        "bn": "তারপর আমরা কালো কোট, সাদা টুপি ও গোল নীল ক্যাপ নিয়ে বের হই।",
-        "used_words": [
-          "Cap",
-          "Coat",
-          "Hat",
-          "Round",
-          "Black",
-          "Blue"
-        ]
-      },
-      {
-        "en": "Now look at my white shirt and blue jacket with a small pocket on gray pants.",
-        "bn": "এখন দেখো আমার সাদা শার্ট আর নীল জ্যাকেট, সাথে ধূসর প্যান্টে ছোট পকেট।",
-        "used_words": [
-          "Jacket",
-          "Pants",
-          "Pocket",
-          "Shirt",
+          "Jeans",
           "Gray",
-          "Blue"
+          "Socks"
         ]
       },
       {
-        "en": "With good white socks and black shoes on my feet, we face the mountain wind!",
-        "bn": "পায়ে সুন্দর সাদা মোজা ও কালো জুতো পরে আমরা বাতাসের মাঝে এগিয়ে যাই!",
+        "en": "I can remember a warm face, and she can act well.",
+        "bn": "আমি একটি উষ্ণ মুখ মনে রাখতে পারি, এবং সে ভালো অভিনয় করতে পারে।",
         "used_words": [
+          "Remember",
           "Face",
+          "Act"
+        ]
+      },
+      {
+        "en": "I think the black cap, the round hat, and the blue coat are right.",
+        "bn": "আমি ভাবি কালো ক্যাপ, গোল টুপি ও নীল কোট ঠিক আছে।",
+        "used_words": [
+          "Think",
+          "Black",
+          "Cap",
+          "Round",
+          "Hat",
+          "Blue",
+          "Coat",
+          "Right"
+        ]
+      },
+      {
+        "en": "A white shirt, a brown jacket with a pocket, and clean pants are on the bed.",
+        "bn": "একটি সাদা শার্ট, পকেটসহ বাদামি জ্যাকেট ও পরিষ্কার প্যান্ট বিছানার ওপর আছে।",
+        "used_words": [
+          "Shirt",
+          "Jacket",
+          "Pocket",
+          "Pants"
+        ]
+      },
+      {
+        "en": "Two black shoes and the socks are by the door.",
+        "bn": "দুটি কালো জুতো এবং মোজা দরজার পাশে আছে।",
+        "used_words": [
+          "Black",
           "Shoes",
-          "Socks",
-          "Black"
+          "Socks"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "\"she / I / we\"-এর সাথে \"can\", রঙের অবস্থান এবং জোড়া পোশাকের ব্যবহার মিলে গল্পটি তৈরি হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "Unit 3-এ \"can\" যোগ হওয়ার পর সব ১০টি A0 নিয়ম এখন একসাথে চালু!",
       "rules_used": [
         {
-          "rule_bn": "পারা বোঝাতে \"can\" ও পরার ক্ষেত্রে \"in\"",
-          "en": "I can think right and act good in blue jeans.",
-          "bn": "আমি নীল জিন্স পরে সঠিক ভাবতে ও ভালো আচরণ করতে পারি।"
+          "rule_bn": "can",
+          "en": "She can act well.",
+          "bn": "সে ভালো অভিনয় করতে পারে।"
         },
         {
-          "rule_bn": "জিনিসের আগে রঙ ও আকার বসা",
-          "en": "a round blue cap ... a small pocket",
-          "bn": "একটি গোল নীল ক্যাপ ... একটি ছোট পকেট"
+          "rule_bn": "Plural -s",
+          "en": "Blue jeans, gray socks, black shoes.",
+          "bn": "নীল জিন্স, ধূসর মোজা, কালো জুতো।"
         },
         {
-          "rule_bn": "এক জোড়া পরার জিনিসে \"-s\"",
-          "en": "white socks and black shoes",
-          "bn": "সাদা মোজা ও কালো জুতো"
+          "rule_bn": "রঙ/আকার নামের আগে",
+          "en": "A round hat and a blue coat.",
+          "bn": "একটি গোল টুপি ও একটি নীল কোট।"
         },
         {
-          "rule_bn": "মুখোমুখি হওয়া বোঝাতে \"face\"",
-          "en": "She faces the wind.",
-          "bn": "সে বাতাসের মুখোমুখি হয়।"
+          "rule_bn": "with / on / by",
+          "en": "A jacket with a pocket on the bed.",
+          "bn": "বিছানার ওপর পকেটসহ একটি জ্যাকেট।"
         }
       ],
-      "easy_tip_bn": "যেকোনো পোশাকের বর্ণনায় আগে রঙ (black/blue), তারপর জিনিসের নাম (coat/shirt) বলো!"
+      "easy_tip_bn": "Unit 3 থেকে সব ১০টি A0 নিয়মই গল্পে আনন্দে ব্যবহার হবে!"
     },
     "conversions": [
       {
-        "prompt_bn": "আমি নীল জিন্স পরে সঠিক ভাবতে ও ভালো আচরণ করতে পারি।",
-        "expected_en": "I can think right and act good in blue jeans.",
+        "prompt_bn": "আমি নীল জিন্স মনে রাখতে পারি।",
+        "expected_en": "I can remember blue jeans.",
         "accepted_variants": [
-          "With blue jeans, I can think right and act good.",
-          "We can think right and act good in blue jeans."
+          "I can remember the blue jeans."
         ],
         "required_keywords": [
-          "jeans",
-          "think",
-          "right"
+          "can",
+          "remember",
+          "jeans"
         ],
         "word_tiles": [
           "I",
           "can",
-          "think",
-          "right",
-          "and",
-          "act",
-          "good",
-          "in",
+          "remember",
           "blue",
           "jeans",
-          "face"
+          "hat",
+          "coat"
         ]
       },
       {
-        "prompt_bn": "আমার একটি নীল জ্যাকেট ও একটি ধূসর কোট আছে।",
-        "expected_en": "I have a blue jacket and a gray coat.",
+        "prompt_bn": "একটি সাদা শার্ট ও একটি জ্যাকেট বিছানায় আছে।",
+        "expected_en": "A white shirt and a jacket are on the bed.",
         "accepted_variants": [
-          "Here is a blue jacket and a gray coat."
+          "A shirt and a jacket are on the bed."
         ],
         "required_keywords": [
-          "blue",
-          "jacket",
-          "gray"
+          "shirt",
+          "jacket"
         ],
         "word_tiles": [
-          "I",
-          "have",
+          "A",
+          "white",
+          "shirt",
+          "and",
           "a",
-          "blue",
           "jacket",
-          "and",
-          "a",
-          "gray",
-          "coat",
-          "coat",
-          "shirt"
-        ]
-      },
-      {
-        "prompt_bn": "আমার ক্যাপ ও চওড়া টুপি গোল।",
-        "expected_en": "My cap and hat are round.",
-        "accepted_variants": [
-          "The cap and hat are round."
-        ],
-        "required_keywords": [
-          "cap",
-          "hat",
-          "round"
-        ],
-        "word_tiles": [
-          "My",
-          "cap",
-          "and",
-          "hat",
           "are",
-          "round",
-          "black",
-          "pants"
+          "on",
+          "the",
+          "bed",
+          "pants",
+          "socks"
         ]
       },
       {
-        "prompt_bn": "আমার প্যান্ট, মোজা ও কালো জুতো আছে।",
-        "expected_en": "I have pants, socks, and black shoes.",
+        "prompt_bn": "গোল টুপিটি ও কালো ক্যাপটি ঠিক আছে।",
+        "expected_en": "The round hat and the black cap are right.",
         "accepted_variants": [
-          "My pants, socks, and black shoes are here."
+          "A round hat and a black cap are right."
         ],
         "required_keywords": [
-          "pants",
+          "round",
+          "hat",
+          "cap"
+        ],
+        "word_tiles": [
+          "The",
+          "round",
+          "hat",
+          "and",
+          "the",
+          "black",
+          "cap",
+          "are",
+          "right",
+          "gray",
+          "blue"
+        ]
+      },
+      {
+        "prompt_bn": "দুটি ধূসর মোজা ও কালো জুতো এখানে আছে।",
+        "expected_en": "Two gray socks and black shoes are here.",
+        "accepted_variants": [
+          "Gray socks and black shoes are here."
+        ],
+        "required_keywords": [
+          "gray",
           "socks",
           "shoes"
         ],
         "word_tiles": [
-          "I",
-          "have",
-          "pants",
+          "Two",
+          "gray",
           "socks",
           "and",
           "black",
           "shoes",
+          "are",
+          "here",
           "pocket",
-          "living"
+          "face"
         ]
       }
     ]
@@ -1059,8 +1005,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u003",
     "capstone_index": 1,
-    "episode_title_en": "Unit 3 Story 2: Remembering the Lake Walk",
-    "episode_title_bn": "ইউনিট ৩ গল্প ২: হ্রদের পাড়ের সুন্দর স্মৃতি",
+    "episode_title_en": "Unit 3 Story 2: Blue Shirt and Gray Hat",
+    "episode_title_bn": "ইউনিট ৩ গল্প ২: নীল শার্ট ও ধূসর টুপি",
     "target_words": [
       "Living",
       "Remember",
@@ -1085,181 +1031,170 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, I remember that blue lake and a living bird on the grass.",
-        "bn": "প্রথমে আমার সেই নীল হ্রদ আর ঘাসের ওপরে থাকা জীবন্ত পাখিটির কথা মনে পড়ে।",
+        "en": "She has a blue shirt, dark pants, clean jeans, and a coat.",
+        "bn": "তার একটি নীল শার্ট, গাঢ় প্যান্ট, পরিষ্কার জিন্স ও একটি কোট আছে।",
         "used_words": [
-          "Living",
-          "Remember",
-          "Blue"
-        ]
-      },
-      {
-        "en": "Then she and I wear blue jeans and face the big wind by the lake.",
-        "bn": "তারপর সে আর আমি নীল জিন্স পরে হ্রদের পাশে জোরালো বাতাসের মুখোমুখি হই।",
-        "used_words": [
-          "Face",
-          "Jeans"
-        ]
-      },
-      {
-        "en": "She has a gray cap and a round hat, and I have a black coat and blue shirt.",
-        "bn": "তার মাথায় ধূসর ক্যাপ ও গোল টুপি, আর আমার পরনে কালো কোট ও নীল শার্ট।",
-        "used_words": [
-          "Cap",
-          "Coat",
-          "Hat",
+          "Blue",
           "Shirt",
-          "Gray",
-          "Round",
-          "Black",
-          "Blue"
-        ]
-      },
-      {
-        "en": "Now my hand goes in the jacket pocket, and I think my gray pants are right.",
-        "bn": "এখন আমার হাত জ্যাকেটের পকেটে রাখি, আর ভাবি আমার ধূসর প্যান্ট একদম মানিয়েছে।",
-        "used_words": [
-          "Right",
-          "Think",
-          "Jacket",
           "Pants",
-          "Pocket",
-          "Gray"
+          "Jeans",
+          "Coat"
         ]
       },
       {
-        "en": "With socks and black shoes, we act good and remember that lake!",
-        "bn": "মোজা ও কালো জুতো পরে আমরা ভালো ব্যবহার করি ও সুন্দর হ্রদটি মনে রাখি!",
+        "en": "A round gray cap and a black hat are on the shelf, and the plan is right.",
+        "bn": "একটি গোল ধূসর ক্যাপ ও একটি কালো টুপি তাকের ওপর আছে, এবং পরিকল্পনাটি ঠিক আছে।",
         "used_words": [
-          "Remember",
-          "Act",
-          "Shoes",
+          "Round",
+          "Gray",
+          "Cap",
+          "Black",
+          "Hat",
+          "Right"
+        ]
+      },
+      {
+        "en": "The jacket has a small pocket with a coin.",
+        "bn": "জ্যাকেটটিতে একটি মুদ্রাসহ ছোট পকেট আছে।",
+        "used_words": [
+          "Jacket",
+          "Pocket"
+        ]
+      },
+      {
+        "en": "Two soft socks and two black shoes sit near the chair.",
+        "bn": "দুটি নরম মোজা ও দুটি কালো জুতো চেয়ারের কাছে আছে।",
+        "used_words": [
           "Socks",
+          "Shoes",
           "Black"
+        ]
+      },
+      {
+        "en": "We can think, remember a friendly face, and act well with every living thing.",
+        "bn": "আমরা ভাবতে পারি, একটি বন্ধুত্বপূর্ণ মুখ মনে রাখতে পারি এবং প্রতিটি জীবন্ত জিনিসের সাথে ভালো আচরণ করতে পারি।",
+        "used_words": [
+          "Think",
+          "Remember",
+          "Face",
+          "Act",
+          "Living"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "স্মৃতি (\"remember\") থেকে শুরু করে কী পরেছি (\"coat, pocket, shoes\") সব পরপর সাজানো হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "have/has, is/are, রঙ+নাম এবং can দিয়ে তৈরি সহজ পোশাকের গল্প।",
       "rules_used": [
         {
-          "rule_bn": "মনে রাখা বলতে \"I remember ...\"",
-          "en": "I remember that blue lake.",
-          "bn": "আমার ওই নীল হ্রদের কথা মনে আছে।"
+          "rule_bn": "has / have",
+          "en": "The jacket has a small pocket.",
+          "bn": "জ্যাকেটটিতে একটি ছোট পকেট আছে।"
         },
         {
-          "rule_bn": "নিজের ভাবনা বলতে \"I think ...\"",
-          "en": "I think my gray pants are right.",
-          "bn": "আমি ভাবি আমার ধূসর প্যান্ট ঠিক আছে।"
+          "rule_bn": "can",
+          "en": "We can think and remember.",
+          "bn": "আমরা ভাবতে ও মনে রাখতে পারি।"
         },
         {
-          "rule_bn": "ভেতরে যাওয়া বোঝাতে \"goes in\"",
-          "en": "My hand goes in the jacket pocket.",
-          "bn": "আমার হাত জ্যাকেটের পকেটে যায়।"
+          "rule_bn": "Plural -s + are",
+          "en": "Two soft socks are near the chair.",
+          "bn": "দুটি নরম মোজা চেয়ারের কাছে।"
         },
         {
-          "rule_bn": "ভালো আচরণ বলতে \"act good\"",
-          "en": "We act good.",
-          "bn": "আমরা ভালো আচরণ করি।"
+          "rule_bn": "on / with / near",
+          "en": "With a coin on the shelf.",
+          "bn": "তাকের ওপর একটি মুদ্রাসহ।"
         }
       ],
-      "easy_tip_bn": "\"First I remember -> Then we face -> Now I think\" এই তিন ধাপে যেকোনো অভিজ্ঞতা বলা যায়!"
+      "easy_tip_bn": "shoes / socks / pants / jeans সবসময় বহুবচন!"
     },
     "conversions": [
       {
-        "prompt_bn": "আমি জীবন্ত পাখিটি মনে রাখি ও বাতাসের মুখোমুখি হই।",
-        "expected_en": "I remember a living bird and face the wind.",
+        "prompt_bn": "জ্যাকেটটিতে একটি ছোট পকেট আছে।",
+        "expected_en": "The jacket has a small pocket.",
         "accepted_variants": [
-          "I remember the living bird and face the wind."
+          "A jacket has a small pocket."
         ],
         "required_keywords": [
-          "remember",
-          "living",
-          "face"
-        ],
-        "word_tiles": [
-          "I",
-          "remember",
-          "a",
-          "living",
-          "bird",
-          "and",
-          "face",
-          "the",
-          "wind",
-          "act",
-          "think"
-        ]
-      },
-      {
-        "prompt_bn": "আমার শার্টের পকেটে হাত আছে।",
-        "expected_en": "My hand is in the shirt pocket.",
-        "accepted_variants": [
-          "I have a hand in my shirt pocket."
-        ],
-        "required_keywords": [
-          "shirt",
+          "jacket",
           "pocket"
         ],
         "word_tiles": [
-          "My",
-          "hand",
-          "is",
-          "in",
-          "the",
-          "shirt",
-          "pocket",
+          "The",
           "jacket",
-          "pants"
+          "has",
+          "a",
+          "small",
+          "pocket",
+          "coat",
+          "hat"
         ]
       },
       {
-        "prompt_bn": "আমার টুপি ও কোট ধূসর ও নীল।",
-        "expected_en": "My hat and coat are gray and blue.",
+        "prompt_bn": "আমরা ভালো ভাবতে ও অভিনয় করতে পারি।",
+        "expected_en": "We can think and act well.",
         "accepted_variants": [
-          "The hat is gray and the coat is blue."
+          "We can act and think well."
         ],
         "required_keywords": [
-          "hat",
-          "coat",
-          "gray"
+          "can",
+          "think",
+          "act"
         ],
         "word_tiles": [
-          "My",
-          "hat",
+          "We",
+          "can",
+          "think",
           "and",
-          "coat",
-          "are",
-          "gray",
-          "and",
-          "blue",
-          "blue",
-          "cap"
+          "act",
+          "well",
+          "face",
+          "jeans"
         ]
       },
       {
-        "prompt_bn": "ওই জিন্স, প্যান্ট, মোজা ও জুতো ঠিক আছে।",
-        "expected_en": "The jeans, pants, socks, and shoes are right.",
+        "prompt_bn": "ধূসর ক্যাপটি গোল।",
+        "expected_en": "The gray cap is round.",
         "accepted_variants": [
-          "I think the jeans, pants, socks, and shoes are right."
+          "A gray cap is round."
         ],
         "required_keywords": [
-          "jeans",
-          "pants",
-          "socks"
+          "gray",
+          "cap",
+          "round"
         ],
         "word_tiles": [
           "The",
-          "jeans",
-          "pants",
-          "socks",
+          "gray",
+          "cap",
+          "is",
+          "round",
+          "black",
+          "blue"
+        ]
+      },
+      {
+        "prompt_bn": "কালো জুতো ও নীল প্যান্ট পরিষ্কার।",
+        "expected_en": "The black shoes and blue pants are clean.",
+        "accepted_variants": [
+          "Black shoes and blue pants are clean."
+        ],
+        "required_keywords": [
+          "shoes",
+          "pants"
+        ],
+        "word_tiles": [
+          "The",
+          "black",
+          "shoes",
           "and",
-          "shoes",
+          "blue",
+          "pants",
           "are",
-          "right",
-          "shoes",
-          "cap"
+          "clean",
+          "shirt",
+          "socks"
         ]
       }
     ]
@@ -1267,8 +1202,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u004",
     "capstone_index": 0,
-    "episode_title_en": "Unit 4 Story 1: Colors Under Bright Light",
-    "episode_title_bn": "ইউনিট ৪ গল্প ১: উজ্জ্বল আলোতে রঙের মেলা",
+    "episode_title_en": "Unit 4 Story 1: Bright Colors, No Problem",
+    "episode_title_bn": "ইউনিট ৪ গল্প ১: উজ্জ্বল রঙ, কোনো সমস্যা নেই",
     "target_words": [
       "Brown",
       "Gold",
@@ -1293,412 +1228,377 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, look at the big white light on the green mountain and brown earth.",
-        "bn": "প্রথমে সবুজ পাহাড় ও বাদামি মাটির ওপর বড় সাদা আলোটি দেখো।",
+        "en": "I see a big and beautiful garden with brown earth and green grass.",
+        "bn": "আমি বাদামি মাটি ও সবুজ ঘাসসহ একটি বড় ও সুন্দর বাগান দেখি।",
         "used_words": [
+          "I see",
+          "Big",
+          "Beautiful",
           "Brown",
-          "Green",
-          "White",
-          "Light",
-          "Big"
+          "Green"
         ]
       },
       {
-        "en": "For example, gold grass, one red flower, one pink rose, and an orange bird are there.",
-        "bn": "উদাহরণস্বরূপ, সেখানে আছে সোনালি ঘাস, লাল ফুল, গোলাপি গোলাপ ও কমলা রঙের পাখি।",
+        "en": "There are colorful flowers, for example, red, white, yellow, orange, pink, and purple.",
+        "bn": "ওখানে রঙিন ফুল আছে, উদাহরণস্বরূপ লাল, সাদা, হলুদ, কমলা, গোলাপি ও বেগুনি।",
         "used_words": [
-          "Gold",
+          "For example",
+          "Red",
+          "White",
+          "Yellow",
           "Orange",
           "Pink",
-          "Red",
-          "For example"
+          "Purple"
         ]
       },
       {
-        "en": "Then she stands by the lake in a purple coat and yellow shirt.",
-        "bn": "তারপর সে বেগুনি কোট ও হলুদ শার্ট পরে হ্রদের পাশে দাঁড়ায়।",
+        "en": "A gold star shines in the warm light.",
+        "bn": "একটি সোনালি তারা উষ্ণ আলোতে ঝলমল করে।",
         "used_words": [
-          "Purple",
-          "Yellow",
-          "Stand"
+          "Gold",
+          "Light"
         ]
       },
       {
-        "en": "I see a black crow on a brown tree, but bad wind is a small problem here.",
-        "bn": "আমি বাদামি গাছে কালো কাক দেখি, তবে খারাপ বাতাস এখানে ছোট একটি সমস্যা।",
+        "en": "We stand calmly with good control. A small problem ends, and there is no problem here.",
+        "bn": "আমরা ভালো নিয়ন্ত্রণ নিয়ে শান্তভাবে দাঁড়াই। একটি ছোট সমস্যা শেষ হয়, এবং এখানে কোনো সমস্যা নেই।",
         "used_words": [
-          "Brown",
-          "Problem",
-          "I see",
-          "Bad"
-        ]
-      },
-      {
-        "en": "Now have good control by the lake, with no problem, and good luck in this beautiful light!",
-        "bn": "এখন ভালো নিয়ন্ত্রণ রাখো; কোনো সমস্যা নেই, এই সুন্দর আলোয় সবার জন্য শুভকামনা!",
-        "used_words": [
-          "Problem",
+          "Stand",
           "Control",
-          "Light",
-          "Good luck",
-          "No problem",
-          "Beautiful"
+          "Problem",
+          "No problem"
+        ]
+      },
+      {
+        "en": "Friends smile at a bad day with warm good luck.",
+        "bn": "বন্ধুরা খারাপ দিনেও উষ্ণ শুভকামনা নিয়ে হাসে।",
+        "used_words": [
+          "Bad",
+          "Good luck"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "উদাহরণ দেওয়া (\"For example\"), এক ও বহুবচনে \"is / are\", আর প্রাত্যহিক কথা (\"I see / No problem\") এক গল্পে জুড়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "রঙ ও আকার (big, beautiful), There are, এবং সব ১০টি A0 নিয়মের সহজ ব্যবহার।",
       "rules_used": [
         {
-          "rule_bn": "একাধিক জিনিস জোড়া দিতে \"are\"",
-          "en": "Gold grass, one red flower, and an orange bird are there.",
-          "bn": "সোনালি ঘাস, লাল ফুল ও কমলা পাখি ওখানে আছে।"
+          "rule_bn": "There is / There are",
+          "en": "There are colorful flowers.",
+          "bn": "ওখানে রঙিন ফুল আছে।"
         },
         {
-          "rule_bn": "উদাহরণ দেওয়ার শুরুতে \"For example\"",
-          "en": "For example, gold grass and one red flower...",
-          "bn": "উদাহরণস্বরূপ, সোনালি ঘাস ও লাল ফুল..."
+          "rule_bn": "with / in / at",
+          "en": "In the warm light.",
+          "bn": "উষ্ণ আলোর ভেতরে।"
         },
         {
-          "rule_bn": "বোঝা ও আশ্বাস দেওয়া",
-          "en": "I see ... No problem, and good luck!",
-          "bn": "আমি বুঝেছি ... কোনো সমস্যা নেই, আর শুভকামনা!"
+          "rule_bn": "রঙের তালিকা + and",
+          "en": "Pink and purple flowers.",
+          "bn": "গোলাপি ও বেগুনি ফুল।"
         },
         {
-          "rule_bn": "আদেশ বা পরামর্শে \"Stand / Control\"",
-          "en": "have good control by the lake",
-          "bn": "হ্রদের পাশে ভালো নিয়ন্ত্রণ রাখো"
+          "rule_bn": "সহজ দৈনন্দিন কথা",
+          "en": "I see a big garden.",
+          "bn": "আমি একটি বড় বাগান দেখি।"
         }
       ],
-      "easy_tip_bn": "কোনো রঙ বা দৃশ্য বুঝিয়ে বলতে \"For example,\" দিয়ে শুরু করলে কথা খুব গুছানো শোনায়!"
+      "easy_tip_bn": "\"No problem\" এখানে একটি শেখা শব্দগুচ্ছ — দারুণ কাজের!"
     },
     "conversions": [
       {
-        "prompt_bn": "সবুজ ঘাস ও বাদামি মাটি সুন্দর।",
-        "expected_en": "The green grass and brown earth are beautiful.",
+        "prompt_bn": "আমি একটি বড় ও সুন্দর বাগান দেখি।",
+        "expected_en": "I see a big and beautiful garden.",
         "accepted_variants": [
-          "Green grass and brown earth look beautiful."
+          "I see a beautiful and big garden."
         ],
         "required_keywords": [
-          "green",
-          "brown",
+          "i see",
+          "big",
           "beautiful"
-        ],
-        "word_tiles": [
-          "The",
-          "green",
-          "grass",
-          "and",
-          "brown",
-          "earth",
-          "are",
-          "beautiful",
-          "gold",
-          "red"
-        ]
-      },
-      {
-        "prompt_bn": "আমি একটি কমলা, গোলাপি ও লাল ফুল দেখি।",
-        "expected_en": "I see an orange, pink, and red flower.",
-        "accepted_variants": [
-          "There is an orange, pink, and red flower."
-        ],
-        "required_keywords": [
-          "orange",
-          "pink",
-          "red"
         ],
         "word_tiles": [
           "I",
           "see",
-          "an",
-          "orange",
-          "pink",
+          "a",
+          "big",
           "and",
-          "red",
-          "flower",
-          "purple",
-          "yellow"
+          "beautiful",
+          "garden",
+          "bad",
+          "gold"
         ]
       },
       {
-        "prompt_bn": "কোনো সমস্যা নেই! শুভকামনা, তুমি ওখানে দাঁড়াতে পারো।",
-        "expected_en": "No problem! Good luck, you can stand there.",
+        "prompt_bn": "এখানে কোনো সমস্যা নেই।",
+        "expected_en": "There is no problem here.",
         "accepted_variants": [
-          "I see! No problem, stand there with good luck."
+          "No problem here."
         ],
         "required_keywords": [
-          "No problem",
-          "Good luck",
-          "stand"
+          "no problem",
+          "here"
         ],
         "word_tiles": [
-          "No",
+          "There",
+          "is",
+          "no",
           "problem",
-          "Good",
-          "luck",
-          "you",
-          "can",
-          "stand",
-          "there",
-          "problem",
-          "control"
+          "here",
+          "light",
+          "stand"
         ]
       },
       {
-        "prompt_bn": "উদাহরণস্বরূপ, বড় বেগুনি, সোনালি ও হলুদ আলো খারাপ নয়।",
-        "expected_en": "For example, the big purple, gold, and yellow light is good, no bad problem.",
+        "prompt_bn": "একটি লাল ফুল ও একটি হলুদ ফুল এখানে আছে।",
+        "expected_en": "A red flower and a yellow flower are here.",
         "accepted_variants": [
-          "For example, I see white light, gold, yellow, and purple, no bad problem."
+          "A yellow flower and a red flower are here."
         ],
         "required_keywords": [
-          "For example",
+          "red",
+          "yellow"
+        ],
+        "word_tiles": [
+          "A",
+          "red",
+          "flower",
+          "and",
+          "a",
+          "yellow",
+          "flower",
+          "are",
+          "here",
+          "pink",
+          "orange"
+        ]
+      },
+      {
+        "prompt_bn": "আমরা উষ্ণ আলোতে দাঁড়াতে পারি।",
+        "expected_en": "We can stand in the warm light.",
+        "accepted_variants": [
+          "We stand in the warm light."
+        ],
+        "required_keywords": [
+          "can",
+          "stand",
+          "light"
+        ],
+        "word_tiles": [
+          "We",
+          "can",
+          "stand",
+          "in",
+          "the",
+          "warm",
           "light",
+          "brown",
+          "purple"
+        ]
+      }
+    ]
+  },
+  {
+    "unit_id": "u004",
+    "capstone_index": 1,
+    "episode_title_en": "Unit 4 Story 2: Good Luck With the Problem",
+    "episode_title_bn": "ইউনিট ৪ গল্প ২: সমস্যায় শুভকামনা",
+    "target_words": [
+      "Brown",
+      "Gold",
+      "Green",
+      "Orange",
+      "Pink",
+      "Purple",
+      "Red",
+      "White",
+      "Yellow",
+      "Problem",
+      "Stand",
+      "Control",
+      "Light",
+      "For example",
+      "Good luck",
+      "I see",
+      "No problem",
+      "Bad",
+      "Beautiful",
+      "Big"
+    ],
+    "story_lines": [
+      {
+        "en": "There is a small problem with a bad lamp in the big hall.",
+        "bn": "বড় হলঘরে একটি খারাপ বাতি নিয়ে ছোট একটি সমস্যা আছে।",
+        "used_words": [
+          "Problem",
+          "Bad",
+          "Big"
+        ]
+      },
+      {
+        "en": "I see a gold key and a bright light on a brown box.",
+        "bn": "আমি একটি বাদামি বাক্সের ওপর সোনালি চাবি ও উজ্জ্বল আলো দেখি।",
+        "used_words": [
+          "I see",
+          "Gold",
+          "Light",
+          "Brown"
+        ]
+      },
+      {
+        "en": "Friends bring nice cloth, for example, green, orange, pink, purple, red, white, and yellow.",
+        "bn": "বন্ধুরা সুন্দর কাপড় আনে, উদাহরণস্বরূপ সবুজ, কমলা, গোলাপি, বেগুনি, লাল, সাদা ও হলুদ।",
+        "used_words": [
+          "For example",
+          "Green",
+          "Orange",
+          "Pink",
+          "Purple",
+          "Red",
+          "White",
+          "Yellow"
+        ]
+      },
+      {
+        "en": "They stand in a calm line with good control and say, \"No problem.\"",
+        "bn": "তারা ভালো নিয়ন্ত্রণ নিয়ে শান্ত সারিতে দাঁড়ায় এবং বলে, \"কোনো সমস্যা নেই।\"",
+        "used_words": [
+          "Stand",
+          "Control",
+          "No problem"
+        ]
+      },
+      {
+        "en": "Soon the beautiful room shines with light and warm good luck.",
+        "bn": "শীঘ্রই সুন্দর ঘরটি আলো ও উষ্ণ শুভকামনায় ঝলমল করে।",
+        "used_words": [
+          "Beautiful",
+          "Light",
+          "Good luck"
+        ]
+      }
+    ],
+    "unitGrammarRecap": {
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "There is, I see, রঙিন বিশেষণ, এবং in/on/with প্রিপোজিশনের সহজ অনুশীলন।",
+      "rules_used": [
+        {
+          "rule_bn": "There is",
+          "en": "There is a small problem.",
+          "bn": "একটি ছোট সমস্যা আছে।"
+        },
+        {
+          "rule_bn": "Plural + bring",
+          "en": "Friends bring nice cloth.",
+          "bn": "বন্ধুরা সুন্দর কাপড় আনে।"
+        },
+        {
+          "rule_bn": "in / on / with",
+          "en": "On a brown box.",
+          "bn": "একটি বাদামি বাক্সের ওপর।"
+        },
+        {
+          "rule_bn": "বর্ণনা",
+          "en": "The beautiful room shines.",
+          "bn": "সুন্দর ঘরটি ঝলমল করে।"
+        }
+      ],
+      "easy_tip_bn": "একটি = a, অনেকগুলো রঙ = কমা ও শেষে and!"
+    },
+    "conversions": [
+      {
+        "prompt_bn": "বড় ঘরটি সুন্দর।",
+        "expected_en": "The big room is beautiful.",
+        "accepted_variants": [
+          "A big room is beautiful."
+        ],
+        "required_keywords": [
+          "big",
+          "beautiful"
+        ],
+        "word_tiles": [
+          "The",
+          "big",
+          "room",
+          "is",
+          "beautiful",
+          "bad",
+          "gold"
+        ]
+      },
+      {
+        "prompt_bn": "একটি সোনালি চাবি বাদামি বাক্সে আছে।",
+        "expected_en": "A gold key is on a brown box.",
+        "accepted_variants": [
+          "The gold key is on the brown box."
+        ],
+        "required_keywords": [
+          "gold",
+          "brown"
+        ],
+        "word_tiles": [
+          "A",
+          "gold",
+          "key",
+          "is",
+          "on",
+          "a",
+          "brown",
+          "box",
+          "green",
+          "pink"
+        ]
+      },
+      {
+        "prompt_bn": "একটি খারাপ বাতি নিয়ে সমস্যা আছে।",
+        "expected_en": "There is a problem with a bad lamp.",
+        "accepted_variants": [
+          "A problem is with the bad lamp."
+        ],
+        "required_keywords": [
+          "problem",
           "bad"
         ],
         "word_tiles": [
-          "For",
-          "example",
-          "the",
-          "big",
-          "purple",
-          "gold",
-          "and",
-          "yellow",
-          "light",
+          "There",
           "is",
-          "good",
-          "no",
-          "bad",
+          "a",
           "problem",
-          "big",
+          "with",
+          "a",
+          "bad",
+          "lamp",
+          "light",
+          "stand"
+        ]
+      },
+      {
+        "prompt_bn": "ভালো নিয়ন্ত্রণ নিয়ে শান্তভাবে দাঁড়াও।",
+        "expected_en": "They stand with good control.",
+        "accepted_variants": [
+          "We stand with good control."
+        ],
+        "required_keywords": [
+          "stand",
+          "control"
+        ],
+        "word_tiles": [
+          "They",
+          "stand",
+          "with",
+          "good",
+          "control",
+          "orange",
           "white"
         ]
       }
     ]
   },
   {
-    "unit_id": "u004",
-    "capstone_index": 1,
-    "episode_title_en": "Unit 4 Story 2: Fixing a Problem With Colors",
-    "episode_title_bn": "ইউনিট ৪ গল্প ২: রঙিন পোশাক ও সমস্যার সমাধান",
-    "target_words": [
-      "Brown",
-      "Gold",
-      "Green",
-      "Orange",
-      "Pink",
-      "Purple",
-      "Red",
-      "White",
-      "Yellow",
-      "Problem",
-      "Stand",
-      "Control",
-      "Light",
-      "For example",
-      "Good luck",
-      "I see",
-      "No problem",
-      "Bad",
-      "Beautiful",
-      "Big"
-    ],
-    "story_lines": [
-      {
-        "en": "First, I see a big problem with my bad gray coat.",
-        "bn": "প্রথমে আমি আমার বাজে ধূসর কোটটি নিয়ে একটি বড় সমস্যা দেখি।",
-        "used_words": [
-          "Problem",
-          "I see",
-          "Bad",
-          "Big"
-        ]
-      },
-      {
-        "en": "For example, my pink hat and purple pants look bad on the brown grass.",
-        "bn": "উদাহরণস্বরূপ, বাদামি ঘাসের পাশে আমার গোলাপি টুপি ও বেগুনি প্যান্ট মানাচ্ছে না।",
-        "used_words": [
-          "Brown",
-          "Pink",
-          "Purple",
-          "For example",
-          "Bad"
-        ]
-      },
-      {
-        "en": "No problem! Now I have a gold shirt, green jacket, orange cap, and yellow flower.",
-        "bn": "কোনো সমস্যা নেই! এখন আমার হাতে আছে সোনালি শার্ট, সবুজ জ্যাকেট, কমলা ক্যাপ ও হলুদ ফুল।",
-        "used_words": [
-          "Gold",
-          "Green",
-          "Orange",
-          "Yellow",
-          "Problem",
-          "No problem"
-        ]
-      },
-      {
-        "en": "Then I stand in the white light with a red rose and have good control with my horse.",
-        "bn": "তারপর আমি লাল গোলাপ নিয়ে সাদা আলোতে দাঁড়াই এবং ঘোড়ার ওপর ভালো নিয়ন্ত্রণ রাখি।",
-        "used_words": [
-          "Red",
-          "White",
-          "Stand",
-          "Control",
-          "Light"
-        ]
-      },
-      {
-        "en": "Look! That black and white cow goes by the river—good luck in this beautiful light!",
-        "bn": "দেখো! ওই সাদা-কালো গরুটি নদীর পাশ দিয়ে যাচ্ছে—এই সুন্দর আলোয় শুভকামনা!",
-        "used_words": [
-          "White",
-          "Light",
-          "Good luck",
-          "Beautiful"
-        ]
-      }
-    ],
-    "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "সমস্যা দেখা থেকে সমাধান পাওয়া (\"problem -> No problem!\") পর্যন্ত রঙ ও \"this / that\" দিয়ে বর্ণনা সাজানো হয়েছে।",
-      "rules_used": [
-        {
-          "rule_bn": "বাস্তব সমস্যার শুরু \"I see a problem\"",
-          "en": "I see a big problem with my bad gray coat.",
-          "bn": "আমি কোটটি নিয়ে একটি বড় সমস্যা দেখি।"
-        },
-        {
-          "rule_bn": "সমাধান বা সাহস দেওয়া \"No problem!\"",
-          "en": "No problem! Now I have a gold shirt.",
-          "bn": "কোনো সমস্যা নেই! এখন আমার সোনালি শার্ট আছে।"
-        },
-        {
-          "rule_bn": "দূরের কোনো প্রাণী দেখানো \"That\"",
-          "en": "That black and white cow goes by the river.",
-          "bn": "ওই সাদা-কালো গরুটি নদীর পাশ দিয়ে যায়।"
-        },
-        {
-          "rule_bn": "নামের আগে রঙ বসা",
-          "en": "orange cap and yellow flower",
-          "bn": "কমলা ক্যাপ ও হলুদ ফুল"
-        }
-      ],
-      "easy_tip_bn": "\"Problem\" দেখা দিলে পরের লাইনেই \"No problem!\" বলে গল্প ঘুরিয়ে দাও!"
-    },
-    "conversions": [
-      {
-        "prompt_bn": "আমি বুঝতে পেরেছি! উদাহরণস্বরূপ, আমার বেগুনি ও সাদা শার্ট আছে।",
-        "expected_en": "I see! For example, I have a purple and white shirt.",
-        "accepted_variants": [
-          "I see, no problem! For example, my shirt is purple and white."
-        ],
-        "required_keywords": [
-          "I see",
-          "For example",
-          "purple"
-        ],
-        "word_tiles": [
-          "I",
-          "see",
-          "For",
-          "example",
-          "I",
-          "have",
-          "a",
-          "purple",
-          "and",
-          "white",
-          "shirt",
-          "white",
-          "problem"
-        ]
-      },
-      {
-        "prompt_bn": "সোনালি ও হলুদ আলো বড় এবং সুন্দর।",
-        "expected_en": "The gold and yellow light is big and beautiful.",
-        "accepted_variants": [
-          "Big gold and yellow light is beautiful."
-        ],
-        "required_keywords": [
-          "gold",
-          "yellow",
-          "light"
-        ],
-        "word_tiles": [
-          "The",
-          "gold",
-          "and",
-          "yellow",
-          "light",
-          "is",
-          "big",
-          "and",
-          "beautiful",
-          "big",
-          "beautiful"
-        ]
-      },
-      {
-        "prompt_bn": "বাদামি ও সবুজ গাছের কাছে লাল ও গোলাপি ফুল আছে।",
-        "expected_en": "A red and pink flower is near the brown and green tree.",
-        "accepted_variants": [
-          "Look, a red and pink flower is by the brown and green tree."
-        ],
-        "required_keywords": [
-          "brown",
-          "green",
-          "red"
-        ],
-        "word_tiles": [
-          "A",
-          "red",
-          "and",
-          "pink",
-          "flower",
-          "is",
-          "near",
-          "the",
-          "brown",
-          "and",
-          "green",
-          "tree",
-          "pink",
-          "orange"
-        ]
-      },
-      {
-        "prompt_bn": "নিয়ন্ত্রণ রাখো, কোনো সমস্যা নেই এবং শুভকামনা!",
-        "expected_en": "Have control, no problem, and good luck!",
-        "accepted_variants": [
-          "Stand with control and good luck, no problem!"
-        ],
-        "required_keywords": [
-          "control",
-          "No problem",
-          "Good luck"
-        ],
-        "word_tiles": [
-          "Have",
-          "control",
-          "no",
-          "problem",
-          "and",
-          "good",
-          "luck",
-          "stand",
-          "bad"
-        ]
-      }
-    ]
-  },
-  {
     "unit_id": "u005",
     "capstone_index": 0,
-    "episode_title_en": "Unit 5 Story 1: Fast Horse, Slow Cow",
-    "episode_title_bn": "ইউনিট ৫ গল্প ১: দ্রুত ঘোড়া ও ধীর গরু",
+    "episode_title_en": "Unit 5 Story 1: Fast, Slow, Clean, and Safe",
+    "episode_title_bn": "ইউনিট ৫ গল্প ১: দ্রুত, ধীর, পরিষ্কার ও নিরাপদ",
     "target_words": [
       "Clean",
       "Cold",
@@ -1723,196 +1623,171 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, look at the mountain: it is tall, but the flower on the earth is short and small.",
-        "bn": "প্রথমে পাহাড়টির দিকে দেখো: এটি অনেক উঁচু, কিন্তু মাটির ফুলটি খাটো ও ছোট।",
+        "en": "It is a new day, and the park is clean and safe.",
+        "bn": "এটি একটি নতুন দিন, এবং পার্কটি পরিষ্কার ও নিরাপদ।",
         "used_words": [
-          "Short",
-          "Small",
-          "Tall"
+          "New",
+          "Clean",
+          "Safe"
         ]
       },
       {
-        "en": "Then look at the river and lake: the lake is full, cold, and clean, but the earth is hot.",
-        "bn": "তারপর নদী ও হ্রদ দেখো: জলপূর্ণ হ্রদ ঠান্ডা ও পরিষ্কার, কিন্তু মাটি গরম।",
+        "en": "A tall tree and a short bush stand near the same bench.",
+        "bn": "একটি লম্বা গাছ ও একটি খাটো ঝোপ একই বেঞ্চের পাশে আছে।",
         "used_words": [
-          "Clean",
-          "Cold",
-          "Full",
+          "Tall",
+          "Short",
+          "Same"
+        ]
+      },
+      {
+        "en": "A fast horse runs by a slow duck and a small bird in hot sun.",
+        "bn": "গরম রোদে একটি দ্রুত ঘোড়া একটি ধীর হাঁস ও ছোট পাখির পাশ দিয়ে দৌড়ায়।",
+        "used_words": [
+          "Fast",
+          "Slow",
+          "Small",
           "Hot"
         ]
       },
       {
-        "en": "On the hard grass, my horse is fast, but the cow is slow and different.",
-        "bn": "শক্ত ঘাসের ওপর আমার ঘোড়া দ্রুত দৌড়ায়, কিন্তু গরুটি ধীর ও ভিন্ন স্বভাবের।",
+        "en": "Cold water is in a full cup on a hard stone, and we wash a dirty plate in an easy way.",
+        "bn": "একটি শক্ত পাথরের ওপর ভরা কাপে ঠান্ডা পানি আছে, এবং আমরা সহজভাবে একটি নোংরা থালা ধুই।",
         "used_words": [
-          "Different",
-          "Fast",
+          "Cold",
+          "Full",
           "Hard",
-          "Slow"
-        ]
-      },
-      {
-        "en": "Now look at my new shirt and shoes: my shirt is clean, but my shoes are dirty.",
-        "bn": "এখন আমার নতুন শার্ট ও জুতো দেখো: শার্ট পরিষ্কার, কিন্তু জুতো নোংরা।",
-        "used_words": [
-          "Clean",
           "Dirty",
-          "New"
+          "Easy"
         ]
       },
       {
-        "en": "Rich and poor are in the same safe wind—it is easy to have a good, no sad face!",
-        "bn": "ধনী হোক বা দরিদ্র, সবাই একই নিরাপদ বাতাসে আছে—কোনো মন খারাপ মুখ নেই, সব সহজ ও ভালো!",
+        "en": "A rich man and a poor boy share different snacks, and the sad boy feels good again.",
+        "bn": "একজন ধনী মানুষ ও একজন দরিদ্র ছেলে আলাদা নাশতা ভাগ করে নেয়, এবং মন খারাপ ছেলেটি আবার ভালো বোধ করে।",
         "used_words": [
-          "Easy",
-          "Good",
-          "Poor",
           "Rich",
+          "Poor",
+          "Different",
           "Sad",
-          "Safe",
-          "Same"
+          "Good"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "বিপরীত গুণের শব্দ (\"tall / short\", \"fast / slow\", \"clean / dirty\") \"but\" দিয়ে যুক্ত করে প্রকৃতির ছবি আঁকা হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "It is, নাম+is+গুণ, the same, এবং সব ১০টি A0 নিয়মের একসাথে ঝালাই।",
       "rules_used": [
         {
-          "rule_bn": "বিপরীত কথা জোড়া দিতে \"but\"",
-          "en": "The horse is fast, but the cow is slow.",
-          "bn": "ঘোড়া দ্রুত, কিন্তু গরু ধীর।"
+          "rule_bn": "It is",
+          "en": "It is a new day.",
+          "bn": "এটি একটি নতুন দিন।"
         },
         {
-          "rule_bn": "জিনিসের অবস্থা বলতে \"It is ...\"",
-          "en": "It is easy to have a good face.",
-          "bn": "ভালো থাকা সহজ।"
+          "rule_bn": "বিপরীত গুণ",
+          "en": "Tall tree and short bush.",
+          "bn": "লম্বা গাছ ও খাটো ঝোপ।"
         },
         {
-          "rule_bn": "সর্বদা \"the same\"",
-          "en": "in the same safe wind",
-          "bn": "একই নিরাপদ বাতাসে"
+          "rule_bn": "the same",
+          "en": "Near the same bench.",
+          "bn": "একই বেঞ্চের কাছে।"
         },
         {
-          "rule_bn": "পার্থক্য বোঝাতে \"different\"",
-          "en": "the cow is slow and different",
-          "bn": "গরু ধীর এবং ভিন্ন"
+          "rule_bn": "in / on / by",
+          "en": "In a full cup on a hard stone.",
+          "bn": "শক্ত পাথরের ওপর একটি ভরা কাপে।"
         }
       ],
-      "easy_tip_bn": "পাশাপাশি দুটি বিপরীত গুণ থাকলেই মাঝখানে \"but\" দিয়ে বাক্যটি আরও আকর্ষণীয় করো!"
+      "easy_tip_bn": "\"clean / dirty\", \"hot / cold\", \"tall / short\" — জোড়া করে মনে রাখো!"
     },
     "conversions": [
       {
-        "prompt_bn": "এই নতুন শার্ট পরিষ্কার ও নিরাপদ, কিন্তু জুতো নোংরা।",
-        "expected_en": "This new shirt is clean and safe, but my shoes are dirty.",
+        "prompt_bn": "এটি একটি পরিষ্কার ও নিরাপদ পার্ক।",
+        "expected_en": "It is a clean and safe park.",
         "accepted_variants": [
-          "My new shirt is clean and safe, and my shoes are dirty."
+          "This park is clean and safe."
         ],
         "required_keywords": [
-          "new",
           "clean",
           "safe"
         ],
         "word_tiles": [
-          "This",
-          "new",
-          "shirt",
+          "It",
           "is",
+          "a",
           "clean",
           "and",
           "safe",
-          "but",
-          "my",
-          "shoes",
-          "are",
+          "park",
           "dirty",
-          "dirty",
-          "cold"
+          "sad"
         ]
       },
       {
-        "prompt_bn": "ঘোড়া দ্রুত কিন্তু গরু ধীর ও ভিন্ন।",
-        "expected_en": "The horse is fast, but the cow is slow and different.",
+        "prompt_bn": "কাপটি ঠান্ডা পানিতে ভরা।",
+        "expected_en": "The cup is full of cold water.",
         "accepted_variants": [
-          "A horse is fast, but a cow is slow and different."
+          "A cup is full of cold water."
         ],
         "required_keywords": [
-          "fast",
-          "slow",
-          "different"
+          "full",
+          "cold"
         ],
         "word_tiles": [
           "The",
-          "horse",
+          "cup",
           "is",
-          "fast",
-          "but",
-          "the",
-          "cow",
-          "is",
-          "slow",
-          "and",
-          "different",
-          "easy",
+          "full",
+          "of",
+          "cold",
+          "water",
+          "hot",
           "hard"
         ]
       },
       {
-        "prompt_bn": "গাছটি লম্বা, ফুলটি খাটো এবং আমাদের ক্যাপ একই।",
-        "expected_en": "The tree is tall, the flower is short, and our cap is the same.",
+        "prompt_bn": "একটি দ্রুত ঘোড়া ও একটি ধীর হাঁস এখানে আছে।",
+        "expected_en": "A fast horse and a slow duck are here.",
         "accepted_variants": [
-          "A tall tree and short flower are near the same cap."
+          "A slow duck and a fast horse are here."
         ],
         "required_keywords": [
-          "tall",
-          "short",
-          "same"
+          "fast",
+          "slow"
         ],
         "word_tiles": [
-          "The",
-          "tree",
-          "is",
-          "tall",
-          "the",
-          "flower",
-          "is",
-          "short",
+          "A",
+          "fast",
+          "horse",
           "and",
-          "our",
-          "cap",
-          "is",
-          "the",
-          "same",
-          "small",
-          "good"
+          "a",
+          "slow",
+          "duck",
+          "are",
+          "here",
+          "tall",
+          "short"
         ]
       },
       {
-        "prompt_bn": "ধনী ও দরিদ্র সম্প্রদায় ঠান্ডা বাতাসে আছে, কোনো মন খারাপ নেই।",
-        "expected_en": "Rich and poor are in the cold wind, with no sad face.",
+        "prompt_bn": "দুই বন্ধু একই বই পড়ে।",
+        "expected_en": "Two friends read the same book.",
         "accepted_variants": [
-          "Cold wind is here, but rich and poor have no sad face."
+          "Two friends have the same book."
         ],
         "required_keywords": [
-          "rich",
-          "poor",
-          "sad"
+          "same",
+          "book"
         ],
         "word_tiles": [
-          "Rich",
-          "and",
-          "poor",
-          "are",
-          "in",
+          "Two",
+          "friends",
+          "read",
           "the",
-          "cold",
-          "wind",
-          "with",
-          "no",
-          "sad",
-          "face",
-          "cold",
-          "hot"
+          "same",
+          "book",
+          "new",
+          "easy"
         ]
       }
     ]
@@ -1920,8 +1795,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u005",
     "capstone_index": 1,
-    "episode_title_en": "Unit 5 Story 2: A Clean New Coat Brings Joy",
-    "episode_title_bn": "ইউনিট ৫ গল্প ২: নতুন পরিষ্কার কোট ও নিরাপদ আশ্রয়",
+    "episode_title_en": "Unit 5 Story 2: Two Different Cups on the Same Table",
+    "episode_title_bn": "ইউনিট ৫ গল্প ২: একই টেবিলে দুটি আলাদা কাপ",
     "target_words": [
       "Clean",
       "Cold",
@@ -1946,190 +1821,171 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, she lives in a poor community with a dirty coat and a sad face.",
-        "bn": "প্রথমে সে একটি দরিদ্র এলাকায় নোংরা কোট ও মন খারাপ মুখে ছিল।",
-        "used_words": [
-          "Dirty",
-          "Poor",
-          "Sad"
-        ]
-      },
-      {
-        "en": "That jacket is short, the shoes are hard and cold, and the wind is hot.",
-        "bn": "ওই জ্যাকেটটি খাটো, জুতো শক্ত ও ঠান্ডা, আর বাতাস গরম।",
-        "used_words": [
-          "Cold",
-          "Hard",
-          "Hot",
-          "Short"
-        ]
-      },
-      {
-        "en": "Then a rich and good community has one clean, new, small blue coat in the light.",
-        "bn": "তারপর ভালো সম্প্রদায় থেকে তার জন্য একটি ছোট, নতুন, পরিষ্কার নীল কোট আসে।",
-        "used_words": [
-          "Clean",
-          "Good",
-          "New",
-          "Rich",
-          "Small"
-        ]
-      },
-      {
-        "en": "Now this tall coat and new cap look different, full, and easy on the safe earth.",
-        "bn": "এখন ওই লম্বা নতুন কোট ও ক্যাপটি ভিন্ন ও দারুণ সুন্দর দেখায়।",
+        "en": "Two different cups sit on the same hard table.",
+        "bn": "একই শক্ত টেবিলের ওপর দুটি আলাদা কাপ আছে।",
         "used_words": [
           "Different",
-          "Easy",
-          "Full",
-          "New",
-          "Safe",
-          "Tall"
+          "Same",
+          "Hard"
         ]
       },
       {
-        "en": "A fast horse and a slow cow go near, and she is safe and good in the same community!",
-        "bn": "দ্রুত ঘোড়া ও ধীর গরু পাশ দিয়ে যায়, আর সে একই সমাজে নিরাপদ ও ভালো থাকে!",
+        "en": "A tall cup has hot tea, and a small short cup has cold milk.",
+        "bn": "লম্বা কাপটিতে গরম চা, এবং ছোট খাটো কাপটিতে ঠান্ডা দুধ আছে।",
         "used_words": [
-          "Fast",
+          "Tall",
+          "Hot",
+          "Small",
+          "Short",
+          "Cold"
+        ]
+      },
+      {
+        "en": "A clean cloth sits near a dirty mat, and the wash is easy and fast.",
+        "bn": "একটি পরিষ্কার কাপড় নোংরা মাদুরের কাছে আছে, এবং ধোয়াটা সহজ ও দ্রুত।",
+        "used_words": [
+          "Clean",
+          "Dirty",
+          "Easy",
+          "Fast"
+        ]
+      },
+      {
+        "en": "A slow snail moves by a full bowl in the new safe yard.",
+        "bn": "নতুন নিরাপদ উঠোনে একটি ভরা বাটির পাশে একটি ধীর শামুক চলে।",
+        "used_words": [
+          "Slow",
+          "Full",
+          "New",
+          "Safe"
+        ]
+      },
+      {
+        "en": "A rich family gives good food to a poor sad neighbor.",
+        "bn": "একটি ধনী পরিবার একজন দরিদ্র মন খারাপ প্রতিবেশীকে ভালো খাবার দেয়।",
+        "used_words": [
+          "Rich",
           "Good",
-          "Safe",
-          "Same",
-          "Slow"
+          "Poor",
+          "Sad"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "মন খারাপ (\"sad / dirty\") থেকে সুখ (\"clean / new / safe\") পর্বে পৌঁছানোর কাহিনী \"but\" ও \"is + গুণ\" দিয়ে লেখা।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "গুণ নামের আগে (tall cup), সহজ অবস্থান (near / by / in), ও have/has ব্যবহার।",
       "rules_used": [
         {
-          "rule_bn": "\"নাম + has + গুণ-সহ জিনিস\"",
-          "en": "She has a dirty coat and a sad face.",
-          "bn": "তার একটি নোংরা কোট ও মন খারাপ মুখ আছে।"
+          "rule_bn": "has / have",
+          "en": "A tall cup has hot tea.",
+          "bn": "লম্বা কাপটিতে গরম চা আছে।"
         },
         {
-          "rule_bn": "অবস্থা বর্ণনায় \"is / are + গুণ\"",
-          "en": "This coat is clean, new, and different.",
-          "bn": "এই কোট পরিষ্কার, নতুন ও ভিন্ন।"
+          "rule_bn": "the same",
+          "en": "On the same hard table.",
+          "bn": "একই শক্ত টেবিলের ওপর।"
         },
         {
-          "rule_bn": "\"same\"-এর সাথে \"the\"",
-          "en": "in the same community",
-          "bn": "একই সম্প্রদায়ের ভেতরে"
+          "rule_bn": "গুণ + নাম",
+          "en": "A slow snail; a small cup.",
+          "bn": "একটি ধীর শামুক; একটি ছোট কাপ।"
         },
         {
-          "rule_bn": "ছোট-বড় ও ধীর-দ্রুতের বৈচিত্র্য",
-          "en": "A fast horse and a slow cow go near.",
-          "bn": "দ্রুত ঘোড়া ও ধীর গরু কাছে যায়।"
+          "rule_bn": "SVO বাক্য",
+          "en": "A rich family gives good food.",
+          "bn": "একটি ধনী পরিবার ভালো খাবার দেয়।"
         }
       ],
-      "easy_tip_bn": "গল্পের শুরুতে সমস্যা দেখাও (dirty/sad), আর \"Then\"-এর পর সমাধান (new/clean/safe)!"
+      "easy_tip_bn": "\"hot\" বনাম \"cold\", \"rich\" বনাম \"poor\" — সহজ বিপরীত শব্দ!"
     },
     "conversions": [
       {
-        "prompt_bn": "বাতাস গরম ও ঠান্ডা, কিন্তু হ্রদ নিরাপদ।",
-        "expected_en": "The wind is hot and cold, but the lake is safe.",
+        "prompt_bn": "লম্বা কাপটিতে গরম চা আছে।",
+        "expected_en": "The tall cup has hot tea.",
         "accepted_variants": [
-          "Wind can go hot and cold, but our lake is safe."
+          "A tall cup has hot tea."
         ],
         "required_keywords": [
+          "tall",
+          "hot"
+        ],
+        "word_tiles": [
+          "The",
+          "tall",
+          "cup",
+          "has",
           "hot",
+          "tea",
           "cold",
+          "short"
+        ]
+      },
+      {
+        "prompt_bn": "কাপটি পরিষ্কার এবং ধোয়াটা সহজ।",
+        "expected_en": "The cup is clean and the wash is easy.",
+        "accepted_variants": [
+          "The cup is clean, and the wash is easy."
+        ],
+        "required_keywords": [
+          "clean",
+          "easy"
+        ],
+        "word_tiles": [
+          "The",
+          "cup",
+          "is",
+          "clean",
+          "and",
+          "the",
+          "wash",
+          "is",
+          "easy",
+          "dirty",
+          "hard"
+        ]
+      },
+      {
+        "prompt_bn": "একই টেবিলে দুটি আলাদা কাপ আছে।",
+        "expected_en": "Two different cups are on the same table.",
+        "accepted_variants": [
+          "There are two different cups on the same table."
+        ],
+        "required_keywords": [
+          "different",
+          "same"
+        ],
+        "word_tiles": [
+          "Two",
+          "different",
+          "cups",
+          "are",
+          "on",
+          "the",
+          "same",
+          "table",
+          "slow",
+          "safe"
+        ]
+      },
+      {
+        "prompt_bn": "ঘরটি নতুন ও নিরাপদ।",
+        "expected_en": "The room is new and safe.",
+        "accepted_variants": [
+          "This room is new and safe."
+        ],
+        "required_keywords": [
+          "new",
           "safe"
         ],
         "word_tiles": [
           "The",
-          "wind",
+          "room",
           "is",
-          "hot",
+          "new",
           "and",
-          "cold",
-          "but",
-          "the",
-          "lake",
-          "is",
           "safe",
-          "clean",
-          "dirty"
-        ]
-      },
-      {
-        "prompt_bn": "এটি কঠিন, কিন্তু ওই কাজ সহজ ও দ্রুত।",
-        "expected_en": "It is hard, but that is easy and fast.",
-        "accepted_variants": [
-          "This is easy and fast, but it is hard there."
-        ],
-        "required_keywords": [
-          "hard",
-          "easy",
-          "fast"
-        ],
-        "word_tiles": [
-          "It",
-          "is",
-          "hard",
-          "but",
-          "that",
-          "is",
-          "easy",
-          "and",
-          "fast",
-          "slow",
-          "full"
-        ]
-      },
-      {
-        "prompt_bn": "ধনী ও দরিদ্র সব মানুষ একই পৃথিবীতে ভালো থাকে।",
-        "expected_en": "Rich and poor are good on the same earth.",
-        "accepted_variants": [
-          "Rich and poor, we are on the same small earth."
-        ],
-        "required_keywords": [
           "rich",
-          "poor",
-          "same"
-        ],
-        "word_tiles": [
-          "Rich",
-          "and",
-          "poor",
-          "are",
-          "good",
-          "on",
-          "the",
-          "same",
-          "earth",
-          "small",
-          "good"
-        ]
-      },
-      {
-        "prompt_bn": "নতুন জ্যাকেট পরিষ্কার, কিন্তু জুতো নোংরা ও ছোট।",
-        "expected_en": "The new jacket is clean, but the shoes are dirty and small.",
-        "accepted_variants": [
-          "My new jacket is clean and full, but my shoes are dirty and small."
-        ],
-        "required_keywords": [
-          "new",
-          "clean",
-          "dirty"
-        ],
-        "word_tiles": [
-          "The",
-          "new",
-          "jacket",
-          "is",
-          "clean",
-          "but",
-          "the",
-          "shoes",
-          "are",
-          "dirty",
-          "and",
-          "small",
-          "small",
-          "full"
+          "poor"
         ]
       }
     ]
@@ -2137,8 +1993,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u006",
     "capstone_index": 0,
-    "episode_title_en": "Unit 6 Story 1: A Productive Day From Dawn to Night",
-    "episode_title_bn": "ইউনিট ৬ গল্প ১: ভোর থেকে রাতের গোছানো দিন",
+    "episode_title_en": "Unit 6 Story 1: Early Hello and Park Play",
+    "episode_title_bn": "ইউনিট ৬ গল্প ১: ভোরের হ্যালো ও পার্কে খেলা",
     "target_words": [
       "Early",
       "Night",
@@ -2163,387 +2019,358 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, early in the light, I brush my teeth and ask, \"Hello! Can I ask a name?\"",
-        "bn": "প্রথমে ভোরে উঠেই আমি দাঁত মাজি এবং জিজ্ঞাসা করি, \"হ্যালো! আমি কি একটি নাম জানতে পারি?\"",
+        "en": "I wake early, brush teeth, and say hello with a bright name tag.",
+        "bn": "আমি ভোরে উঠি, দাঁত মাজি এবং উজ্জ্বল নামের ট্যাগ নিয়ে হ্যালো বলি।",
         "used_words": [
           "Early",
+          "Brush",
           "Hello",
-          "Name",
-          "Ask",
-          "Brush"
+          "Name"
         ]
       },
       {
-        "en": "Then we bring a blue jacket, begin a safe drive by the mountain, and see no cry.",
-        "bn": "তারপর আমরা নীল জ্যাকেট নিয়ে পাহাড়ের পাশ দিয়ে নিরাপদে গাড়ি চালানো শুরু করি, কোনো কান্না নয়।",
+        "en": "We begin a day, ask a friend for help, and bring a bag to the park.",
+        "bn": "আমরা দিন শুরু করি, বন্ধুর সাহায্য চাই এবং পার্কে একটি ব্যাগ আনি।",
         "used_words": [
           "Begin",
-          "Bring",
-          "Cry",
-          "Drive"
+          "Ask",
+          "Bring"
         ]
       },
       {
-        "en": "By the river, we meet our community, find a rose, hold it, and see grass grow tall.",
-        "bn": "নদীর ধারে আমরা সম্প্রদায়ের সবার সাথে দেখা করি, একটি গোলাপ খুঁজে পেয়ে হাতে ধরি এবং ঘাস বড় হতে দেখি।",
+        "en": "He can drive a car, meet friends, pay a coin, and put keys in a pocket.",
+        "bn": "সে গাড়ি চালাতে পারে, বন্ধুদের সাথে দেখা করতে পারে, মুদ্রা দিতে পারে ও পকেটে চাবি রাখতে পারে।",
         "used_words": [
-          "Find",
-          "Grow",
-          "Hold",
-          "Meet"
-        ]
-      },
-      {
-        "en": "Now we play on the clean grass, finish early, pay, and put the red cap in my pocket so we lose no cap.",
-        "bn": "এখন আমরা ঘাসে খেলি, কাজ শেষ করি, মূল্য পরিশোধ করি এবং পকেটে লাল ক্যাপটি রাখি যেন না হারায়।",
-        "used_words": [
-          "Early",
-          "Finish",
-          "Lose",
+          "Drive",
+          "Meet",
           "Pay",
-          "Play",
           "Put"
         ]
       },
       {
-        "en": "At night, we leave safe by the lake and look at the white cloud!",
-        "bn": "রাতে আমরা হ্রদের পাশ দিয়ে নিরাপদে রওনা হয়ে বাড়ি ফিরি!",
+        "en": "Kids play on grass, hold a ball, find a pen, and finish a fun game.",
+        "bn": "বাচ্চারা ঘাসে খেলে, বল ধরে, কলম খুঁজে পায় এবং মজার খেলা শেষ করে।",
         "used_words": [
+          "Play",
+          "Hold",
+          "Find",
+          "Finish"
+        ]
+      },
+      {
+        "en": "Plants grow in sun, a baby can cry at night, we can lose a cap, and we leave with smiles.",
+        "bn": "গাছ রোদে বাড়ে, শিশু রাতে কাঁদতে পারে, আমরা ক্যাপ হারাতে পারি, এবং আমরা হাসি নিয়ে ছাড়ি।",
+        "used_words": [
+          "Grow",
+          "Cry",
+          "Night",
+          "Lose",
+          "Leave"
+        ]
+      }
+    ],
+    "unitGrammarRecap": {
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "Unit 1–6 পর্যন্ত শেখা সব ১০টি A0 নিয়ম দিয়ে ২০টি সহজ ক্রিয়ার গল্প!",
+      "rules_used": [
+        {
+          "rule_bn": "can + ক্রিয়া",
+          "en": "He can drive a car.",
+          "bn": "সে গাড়ি চালাতে পারে।"
+        },
+        {
+          "rule_bn": "put ... in",
+          "en": "Put keys in a pocket.",
+          "bn": "পকেটে চাবি রাখা।"
+        },
+        {
+          "rule_bn": "at night",
+          "en": "A baby can cry at night.",
+          "bn": "একটি শিশু রাতে কাঁদতে পারে।"
+        },
+        {
+          "rule_bn": "SVO + and",
+          "en": "Kids play and finish a game.",
+          "bn": "বাচ্চারা খেলে ও খেলা শেষ করে।"
+        }
+      ],
+      "easy_tip_bn": "Unit 6 শেষ! এবার সব ১০টি A0 নিয়ম তোমার হাতে!"
+    },
+    "conversions": [
+      {
+        "prompt_bn": "আমি ভোরে উঠি এবং দাঁত মাজি।",
+        "expected_en": "I wake early and brush teeth.",
+        "accepted_variants": [
+          "I wake early and brush."
+        ],
+        "required_keywords": [
+          "early",
+          "brush"
+        ],
+        "word_tiles": [
+          "I",
+          "wake",
+          "early",
+          "and",
+          "brush",
+          "teeth",
+          "night",
+          "cry"
+        ]
+      },
+      {
+        "prompt_bn": "আমরা পার্কে বন্ধুদের সাথে দেখা করি ও খেলি।",
+        "expected_en": "We meet friends at the park and play.",
+        "accepted_variants": [
+          "We meet friends and play at the park."
+        ],
+        "required_keywords": [
+          "meet",
+          "play"
+        ],
+        "word_tiles": [
+          "We",
+          "meet",
+          "friends",
+          "at",
+          "the",
+          "park",
+          "and",
+          "play",
+          "pay",
+          "lose"
+        ]
+      },
+      {
+        "prompt_bn": "আমি পকেটে চাবি রাখি।",
+        "expected_en": "I put keys in a pocket.",
+        "accepted_variants": [
+          "I put a key in the pocket."
+        ],
+        "required_keywords": [
+          "put",
+          "in"
+        ],
+        "word_tiles": [
+          "I",
+          "put",
+          "keys",
+          "in",
+          "a",
+          "pocket",
+          "find",
+          "hold"
+        ]
+      },
+      {
+        "prompt_bn": "সে একটি গাড়ি চালাতে পারে।",
+        "expected_en": "He can drive a car.",
+        "accepted_variants": [
+          "She can drive a car."
+        ],
+        "required_keywords": [
+          "can",
+          "drive"
+        ],
+        "word_tiles": [
+          "He",
+          "can",
+          "drive",
+          "a",
+          "car",
+          "bring",
+          "leave"
+        ]
+      }
+    ]
+  },
+  {
+    "unit_id": "u006",
+    "capstone_index": 1,
+    "episode_title_en": "Unit 6 Story 2: Busy Day From Begin to Leave",
+    "episode_title_bn": "ইউনিট ৬ গল্প ২: শুরু থেকে বিদায় পর্যন্ত ব্যস্ত দিন",
+    "target_words": [
+      "Early",
+      "Night",
+      "Hello",
+      "Name",
+      "Ask",
+      "Begin",
+      "Bring",
+      "Brush",
+      "Cry",
+      "Drive",
+      "Find",
+      "Finish",
+      "Grow",
+      "Hold",
+      "Leave",
+      "Lose",
+      "Meet",
+      "Pay",
+      "Play",
+      "Put"
+    ],
+    "story_lines": [
+      {
+        "en": "Early at dawn, we say hello, brush teeth, and begin a calm morning.",
+        "bn": "ভোরে আমরা হ্যালো বলি, দাঁত মাজি এবং একটি শান্ত সকাল শুরু করি।",
+        "used_words": [
+          "Early",
+          "Hello",
+          "Brush",
+          "Begin"
+        ]
+      },
+      {
+        "en": "Friends meet at the gate, ask a clear name, and bring apples in a bag.",
+        "bn": "বন্ধুরা গেটে দেখা করে, স্পষ্ট নাম জিজ্ঞাসা করে এবং ব্যাগে আপেল আনে।",
+        "used_words": [
+          "Meet",
+          "Ask",
+          "Name",
+          "Bring"
+        ]
+      },
+      {
+        "en": "They drive to a shop, pay cash, put bread in a box, and hold a warm cup.",
+        "bn": "তারা দোকানে গাড়ি চালিয়ে যায়, নগদ দেয়, বাক্সে রুটি রাখে ও একটি উষ্ণ কাপ ধরে।",
+        "used_words": [
+          "Drive",
+          "Pay",
+          "Put",
+          "Hold"
+        ]
+      },
+      {
+        "en": "We find a toy and play in the sun. Trees grow, and we finish a short page.",
+        "bn": "আমরা একটি খেলনা খুঁজি এবং রোদে খেলি। গাছ বাড়ে, এবং আমরা একটি ছোট পাতা শেষ করি।",
+        "used_words": [
+          "Find",
+          "Play",
+          "Grow",
+          "Finish"
+        ]
+      },
+      {
+        "en": "Kids can lose a shoe and cry at night, and we leave calm and glad.",
+        "bn": "বাচ্চারা জুতো হারাতে ও রাতে কাঁদতে পারে, এবং আমরা শান্ত ও খুশি হয়ে ছাড়ি।",
+        "used_words": [
+          "Lose",
+          "Cry",
           "Night",
           "Leave"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "ভোরের শুরু থেকে রাতের বিদায় পর্যন্ত পরপর কাজের ধারা \"I / we + কাজের শব্দ\" ও \"and\" দিয়ে সাজানো হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "সহজ ক্রিয়াপদ, and দিয়ে জোড়া, can সামর্থ্য এবং in/at অবস্থান।",
       "rules_used": [
         {
-          "rule_bn": "ভদ্র প্রশ্ন: \"Can I ...?\"",
-          "en": "Hello! Can I ask a name?",
-          "bn": "হ্যালো! আমি কি নাম জিজ্ঞাসা করতে পারি?"
+          "rule_bn": "at the gate",
+          "en": "Friends meet at the gate.",
+          "bn": "বন্ধুরা গেটে দেখা করে।"
         },
         {
-          "rule_bn": "দিনের পরপর কাজ শুরু করা",
-          "en": "I brush my teeth and begin a drive.",
-          "bn": "আমি দাঁত মাজি ও যাত্রা শুরু করি।"
+          "rule_bn": "in a bag / box",
+          "en": "Put bread in a box.",
+          "bn": "বাক্সে রুটি রাখো।"
         },
         {
-          "rule_bn": "দুটি কাজ \"and\" দিয়ে জোড়া",
-          "en": "find a rose and hold it",
-          "bn": "একটি গোলাপ খুঁজে পাওয়া ও ধরে রাখা"
+          "rule_bn": "can",
+          "en": "Kids can lose a shoe.",
+          "bn": "বাচ্চারা জুতো হারাতে পারে।"
         },
         {
-          "rule_bn": "কোথায় কী রাখা (\"put ... in\")",
-          "en": "Put the red cap in my pocket.",
-          "bn": "পকেটে লাল ক্যাপটি রাখো।"
+          "rule_bn": "SVO + SVO",
+          "en": "We find a toy and play.",
+          "bn": "আমরা একটি খেলনা খুঁজি ও খেলি।"
         }
       ],
-      "easy_tip_bn": "\"Brush -> Begin -> Finish -> Leave\" — রোজকার কাজের শব্দগুলো সময়ের ক্রমে বসালেই গল্প তৈরি!"
+      "easy_tip_bn": "\"put ... in\" ও \"at night\" — দুটিই প্রতিদিন খুব কাজে লাগে!"
     },
     "conversions": [
       {
-        "prompt_bn": "হ্যালো! আমি তাড়াতাড়ি দাঁত মাজি ও শুরু করি।",
-        "expected_en": "Hello! I brush my teeth and begin early.",
+        "prompt_bn": "তারা দোকানে মুদ্রা দেয়।",
+        "expected_en": "They pay coins at the shop.",
         "accepted_variants": [
-          "Hello, I brush early and ask a name."
+          "They pay a coin at the shop."
         ],
         "required_keywords": [
-          "Hello",
-          "brush",
-          "begin"
+          "pay",
+          "shop"
         ],
         "word_tiles": [
-          "Hello",
-          "I",
-          "brush",
-          "my",
-          "teeth",
-          "and",
-          "begin",
-          "early",
-          "early",
+          "They",
+          "pay",
+          "coins",
+          "at",
+          "the",
+          "shop",
+          "play",
+          "meet"
+        ]
+      },
+      {
+        "prompt_bn": "গাছগুলো রোদে বেড়ে ওঠে।",
+        "expected_en": "Trees grow in the sun.",
+        "accepted_variants": [
+          "The trees grow in the sun."
+        ],
+        "required_keywords": [
+          "grow",
+          "sun"
+        ],
+        "word_tiles": [
+          "Trees",
+          "grow",
+          "in",
+          "the",
+          "sun",
+          "leave",
+          "lose"
+        ]
+      },
+      {
+        "prompt_bn": "সে একটি ব্যাগ আনতে পারে।",
+        "expected_en": "She can bring a bag.",
+        "accepted_variants": [
+          "He can bring a bag."
+        ],
+        "required_keywords": [
+          "can",
+          "bring"
+        ],
+        "word_tiles": [
+          "She",
+          "can",
+          "bring",
+          "a",
+          "bag",
+          "cry",
           "ask"
         ]
       },
       {
-        "prompt_bn": "একটি জ্যাকেট নিয়ে এসো, কান্না নয়, আমরা গাড়ি চালাব।",
-        "expected_en": "Bring a jacket, no cry, and we can drive.",
+        "prompt_bn": "একটি শিশু রাতে কাঁদতে পারে।",
+        "expected_en": "A baby can cry at night.",
         "accepted_variants": [
-          "Bring a coat, no cry, we drive near the lake."
+          "The baby can cry at night."
         ],
         "required_keywords": [
-          "bring",
           "cry",
-          "drive"
-        ],
-        "word_tiles": [
-          "Bring",
-          "a",
-          "jacket",
-          "no",
-          "cry",
-          "and",
-          "we",
-          "can",
-          "drive",
-          "find",
-          "hold"
-        ]
-      },
-      {
-        "prompt_bn": "আমি একটি ফুল খুঁজে পাই, হাতে ধরি ও শেষ করে রওনা হই।",
-        "expected_en": "I find a flower, hold it, finish, and leave.",
-        "accepted_variants": [
-          "We find a rose, hold it, finish, and leave."
-        ],
-        "required_keywords": [
-          "find",
-          "hold",
-          "finish"
-        ],
-        "word_tiles": [
-          "I",
-          "find",
-          "a",
-          "flower",
-          "hold",
-          "it",
-          "finish",
-          "and",
-          "leave",
-          "leave",
-          "grow"
-        ]
-      },
-      {
-        "prompt_bn": "আমরা দেখা করি, খেলি, দাম দিই ও রাতে টুপি রাখি।",
-        "expected_en": "We meet, play, pay, and put the cap at night.",
-        "accepted_variants": [
-          "Meet early, play, pay, and put a cap by night."
-        ],
-        "required_keywords": [
-          "meet",
-          "play",
-          "pay"
-        ],
-        "word_tiles": [
-          "We",
-          "meet",
-          "play",
-          "pay",
-          "and",
-          "put",
-          "the",
-          "cap",
-          "at",
-          "night",
-          "put",
-          "lose",
           "night"
-        ]
-      }
-    ]
-  },
-  {
-    "unit_id": "u006",
-    "capstone_index": 1,
-    "episode_title_en": "Unit 6 Story 2: Meeting Friends at the Lake",
-    "episode_title_bn": "ইউনিট ৬ গল্প ২: হ্রদের পাড়ে দেখা ও খেলা",
-    "target_words": [
-      "Early",
-      "Night",
-      "Hello",
-      "Name",
-      "Ask",
-      "Begin",
-      "Bring",
-      "Brush",
-      "Cry",
-      "Drive",
-      "Find",
-      "Finish",
-      "Grow",
-      "Hold",
-      "Leave",
-      "Lose",
-      "Meet",
-      "Pay",
-      "Play",
-      "Put"
-    ],
-    "story_lines": [
-      {
-        "en": "First, \"Hello!\" I ask her name and begin early.",
-        "bn": "প্রথমেই আমি \"হ্যালো!\" বলে তার নাম জিজ্ঞাসা করি ও তাড়াতাড়ি দিন শুরু করি।",
-        "used_words": [
-          "Early",
-          "Hello",
-          "Name",
-          "Ask",
-          "Begin"
-        ]
-      },
-      {
-        "en": "We brush white teeth, bring a hat, hold my arm, and drive near the big lake.",
-        "bn": "আমরা দাঁত মাজি, টুপি নিয়ে গাড়ি চালিয়ে বড় হ্রদের কাছে যাই।",
-        "used_words": [
-          "Bring",
-          "Brush",
-          "Drive",
-          "Hold"
-        ]
-      },
-      {
-        "en": "There we find green grass and watch a tall tree grow by the lake.",
-        "bn": "সেখানে আমরা সবুজ ঘাস দেখি এবং হ্রদের পাশে বড় গাছ বেড়ে উঠতে দেখি।",
-        "used_words": [
-          "Find",
-          "Grow"
-        ]
-      },
-      {
-        "en": "Then we meet our community, play by the tree, pay, and put a cap on my head.",
-        "bn": "তারপর আমরা সবার সাথে দেখা করি, গাছের পাশে খেলি, দাম মিটাই ও মাথায় ক্যাপ রাখি।",
-        "used_words": [
-          "Meet",
-          "Pay",
-          "Play",
-          "Put"
-        ]
-      },
-      {
-        "en": "We see no cry, lose no cap, finish early, and leave at night!",
-        "bn": "কোনো কান্না বা হারানোর ভয় ছাড়াই আমরা কাজ শেষ করে রাতে রওনা হই!",
-        "used_words": [
-          "Early",
-          "Night",
-          "Cry",
-          "Finish",
-          "Leave",
-          "Lose"
-        ]
-      }
-    ],
-    "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "অনুরোধ, কাজ শুরু ও পরপর কাজ শেষ করার সহজ বাক্য দিয়ে ভ্রমণকাহিনী তৈরি হয়েছে।",
-      "rules_used": [
-        {
-          "rule_bn": "নাম চাওয়া ও অভিবাদন",
-          "en": "Hello! Ask a name early.",
-          "bn": "হ্যালো! তাড়াতাড়ি নাম জিজ্ঞাসা করো।"
-        },
-        {
-          "rule_bn": "পরপর তিনটি কাজ",
-          "en": "find green grass, meet, and play",
-          "bn": "সবুজ ঘাস খুঁজে পাওয়া, দেখা করা ও খেলা"
-        },
-        {
-          "rule_bn": "বস্তু রাখা ও মূল্য দেওয়া",
-          "en": "pay and put a cap on my head",
-          "bn": "দাম দেওয়া ও মাথায় ক্যাপ রাখা"
-        },
-        {
-          "rule_bn": "নিরাপদে কাজ শেষ",
-          "en": "finish early and leave at night",
-          "bn": "তাড়াতাড়ি শেষ করে রাতে রওনা হওয়া"
-        }
-      ],
-      "easy_tip_bn": "\"no cry, lose no cap\" — বাংলায় \"যেন না কাঁদে / না হারায়\" বলতে সোজা কাজের আগে \"no\" বলতে পারো!"
-    },
-    "conversions": [
-      {
-        "prompt_bn": "গাছ বড় হয় ও পাখি তাড়াতাড়ি খেলা করে।",
-        "expected_en": "The tree and bird play and grow early.",
-        "accepted_variants": [
-          "A tree can grow and a bird can play early."
-        ],
-        "required_keywords": [
-          "grow",
-          "play",
-          "early"
         ],
         "word_tiles": [
-          "The",
-          "tree",
-          "and",
-          "bird",
-          "play",
-          "and",
-          "grow",
-          "early",
+          "A",
+          "baby",
+          "can",
           "cry",
-          "lose"
-        ]
-      },
-      {
-        "prompt_bn": "রাতে নাম জিজ্ঞাসা করো ও শেষ করো।",
-        "expected_en": "Ask the name and finish at night.",
-        "accepted_variants": [
-          "Ask a name early and finish by night."
-        ],
-        "required_keywords": [
-          "ask",
-          "name",
-          "finish"
-        ],
-        "word_tiles": [
-          "Ask",
-          "the",
-          "name",
-          "and",
-          "finish",
           "at",
           "night",
-          "night",
-          "begin"
-        ]
-      },
-      {
-        "prompt_bn": "জিনিসটি খুঁজে পাও, দাম দাও ও হাতে রাখো।",
-        "expected_en": "Find it, pay, and put it in my hand.",
-        "accepted_variants": [
-          "Find the hat, pay, and put it here."
-        ],
-        "required_keywords": [
-          "find",
-          "pay",
-          "put"
-        ],
-        "word_tiles": [
-          "Find",
-          "it",
-          "pay",
-          "and",
-          "put",
-          "it",
-          "in",
-          "my",
-          "hand",
-          "hold",
-          "bring"
-        ]
-      },
-      {
-        "prompt_bn": "আমরা দেখা করি, গাড়ি চালাই ও রওনা হই।",
-        "expected_en": "We meet, drive, and leave.",
-        "accepted_variants": [
-          "We can meet, drive, and leave early."
-        ],
-        "required_keywords": [
-          "meet",
-          "drive",
-          "leave"
-        ],
-        "word_tiles": [
-          "We",
-          "meet",
-          "drive",
-          "and",
-          "leave",
-          "brush",
-          "lose"
+          "early",
+          "hello"
         ]
       }
     ]
@@ -2551,8 +2378,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u007",
     "capstone_index": 0,
-    "episode_title_en": "Unit 7 Story 1: Learning Together by the River",
-    "episode_title_bn": "ইউনিট ৭ গল্প ১: নদীর ধারে শেখা ও গান",
+    "episode_title_en": "Unit 7 Story 1: Friends Sing, Eat, and Win",
+    "episode_title_bn": "ইউনিট ৭ গল্প ১: বন্ধুরা গায়, খায় ও জেতে",
     "target_words": [
       "Send",
       "Sing",
@@ -2577,182 +2404,163 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, I wake early, go by the big tree, and hear a small bird sing.",
-        "bn": "প্রথমে আমি তাড়াতাড়ি ঘুম থেকে উঠি, বড় গাছের পাশে যাই এবং একটি ছোট পাখির গান শুনি।",
+        "en": "I wake early, go to class, study well, and work with calm focus.",
+        "bn": "আমি ভোরে উঠি, ক্লাসে যাই, ভালোভাবে পড়ি এবং শান্ত মনোযোগে কাজ করি।",
         "used_words": [
-          "Sing",
           "Wake",
           "Go",
-          "Hear"
-        ]
-      },
-      {
-        "en": "Then a crow and duck come to eat green grass and drink at the clean lake.",
-        "bn": "তারপর একটি কাক ও হাঁস এসে সবুজ ঘাস খায় এবং পরিষ্কার হ্রদের জল পান করে।",
-        "used_words": [
-          "Come",
-          "Drink",
-          "Eat"
-        ]
-      },
-      {
-        "en": "Now we study hard and try to understand a new name with good work.",
-        "bn": "এখন আমরা মন দিয়ে পড়ি এবং ভালো কাজের মাধ্যমে নতুন বিষয় বোঝার চেষ্টা করি।",
-        "used_words": [
           "Study",
-          "Try",
-          "Understand",
           "Work"
         ]
       },
       {
-        "en": "I send a red rose, tell her, and give a blue cap and flower.",
-        "bn": "আমি একটি লাল গোলাপ পাঠাই, তাকে বলি এবং তাকে নীল ক্যাপ ও ফুল দিই।",
+        "en": "Friends come, understand a clear word, listen, and help in a team.",
+        "bn": "বন্ধুরা আসে, স্পষ্ট শব্দ বোঝে, শোনে এবং দলে সাহায্য করে।",
         "used_words": [
-          "Send",
-          "Tell",
-          "Give"
+          "Come",
+          "Understand",
+          "Listen",
+          "Help"
         ]
       },
       {
-        "en": "We like to listen, help our community, make a good coat, and know we can win!",
-        "bn": "আমরা শুনতে, সাহায্য করতে ও ভালো কোট বানাতে পছন্দ করি — আমরা জানি আমরাই জিতব!",
+        "en": "We know the way, make nice cards, send a note, and tell a fun story.",
+        "bn": "আমরা পথ জানি, সুন্দর কার্ড বানাই, নোট পাঠাই এবং মজার গল্প বলি।",
         "used_words": [
-          "Win",
-          "Help",
           "Know",
+          "Make",
+          "Send",
+          "Tell"
+        ]
+      },
+      {
+        "en": "They like warm songs, sing, hear a bright bird, try a game, and win.",
+        "bn": "তারা উষ্ণ গান পছন্দ করে, গায়, উজ্জ্বল পাখি শোনে, খেলা চেষ্টা করে ও জেতে।",
+        "used_words": [
           "Like",
-          "Listen",
-          "Make"
+          "Sing",
+          "Hear",
+          "Try",
+          "Win"
+        ]
+      },
+      {
+        "en": "At noon we eat warm rice, drink cool water, and give sweet fruit.",
+        "bn": "দুপুরে আমরা গরম ভাত খাই, ঠান্ডা পানি পান করি ও মিষ্টি ফল দিই।",
+        "used_words": [
+          "Eat",
+          "Drink",
+          "Give"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "\"try to\", \"go to\", \"like to\" — এই সহজ \"to\"-যুক্ত জোড়া কাজগুলো ব্যবহার করে গল্পের ধারাবাহিকতা আনা হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "শুধু সহজ বর্তমান কাল, and দিয়ে জোড়া, ও in/at/with ব্যবহার করে ২০টি ক্রিয়ার গল্প।",
       "rules_used": [
         {
-          "rule_bn": "চেষ্টা করা: \"try to\"",
-          "en": "We study and try to understand.",
-          "bn": "আমরা পড়ি ও বোঝার চেষ্টা করি।"
+          "rule_bn": "Subject + Verb",
+          "en": "I wake early and study well.",
+          "bn": "আমি ভোরে উঠি ও ভালো পড়ি।"
         },
         {
-          "rule_bn": "গন্তব্যের আগে \"to\"",
-          "en": "come to eat and drink at the lake",
-          "bn": "হ্রদে খেতে ও পান করতে আসা"
+          "rule_bn": "like + নাম",
+          "en": "They like warm songs.",
+          "bn": "তারা উষ্ণ গান পছন্দ করে।"
         },
         {
-          "rule_bn": "পছন্দ বোঝাতে \"like to\"",
-          "en": "We like to listen and help.",
-          "bn": "আমরা শুনতে ও সাহায্য করতে পছন্দ করি।"
+          "rule_bn": "go / come + to",
+          "en": "Go to class.",
+          "bn": "ক্লাসে যাই।"
         },
         {
-          "rule_bn": "জয় ও জানা",
-          "en": "I know we can win.",
-          "bn": "আমি জানি আমরা জিততে পারি।"
+          "rule_bn": "in / at",
+          "en": "At noon we eat warm rice.",
+          "bn": "দুপুরে আমরা গরম ভাত খাই।"
         }
       ],
-      "easy_tip_bn": "\"try to / want to / like to\" — দুটো কাজের মাঝখানে একটা \"to\" বসালেই বাক্য তৈরি!"
+      "easy_tip_bn": "\"like + নাম\" — ছোট সহজ বাক্য বানাও!"
     },
     "conversions": [
       {
-        "prompt_bn": "আমি ঘুম থেকে উঠি, খাই, পান করি ও কাজ করতে যাই।",
-        "expected_en": "I wake, eat, drink, and go to work.",
+        "prompt_bn": "আমি ভোরে উঠি ও ভালোভাবে পড়ি।",
+        "expected_en": "I wake early and study well.",
         "accepted_variants": [
-          "I wake early, eat, drink, and work."
+          "I wake early and study."
         ],
         "required_keywords": [
           "wake",
-          "eat",
-          "drink",
-          "work"
+          "study"
         ],
         "word_tiles": [
           "I",
           "wake",
-          "eat",
-          "drink",
+          "early",
           "and",
-          "go",
-          "to",
-          "work",
-          "go",
+          "study",
+          "well",
+          "send",
           "win"
         ]
       },
       {
-        "prompt_bn": "আমি পাখিকে গান গাইতে শুনি এবং বোঝার চেষ্টা করি।",
-        "expected_en": "I listen to the bird sing and try to understand.",
+        "prompt_bn": "তারা উষ্ণ গান পছন্দ করে।",
+        "expected_en": "They like warm songs.",
         "accepted_variants": [
-          "Listen to the bird sing and try to understand."
+          "We like warm songs."
         ],
         "required_keywords": [
-          "sing",
-          "listen",
-          "understand"
+          "like",
+          "songs"
         ],
         "word_tiles": [
-          "I",
-          "listen",
-          "to",
-          "the",
-          "bird",
-          "sing",
-          "and",
-          "try",
-          "to",
-          "understand",
-          "try",
-          "hear"
+          "They",
+          "like",
+          "warm",
+          "songs",
+          "tell",
+          "try"
         ]
       },
       {
-        "prompt_bn": "আমি জানি তুমি সাহায্য করতে, তৈরি করতে ও জিততে পারো।",
-        "expected_en": "I know you can help, make it, and win.",
+        "prompt_bn": "আমরা গরম ভাত খাই ও পানি পান করি।",
+        "expected_en": "We eat warm rice and drink water.",
         "accepted_variants": [
-          "I know we can help, make, and win."
+          "We eat rice and drink water."
         ],
         "required_keywords": [
-          "know",
-          "help",
-          "make"
+          "eat",
+          "drink"
         ],
         "word_tiles": [
-          "I",
-          "know",
-          "you",
-          "can",
-          "help",
-          "make",
-          "it",
+          "We",
+          "eat",
+          "warm",
+          "rice",
           "and",
-          "win",
-          "win",
-          "like"
+          "drink",
+          "water",
+          "give",
+          "go"
         ]
       },
       {
-        "prompt_bn": "এসো, একটি ফুল পাঠাও, দাও ও বলো।",
-        "expected_en": "Come, send a flower, give it, and tell.",
+        "prompt_bn": "বন্ধুরা আসে এবং সাহায্য করে।",
+        "expected_en": "Friends come and help.",
         "accepted_variants": [
-          "Come, send one rose, give it, and tell the community."
+          "The friends come and help."
         ],
         "required_keywords": [
           "come",
-          "send",
-          "give"
+          "help"
         ],
         "word_tiles": [
-          "Come",
-          "send",
-          "a",
-          "flower",
-          "give",
-          "it",
+          "Friends",
+          "come",
           "and",
-          "tell",
-          "tell",
-          "study"
+          "help",
+          "hear",
+          "know"
         ]
       }
     ]
@@ -2760,8 +2568,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u007",
     "capstone_index": 1,
-    "episode_title_en": "Unit 7 Story 2: Helping Hands in Nature",
-    "episode_title_bn": "ইউনিট ৭ গল্প ২: প্রকৃতি ও মানুষে সাহায্যের হাত",
+    "episode_title_en": "Unit 7 Story 2: Music and Kind Help",
+    "episode_title_bn": "ইউনিট ৭ গল্প ২: গান ও সদয় সাহায্য",
     "target_words": [
       "Send",
       "Sing",
@@ -2786,182 +2594,165 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, wake early, listen to the mountain wind, and come near the big lake.",
-        "bn": "প্রথমে তাড়াতাড়ি ওঠো, পাহাড়ি বাতাস শোনো এবং বড় হ্রদের কাছে এসো।",
+        "en": "We wake, eat bread, drink tea, and go to the bright park.",
+        "bn": "আমরা উঠি, রুটি খাই, চা পান করি এবং উজ্জ্বল পার্কে যাই।",
         "used_words": [
           "Wake",
-          "Come",
-          "Listen"
+          "Eat",
+          "Drink",
+          "Go"
         ]
       },
       {
-        "en": "There we hear a horse come to eat grass, and a sheep and cow go to drink.",
-        "bn": "সেখানে আমরা ঘোড়াকে ঘাস খেতে ও ভেড়া আর গরুকে জল পান করতে যেতে দেখি ও শুনি।",
+        "en": "Good friends come, give help, listen well, and hear sweet birds.",
+        "bn": "ভালো বন্ধুরা আসে, সাহায্য দেয়, ভালোভাবে শোনে এবং মিষ্টি পাখিদের শোনে।",
         "used_words": [
           "Come",
-          "Drink",
-          "Eat",
-          "Go",
+          "Give",
+          "Help",
+          "Listen",
           "Hear"
         ]
       },
       {
-        "en": "Then we study hard, tell a good name, and understand our work.",
-        "bn": "তারপর আমরা মন দিয়ে পড়ি এবং নিজেদের কাজ সুন্দরভাবে বুঝে নিই।",
+        "en": "We know a nice tune, sing together, like calm fun, and make smiles.",
+        "bn": "আমরা একটি সুন্দর সুর জানি, একসাথে গাই, শান্ত আনন্দ পছন্দ করি এবং হাসি ফোটাই।",
         "used_words": [
-          "Study",
-          "Tell",
-          "Understand",
-          "Work"
-        ]
-      },
-      {
-        "en": "Now I like to send a flower, give clean help, and make a red hat.",
-        "bn": "এখন আমি ফুল পাঠাতে, সাহায্য করতে এবং একটি লাল টুপি বানাতে পছন্দ করি।",
-        "used_words": [
-          "Send",
-          "Give",
-          "Help",
+          "Know",
+          "Sing",
           "Like",
           "Make"
         ]
       },
       {
-        "en": "Know the work, sing by the tree, try hard, and our community can win!",
-        "bn": "মন দিয়ে চেষ্টা করো ও গান গাও — আমরাই একসাথে জিততে পারি!",
+        "en": "They study a map, work fast, understand every line, and tell a story.",
+        "bn": "তারা একটি মানচিত্র পড়ে, দ্রুত কাজ করে, প্রতিটি লাইন বোঝে ও গল্প বলে।",
         "used_words": [
-          "Sing",
-          "Try",
-          "Win",
+          "Study",
           "Work",
-          "Know"
+          "Understand",
+          "Tell"
+        ]
+      },
+      {
+        "en": "We send warm notes, try a new race, and win with joy.",
+        "bn": "আমরা উষ্ণ নোট পাঠাই, নতুন দৌড় চেষ্টা করি এবং আনন্দে জিতি।",
+        "used_words": [
+          "Send",
+          "Try",
+          "Win"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "উপদেশ, শোনা, খাওয়া ও সাহায্য করা সবগুলো কাজ প্রাকৃতিক পরিবেশে পরপর গাঁথা হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "We / They + সহজ কাজ এবং ছোট preposition (to / with) দিয়ে তৈরি স্বাভাবিক গল্প।",
       "rules_used": [
         {
-          "rule_bn": "শোনা বোঝাতে \"listen to\"",
-          "en": "Listen to the mountain wind.",
-          "bn": "পাহাড়ের বাতাস শোনো।"
+          "rule_bn": "SVO তালিকা",
+          "en": "We wake, eat bread, and drink tea.",
+          "bn": "আমরা উঠি, রুটি খাই ও চা পান করি।"
         },
         {
-          "rule_bn": "খাওয়া ও পান করা",
-          "en": "come to eat grass and go to drink",
-          "bn": "ঘাস খেতে আসা ও পান করতে যাওয়া"
+          "rule_bn": "with + নাম",
+          "en": "We win with joy.",
+          "bn": "আমরা আনন্দে জিতি।"
         },
         {
-          "rule_bn": "তৈরি ও পাঠানো",
-          "en": "send a flower and make a red hat",
-          "bn": "ফুল পাঠানো ও লাল টুপি তৈরি করা"
+          "rule_bn": "know / like",
+          "en": "We know a nice tune.",
+          "bn": "আমরা একটি সুন্দর সুর জানি।"
         },
         {
-          "rule_bn": "\"can win\" দিয়ে আশাবাদ",
-          "en": "Our community can win!",
-          "bn": "আমাদের সমাজ জিততে পারে!"
+          "rule_bn": "understand",
+          "en": "They understand every line.",
+          "bn": "তারা প্রতিটি লাইন বোঝে।"
         }
       ],
-      "easy_tip_bn": "গান বা শব্দ শুনলে \"hear\", আর মন দিয়ে শোনার সময় অবশ্যই \"listen to\" বলবে!"
+      "easy_tip_bn": "কাজগুলো পরপর বলতে কমা আর শেষে \"and\" দাও!"
     },
     "conversions": [
       {
-        "prompt_bn": "পড়াশোনা করো, বোঝো ও বলো।",
-        "expected_en": "Study, understand, and tell the name.",
+        "prompt_bn": "আমরা একসাথে গান গাই ও পাখিদের শুনি।",
+        "expected_en": "We sing together and hear birds.",
         "accepted_variants": [
-          "We study to understand and tell good work."
+          "We sing and hear birds."
         ],
         "required_keywords": [
-          "study",
-          "understand",
-          "tell"
-        ],
-        "word_tiles": [
-          "Study",
-          "understand",
-          "and",
-          "tell",
-          "the",
-          "name",
-          "send",
-          "hear"
-        ]
-      },
-      {
-        "prompt_bn": "আমি শুনতে পছন্দ করি ও গান গাইতে চেষ্টা করি।",
-        "expected_en": "I like to hear and try to sing.",
-        "accepted_variants": [
-          "I like to listen and try to sing."
-        ],
-        "required_keywords": [
-          "like",
-          "listen",
-          "sing"
-        ],
-        "word_tiles": [
-          "I",
-          "like",
-          "to",
-          "hear",
-          "and",
-          "try",
-          "to",
           "sing",
-          "try",
           "hear"
+        ],
+        "word_tiles": [
+          "We",
+          "sing",
+          "together",
+          "and",
+          "hear",
+          "birds",
+          "work",
+          "win"
         ]
       },
       {
-        "prompt_bn": "আমার হাতে দাও; আমি এটি তৈরি ও পাঠাতে জানি।",
-        "expected_en": "Give it in my hand; I know to make and send it.",
+        "prompt_bn": "আমি একটি সুন্দর কার্ড বানাই।",
+        "expected_en": "I make a nice card.",
         "accepted_variants": [
-          "Give it and I can make and send a rose."
+          "I make a card."
         ],
         "required_keywords": [
-          "give",
-          "know",
-          "make"
-        ],
-        "word_tiles": [
-          "Give",
-          "it",
-          "in",
-          "my",
-          "hand;",
-          "I",
-          "know",
-          "to",
           "make",
-          "and",
+          "card"
+        ],
+        "word_tiles": [
+          "I",
+          "make",
+          "a",
+          "nice",
+          "card",
           "send",
-          "it",
-          "send",
-          "eat"
+          "tell"
         ]
       },
       {
-        "prompt_bn": "তাড়াতাড়ি ওঠো, খাও, পান করো ও সাহায্য করতে এসো।",
-        "expected_en": "Wake early, eat, drink, and come to help.",
+        "prompt_bn": "তারা সহজ গল্পটি বোঝে।",
+        "expected_en": "They understand the easy story.",
         "accepted_variants": [
-          "Wake, eat, drink, and come help the community."
+          "They understand a story."
         ],
         "required_keywords": [
-          "wake",
-          "eat",
-          "drink"
+          "understand",
+          "story"
         ],
         "word_tiles": [
-          "Wake",
-          "early",
-          "eat",
-          "drink",
+          "They",
+          "understand",
+          "the",
+          "easy",
+          "story",
+          "try",
+          "wake"
+        ]
+      },
+      {
+        "prompt_bn": "আমরা পথ জানি এবং সাহায্য দিই।",
+        "expected_en": "We know the way and give help.",
+        "accepted_variants": [
+          "We know the way and help."
+        ],
+        "required_keywords": [
+          "know",
+          "give"
+        ],
+        "word_tiles": [
+          "We",
+          "know",
+          "the",
+          "way",
           "and",
-          "come",
-          "to",
+          "give",
           "help",
-          "come",
-          "help"
+          "go",
+          "eat"
         ]
       }
     ]
@@ -2969,8 +2760,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u008",
     "capstone_index": 0,
-    "episode_title_en": "Unit 8 Story 1: Seasons of Action All Year",
-    "episode_title_bn": "ইউনিট ৮ গল্প ১: সারা বছরের কাজ ও ঋতুর পরিক্রমা",
+    "episode_title_en": "Unit 8 Story 1: Months of Walk and Rest",
+    "episode_title_bn": "ইউনিট ৮ গল্প ১: হাঁটা ও বিশ্রামের মাসগুলো",
     "target_words": [
       "Need",
       "Open",
@@ -2995,179 +2786,169 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, in cold January and February, I wake, open my eye, and need a good coat.",
-        "bn": "প্রথমে ঠান্ডা জানুয়ারি ও ফেব্রুয়ারিতে আমি ঘুম থেকে উঠি, চোখ খুলি এবং একটি ভালো কোট চাই।",
+        "en": "In January, February, and December, I need a coat, open a door, and sit in warm sun.",
+        "bn": "জানুয়ারি, ফেব্রুয়ারি ও ডিসেম্বরে আমার একটি কোট দরকার, আমি দরজা খুলি ও উষ্ণ রোদে বসি।",
         "used_words": [
+          "January",
+          "February",
+          "December",
           "Need",
           "Open",
-          "February",
-          "January"
+          "Sit"
         ]
       },
       {
-        "en": "Then in March and April, I run and walk fast by the green grass.",
-        "bn": "তারপর মার্চ ও এপ্রিলে আমি সবুজ ঘাসের পাশ দিয়ে দৌড়াই ও হাঁটি।",
+        "en": "In March and April, kids walk, run fast, stop by trees, and speak calmly.",
+        "bn": "মার্চ ও এপ্রিলে বাচ্চারা হাঁটে, দ্রুত দৌড়ায়, গাছের পাশে থামে ও শান্তভাবে কথা বলে।",
         "used_words": [
-          "Run",
-          "Walk",
+          "March",
           "April",
-          "March"
-        ]
-      },
-      {
-        "en": "In May, we stop to sit near a flower and take a clean red rose.",
-        "bn": "মে মাসে আমরা একটি ফুলের কাছে বসতে থামি এবং একটি লাল গোলাপ নিই।",
-        "used_words": [
-          "Sit",
+          "Walk",
+          "Run",
           "Stop",
-          "Take",
-          "May"
+          "Speak"
         ]
       },
       {
-        "en": "Now in hot June and July, we drink at the lake, and in August rain, we speak and write a name.",
-        "bn": "এখন গরম জুন ও জুলাইয়ে হ্রদের ধারে জল পান করি, আর আগস্টের বৃষ্টিতে কথা বলি ও নাম লিখি।",
+        "en": "In May, June, and July, I want cool fruit, take a bottle, and write notes.",
+        "bn": "মে, জুন ও জুলাইয়ে আমি ঠান্ডা ফল চাই, একটি বোতল নিই ও নোট লিখি।",
         "used_words": [
-          "Speak",
-          "Write",
-          "August",
+          "May",
+          "June",
           "July",
-          "June"
+          "Want",
+          "Take",
+          "Write"
         ]
       },
       {
-        "en": "In December, I want to sleep safe and early!",
-        "bn": "শেষে ডিসেম্বরে আমি তাড়াতাড়ি ও নিরাপদে ঘুমাতে চাই!",
+        "en": "In August, rain is calm on green grass, and birds rest in tall trees.",
+        "bn": "আগস্টে সবুজ ঘাসে বৃষ্টি শান্ত থাকে, এবং পাখিরা উঁচু গাছে বিশ্রাম নেয়।",
         "used_words": [
-          "Sleep",
-          "Want",
-          "December"
+          "August"
+        ]
+      },
+      {
+        "en": "At night, we sleep well in a safe, clean room.",
+        "bn": "রাতে আমরা একটি নিরাপদ ও পরিষ্কার ঘরে ভালো ঘুমাই।",
+        "used_words": [
+          "Sleep"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "\"need to\", \"want to\", এবং বারো মাসের আগে \"in\" ও বড় হাতের অক্ষর বসিয়ে বছরের গল্প তৈরি হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "মাসের আগে \"in\", \"need / want + নাম\", এবং সহজ SVO বাক্যের সুন্দর ব্যবহার।",
       "rules_used": [
         {
-          "rule_bn": "দরকার ও চাওয়া: \"need to / want to\"",
-          "en": "I want to sleep safe.",
-          "bn": "আমি নিরাপদে ঘুমাতে চাই।"
+          "rule_bn": "in + মাস",
+          "en": "In January, I need a coat.",
+          "bn": "জানুয়ারিতে আমার একটি কোট দরকার।"
         },
         {
-          "rule_bn": "মাসের নামের আগে \"in\" ও বড় অক্ষর",
-          "en": "in March and April",
-          "bn": "মার্চ ও এপ্রিল মাসে"
+          "rule_bn": "need / want + নাম",
+          "en": "I want cool fruit.",
+          "bn": "আমি ঠান্ডা ফল চাই।"
         },
         {
-          "rule_bn": "কাজের পর বিরতি",
-          "en": "stop to sit near a flower",
-          "bn": "ফুলের কাছে বসতে থামা"
+          "rule_bn": "on / in / at",
+          "en": "At night, we sleep well.",
+          "bn": "রাতে আমরা ভালো ঘুমাই।"
         },
         {
-          "rule_bn": "লেখা ও বলা",
-          "en": "speak and write a name",
-          "bn": "কথা বলা ও নাম লেখা"
+          "rule_bn": "Plural + Verb",
+          "en": "Kids walk and run fast.",
+          "bn": "বাচ্চারা হাঁটে ও দ্রুত দৌড়ায়।"
         }
       ],
-      "easy_tip_bn": "যেকোনো মাসের নামের আগে বসাও \"in\" (in May) আর প্রথম অক্ষর বড় রাখো!"
+      "easy_tip_bn": "\"in January\", \"in May\", \"in August\" — মাসের আগে সবসময় \"in\"!"
     },
     "conversions": [
       {
-        "prompt_bn": "জানুয়ারি ও ডিসেম্বরে আমি কোট চাই।",
-        "expected_en": "In January and December I want a coat.",
+        "prompt_bn": "জানুয়ারি মাসে আমার একটি কোট দরকার।",
+        "expected_en": "I need a coat in January.",
         "accepted_variants": [
-          "In January and December, I need a coat and sleep safe."
+          "In January I need a coat."
         ],
         "required_keywords": [
-          "January",
-          "December",
-          "want"
+          "need",
+          "coat",
+          "january"
         ],
         "word_tiles": [
-          "In",
-          "January",
-          "and",
-          "December",
           "I",
-          "want",
+          "need",
           "a",
           "coat",
-          "February",
-          "cold"
+          "in",
+          "January",
+          "may",
+          "july"
         ]
       },
       {
-        "prompt_bn": "মার্চ, এপ্রিল ও মে মাসে আমরা হাঁটি ও দৌড়াই।",
-        "expected_en": "In March, April, and May we walk and run.",
+        "prompt_bn": "মে মাসে আমি ঠান্ডা ফল চাই।",
+        "expected_en": "I want cool fruit in May.",
         "accepted_variants": [
-          "We walk and run in March, April, and May."
+          "In May I want cool fruit."
         ],
         "required_keywords": [
-          "March",
-          "April",
-          "May"
+          "want",
+          "fruit",
+          "may"
         ],
         "word_tiles": [
-          "In",
-          "March",
-          "April",
-          "and",
+          "I",
+          "want",
+          "cool",
+          "fruit",
+          "in",
           "May",
-          "we",
+          "june",
+          "march"
+        ]
+      },
+      {
+        "prompt_bn": "আমরা পার্কে হাঁটি এবং শান্তভাবে কথা বলি।",
+        "expected_en": "We walk in the park and speak calmly.",
+        "accepted_variants": [
+          "We walk and speak calmly in the park."
+        ],
+        "required_keywords": [
           "walk",
+          "speak"
+        ],
+        "word_tiles": [
+          "We",
+          "walk",
+          "in",
+          "the",
+          "park",
           "and",
-          "run",
-          "walk",
+          "speak",
+          "calmly",
+          "stop",
           "run"
         ]
       },
       {
-        "prompt_bn": "জুন, জুলাই ও আগস্টে থামো, বসো ও লেখো।",
-        "expected_en": "In June, July, and August, stop, sit, and write.",
+        "prompt_bn": "রাতে আমরা ভালো ঘুমাই।",
+        "expected_en": "We sleep well at night.",
         "accepted_variants": [
-          "Stop, sit, and write in June, July, and August."
+          "At night we sleep well."
         ],
         "required_keywords": [
-          "June",
-          "July",
-          "August"
+          "sleep",
+          "night"
         ],
         "word_tiles": [
-          "In",
-          "June",
-          "July",
-          "and",
-          "August",
-          "stop",
-          "sit",
-          "and",
-          "write",
-          "write",
-          "sit"
-        ]
-      },
-      {
-        "prompt_bn": "খোলো, কথা বলো, এটি নাও ও ঘুমাও।",
-        "expected_en": "Open it, speak, take it, and sleep.",
-        "accepted_variants": [
-          "I need to open it, speak, take it, and sleep."
-        ],
-        "required_keywords": [
+          "We",
+          "sleep",
+          "well",
+          "at",
+          "night",
           "open",
-          "speak",
           "take"
-        ],
-        "word_tiles": [
-          "Open",
-          "it",
-          "speak",
-          "take",
-          "it",
-          "and",
-          "sleep",
-          "sleep",
-          "need"
         ]
       }
     ]
@@ -3175,8 +2956,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u008",
     "capstone_index": 1,
-    "episode_title_en": "Unit 8 Story 2: Write, Walk, and Rest Each Month",
-    "episode_title_bn": "ইউনিট ৮ গল্প ২: প্রতি মাসের লেখা, হাঁটা ও বিশ্রাম",
+    "episode_title_en": "Unit 8 Story 2: Write Notes Every Month",
+    "episode_title_bn": "ইউনিট ৮ গল্প ২: প্রতি মাসে নোট লেখা",
     "target_words": [
       "Need",
       "Open",
@@ -3201,188 +2982,165 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, I want to write a good name in January and December.",
-        "bn": "প্রথমে আমি জানুয়ারি ও ডিসেম্বর মাসে সুন্দর নাম লিখতে চাই।",
+        "en": "I write a clean page in January, February, March, and April.",
+        "bn": "আমি জানুয়ারি, ফেব্রুয়ারি, মার্চ ও এপ্রিলে একটি পরিষ্কার পাতা লিখি।",
         "used_words": [
-          "Want",
           "Write",
-          "December",
-          "January"
+          "January",
+          "February",
+          "March",
+          "April"
         ]
       },
       {
-        "en": "In February and March, I need a black cap and blue coat, and in April I open my pocket.",
-        "bn": "ফেব্রুয়ারি ও মার্চে আমার কালো ক্যাপ ও নীল কোট দরকার, আর এপ্রিলে পকেট খুলে কাজ করি।",
+        "en": "In May and June, friends walk in the sun, stop at the lake, and sit on a mat.",
+        "bn": "মে ও জুনে বন্ধুরা রোদে হাঁটে, হ্রদে থামে ও মাদুরে বসে।",
+        "used_words": [
+          "May",
+          "June",
+          "Walk",
+          "Stop",
+          "Sit"
+        ]
+      },
+      {
+        "en": "In July and August, we take a cup, open a box, and want fresh rice.",
+        "bn": "জুলাই ও আগস্টে আমরা একটি কাপ নিই, বাক্স খুলি ও তাজা ভাত চাই।",
+        "used_words": [
+          "July",
+          "August",
+          "Take",
+          "Open",
+          "Want"
+        ]
+      },
+      {
+        "en": "We need cold water for a long run in warm sun.",
+        "bn": "উষ্ণ রোদে দীর্ঘ দৌড়ের জন্য আমাদের ঠান্ডা পানি দরকার।",
         "used_words": [
           "Need",
-          "Open",
-          "April",
-          "February",
-          "March"
+          "Run"
         ]
       },
       {
-        "en": "Then in May and June, my horse can run, and we walk slow and speak.",
-        "bn": "তারপর মে ও জুনে আমার ঘোড়া দৌড়ায়, আর আমরা ধীরে হাঁটি ও কথা বলি।",
+        "en": "In December, we speak softly and sleep early at night.",
+        "bn": "ডিসেম্বরে আমরা নরম করে কথা বলি ও রাতে তাড়াতাড়ি ঘুমাই।",
         "used_words": [
-          "Run",
+          "December",
           "Speak",
-          "Walk",
-          "June",
-          "May"
-        ]
-      },
-      {
-        "en": "In July, we stop by the river to take a rose, and in August we sit by a tree.",
-        "bn": "জুলাইয়ে নদীর পাশে থেমে গোলাপ নিই, আর আগস্টে গাছের পাশে বসি।",
-        "used_words": [
-          "Sit",
-          "Stop",
-          "Take",
-          "August",
-          "July"
-        ]
-      },
-      {
-        "en": "Now at night in December, we stop, sit safe, and sleep early!",
-        "bn": "এখন ডিসেম্বরের রাতে আমরা কাজ থামাই, শান্ত হয়ে বসি ও তাড়াতাড়ি ঘুমাই!",
-        "used_words": [
-          "Sit",
-          "Sleep",
-          "Stop",
-          "December"
+          "Sleep"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "প্রতিটি মাসের নামের সাথে আলাদা আলাদা ক্রিয়া (\"open, run, stop, sit, write, sleep\") যুক্ত করে বাক্য গাঁথা হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "in + মাস, want / need + নাম, ও সহজ বর্তমান কালের কাজগুলো জুড়ে তৈরি গল্প।",
       "rules_used": [
         {
-          "rule_bn": "ইচ্ছা প্রকাশ: \"I want to write\"",
-          "en": "I want to write a good name.",
-          "bn": "আমি একটি সুন্দর নাম লিখতে চাই।"
+          "rule_bn": "in + মাস",
+          "en": "In May and June, friends walk.",
+          "bn": "মে ও জুনে বন্ধুরা হাঁটে।"
         },
         {
-          "rule_bn": "প্রয়োজন বলা: \"I need...\"",
-          "en": "In February and March, I need a black cap.",
-          "bn": "ফেব্রুয়ারি ও মার্চে আমার একটি কালো ক্যাপ দরকার।"
+          "rule_bn": "SVO তালিকা",
+          "en": "We take a cup and open a box.",
+          "bn": "আমরা একটি কাপ নিই ও বাক্স খুলি।"
         },
         {
-          "rule_bn": "মাসের আগে \"in\"",
-          "en": "in May and June ... in July",
-          "bn": "মে ও জুনে ... জুলাইয়ে"
+          "rule_bn": "need + নাম",
+          "en": "We need cold water.",
+          "bn": "আমাদের ঠান্ডা পানি দরকার।"
         },
         {
-          "rule_bn": "থামা ও বসা",
-          "en": "we stop, sit safe, and sleep",
-          "bn": "আমরা থামি, নিরাপদে বসি ও ঘুমাই"
+          "rule_bn": "at night",
+          "en": "We sleep early at night.",
+          "bn": "আমরা রাতে তাড়াতাড়ি ঘুমাই।"
         }
       ],
-      "easy_tip_bn": "\"need\" (প্রয়োজন) আর \"want\" (চাই) — এই দুটোর পরেই \"to\" বসিয়ে কাজ যোগ করো!"
+      "easy_tip_bn": "\"want\" ও \"need\"-এর পরে সরাসরি জিনিসের নাম দাও!"
     },
     "conversions": [
       {
-        "prompt_bn": "আমার ফেব্রুয়ারি ও মার্চে লেখা ও কথা বলা দরকার।",
-        "expected_en": "I need to write and speak in February and March.",
+        "prompt_bn": "আমি জুলাই মাসে একটি পাতা লিখি।",
+        "expected_en": "I write a page in July.",
         "accepted_variants": [
-          "In February and March I write and speak."
+          "In July I write a page."
         ],
         "required_keywords": [
-          "need",
           "write",
-          "February"
+          "july"
         ],
         "word_tiles": [
           "I",
-          "need",
-          "to",
           "write",
-          "and",
-          "speak",
+          "a",
+          "page",
           "in",
-          "February",
-          "and",
-          "March",
-          "March",
-          "speak"
-        ]
-      },
-      {
-        "prompt_bn": "এপ্রিল ও মে মাসে আমরা থামি ও বসি।",
-        "expected_en": "In April and May we stop and sit.",
-        "accepted_variants": [
-          "We stop and sit in April and May."
-        ],
-        "required_keywords": [
-          "April",
-          "May",
-          "stop"
-        ],
-        "word_tiles": [
-          "In",
-          "April",
-          "and",
-          "May",
-          "we",
-          "stop",
-          "and",
-          "sit",
-          "sit",
-          "walk"
-        ]
-      },
-      {
-        "prompt_bn": "জুন, জুলাই ও আগস্টে দৌড়াও ও হাঁটো।",
-        "expected_en": "Run and walk in June, July, and August.",
-        "accepted_variants": [
-          "In June, July, and August, run and walk."
-        ],
-        "required_keywords": [
-          "June",
           "July",
-          "August"
-        ],
-        "word_tiles": [
-          "Run",
-          "and",
-          "walk",
-          "in",
-          "June",
-          "July",
-          "and",
-          "August",
-          "run",
-          "walk"
+          "june",
+          "may"
         ]
       },
       {
-        "prompt_bn": "জানুয়ারি ও ডিসেম্বরে আমি এটি খুলি, নিই ও ঘুমাতে চাই।",
-        "expected_en": "In January and December I want to open it, take it, and sleep.",
+        "prompt_bn": "আমরা বাক্সটি খুলি ও একটি কাপ নিই।",
+        "expected_en": "We open the box and take a cup.",
         "accepted_variants": [
-          "Open it, take it, and sleep in January and December."
+          "We open a box and take a cup."
         ],
         "required_keywords": [
-          "January",
-          "December",
-          "sleep"
-        ],
-        "word_tiles": [
-          "In",
-          "January",
-          "and",
-          "December",
-          "I",
-          "want",
-          "to",
-          "open",
-          "it",
-          "take",
-          "it",
-          "and",
-          "sleep",
           "open",
           "take"
+        ],
+        "word_tiles": [
+          "We",
+          "open",
+          "the",
+          "box",
+          "and",
+          "take",
+          "a",
+          "cup",
+          "stop",
+          "sit"
+        ]
+      },
+      {
+        "prompt_bn": "ডিসেম্বর মাসে তারা তাড়াতাড়ি ঘুমায়।",
+        "expected_en": "They sleep early in December.",
+        "accepted_variants": [
+          "In December they sleep early."
+        ],
+        "required_keywords": [
+          "sleep",
+          "december"
+        ],
+        "word_tiles": [
+          "They",
+          "sleep",
+          "early",
+          "in",
+          "December",
+          "august",
+          "april"
+        ]
+      },
+      {
+        "prompt_bn": "আমাদের ঠান্ডা পানি দরকার।",
+        "expected_en": "We need cold water.",
+        "accepted_variants": [
+          "We need the cold water."
+        ],
+        "required_keywords": [
+          "need",
+          "water"
+        ],
+        "word_tiles": [
+          "We",
+          "need",
+          "cold",
+          "water",
+          "run",
+          "speak"
         ]
       }
     ]
@@ -3390,8 +3148,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u009",
     "capstone_index": 0,
-    "episode_title_en": "Unit 9 Story 1: Autumn Walk in Cool Wind",
-    "episode_title_bn": "ইউনিট ৯ গল্প ১: শরতের শীতল বাতাসে দীর্ঘ ভ্রমণ",
+    "episode_title_en": "Unit 9 Story 1: Cool Watch in Autumn",
+    "episode_title_bn": "ইউনিট ৯ গল্প ১: শরতের শীতল হাতঘড়ি",
     "target_words": [
       "November",
       "October",
@@ -3416,412 +3174,167 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, in September, October, and November, the mountain wind is cool and bright.",
-        "bn": "প্রথমে সেপ্টেম্বর, অক্টোবর ও নভেম্বরে পাহাড়ের বাতাস থাকে শীতল ও উজ্জ্বল।",
+        "en": "In September, October, and November, cool wind and bright sun fill the day.",
+        "bn": "সেপ্টেম্বর, অক্টোবর ও নভেম্বরে শীতল বাতাস ও উজ্জ্বল রোদ দিনটি ভরিয়ে দেয়।",
         "used_words": [
-          "November",
-          "October",
           "September",
-          "Bright",
-          "Cool"
+          "October",
+          "November",
+          "Cool",
+          "Bright"
         ]
       },
       {
-        "en": "I look at my cheap watch—we are busy, and we begin a long walk.",
-        "bn": "আমি আমার সস্তা হাতঘড়ি দেখি — আজ আমরা ব্যস্ত, আর আমরা দীর্ঘ হাঁটা শুরু করি।",
+        "en": "A kind man wears a cheap watch on a busy, long road.",
+        "bn": "একজন দয়ালু মানুষ ব্যস্ত ও লম্বা রাস্তায় একটি সস্তা হাতঘড়ি পরেন।",
         "used_words": [
+          "Kind",
+          "Cheap",
           "Watch",
           "Busy",
-          "Cheap",
           "Long"
         ]
       },
       {
-        "en": "Then we walk near the high mountain and low lake in a thick jacket and thin shirt.",
-        "bn": "তারপর পুরু জ্যাকেট ও পাতলা শার্ট পরে উঁচু পাহাড় ও নিচু হ্রদের পাশ দিয়ে হাঁটি।",
-        "used_words": [
-          "High",
-          "Low",
-          "Thick",
-          "Thin"
-        ]
-      },
-      {
-        "en": "There a fat cow and a strong horse eat soft grass, and she is kind and nice with a flower.",
-        "bn": "সেখানে একটি মোটা গরু ও শক্তিশালী ঘোড়া নরম ঘাস খায়, আর সে দয়ালু ও সুন্দরভাবে একটি ফুল দেয়।",
+        "en": "A fat cat sleeps on a soft mat by a low bench and a high wall.",
+        "bn": "একটি মোটা বিড়াল নিচু বেঞ্চ ও উঁচু দেয়ালের পাশে নরম মাদুরে ঘুমায়।",
         "used_words": [
           "Fat",
-          "Kind",
-          "Nice",
           "Soft",
-          "Strong"
+          "Low",
+          "High"
         ]
       },
       {
-        "en": "Is that true? Yes, with no false act, our cool bright walk is strong and nice!",
-        "bn": "এটি কি সত্যি? হ্যাঁ, কোনো মিথ্যা ছাড়াই আমাদের শীতল-উজ্জ্বল ভ্রমণ সত্যিই চমৎকার!",
+        "en": "A thick rope is strong, and a thin stick is nice for small art.",
+        "bn": "একটি মোটা দড়ি শক্তিশালী, এবং পাতলা কাঠি ছোট শিল্পের জন্য সুন্দর।",
         "used_words": [
-          "Bright",
-          "Cool",
-          "False",
-          "Nice",
+          "Thick",
           "Strong",
-          "True"
-        ]
-      }
-    ],
-    "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "জিনিসের গুণ (\"cool, bright, thick, thin, soft, strong\") আর তুলনা (\"high mountain / low lake\") দিয়ে গল্প সাজানো।",
-      "rules_used": [
-        {
-          "rule_bn": "শরতের মাসের আগে \"in\" ও ঘড়ির আগে \"on\"",
-          "en": "in September, October, and November",
-          "bn": "সেপ্টেম্বর, অক্টোবর ও নভেম্বরে"
-        },
-        {
-          "rule_bn": "আমরা বোঝাতে \"We are\"",
-          "en": "We are busy.",
-          "bn": "আমরা ব্যস্ত।"
-        },
-        {
-          "rule_bn": "উঁচু-নিচু বিপরীত তুলনা",
-          "en": "the high mountain and low lake",
-          "bn": "উঁচু পাহাড় ও নিচু হ্রদ"
-        },
-        {
-          "rule_bn": "দুটো গুণ একসাথে বলা",
-          "en": "she is kind and nice ... strong and nice",
-          "bn": "সে দয়ালু ও সুন্দর"
-        }
-      ],
-      "easy_tip_bn": "\"high-low\", \"thick-thin\", \"true-false\" — এভাবে জোড়া বিপরীত শব্দ শিখলে ইংরেজি দ্রুত মনে থাকে!"
-    },
-    "conversions": [
-      {
-        "prompt_bn": "সেপ্টেম্বর, অক্টোবর ও নভেম্বরে বাতাস শীতল ও উজ্জ্বল।",
-        "expected_en": "In September, October, and November, the wind is cool and bright.",
-        "accepted_variants": [
-          "September, October, and November are cool and bright."
-        ],
-        "required_keywords": [
-          "September",
-          "October",
-          "November"
-        ],
-        "word_tiles": [
-          "In",
-          "September",
-          "October",
-          "and",
-          "November",
-          "the",
-          "wind",
-          "is",
-          "cool",
-          "and",
-          "bright",
-          "cool",
-          "bright"
-        ]
-      },
-      {
-        "prompt_bn": "আমার পুরু কোট, নরম শার্ট ও শক্তিশালী ঘোড়া আছে।",
-        "expected_en": "I have a thick coat, soft shirt, and strong horse.",
-        "accepted_variants": [
-          "A thick coat, a thin shirt, and a strong horse are here."
-        ],
-        "required_keywords": [
-          "thick",
-          "soft",
-          "strong"
-        ],
-        "word_tiles": [
-          "I",
-          "have",
-          "a",
-          "thick",
-          "coat",
-          "soft",
-          "shirt",
-          "and",
-          "strong",
-          "horse",
-          "thin",
-          "watch"
-        ]
-      },
-      {
-        "prompt_bn": "সে ব্যস্ত, দয়ালু ও চমৎকার, আর ঘড়িটি সস্তা।",
-        "expected_en": "She is busy, kind, and nice, and the watch is cheap.",
-        "accepted_variants": [
-          "Kind and nice, she has a cheap watch."
-        ],
-        "required_keywords": [
-          "busy",
-          "kind",
-          "nice"
-        ],
-        "word_tiles": [
-          "She",
-          "is",
-          "busy",
-          "kind",
-          "and",
-          "nice",
-          "and",
-          "the",
-          "watch",
-          "is",
-          "cheap",
-          "cheap",
-          "watch"
-        ]
-      },
-      {
-        "prompt_bn": "মোটা গরুটি নিচু ঘাসে, কথাটি সত্য, মিথ্যা নয়।",
-        "expected_en": "The fat cow is low; it is true, but that is false.",
-        "accepted_variants": [
-          "It is true that the fat cow is by the high tree, no false act."
-        ],
-        "required_keywords": [
-          "fat",
-          "true",
-          "false"
-        ],
-        "word_tiles": [
-          "The",
-          "fat",
-          "cow",
-          "is",
-          "low;",
-          "it",
-          "is",
-          "true",
-          "but",
-          "that",
-          "is",
-          "false",
-          "high",
-          "low",
-          "long"
-        ]
-      }
-    ]
-  },
-  {
-    "unit_id": "u009",
-    "capstone_index": 1,
-    "episode_title_en": "Unit 9 Story 2: Kindness and True Acts",
-    "episode_title_bn": "ইউনিট ৯ গল্প ২: দয়ালু মন ও সত্যের গল্প",
-    "target_words": [
-      "November",
-      "October",
-      "September",
-      "Watch",
-      "Bright",
-      "Busy",
-      "Cheap",
-      "Cool",
-      "False",
-      "Fat",
-      "High",
-      "Kind",
-      "Long",
-      "Low",
-      "Nice",
-      "Soft",
-      "Strong",
-      "Thick",
-      "Thin",
-      "True"
-    ],
-    "story_lines": [
-      {
-        "en": "First, it is November, and a thick white cloud is near the high mountain.",
-        "bn": "প্রথমে এখন নভেম্বর মাস, আর উঁচু পাহাড়ের কাছে পুরু সাদা মেঘ জমেছে।",
-        "used_words": [
-          "November",
-          "High",
-          "Thick"
-        ]
-      },
-      {
-        "en": "I take a thin shirt, a soft cap, a nice cheap coat, and my watch in September and October.",
-        "bn": "আমি পাতলা শার্ট, নরম ক্যাপ, সুন্দর সস্তা কোট আর সেপ্টেম্বর-অক্টোবরের ঘড়িটি নিই।",
-        "used_words": [
-          "October",
-          "September",
-          "Watch",
-          "Cheap",
-          "Nice",
-          "Soft",
-          "Thin"
-        ]
-      },
-      {
-        "en": "Then we are busy, but we stop to act kind and nice.",
-        "bn": "তারপর আমরা ব্যস্ত থাকলেও দয়ালু আচরণ করার জন্য একটু থামি।",
-        "used_words": [
-          "Busy",
-          "Kind",
+          "Thin",
           "Nice"
         ]
       },
       {
-        "en": "By the low river, a fat sheep can walk slow on long cool grass, and a strong horse can run bright.",
-        "bn": "নিচু নদীর পাশে লম্বা শীতল ঘাসে মোটা ভেড়াটি ধীরে হাঁটে, আর শক্তিশালী ঘোড়াটি সুন্দরভাবে ছোটে।",
+        "en": "A true word builds trust, and a false word brings harm.",
+        "bn": "একটি সত্য কথা বিশ্বাস গড়ে তোলে, এবং একটি মিথ্যা কথা ক্ষতি আনে।",
         "used_words": [
-          "Bright",
-          "Cool",
-          "Fat",
-          "Long",
-          "Low",
-          "Strong"
-        ]
-      },
-      {
-        "en": "True acts are good, but false acts are bad!",
-        "bn": "সত্য কাজ সবসময় ভালো, কিন্তু মিথ্যা কাজ খারাপ!",
-        "used_words": [
-          "False",
-          "True"
+          "True",
+          "False"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "ঋতু ও মাসের আবহাওয়া বর্ণনার সাথে দয়ালু ও সত্য কথা বলার সহজ বাক্য একত্র হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "রঙ ও গুণ (bright, cool, soft, strong), বিপরীত জোড়া (high/low, true/false), এবং মাস (in September)।",
       "rules_used": [
         {
-          "rule_bn": "বর্তমান সময় বোঝাতে \"It is + মাস\"",
-          "en": "It is November.",
-          "bn": "এখন নভেম্বর মাস।"
+          "rule_bn": "গুণ + নাম",
+          "en": "A cheap watch on a long road.",
+          "bn": "একটি লম্বা রাস্তায় সস্তা হাতঘড়ি।"
         },
         {
-          "rule_bn": "জিনিসের একাধিক গুণ আগে বসানো",
-          "en": "a nice cheap coat ... long cool grass",
-          "bn": "সুন্দর সস্তা কোট ... লম্বা শীতল ঘাস"
+          "rule_bn": "বিপরীত গুণ",
+          "en": "Thick rope; thin stick.",
+          "bn": "মোটা দড়ি; পাতলা কাঠি।"
         },
         {
-          "rule_bn": "ব্যস্ততার মাঝেও থামা",
-          "en": "We are busy, but we stop to act kind.",
-          "bn": "আমরা ব্যস্ত, কিন্তু দয়ালু হতে থামি।"
+          "rule_bn": "is + গুণ",
+          "en": "A thick rope is strong.",
+          "bn": "একটি মোটা দড়ি শক্তিশালী।"
         },
         {
-          "rule_bn": "সত্য বনাম মিথ্যা তুলনা",
-          "en": "True acts are good, but false acts are bad.",
-          "bn": "সত্য কাজ ভালো, কিন্তু মিথ্যা কাজ খারাপ।"
+          "rule_bn": "in + মাস",
+          "en": "In September and October.",
+          "bn": "সেপ্টেম্বর ও অক্টোবরে।"
         }
       ],
-      "easy_tip_bn": "\"watch\" মানে শুধু দেখা নয়, হাতে পরা ঘড়িও — বাক্য বুঝে মানে চিনে নেবে!"
+      "easy_tip_bn": "\"thick / thin\", \"high / low\", \"true / false\" — জোড়া করে মনে রেখো!"
     },
     "conversions": [
       {
-        "prompt_bn": "আমার হাতঘড়ি সস্তা, কিন্তু পুরু ও শক্তিশালী।",
-        "expected_en": "My watch is cheap, but thick and strong.",
+        "prompt_bn": "একটি দয়ালু মানুষ একটি সস্তা হাতঘড়ি পরেন।",
+        "expected_en": "A kind man wears a cheap watch.",
         "accepted_variants": [
-          "That cheap watch is strong and bright."
+          "The kind man wears a cheap watch."
         ],
         "required_keywords": [
-          "watch",
+          "kind",
           "cheap",
-          "strong"
+          "watch"
         ],
         "word_tiles": [
-          "My",
-          "watch",
-          "is",
+          "A",
+          "kind",
+          "man",
+          "wears",
+          "a",
           "cheap",
-          "but",
-          "thick",
-          "and",
-          "strong",
-          "thick",
+          "watch",
+          "busy",
           "bright"
         ]
       },
       {
-        "prompt_bn": "সেপ্টেম্বর ও নভেম্বরে পাহাড় উঁচু ও নদী নিচু।",
-        "expected_en": "In September and November, the mountain is high and the river is low.",
+        "prompt_bn": "দেয়ালটি উঁচু ও বেঞ্চটি নিচু।",
+        "expected_en": "The wall is high and the bench is low.",
         "accepted_variants": [
-          "In September and November, one mountain is high and the lake is low."
+          "The wall is high, and the bench is low."
         ],
         "required_keywords": [
-          "September",
-          "November",
-          "high"
+          "high",
+          "low"
         ],
         "word_tiles": [
-          "In",
-          "September",
-          "and",
-          "November",
-          "the",
-          "mountain",
+          "The",
+          "wall",
           "is",
           "high",
           "and",
           "the",
-          "river",
+          "bench",
           "is",
           "low",
-          "low",
-          "October"
-        ]
-      },
-      {
-        "prompt_bn": "নরম, পাতলা ও শীতল বাতাস দীর্ঘ পথে চমৎকার।",
-        "expected_en": "Soft, thin, and cool wind is nice on the long walk.",
-        "accepted_variants": [
-          "A soft, cool, and long walk is nice."
-        ],
-        "required_keywords": [
-          "soft",
-          "cool",
-          "nice"
-        ],
-        "word_tiles": [
-          "Soft",
-          "thin",
-          "and",
-          "cool",
-          "wind",
-          "is",
-          "nice",
-          "on",
-          "the",
           "long",
-          "walk",
-          "thin",
-          "long"
+          "soft"
         ]
       },
       {
-        "prompt_bn": "আমাদের সম্প্রদায় ব্যস্ত কিন্তু সত্য বলে, মিথ্যা নয়।",
-        "expected_en": "Our community is busy, but it is true and kind, no false act.",
+        "prompt_bn": "মোটা দড়িটি শক্তিশালী।",
+        "expected_en": "The thick rope is strong.",
         "accepted_variants": [
-          "We are busy, kind, and true, with no false act."
+          "A thick rope is strong."
         ],
         "required_keywords": [
-          "kind",
-          "busy",
-          "true"
+          "thick",
+          "strong"
         ],
         "word_tiles": [
-          "Our",
-          "community",
+          "The",
+          "thick",
+          "rope",
           "is",
-          "busy",
-          "but",
-          "it",
-          "is",
+          "strong",
+          "thin",
+          "true"
+        ]
+      },
+      {
+        "prompt_bn": "সত্য কথাটি ভালো।",
+        "expected_en": "The true word is good.",
+        "accepted_variants": [
+          "A true word is good."
+        ],
+        "required_keywords": [
           "true",
-          "and",
-          "kind",
-          "no",
-          "false",
-          "act",
+          "good"
+        ],
+        "word_tiles": [
+          "The",
+          "true",
+          "word",
+          "is",
+          "good",
           "false",
           "fat"
         ]
@@ -3829,229 +3342,206 @@ export const A0_CAPSTONES = [
     ]
   },
   {
-    "unit_id": "u010",
-    "capstone_index": 0,
-    "episode_title_en": "Unit 10 Story 1: Family Rescue by the Lake",
-    "episode_title_bn": "ইউনিট ১০ গল্প ১: হ্রদের ধারে পরিবারের আনন্দ",
+    "unit_id": "u009",
+    "capstone_index": 1,
+    "episode_title_en": "Unit 9 Story 2: Soft Mat and Strong Rope",
+    "episode_title_bn": "ইউনিট ৯ গল্প ২: নরম মাদুর ও শক্তিশালী দড়ি",
     "target_words": [
-      "Ugly",
-      "Warm",
-      "Young",
-      "Human",
-      "Nephew",
-      "Support",
-      "Turn into",
-      "Wrong",
-      "Student",
-      "Pull",
-      "Push",
-      "Lost",
-      "Aunt",
-      "Baby",
-      "Boy",
-      "Brother",
-      "Child",
-      "Children",
-      "Daughter",
-      "Family"
+      "November",
+      "October",
+      "September",
+      "Watch",
+      "Bright",
+      "Busy",
+      "Cheap",
+      "Cool",
+      "False",
+      "Fat",
+      "High",
+      "Kind",
+      "Long",
+      "Low",
+      "Nice",
+      "Soft",
+      "Strong",
+      "Thick",
+      "Thin",
+      "True"
     ],
     "story_lines": [
       {
-        "en": "First, in the warm April light, our big family walk by a clean green lake.",
-        "bn": "প্রথমে এপ্রিলের উষ্ণ আলোতে আমাদের পুরো পরিবার একটি সবুজ হ্রদের পাড় ধরে হাঁটতে বের হয়।",
+        "en": "On a busy day in September, a bright watch sits on a thick book.",
+        "bn": "সেপ্টেম্বরের একটি ব্যস্ত দিনে একটি উজ্জ্বল হাতঘড়ি একটি মোটা বইয়ের ওপর আছে।",
         "used_words": [
-          "Warm",
-          "Family"
+          "Busy",
+          "September",
+          "Bright",
+          "Watch",
+          "Thick"
         ]
       },
       {
-        "en": "My aunt, my brother, my young daughter, my nephew, a young student, and a small boy are good here.",
-        "bn": "আমার খালা, ভাই, ছোট মেয়ে, ভাইপো, তরুণ শিক্ষার্থী ও ছেলেটি সবাই এখানে ভালো আছে।",
+        "en": "In October and November, cool wind moves over high hills and low grass.",
+        "bn": "অক্টোবর ও নভেম্বরে শীতল বাতাস উঁচু পাহাড় ও নিচু ঘাসের ওপর বয়ে যায়।",
         "used_words": [
-          "Young",
-          "Nephew",
-          "Student",
-          "Aunt",
-          "Boy",
-          "Brother",
-          "Daughter"
+          "October",
+          "November",
+          "Cool",
+          "High",
+          "Low"
         ]
       },
       {
-        "en": "Then one small child and two children play near the baby and see an ugly black crow on a tall tree.",
-        "bn": "তারপর একটি শিশু ও বাচ্চারা ছোট্ট শিশুটির পাশে খেলা করে এবং গাছে একটি কুৎসিত কালো কাক দেখতে পায়।",
+        "en": "A fat dog sits on a soft, cheap rug on a long bench.",
+        "bn": "একটি মোটা কুকুর লম্বা বেঞ্চের ওপর নরম, সস্তা মাদুরে বসে।",
         "used_words": [
-          "Ugly",
-          "Baby",
-          "Child",
-          "Children"
+          "Fat",
+          "Soft",
+          "Cheap",
+          "Long"
         ]
       },
       {
-        "en": "The boy has a problem, and a red cap is lost in the high grass!",
-        "bn": "ছেলেটির একটি সমস্যা হয়েছে, আর লাল ক্যাপটি উঁচু ঘাসের মধ্যে হারিয়ে গেছে!",
+        "en": "A strong box holds a thin cup and a nice pink bowl.",
+        "bn": "একটি শক্তিশালী বাক্সে একটি পাতলা কাপ ও একটি সুন্দর গোলাপি বাটি থাকে।",
         "used_words": [
-          "Lost",
-          "Boy"
+          "Strong",
+          "Thin",
+          "Nice"
         ]
       },
       {
-        "en": "Now a kind human gives warm support: we pull and push the grass and turn into a strong win, with no wrong act!",
-        "bn": "এখন সবাই উষ্ণ সাহায্য করে: আমরা ঘাস টানি ও সরাই এবং কোনো ভুল ছাড়াই হারানো টুপিটি খুঁজে জিতে যাই!",
+        "en": "A kind friend tells a true story, and a false tale is bad.",
+        "bn": "একজন দয়ালু বন্ধু একটি সত্য গল্প বলে, এবং একটি মিথ্যা গল্প খারাপ।",
         "used_words": [
-          "Warm",
-          "Human",
-          "Support",
-          "Turn into",
-          "Wrong",
-          "Pull",
-          "Push"
+          "Kind",
+          "True",
+          "False"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "তরুণ ও ছোটদের বিশেষণ (\"young / warm\"), \"has\", রূপান্তর (\"turn into\") এবং বহুবচন (\"children\") দিয়ে পারিবারিক গল্প গাঁথা।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "নামের আগে একাধিক গুণ (soft, cheap rug), এবং সহজ is/has/holds বাক্য।",
       "rules_used": [
         {
-          "rule_bn": "নামের আগে ধরন বসা",
-          "en": "a young student in the warm light",
-          "bn": "উষ্ণ আলোতে একজন তরুণ শিক্ষার্থী"
+          "rule_bn": "মাসের আগে in",
+          "en": "In October and November.",
+          "bn": "অক্টোবর ও নভেম্বরে।"
         },
         {
-          "rule_bn": "কারও কিছু আছে বা হয়েছে বলতে \"has\"",
-          "en": "The boy has a lost cap.",
-          "bn": "ছেলেটির একটি হারানো টুপি আছে।"
+          "rule_bn": "একাধিক গুণ",
+          "en": "A soft, cheap rug.",
+          "bn": "একটি নরম, সস্তা মাদুর।"
         },
         {
-          "rule_bn": "একজন \"child\", অনেক বাচ্চা \"children\"",
-          "en": "one small child and two children",
-          "bn": "একটি ছোট শিশু ও দুটি বাচ্চা"
+          "rule_bn": "বস্তুর কাজ",
+          "en": "A strong box holds a thin cup.",
+          "bn": "একটি শক্ত বাক্সে পাতলা কাপ থাকে।"
         },
         {
-          "rule_bn": "পরিণত হওয়া বোঝাতে \"turn into\"",
-          "en": "turn into a strong win",
-          "bn": "শক্তিশালী জয়ে পরিণত হওয়া"
+          "rule_bn": "নাম + is + গুণ",
+          "en": "The watch is bright.",
+          "bn": "হাতঘড়িটি উজ্জ্বল।"
         }
       ],
-      "easy_tip_bn": "\"One child\" বললে একজন, আর দু-তিনজন বাচ্চা দেখলেই সোজা \"children\" বলবে!"
+      "easy_tip_bn": "একসাথে দুটি গুণ লিখলে মাঝখানে কমা বসাও!"
     },
     "conversions": [
       {
-        "prompt_bn": "তরুণ শিক্ষার্থী ও ভাই শিশুটিকে সাহায্য দেয়।",
-        "expected_en": "The young student and brother give support to the baby.",
+        "prompt_bn": "একটি মোটা কুকুর নরম মাদুরে বসে।",
+        "expected_en": "A fat dog sits on a soft mat.",
         "accepted_variants": [
-          "A young student and my brother support the baby."
+          "The fat dog sits on the soft mat."
         ],
         "required_keywords": [
-          "young",
-          "student",
-          "support"
-        ],
-        "word_tiles": [
-          "The",
-          "young",
-          "student",
-          "and",
-          "brother",
-          "give",
-          "support",
-          "to",
-          "the",
-          "baby",
-          "brother",
-          "baby"
-        ]
-      },
-      {
-        "prompt_bn": "আমার ভাইপো এখানে আছে, এবং ছেলেটির টুপি হারিয়ে গেছে।",
-        "expected_en": "My nephew is here, and the boy has a lost cap.",
-        "accepted_variants": [
-          "Here is my nephew, and a boy has a lost cap."
-        ],
-        "required_keywords": [
-          "nephew",
-          "boy",
-          "lost"
-        ],
-        "word_tiles": [
-          "My",
-          "nephew",
-          "is",
-          "here",
-          "and",
-          "the",
-          "boy",
-          "has",
-          "a",
-          "lost",
-          "cap",
-          "ugly",
-          "wrong"
-        ]
-      },
-      {
-        "prompt_bn": "আমার খালা ও মেয়ে বাচ্চাদের সাথে ঘাসে খেলে।",
-        "expected_en": "My aunt and my daughter play on the grass with the children.",
-        "accepted_variants": [
-          "My aunt, my daughter, and children play on grass."
-        ],
-        "required_keywords": [
-          "aunt",
-          "daughter",
-          "children"
-        ],
-        "word_tiles": [
-          "My",
-          "aunt",
-          "and",
-          "my",
-          "daughter",
-          "play",
-          "on",
-          "the",
-          "grass",
-          "with",
-          "the",
-          "children",
-          "family",
-          "child"
-        ]
-      },
-      {
-        "prompt_bn": "একজন মানুষ ভুল কাজকে উষ্ণ ও সুন্দর জয়ে পরিণত করতে পারে।",
-        "expected_en": "A human can turn wrong work into a warm, good win.",
-        "accepted_variants": [
-          "One human can turn into warm win with no wrong work."
-        ],
-        "required_keywords": [
-          "human",
-          "turn into",
-          "win"
+          "fat",
+          "soft"
         ],
         "word_tiles": [
           "A",
-          "human",
-          "can",
-          "turn",
-          "wrong",
-          "work",
-          "into",
+          "fat",
+          "dog",
+          "sits",
+          "on",
           "a",
-          "warm",
-          "good",
-          "win",
-          "warm",
-          "wrong"
+          "soft",
+          "mat",
+          "cheap",
+          "nice"
+        ]
+      },
+      {
+        "prompt_bn": "রাস্তাটি লম্বা ও সুন্দর।",
+        "expected_en": "The road is long and nice.",
+        "accepted_variants": [
+          "The road is long, and nice."
+        ],
+        "required_keywords": [
+          "long",
+          "nice"
+        ],
+        "word_tiles": [
+          "The",
+          "road",
+          "is",
+          "long",
+          "and",
+          "nice",
+          "high",
+          "low"
+        ]
+      },
+      {
+        "prompt_bn": "শক্ত বাক্সটিতে একটি পাতলা কাপ থাকে।",
+        "expected_en": "The strong box holds a thin cup.",
+        "accepted_variants": [
+          "A strong box holds a thin cup."
+        ],
+        "required_keywords": [
+          "strong",
+          "thin"
+        ],
+        "word_tiles": [
+          "The",
+          "strong",
+          "box",
+          "holds",
+          "a",
+          "thin",
+          "cup",
+          "thick",
+          "watch"
+        ]
+      },
+      {
+        "prompt_bn": "নভেম্বরে আবহাওয়া শীতল।",
+        "expected_en": "The day is cool in November.",
+        "accepted_variants": [
+          "In November the day is cool."
+        ],
+        "required_keywords": [
+          "cool",
+          "november"
+        ],
+        "word_tiles": [
+          "The",
+          "day",
+          "is",
+          "cool",
+          "in",
+          "November",
+          "busy",
+          "bright"
         ]
       }
     ]
   },
   {
     "unit_id": "u010",
-    "capstone_index": 1,
-    "episode_title_en": "Unit 10 Story 2: Helping Hands in Class",
-    "episode_title_bn": "ইউনিট ১০ গল্প ২: পরিবারের সবার সহযোগিতা",
+    "capstone_index": 0,
+    "episode_title_en": "Unit 10 Story 1: A Kind Family Gives Support",
+    "episode_title_bn": "ইউনিট ১০ গল্প ১: একটি দয়ালু পরিবারের সমর্থন",
     "target_words": [
       "Ugly",
       "Warm",
@@ -4076,203 +3566,376 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, a young human and student can make a wrong act, and an ugly black cloud can bring cold rain.",
-        "bn": "প্রথমে একজন তরুণ মানুষ ও শিক্ষার্থীর পড়াশোনায় ভুল হতেই পারে, যেমন কুৎসিত কালো মেঘ ঠান্ডা বৃষ্টি আনে।",
+        "en": "A kind family lives in a warm house with a brother, a daughter, an aunt, and a young nephew.",
+        "bn": "একজন ভাই, একজন মেয়ে, একজন খালা ও একজন তরুণ ভাইপো নিয়ে একটি দয়ালু পরিবার একটি উষ্ণ বাড়িতে থাকে।",
         "used_words": [
-          "Ugly",
-          "Young",
-          "Human",
-          "Wrong",
-          "Student"
-        ]
-      },
-      {
-        "en": "Then in that cold wind, my nephew, a kind aunt, and strong brother give warm support.",
-        "bn": "তারপর সেই ঠান্ডা বাতাসে আমার ভাইপো, দয়ালু খালা ও শক্তিশালী ভাই উষ্ণ সমর্থন দেন।",
-        "used_words": [
+          "Family",
           "Warm",
-          "Nephew",
-          "Support",
+          "Brother",
+          "Daughter",
           "Aunt",
-          "Brother"
+          "Young",
+          "Nephew"
         ]
       },
       {
-        "en": "Now our family—one baby, one child, a boy, a daughter, and children—pull and push by the tree.",
-        "bn": "এখন আমাদের পুরো পরিবার—শিশু, ছেলে, মেয়ে ও বাচ্চারা—সবাই মিলে গাছের পাশে একসাথে কাজ করে।",
+        "en": "A student and a boy help a small child, happy children, and a calm baby.",
+        "bn": "একজন শিক্ষার্থী ও একটি ছেলে একজন ছোট শিশু, খুশি বাচ্চাদের ও একজন শান্ত শিশুকে সাহায্য করে।",
         "used_words": [
-          "Pull",
-          "Push",
-          "Baby",
+          "Student",
           "Boy",
           "Child",
           "Children",
-          "Daughter",
-          "Family"
+          "Baby"
         ]
       },
       {
-        "en": "Look! With warm support, that ugly cloud can turn into bright light, and we find the lost hat!",
-        "bn": "দেখো! সবার সাহায্যে কালো মেঘ যেন উজ্জ্বল আলোয় পরিণত হয়, আর হারানো টুপিটিও পাওয়া যায়!",
+        "en": "They pull a cart and push a door and find a lost red cap.",
+        "bn": "একটি হারিয়ে যাওয়া লাল ক্যাপ খুঁজতে তারা একটি গাড়ি টানে, দরজা ঠেলে ও তা খুঁজে পায়।",
         "used_words": [
-          "Ugly",
-          "Warm",
-          "Support",
-          "Turn into",
+          "Pull",
+          "Push",
           "Lost"
         ]
       },
       {
-        "en": "In our kind family, good support helps young students win cleanly!",
-        "bn": "আমাদের দয়ালু পরিবারে ভালো সমর্থন তরুণ শিক্ষার্থীকে সুন্দর জয় এনে দেয়!",
+        "en": "An ugly box and a wrong step turn into a nice lesson with kind support.",
+        "bn": "একটি কুৎসিত বাক্স ও ভুল পদক্ষেপ সদয় সমর্থনে একটি সুন্দর পাঠে পরিণত হয়।",
         "used_words": [
-          "Young",
-          "Support",
-          "Family"
+          "Ugly",
+          "Wrong",
+          "Turn into",
+          "Support"
+        ]
+      },
+      {
+        "en": "Every human can share warm help at home.",
+        "bn": "প্রতিটি মানুষ বাসায় উষ্ণ সাহায্য ভাগ করতে পারে।",
+        "used_words": [
+          "Human",
+          "Warm"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "সাহায্য করা (\"give support\"), কাজ বদলে দেওয়া (\"turn into\") আর পরিবারের সবার নাম একসাথে জোড়া দেওয়া হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "child/children বহুবচন, turn into, an ugly/aunt স্বরধ্বনি নিয়ম, ও সব ১০টি A0 নিয়ম।",
       "rules_used": [
         {
-          "rule_bn": "সাহায্য ও সমর্থন দেওয়া",
-          "en": "give warm support",
-          "bn": "উষ্ণ সমর্থন দেওয়া"
+          "rule_bn": "স্বরধ্বনির আগে an",
+          "en": "An aunt; an ugly box.",
+          "bn": "একজন খালা; একটি কুৎসিত বাক্স।"
         },
         {
-          "rule_bn": "বদল বোঝাতে \"turn into\"",
-          "en": "can turn into bright light",
-          "bn": "উজ্জ্বল আলোতে পরিণত হতে পারে"
+          "rule_bn": "child → children",
+          "en": "A child and happy children.",
+          "bn": "একজন শিশু ও খুশি বাচ্চারা।"
         },
         {
-          "rule_bn": "টানা ও ঠেলা জোড়া",
-          "en": "pull and push together",
-          "bn": "একসাথে টানা ও ঠেলা"
+          "rule_bn": "turn into",
+          "en": "Turn into a nice lesson.",
+          "bn": "একটি সুন্দর পাঠে পরিণত হয়।"
         },
         {
-          "rule_bn": "পারিবারিক তালিকা",
-          "en": "one baby, one child, and children",
-          "bn": "একটি শিশু, একটি বাচ্চা ও বাচ্চারা"
+          "rule_bn": "can + ক্রিয়া",
+          "en": "Every human can share warm help.",
+          "bn": "প্রতিটি মানুষ উষ্ণ সাহায্য ভাগ করতে পারে।"
         }
       ],
-      "easy_tip_bn": "\"wrong\" মানে ভুল — \"no wrong act\" বলে ভুল এড়ানো খুব সহজ!"
+      "easy_tip_bn": "\"aunt\" ও \"ugly\" — দুটির শুরুতেই স্বরধ্বনি, তাই আগে \"an\"!"
     },
     "conversions": [
       {
-        "prompt_bn": "একটি পরিবার শিশু ও মেয়েকে সমর্থন দেয়, ভুল নয়।",
-        "expected_en": "A family can support a child and daughter, with no wrong act.",
+        "prompt_bn": "একজন খালা একটি ছোট শিশুকে সাহায্য করেন।",
+        "expected_en": "An aunt helps a small child.",
         "accepted_variants": [
-          "A family can give support to the child and daughter, with no wrong act."
+          "The aunt helps a small child."
         ],
         "required_keywords": [
-          "family",
-          "support",
+          "aunt",
           "child"
         ],
         "word_tiles": [
-          "A",
-          "family",
-          "can",
-          "support",
+          "An",
+          "aunt",
+          "helps",
           "a",
+          "small",
           "child",
-          "and",
-          "daughter",
-          "with",
-          "no",
-          "wrong",
-          "act",
-          "wrong",
-          "daughter"
+          "baby",
+          "boy"
         ]
       },
       {
-        "prompt_bn": "ছেলেটি ও আমার ভাই গাছটি টানে ও ঠেলতে থাকে।",
-        "expected_en": "The boy and my brother pull and push the big tree.",
+        "prompt_bn": "খুশি বাচ্চারা গাড়িটি টানে ও ঠেলে।",
+        "expected_en": "Happy children pull and push the cart.",
         "accepted_variants": [
-          "My brother and the boy push and pull."
+          "The children pull and push the cart."
         ],
         "required_keywords": [
-          "boy",
-          "brother",
+          "children",
+          "pull",
           "push"
         ],
         "word_tiles": [
-          "The",
-          "boy",
-          "and",
-          "my",
-          "brother",
+          "Happy",
+          "children",
           "pull",
           "and",
           "push",
           "the",
-          "big",
-          "tree",
-          "pull",
-          "lost"
+          "cart",
+          "lost",
+          "wrong"
         ]
       },
       {
-        "prompt_bn": "উষ্ণ আলোতে কুৎসিত মেঘ সুন্দর আলোতে পরিণত হতে পারে।",
-        "expected_en": "In warm light, an ugly cloud can turn into bright light.",
+        "prompt_bn": "একটি ভুল পদক্ষেপ ভালো পাঠে পরিণত হয়।",
+        "expected_en": "A wrong step turns into a good lesson.",
         "accepted_variants": [
-          "An ugly cloud can turn into warm light."
+          "A wrong step can turn into a good lesson."
         ],
         "required_keywords": [
-          "warm",
-          "ugly",
-          "turn into"
+          "wrong",
+          "lesson"
         ],
         "word_tiles": [
-          "In",
-          "warm",
-          "light",
-          "an",
-          "ugly",
-          "cloud",
-          "can",
-          "turn",
+          "A",
+          "wrong",
+          "step",
+          "turns",
           "into",
-          "bright",
-          "light",
-          "nephew"
+          "a",
+          "good",
+          "lesson",
+          "ugly",
+          "support"
         ]
       },
       {
-        "prompt_bn": "আমার ভাইপো, একজন তরুণ শিক্ষার্থী ও বাচ্চারা ভালো কাজ করে।",
-        "expected_en": "My nephew, a young student, and children work good.",
+        "prompt_bn": "একজন ভাই ও একজন মেয়ে পরিবারকে সাহায্য করে।",
+        "expected_en": "A brother and a daughter help the family.",
         "accepted_variants": [
-          "My nephew and the young student work good with children."
+          "The brother and daughter help the family."
         ],
         "required_keywords": [
-          "nephew",
-          "student",
-          "children"
+          "brother",
+          "daughter",
+          "family"
         ],
         "word_tiles": [
-          "My",
-          "nephew",
-          "a",
-          "young",
-          "student",
+          "A",
+          "brother",
           "and",
-          "children",
-          "work",
-          "good",
-          "human",
+          "a",
+          "daughter",
+          "help",
+          "the",
+          "family",
+          "nephew",
           "warm"
         ]
       }
     ]
   },
   {
+    "unit_id": "u010",
+    "capstone_index": 1,
+    "episode_title_en": "Unit 10 Story 2: Young Student and Lost Toy",
+    "episode_title_bn": "ইউনিট ১০ গল্প ২: তরুণ শিক্ষার্থী ও হারানো খেলনা",
+    "target_words": [
+      "Ugly",
+      "Warm",
+      "Young",
+      "Human",
+      "Nephew",
+      "Support",
+      "Turn into",
+      "Wrong",
+      "Student",
+      "Pull",
+      "Push",
+      "Lost",
+      "Aunt",
+      "Baby",
+      "Boy",
+      "Brother",
+      "Child",
+      "Children",
+      "Daughter",
+      "Family"
+    ],
+    "story_lines": [
+      {
+        "en": "A young student visits a warm home with a family, a brother, and a daughter.",
+        "bn": "একজন তরুণ শিক্ষার্থী পরিবার, ভাই ও মেয়েসহ একটি উষ্ণ বাড়িতে যায়।",
+        "used_words": [
+          "Young",
+          "Student",
+          "Warm",
+          "Family",
+          "Brother",
+          "Daughter"
+        ]
+      },
+      {
+        "en": "A boy and a nephew push a light box and pull a soft mat near a baby.",
+        "bn": "একটি ছেলে ও একজন ভাইপো একটি শিশুর কাছে হালকা বাক্স ঠেলে ও নরম মাদুর টানে।",
+        "used_words": [
+          "Boy",
+          "Nephew",
+          "Push",
+          "Pull",
+          "Baby"
+        ]
+      },
+      {
+        "en": "They see an ugly, lost toy and pick up the right part.",
+        "bn": "তারা একটি কুৎসিত, হারানো খেলনা দেখে এবং সঠিক অংশটি তুলে নেয়।",
+        "used_words": [
+          "Ugly",
+          "Lost"
+        ]
+      },
+      {
+        "en": "One aunt gives kind support, and the sad child and children turn into a happy team.",
+        "bn": "একজন খালা সদয় সমর্থন দেন, এবং মন খারাপ শিশু ও বাচ্চারা একটি সুখী দলে পরিণত হয়।",
+        "used_words": [
+          "Aunt",
+          "Support",
+          "Child",
+          "Children",
+          "Turn into"
+        ]
+      },
+      {
+        "en": "Every human can fix a wrong move with warm love.",
+        "bn": "প্রতিটি মানুষ উষ্ণ ভালোবাসা দিয়ে একটি ভুল পদক্ষেপ ঠিক করতে পারে।",
+        "used_words": [
+          "Human",
+          "Wrong"
+        ]
+      }
+    ],
+    "unitGrammarRecap": {
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "has/have, can, an ugly/aunt, এবং child/children দিয়ে সহজ পারিবারিক গল্প।",
+      "rules_used": [
+        {
+          "rule_bn": "can",
+          "en": "Every human can fix a wrong move.",
+          "bn": "প্রতিটি মানুষ ভুল ঠিক করতে পারে।"
+        },
+        {
+          "rule_bn": "turn into",
+          "en": "Turn into a happy team.",
+          "bn": "একটি সুখী দলে পরিণত হয়।"
+        },
+        {
+          "rule_bn": "with",
+          "en": "With warm love.",
+          "bn": "উষ্ণ ভালোবাসা দিয়ে।"
+        },
+        {
+          "rule_bn": "near",
+          "en": "Near a baby.",
+          "bn": "একটি শিশুর কাছে।"
+        }
+      ],
+      "easy_tip_bn": "\"human\" = মানুষ, \"support\" = সমর্থন!"
+    },
+    "conversions": [
+      {
+        "prompt_bn": "একজন তরুণ শিক্ষার্থী একটি উষ্ণ বাড়িতে যায়।",
+        "expected_en": "A young student visits a warm home.",
+        "accepted_variants": [
+          "The young student visits a warm home."
+        ],
+        "required_keywords": [
+          "young",
+          "student",
+          "warm"
+        ],
+        "word_tiles": [
+          "A",
+          "young",
+          "student",
+          "visits",
+          "a",
+          "warm",
+          "home",
+          "nephew",
+          "aunt"
+        ]
+      },
+      {
+        "prompt_bn": "পরিবারটি একটি হারানো খেলনা খুঁজে পায়।",
+        "expected_en": "The family finds a lost toy.",
+        "accepted_variants": [
+          "A family finds a lost toy."
+        ],
+        "required_keywords": [
+          "family",
+          "lost"
+        ],
+        "word_tiles": [
+          "The",
+          "family",
+          "finds",
+          "a",
+          "lost",
+          "toy",
+          "ugly",
+          "wrong"
+        ]
+      },
+      {
+        "prompt_bn": "একজন খালা সদয় সমর্থন দেন।",
+        "expected_en": "An aunt gives kind support.",
+        "accepted_variants": [
+          "The aunt gives kind support."
+        ],
+        "required_keywords": [
+          "aunt",
+          "support"
+        ],
+        "word_tiles": [
+          "An",
+          "aunt",
+          "gives",
+          "kind",
+          "support",
+          "baby",
+          "boy"
+        ]
+      },
+      {
+        "prompt_bn": "প্রতিটি মানুষ সাহায্য করতে পারে।",
+        "expected_en": "Every human can help.",
+        "accepted_variants": [
+          "A human can help."
+        ],
+        "required_keywords": [
+          "human",
+          "can",
+          "help"
+        ],
+        "word_tiles": [
+          "Every",
+          "human",
+          "can",
+          "help",
+          "child",
+          "children"
+        ]
+      }
+    ]
+  },
+  {
     "unit_id": "u011",
     "capstone_index": 0,
-    "episode_title_en": "Unit 11 Story 1: Family Picnic Under the Tree",
-    "episode_title_bn": "ইউনিট ১১ গল্প ১: গাছের নিচে পরিবারের আনন্দ ভোজ",
+    "episode_title_en": "Unit 11 Story 1: Elders, Parents, and Fruit",
+    "episode_title_bn": "ইউনিট ১১ গল্প ১: বড়রা, মা-বাবা ও ফল",
     "target_words": [
       "Father",
       "Girl",
@@ -4297,194 +3960,174 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, near a tall green tree, my grandfather and grandmother sit with my father and mother.",
-        "bn": "প্রথমে লম্বা সবুজ গাছের নিচে আমার দাদা-দাদি আর বাবা-মা বসে গল্প করেন।",
+        "en": "A grandfather, a grandmother, a father, and a mother welcome a kind neighbor.",
+        "bn": "একজন দাদু, দাদি, বাবা ও মা একজন সদয় প্রতিবেশীকে স্বাগত জানান।",
         "used_words": [
-          "Father",
           "Grandfather",
           "Grandmother",
-          "Mother"
+          "Father",
+          "Mother",
+          "Neighbor"
         ]
       },
       {
-        "en": "Then our good neighbor—a strong man and good husband with a kind wife—can bring a red apple and a yellow banana.",
-        "bn": "তারপর আমাদের ভালো প্রতিবেশী ভদ্রলোক তাঁর স্ত্রীকে নিয়ে লাল আপেল ও হলুদ কলা আনেন।",
+        "en": "A husband and a wife sit with a man, a woman, a girl, a sister, and a young son.",
+        "bn": "একজন স্বামী ও স্ত্রী একজন মানুষ, একজন নারী, একটি মেয়ে, একজন বোন ও একজন ছোট ছেলের সাথে বসেন।",
         "used_words": [
           "Husband",
-          "Man",
-          "Neighbor",
           "Wife",
-          "Apple",
-          "Banana"
-        ]
-      },
-      {
-        "en": "Here one parent and kind parents watch a girl, my sister, and a son run on the grass.",
-        "bn": "এখানে মা-বাবা ও অভিভাবকরা দেখেন একটি মেয়ে, আমার বোন ও এক ছেলে ঘাসে খেলছে।",
-        "used_words": [
+          "Man",
+          "Woman",
           "Girl",
-          "Parent",
-          "Parents",
           "Sister",
           "Son"
         ]
       },
       {
-        "en": "Now a kind woman by the river sees a green frog and one black ant near the banana!",
-        "bn": "এখন নদীর ধারে একজন দয়ালু নারী কলার কাছে একটি সবুজ ব্যাঙ ও একটি কালো পিঁপড়া দেখেন!",
+        "en": "One parent smiles, two parents share plates, and happy people greet each calm person.",
+        "bn": "একজন অভিভাবক হাসেন, মা-বাবা দুজনে থালা ভাগ করেন, এবং খুশি মানুষেরা প্রতিটি শান্ত ব্যক্তিকে অভিবাদন জানান।",
         "used_words": [
-          "Woman",
-          "Ant",
-          "Frog",
-          "Banana"
+          "Parent",
+          "Parents",
+          "People",
+          "Person"
         ]
       },
       {
-        "en": "Good people and one kind person eat the apple and banana, and kind parents like our community!",
-        "bn": "অনেক ভালো মানুষ ও প্রতিবেশী মিলে আপেল ও কলা খায়, আর সবার মনে আনন্দ ভরে থাকে!",
+        "en": "An apple and a banana sit on the mat near a tiny ant.",
+        "bn": "একটি ছোট্ট পিঁপড়ার কাছে মাদুরের ওপর একটি আপেল ও একটি কলা আছে।",
         "used_words": [
-          "Parents",
-          "People",
-          "Person",
           "Apple",
-          "Banana"
+          "Banana",
+          "Ant"
+        ]
+      },
+      {
+        "en": "A green frog hops in the yard and makes the family laugh.",
+        "bn": "একটি সবুজ ব্যাঙ উঠোনে লাফায় এবং পরিবারটিকে হাসায়।",
+        "used_words": [
+          "Frog"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "পরিবারের সব সম্পর্ক, \"parent / parents\", \"person / people\" এবং স্বরধ্বনির আগে \"an\" ব্যবহার করে পিকনিকের গল্প লেখা হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "person/people, parent/parents, এবং স্বরধ্বনির আগে \"an\" (an apple, an ant)।",
       "rules_used": [
         {
-          "rule_bn": "একজন বনাম দুজন অভিভাবক",
-          "en": "one parent and kind parents",
-          "bn": "একজন অভিভাবক ও মা-বাবা"
+          "rule_bn": "person → people",
+          "en": "Happy people greet each person.",
+          "bn": "খুশি মানুষেরা প্রতিটি ব্যক্তিকে অভিবাদন জানান।"
         },
         {
-          "rule_bn": "একজন \"person\" ও অনেক \"people\"",
-          "en": "Good people and one kind person",
-          "bn": "ভালো মানুষজন ও একজন দয়ালু ব্যক্তি"
+          "rule_bn": "parent → parents",
+          "en": "One parent smiles; parents share.",
+          "bn": "একজন অভিভাবক হাসেন; মা-বাবা ভাগ করেন।"
         },
         {
-          "rule_bn": "স্বরধ্বনির আগে \"an\"",
-          "en": "a red apple and one black ant",
-          "bn": "একটি লাল আপেল ও একটি কালো পিঁপড়া"
+          "rule_bn": "স্বরধ্বনির আগে an",
+          "en": "An apple and an ant.",
+          "bn": "একটি আপেল এবং একটি পিঁপড়া।"
         },
         {
-          "rule_bn": "পরিবার জোড়া দেওয়া",
-          "en": "father, mother, sister, and son",
-          "bn": "বাবা, মা, বোন ও ছেলে"
+          "rule_bn": "with / near / in",
+          "en": "In the yard near a tiny ant.",
+          "bn": "ছোট্ট পিঁপড়ার কাছে উঠোনে।"
         }
       ],
-      "easy_tip_bn": "\"woman\" মানে একজন নারী, আর \"apple / ant\"-এর আগে সবসময় \"an\" মনে রাখবে!"
+      "easy_tip_bn": "\"an apple\", \"an ant\" — মনে রাখো স্বরধ্বনির আগে \"an\"!"
     },
     "conversions": [
       {
-        "prompt_bn": "আমার দাদা, দাদি, বাবা ও মা আমাদের প্রতিবেশীর সাথে কথা বলেন।",
-        "expected_en": "My grandfather, grandmother, father, and mother speak with our neighbor.",
+        "prompt_bn": "একটি আপেল ও একটি কলা মাদুরে আছে।",
+        "expected_en": "An apple and a banana are on the mat.",
         "accepted_variants": [
-          "Grandfather, grandmother, father, and mother speak with the neighbor."
+          "A banana and an apple are on the mat."
         ],
         "required_keywords": [
-          "grandfather",
-          "grandmother",
-          "neighbor"
+          "apple",
+          "banana"
         ],
         "word_tiles": [
-          "My",
-          "grandfather",
-          "grandmother",
-          "father",
-          "and",
-          "mother",
-          "speak",
-          "with",
-          "our",
-          "neighbor",
-          "father",
-          "mother"
-        ]
-      },
-      {
-        "prompt_bn": "একজন পুরুষ ও একজন নারী একজন অভিভাবক ও মা-বাবাকে সাহায্য করেন।",
-        "expected_en": "A man and a woman help a parent and good parents.",
-        "accepted_variants": [
-          "One man and one woman support parents and a parent."
-        ],
-        "required_keywords": [
-          "man",
-          "woman",
-          "parents"
-        ],
-        "word_tiles": [
-          "A",
-          "man",
-          "and",
-          "a",
-          "woman",
-          "help",
-          "a",
-          "parent",
-          "and",
-          "good",
-          "parents",
-          "parent",
-          "person"
-        ]
-      },
-      {
-        "prompt_bn": "স্বামী, স্ত্রী, ছেলে ও বোন ভালো মানুষের সাথে কাজ করে।",
-        "expected_en": "The husband, wife, son, and sister work with good people.",
-        "accepted_variants": [
-          "Husband, wife, son, and sister help good people."
-        ],
-        "required_keywords": [
-          "husband",
-          "wife",
-          "sister"
-        ],
-        "word_tiles": [
-          "The",
-          "husband",
-          "wife",
-          "son",
-          "and",
-          "sister",
-          "work",
-          "with",
-          "good",
-          "people",
-          "son",
-          "people"
-        ]
-      },
-      {
-        "prompt_bn": "ছোট মেয়েটি একটি সবুজ ব্যাঙ, একটি পিঁপড়া, একটি আপেল ও একটি কলা দেখে।",
-        "expected_en": "The girl sees a green frog, an ant, an apple, and a banana.",
-        "accepted_variants": [
-          "A girl sees one frog, one ant, an apple, and a banana."
-        ],
-        "required_keywords": [
-          "girl",
-          "frog",
-          "ant"
-        ],
-        "word_tiles": [
-          "The",
-          "girl",
-          "sees",
-          "a",
-          "green",
-          "frog",
-          "an",
-          "ant",
-          "an",
+          "An",
           "apple",
           "and",
           "a",
           "banana",
-          "apple",
-          "banana"
+          "are",
+          "on",
+          "the",
+          "mat",
+          "ant",
+          "frog"
+        ]
+      },
+      {
+        "prompt_bn": "অনেক মানুষ একজন দয়ালু প্রতিবেশীকে অভিবাদন জানান।",
+        "expected_en": "Many people greet a kind neighbor.",
+        "accepted_variants": [
+          "People greet a kind neighbor."
+        ],
+        "required_keywords": [
+          "people",
+          "neighbor"
+        ],
+        "word_tiles": [
+          "Many",
+          "people",
+          "greet",
+          "a",
+          "kind",
+          "neighbor",
+          "person",
+          "parents"
+        ]
+      },
+      {
+        "prompt_bn": "একজন স্বামী ও স্ত্রী সাথে বসেন।",
+        "expected_en": "A husband and a wife sit together.",
+        "accepted_variants": [
+          "The husband and wife sit together."
+        ],
+        "required_keywords": [
+          "husband",
+          "wife"
+        ],
+        "word_tiles": [
+          "A",
+          "husband",
+          "and",
+          "a",
+          "wife",
+          "sit",
+          "together",
+          "man",
+          "woman"
+        ]
+      },
+      {
+        "prompt_bn": "একজন বোন ও একজন ছেলে দাদুর কাছে বসেন।",
+        "expected_en": "A sister and a son sit near the grandfather.",
+        "accepted_variants": [
+          "A sister and a son sit near grandfather."
+        ],
+        "required_keywords": [
+          "sister",
+          "son",
+          "grandfather"
+        ],
+        "word_tiles": [
+          "A",
+          "sister",
+          "and",
+          "a",
+          "son",
+          "sit",
+          "near",
+          "the",
+          "grandfather",
+          "mother",
+          "father"
         ]
       }
     ]
@@ -4492,8 +4135,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u011",
     "capstone_index": 1,
-    "episode_title_en": "Unit 11 Story 2: Kind Neighbor Shares Fruit",
-    "episode_title_bn": "ইউনিট ১১ গল্প ২: দয়ালু প্রতিবেশীর ফল উপহার",
+    "episode_title_en": "Unit 11 Story 2: Garden Tea With the Whole House",
+    "episode_title_bn": "ইউনিট ১১ গল্প ২: সবার সাথে বাগানে চা",
     "target_words": [
       "Father",
       "Girl",
@@ -4518,196 +4161,167 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, a kind person walks early by our tall tree—it is our good neighbor, a tall man with a kind wife and young son!",
-        "bn": "প্রথমে ভোরবেলা একজন দয়ালু ব্যক্তি গাছের পাশ দিয়ে আসেন—তিনি আমাদের প্রতিবেশী, সাথে তাঁর স্ত্রী ও ছেলে।",
+        "en": "A woman and a man visit a grandfather, a grandmother, and a friendly neighbor.",
+        "bn": "একজন নারী ও একজন মানুষ দাদু, দাদি ও একজন বন্ধুত্বপূর্ণ প্রতিবেশীর কাছে যান।",
         "used_words": [
+          "Woman",
           "Man",
-          "Neighbor",
-          "Person",
-          "Son",
-          "Wife"
-        ]
-      },
-      {
-        "en": "My aunt and neighbor bring a red apple and a yellow banana to my grandfather, grandmother, father, and mother.",
-        "bn": "আমার খালা ও প্রতিবেশী আমাদের দাদা, দাদি, বাবা ও মায়ের জন্য লাল আপেল ও হলুদ কলা আনেন।",
-        "used_words": [
-          "Father",
           "Grandfather",
           "Grandmother",
+          "Neighbor"
+        ]
+      },
+      {
+        "en": "A father, a mother, a husband, and a wife sit with a sister, a girl, and a son.",
+        "bn": "একজন বাবা, মা, স্বামী ও স্ত্রী একজন বোন, একটি মেয়ে ও একটি ছেলের সাথে বসেন।",
+        "used_words": [
+          "Father",
           "Mother",
-          "Neighbor",
+          "Husband",
+          "Wife",
+          "Sister",
+          "Girl",
+          "Son"
+        ]
+      },
+      {
+        "en": "One parent cuts an apple, and both parents pass a yellow banana.",
+        "bn": "একজন অভিভাবক একটি আপেল কাটেন, এবং মা-বাবা দুজনেই একটি হলুদ কলা দেন।",
+        "used_words": [
+          "Parent",
           "Apple",
+          "Parents",
           "Banana"
         ]
       },
       {
-        "en": "Then my sister and a young girl sit on the grass, and kind parents speak cleanly.",
-        "bn": "তারপর আমার বোন ও ছোট মেয়েটি ঘাসে বসে, আর মা-বাবা সুন্দর আলাপ করেন।",
+        "en": "Every person feels glad, and kind people share calm smiles.",
+        "bn": "প্রতিটি মানুষ খুশি বোধ করে, এবং সদয় মানুষেরা শান্ত হাসি ভাগ করে।",
         "used_words": [
-          "Girl",
-          "Parents",
-          "Sister"
+          "Person",
+          "People"
         ]
       },
       {
-        "en": "Look near the flower! A black ant can walk slow, and a green frog can sit, and a husband and parent look.",
-        "bn": "ফুলের পাশে দেখো! একটি কালো পিঁপড়া ধীরে হাঁটছে আর সবুজ ব্যাঙ বসে আছে।",
+        "en": "Near the grass, a small ant walks by a green frog.",
+        "bn": "ঘাসের কাছে একটি ছোট পিঁপড়া একটি সবুজ ব্যাঙের পাশ দিয়ে হাঁটে।",
         "used_words": [
-          "Husband",
-          "Parent",
           "Ant",
           "Frog"
-        ]
-      },
-      {
-        "en": "Now one kind woman gives the banana and apple to good people in our community!",
-        "bn": "এখন একজন দয়ালু নারী সবার মাঝে কলা ও আপেল ভাগ করে দেন, আর পুরো সমাজ খুশি হয়!",
-        "used_words": [
-          "People",
-          "Woman",
-          "Apple",
-          "Banana"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "\"man, woman, husband, wife, neighbor\" শব্দগুলোকে বাস্তব আপ্যায়নের গল্পে যুক্ত করা হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "একবচন (parent cuts, ant walks) ও বহুবচন (parents pass, people share) পাশাপাশি দেখানো হয়েছে।",
       "rules_used": [
         {
-          "rule_bn": "প্রতিবেশী ও দম্পতি বোঝানো",
-          "en": "a tall man with a kind wife",
-          "bn": "একজন লম্বা মানুষ ও দয়ালু স্ত্রী"
+          "rule_bn": "একবচন: -s",
+          "en": "One parent cuts an apple.",
+          "bn": "একজন অভিভাবক আপেল কাটেন।"
         },
         {
-          "rule_bn": "অনেক মানুষ বলতে \"people\"",
-          "en": "to good people in our community",
-          "bn": "আমাদের সমাজের ভালো মানুষদের কাছে"
+          "rule_bn": "বহুবচন: -s নেই",
+          "en": "Kind people share calm smiles.",
+          "bn": "সদয় মানুষেরা শান্ত হাসি ভাগ করে।"
         },
         {
-          "rule_bn": "\"an\" বনাম \"a\"",
-          "en": "a red apple and a yellow banana",
-          "bn": "একটি লাল আপেল ও হলুদ কলা"
+          "rule_bn": "by / near",
+          "en": "By a green frog.",
+          "bn": "একটি সবুজ ব্যাঙের পাশে।"
         },
         {
-          "rule_bn": "পরিবারের মুরব্বি ও শিশু",
-          "en": "grandfather, grandmother, sister, and girl",
-          "bn": "দাদা, দাদি, বোন ও মেয়ে"
+          "rule_bn": "an + স্বরধ্বনি",
+          "en": "Cuts an apple.",
+          "bn": "একটি আপেল কাটে।"
         }
       ],
-      "easy_tip_bn": "\"Parents\" মানে মা-বাবা দুজনেই, আর একজন অভিভাবক মানে \"Parent\"!"
+      "easy_tip_bn": "\"one parent cuts\", \"both parents pass\" — একবচনে \"-s\", বহুবচনে নেই!"
     },
     "conversions": [
       {
-        "prompt_bn": "প্রতিবেশী মানুষটি তাঁর স্ত্রী ও ছেলের সাথে একটি আপেল আনেন।",
-        "expected_en": "The neighbor man can bring an apple with a wife and son.",
+        "prompt_bn": "একজন অভিভাবক একটি আপেল কাটেন।",
+        "expected_en": "One parent cuts an apple.",
         "accepted_variants": [
-          "Our neighbor, a man, has an apple with a wife and son."
+          "A parent cuts an apple."
         ],
         "required_keywords": [
-          "neighbor",
-          "wife",
-          "son"
+          "parent",
+          "apple"
         ],
         "word_tiles": [
-          "The",
-          "neighbor",
-          "man",
-          "can",
-          "bring",
+          "One",
+          "parent",
+          "cuts",
           "an",
           "apple",
-          "with",
-          "a",
-          "wife",
-          "and",
-          "son",
+          "banana",
+          "frog"
+        ]
+      },
+      {
+        "prompt_bn": "একজন নারী ও একজন মানুষ একটি প্রতিবেশীর কাছে যান।",
+        "expected_en": "A woman and a man visit a neighbor.",
+        "accepted_variants": [
+          "The woman and man visit a neighbor."
+        ],
+        "required_keywords": [
+          "woman",
           "man",
-          "apple"
-        ]
-      },
-      {
-        "prompt_bn": "মা, বাবা, দাদা ও দাদি মেয়ে ও বোনের সাথে বসেন।",
-        "expected_en": "Mother, father, grandfather, and grandmother sit with the girl and sister.",
-        "accepted_variants": [
-          "My mother, father, grandfather, and grandmother sit with a girl and sister."
-        ],
-        "required_keywords": [
-          "mother",
-          "father",
-          "sister"
-        ],
-        "word_tiles": [
-          "Mother",
-          "father",
-          "grandfather",
-          "and",
-          "grandmother",
-          "sit",
-          "with",
-          "the",
-          "girl",
-          "and",
-          "sister",
-          "girl",
-          "grandfather",
-          "grandmother"
-        ]
-      },
-      {
-        "prompt_bn": "একজন স্বামী ও অভিভাবক ভালো মানুষজনকে সাহায্য করেন।",
-        "expected_en": "A husband and parent help good people and a kind person.",
-        "accepted_variants": [
-          "One husband and parents support good people."
-        ],
-        "required_keywords": [
-          "husband",
-          "parents",
-          "people"
+          "neighbor"
         ],
         "word_tiles": [
           "A",
-          "husband",
-          "and",
-          "parent",
-          "help",
-          "good",
-          "people",
+          "woman",
           "and",
           "a",
-          "kind",
-          "person",
-          "parent",
-          "person"
+          "man",
+          "visit",
+          "a",
+          "neighbor",
+          "wife",
+          "husband"
         ]
       },
       {
-        "prompt_bn": "নারীটি ঘাসের ওপর একটি পিঁপড়া, একটি ব্যাঙ ও একটি কলা দেখেন।",
-        "expected_en": "The woman sees an ant, a frog, and a banana on the grass.",
+        "prompt_bn": "একটি ছোট পিঁপড়া একটি ব্যাঙের পাশে হাঁটে।",
+        "expected_en": "A small ant walks by a frog.",
         "accepted_variants": [
-          "A woman sees one ant, a frog, and a banana on grass."
+          "An ant walks by a green frog."
         ],
         "required_keywords": [
-          "woman",
           "ant",
-          "banana"
+          "frog"
         ],
         "word_tiles": [
-          "The",
-          "woman",
-          "sees",
-          "an",
+          "A",
+          "small",
           "ant",
+          "walks",
+          "by",
           "a",
           "frog",
-          "and",
-          "a",
-          "banana",
-          "on",
-          "the",
-          "grass",
-          "frog"
+          "girl",
+          "son"
+        ]
+      },
+      {
+        "prompt_bn": "প্রতিটি মানুষ খুশি বোধ করে।",
+        "expected_en": "Every person feels glad.",
+        "accepted_variants": [
+          "Each person feels glad."
+        ],
+        "required_keywords": [
+          "person",
+          "glad"
+        ],
+        "word_tiles": [
+          "Every",
+          "person",
+          "feels",
+          "glad",
+          "people",
+          "sister"
         ]
       }
     ]
@@ -4715,8 +4329,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u012",
     "capstone_index": 0,
-    "episode_title_en": "Unit 12 Story 1: Sunday Meals With Family",
-    "episode_title_bn": "ইউনিট ১২ গল্প ১: সকালের নাশতা ও দুপুরের ভোজ",
+    "episode_title_en": "Unit 12 Story 1: Breakfast and Lunch at Home",
+    "episode_title_bn": "ইউনিট ১২ গল্প ১: বাসায় নাশতা ও দুপুরের খাবার",
     "target_words": [
       "Beef",
       "Bread",
@@ -4741,182 +4355,174 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, at breakfast early, we eat soft brown bread and one good egg, and Father has hot black coffee.",
-        "bn": "প্রথমে সকালের নাশতায় আমরা নরম রুটি ও ডিম খাই, আর বাবা গরম কালো কফি পান করেন।",
+        "en": "At breakfast, we eat warm bread, an egg, and sweet mango with milk or coffee.",
+        "bn": "নাশতায় আমরা গরম রুটি, একটি ডিম এবং দুধ বা কফির সাথে মিষ্টি আম খাই।",
         "used_words": [
-          "Bread",
           "Breakfast",
-          "Coffee",
-          "Egg"
+          "Bread",
+          "Egg",
+          "Mango",
+          "Milk",
+          "Coffee"
         ]
       },
       {
-        "en": "Then at lunch, Mother and Grandmother make chicken, beef, white fish, and warm meat with gold oil.",
-        "bn": "তারপর দুপুরের খাবারে মা ও দাদি সোনালি তেল দিয়ে মুরগি, গরুর মাংস, সাদা মাছ ও মাংস রান্না করেন।",
+        "en": "At lunch, a cook makes white rice, fish, beef, chicken, and meat with oil and salt.",
+        "bn": "দুপুরের খাবারে একজন রাঁধুনি তেল ও লবণ দিয়ে সাদা ভাত, মাছ, গরুর মাংস, মুরগি ও মাংস রান্না করেন।",
         "used_words": [
+          "Lunch",
+          "Rice",
+          "Fish",
           "Beef",
           "Chicken",
-          "Fish",
-          "Lunch",
           "Meat",
-          "Oil"
+          "Oil",
+          "Salt"
         ]
       },
       {
-        "en": "Mother and Grandmother make soft potato, warm white rice with salt, and red tomato, and we drink clean cold water.",
-        "bn": "পাশাপাশি তাঁরা লবণ ও লাল টমেটোর সাথে নরম আলু ও সাদা ভাত রান্না করেন, আর আমরা ঠান্ডা পানি পান করি।",
+        "en": "A soft potato and a red tomato sit on a clean plate.",
+        "bn": "একটি নরম আলু ও একটি লাল টমেটো একটি পরিষ্কার থালায় আছে।",
         "used_words": [
           "Potato",
-          "Rice",
-          "Salt",
-          "Tomato",
-          "Water"
+          "Tomato"
         ]
       },
       {
-        "en": "Now Grandfather can bring cold fruit juice and a yellow mango, and a small child can drink warm milk.",
-        "bn": "এখন দাদা ঠান্ডা ফলের জুস ও হলুদ আম দেন, আর ছোট শিশুটি উষ্ণ দুধ পান করে।",
+        "en": "We drink cold water and sweet fruit juice in bright cups.",
+        "bn": "আমরা উজ্জ্বল কাপে ঠান্ডা পানি ও মিষ্টি ফলের জুস পান করি।",
         "used_words": [
+          "Water",
           "Fruit",
-          "Juice",
-          "Mango",
-          "Milk"
+          "Juice"
         ]
       },
       {
-        "en": "In the cool night wind, our family sit with hot tea at a good lunch!",
-        "bn": "শীতল সন্ধ্যায় পেট ভরে খাওয়ার পর পুরো পরিবার গরম চা নিয়ে গল্পে বসে!",
+        "en": "Warm tea sits on the mat for calm friends.",
+        "bn": "শান্ত বন্ধুদের জন্য মাদুরের ওপর গরম চা আছে।",
         "used_words": [
-          "Lunch",
           "Tea"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "খাবারের সময়ের আগে \"at\" (\"at breakfast / at lunch\"), গোনা যায় না এমন তরল ও \"with\"-এর সঠিক ব্যবহার।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "at breakfast/lunch, an egg, with oil/salt, এবং অগণনীয় খাবার (rice, milk, water, tea)।",
       "rules_used": [
         {
-          "rule_bn": "খাবারের সময়ের আগে \"at\"",
-          "en": "at breakfast ... at lunch",
-          "bn": "সকালের নাশতায় ... দুপুরের খাবারে"
+          "rule_bn": "at + খাবারের সময়",
+          "en": "At breakfast; at lunch.",
+          "bn": "নাশতায়; দুপুরের খাবারে।"
         },
         {
-          "rule_bn": "গোনা যায় না এমন খাবার",
-          "en": "bread, coffee, rice, salt, water, milk",
-          "bn": "রুটি, কফি, ভাত, লবণ, পানি, দুধ"
+          "rule_bn": "an + স্বরধ্বনি",
+          "en": "An egg and sweet mango.",
+          "bn": "একটি ডিম ও মিষ্টি আম।"
         },
         {
-          "rule_bn": "উপকরণ যোগ করতে \"with\"",
-          "en": "white rice with salt ... meat with gold oil",
-          "bn": "লবণ দিয়ে সাদা ভাত ... তেল দিয়ে মাংস"
+          "rule_bn": "with + উপকরণ",
+          "en": "Meat with oil and salt.",
+          "bn": "তেল ও লবণ দিয়ে মাংস।"
         },
         {
-          "rule_bn": "একটি ডিম ও একটি আম",
-          "en": "one good egg ... a yellow mango",
-          "bn": "একটি ভালো ডিম ... একটি হলুদ আম"
+          "rule_bn": "drink + পানীয়",
+          "en": "We drink water and juice.",
+          "bn": "আমরা পানি ও জুস পান করি।"
         }
       ],
-      "easy_tip_bn": "ভাত-পানি-দুধের আগে \"a\" বসবে না, কিন্তু ডিম বা আম গোনা যায় বলে \"an egg / a mango\" বসবে!"
+      "easy_tip_bn": "অগণনীয় খাবার (rice, water, milk, salt) এর আগে \"a\" লাগে না!"
     },
     "conversions": [
       {
-        "prompt_bn": "নাশতায় আমরা রুটি, ডিম, কফি ও দুধ খাই।",
-        "expected_en": "At breakfast, we have bread, egg, coffee, and milk.",
+        "prompt_bn": "নাশতায় আমরা রুটি ও একটি ডিম খাই।",
+        "expected_en": "We eat bread and an egg at breakfast.",
         "accepted_variants": [
-          "We eat bread and egg, and drink coffee and milk at breakfast."
+          "At breakfast we eat bread and an egg."
         ],
         "required_keywords": [
-          "breakfast",
-          "bread",
-          "egg"
-        ],
-        "word_tiles": [
-          "At",
-          "breakfast",
-          "we",
-          "have",
           "bread",
           "egg",
-          "coffee",
+          "breakfast"
+        ],
+        "word_tiles": [
+          "We",
+          "eat",
+          "bread",
           "and",
-          "milk",
+          "an",
+          "egg",
+          "at",
+          "breakfast",
           "coffee",
           "milk"
         ]
       },
       {
-        "prompt_bn": "দুপুরের খাবারে মাছ, মুরগি, গরুর মাংস ও ভাত আছে।",
-        "expected_en": "At lunch, there is fish, chicken, beef, and rice.",
+        "prompt_bn": "দুপুরে আমরা ভাত ও মাছ খাই।",
+        "expected_en": "We eat rice and fish at lunch.",
         "accepted_variants": [
-          "We eat fish, chicken, beef, and rice at lunch."
+          "At lunch we eat rice and fish."
         ],
         "required_keywords": [
-          "lunch",
-          "fish",
-          "rice"
-        ],
-        "word_tiles": [
-          "At",
-          "lunch",
-          "there",
-          "is",
-          "fish",
-          "chicken",
-          "beef",
-          "and",
           "rice",
-          "chicken",
-          "beef"
-        ]
-      },
-      {
-        "prompt_bn": "মা তেল, লবণ, মাংস, আলু ও টমেটো আনতে পারেন।",
-        "expected_en": "Mother can bring oil, salt, meat, potato, and tomato.",
-        "accepted_variants": [
-          "My mother has oil, salt, meat, potato, and tomato."
-        ],
-        "required_keywords": [
-          "oil",
-          "salt",
-          "potato"
+          "fish",
+          "lunch"
         ],
         "word_tiles": [
-          "Mother",
-          "can",
-          "bring",
-          "oil",
-          "salt",
-          "meat",
-          "potato",
+          "We",
+          "eat",
+          "rice",
           "and",
-          "tomato",
-          "meat",
-          "tomato"
+          "fish",
+          "at",
+          "lunch",
+          "beef",
+          "chicken"
         ]
       },
       {
-        "prompt_bn": "ফল, আম, জুস, পানি ও চা আমাদের ভালো লাগে।",
-        "expected_en": "We like fruit, mango, juice, water, and tea.",
+        "prompt_bn": "আমরা তেল ও লবণ দিয়ে আলু রান্না করি।",
+        "expected_en": "We cook potato with oil and salt.",
         "accepted_variants": [
-          "I like fruit, mango, juice, water, and hot tea."
+          "We cook a potato with oil and salt."
         ],
         "required_keywords": [
-          "mango",
-          "juice",
+          "potato",
+          "oil",
+          "salt"
+        ],
+        "word_tiles": [
+          "We",
+          "cook",
+          "potato",
+          "with",
+          "oil",
+          "and",
+          "salt",
+          "tomato",
+          "meat"
+        ]
+      },
+      {
+        "prompt_bn": "আমরা গরম চা ও ঠান্ডা পানি পান করি।",
+        "expected_en": "We drink hot tea and cold water.",
+        "accepted_variants": [
+          "We drink cold water and hot tea."
+        ],
+        "required_keywords": [
+          "tea",
           "water"
         ],
         "word_tiles": [
           "We",
-          "like",
-          "fruit",
-          "mango",
-          "juice",
-          "water",
-          "and",
+          "drink",
+          "hot",
           "tea",
-          "fruit",
-          "tea"
+          "and",
+          "cold",
+          "water",
+          "juice",
+          "mango"
         ]
       }
     ]
@@ -4924,8 +4530,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u012",
     "capstone_index": 1,
-    "episode_title_en": "Unit 12 Story 2: Fresh Kitchen at Home",
-    "episode_title_bn": "ইউনিট ১২ গল্প ২: ঘরোয়া রান্নাঘরের তাজা খাবার",
+    "episode_title_en": "Unit 12 Story 2: Fresh Fruit and Warm Rice",
+    "episode_title_bn": "ইউনিট ১২ গল্প ২: তাজা ফল ও গরম ভাত",
     "target_words": [
       "Beef",
       "Bread",
@@ -4950,192 +4556,169 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, our neighbor can bring good fruit, a yellow mango, and a red tomato to our family.",
-        "bn": "প্রথমে আমাদের প্রতিবেশী ভালো ফল, হলুদ আম ও লাল টমেটো নিয়ে আসেন।",
+        "en": "Warm bread, coffee, tea, milk, and an egg start a bright breakfast.",
+        "bn": "গরম রুটি, কফি, চা, দুধ ও একটি ডিম উজ্জ্বল নাশতা শুরু করে।",
         "used_words": [
-          "Fruit",
-          "Mango",
-          "Tomato"
+          "Bread",
+          "Coffee",
+          "Tea",
+          "Milk",
+          "Egg",
+          "Breakfast"
         ]
       },
       {
-        "en": "At breakfast, we drink clean water, hot tea, and coffee with warm bread and one egg.",
-        "bn": "নাশতায় আমরা পরিষ্কার পানি, গরম চা ও কফির সাথে গরম রুটি এবং একটি ডিম খাই।",
+        "en": "A yellow mango, ripe fruit, and cool juice sit by clean water.",
+        "bn": "পরিষ্কার পানির পাশে একটি হলুদ আম, পাকা ফল ও ঠান্ডা জুস আছে।",
         "used_words": [
-          "Bread",
-          "Breakfast",
-          "Coffee",
-          "Egg",
-          "Tea",
+          "Mango",
+          "Fruit",
+          "Juice",
           "Water"
         ]
       },
       {
-        "en": "Then my aunt helps make lunch with chicken, beef, white fish, meat, soft potato, and white rice with oil and salt.",
-        "bn": "তারপর খালা তেল ও লবণ দিয়ে মুরগি, গরুর মাংস, মাছ, আলু ও সাদা ভাত তৈরি করেন।",
+        "en": "At lunch, we have rice, fish, beef, chicken, and tender meat.",
+        "bn": "দুপুরে আমাদের ভাত, মাছ, গরুর মাংস, মুরগি ও নরম মাংস আছে।",
         "used_words": [
+          "Lunch",
+          "Rice",
+          "Fish",
           "Beef",
           "Chicken",
-          "Fish",
-          "Lunch",
-          "Meat",
-          "Oil",
+          "Meat"
+        ]
+      },
+      {
+        "en": "The cook fries a potato and a red tomato with light oil and salt.",
+        "bn": "রাঁধুনি হালকা তেল ও লবণ দিয়ে একটি আলু ও একটি লাল টমেটো ভাজেন।",
+        "used_words": [
           "Potato",
-          "Rice",
+          "Tomato",
+          "Oil",
           "Salt"
         ]
       },
       {
-        "en": "Now my brother can drink cold fruit juice, and our baby can drink warm milk and eat yellow mango.",
-        "bn": "এখন আমার ভাই ঠান্ডা ফলের জুস পান করে, আর ছোট শিশুটি উষ্ণ দুধ ও হলুদ আম খায়।",
-        "used_words": [
-          "Fruit",
-          "Juice",
-          "Mango",
-          "Milk"
-        ]
-      },
-      {
-        "en": "With good tea and clean cold water, our family are good at lunch!",
-        "bn": "ভালো চা আর পরিষ্কার ঠান্ডা পানির সাথে আমাদের পরিবারের দুপুরের খাবার দারুণ জমে ওঠে!",
-        "used_words": [
-          "Lunch",
-          "Tea",
-          "Water"
-        ]
+        "en": "Every cup and plate is clean on the table.",
+        "bn": "টেবিলের ওপর প্রতিটি কাপ ও থালা পরিষ্কার।",
+        "used_words": []
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "একবেলার নাশতা থেকে দুপুরের ভোজ — \"eat\" বনাম \"drink\" ও \"with\"-এর বাস্তব প্রয়োগ দেখানো হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "খাবারের নাম, at lunch, with light oil, এবং have/eat/drink এর সহজ ব্যবহার।",
       "rules_used": [
         {
-          "rule_bn": "তরলে \"drink\", খাবারে \"eat\"",
-          "en": "drink clean water ... eat warm bread",
-          "bn": "পানি পান করা ... গরম রুটি খাওয়া"
+          "rule_bn": "at lunch",
+          "en": "At lunch, we have rice.",
+          "bn": "দুপুরে আমাদের ভাত আছে।"
         },
         {
-          "rule_bn": "খাবারের বেলায় \"at lunch\"",
-          "en": "happy at lunch",
-          "bn": "দুপুরের খাবারে খুশি"
+          "rule_bn": "with + উপকরণ",
+          "en": "With light oil and salt.",
+          "bn": "হালকা তেল ও লবণ দিয়ে।"
         },
         {
-          "rule_bn": "সাথে মেশানো বোঝাতে \"with\"",
-          "en": "white rice with oil and salt",
-          "bn": "তেল ও লবণ দিয়ে সাদা ভাত"
+          "rule_bn": "by + জায়গা",
+          "en": "By clean water.",
+          "bn": "পরিষ্কার পানির পাশে।"
         },
         {
-          "rule_bn": "\"an\" বনাম \"a\"",
-          "en": "one egg ... a red tomato",
-          "bn": "একটি ডিম ... একটি লাল টমেটো"
+          "rule_bn": "he / the cook -s",
+          "en": "The cook fries a potato.",
+          "bn": "রাঁধুনি একটি আলু ভাজেন।"
         }
       ],
-      "easy_tip_bn": "পানি বা জুস কখনো \"eat\" নয় — পানীয় মানেই সবসময় \"drink\"!"
+      "easy_tip_bn": "\"a mango\" গোনা যায়, কিন্তু \"milk / water / rice\" গোনা যায় না!"
     },
     "conversions": [
       {
-        "prompt_bn": "আমরা চা ও কফি পান করি, আর শিশু দুধ ও পানি পান করে।",
-        "expected_en": "We drink tea and coffee, and the baby can drink milk and water.",
+        "prompt_bn": "একটি হলুদ আম পানির পাশে আছে।",
+        "expected_en": "A yellow mango is by the water.",
         "accepted_variants": [
-          "My father has tea and coffee, and a child has milk and water."
+          "A mango is by clean water."
         ],
         "required_keywords": [
-          "tea",
-          "coffee",
-          "milk"
-        ],
-        "word_tiles": [
-          "We",
-          "drink",
-          "tea",
-          "and",
-          "coffee",
-          "and",
-          "the",
-          "baby",
-          "can",
-          "drink",
-          "milk",
-          "and",
-          "water",
+          "mango",
           "water"
-        ]
-      },
-      {
-        "prompt_bn": "রুটি, ডিম, ফল, আম ও জুস সকালের নাশতার জন্য ভালো।",
-        "expected_en": "Bread, egg, fruit, mango, and juice are good at breakfast.",
-        "accepted_variants": [
-          "At breakfast, bread, egg, fruit, mango, and juice are good."
-        ],
-        "required_keywords": [
-          "breakfast",
-          "bread",
-          "fruit"
         ],
         "word_tiles": [
-          "Bread",
-          "egg",
-          "fruit",
+          "A",
+          "yellow",
           "mango",
-          "and",
+          "is",
+          "by",
+          "the",
+          "water",
           "juice",
-          "are",
-          "good",
-          "at",
-          "breakfast",
-          "mango",
-          "juice"
+          "milk"
         ]
       },
       {
-        "prompt_bn": "দুপুরের খাবারে আমরা মুরগি, গরুর মাংস, মাছ ও মাংস খাই।",
-        "expected_en": "At lunch, we eat chicken, beef, fish, and meat.",
+        "prompt_bn": "রাঁধুনি তেল দিয়ে একটি টমেটো ভাজেন।",
+        "expected_en": "The cook fries a tomato with oil.",
         "accepted_variants": [
-          "In lunch, we eat chicken, beef, fish, and meat."
+          "A cook fries a tomato with oil."
         ],
         "required_keywords": [
-          "lunch",
-          "chicken",
-          "fish"
+          "tomato",
+          "oil"
         ],
         "word_tiles": [
-          "At",
-          "lunch",
-          "we",
-          "eat",
-          "chicken",
-          "beef",
-          "fish",
-          "and",
-          "meat",
-          "beef",
-          "meat"
+          "The",
+          "cook",
+          "fries",
+          "a",
+          "tomato",
+          "with",
+          "oil",
+          "salt",
+          "potato"
         ]
       },
       {
-        "prompt_bn": "ভাতের সাথে আলু, টমেটো, তেল ও লবণ লাগে।",
-        "expected_en": "We need potato, tomato, oil, and salt with the rice.",
+        "prompt_bn": "দুপুরে আমাদের ভাত ও মুরগি আছে।",
+        "expected_en": "We have rice and chicken at lunch.",
         "accepted_variants": [
-          "We like rice with potato, tomato, oil, and salt."
+          "At lunch we have rice and chicken."
         ],
         "required_keywords": [
           "rice",
-          "potato",
-          "tomato"
+          "chicken",
+          "lunch"
         ],
         "word_tiles": [
           "We",
-          "need",
-          "potato",
-          "tomato",
-          "oil",
-          "and",
-          "salt",
-          "with",
-          "the",
+          "have",
           "rice",
-          "oil",
-          "salt"
+          "and",
+          "chicken",
+          "at",
+          "lunch",
+          "beef",
+          "fish"
+        ]
+      },
+      {
+        "prompt_bn": "এক কাপ গরম কফি ও চা এখানে আছে।",
+        "expected_en": "Hot coffee and tea are here.",
+        "accepted_variants": [
+          "Coffee and tea are here."
+        ],
+        "required_keywords": [
+          "coffee",
+          "tea"
+        ],
+        "word_tiles": [
+          "Hot",
+          "coffee",
+          "and",
+          "tea",
+          "are",
+          "here",
+          "bread",
+          "egg"
         ]
       }
     ]
@@ -5143,8 +4726,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u013",
     "capstone_index": 0,
-    "episode_title_en": "Unit 13 Story 1: Cooking Lunch With Friends in the City",
-    "episode_title_bn": "ইউনিট ১৩ গল্প ১: শহরে বন্ধুদের সাথে রান্না",
+    "episode_title_en": "Unit 13 Story 1: Cooking a Dish in the City",
+    "episode_title_bn": "ইউনিট ১৩ গল্প ১: শহরে একটি পদ রান্না করা",
     "target_words": [
       "Boil",
       "Bottle",
@@ -5169,128 +4752,140 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, in a busy city, our own student group meet to cook a warm dish and lunch together.",
-        "bn": "প্রথমে ব্যস্ত শহরে আমাদের নিজস্ব শিক্ষার্থী দল একসাথে গরম খাবার ও দুপুরের খাবার রান্না করতে জড়ো হয়।",
+        "en": "In a bright city, a friendly group can cook a warm dish together.",
+        "bn": "একটি উজ্জ্বল শহরে একটি বন্ধুত্বপূর্ণ দল একসাথে একটি গরম পদ রান্না করতে পারে।",
         "used_words": [
-          "Cook",
           "City",
-          "Own",
           "Group",
+          "Cook",
           "Dish"
         ]
       },
       {
-        "en": "We wash a clean bottle, bowl, plate, pot, pan, fork, spoon, and small knife.",
-        "bn": "আমরা পরিষ্কার বোতল, বাটি, থালা, হাঁড়ি, কড়াই, কাঁটাচামচ, চামচ ও ছোট ছুরি ধুয়ে নিই।",
+        "en": "They wash a clean bottle, a bowl, a pot, a pan, and a white plate.",
+        "bn": "তারা একটি পরিষ্কার বোতল, বাটি, হাঁড়ি, কড়াই ও সাদা থালা ধোয়।",
         "used_words": [
+          "Wash",
           "Bottle",
           "Bowl",
-          "Fork",
-          "Knife",
+          "Pot",
           "Pan",
-          "Plate",
+          "Plate"
+        ]
+      },
+      {
+        "en": "They cut an onion with a knife and fry it with butter.",
+        "bn": "তারা ছুরি দিয়ে একটি পেঁয়াজ কাটে এবং মাখন দিয়ে তা ভাজে।",
+        "used_words": [
+          "Knife",
+          "Cut",
+          "Onion",
+          "Butter",
+          "Fry"
+        ]
+      },
+      {
+        "en": "They boil hot soup in the pot and pass a spoon and a fork.",
+        "bn": "তারা হাঁড়িতে গরম স্যুপ ফোটায় এবং একটি চামচ ও একটি কাঁটাচামচ দেয়।",
+        "used_words": [
+          "Boil",
+          "Soup",
           "Pot",
           "Spoon",
-          "Wash"
+          "Fork"
         ]
       },
       {
-        "en": "Then my sister can take the knife to cut a white onion, and we boil water in the big pot and fry chicken with yellow butter in the hot pan.",
-        "bn": "তারপর বোন ছুরি দিয়ে সাদা পেঁয়াজ কাটে, আর আমরা বড় হাঁড়িতে পানি ফুটিয়ে তাওয়ায় মাখন দিয়ে মুরগি ভাজি।",
+        "en": "We own a warm bowl of soup and eat with smiles.",
+        "bn": "আমাদের নিজের এক বাটি গরম স্যুপ আছে এবং আমরা হাসি নিয়ে খাই।",
         "used_words": [
-          "Boil",
-          "Butter",
-          "Cut",
-          "Fry",
-          "Knife",
-          "Onion",
-          "Pan",
-          "Pot"
-        ]
-      },
-      {
-        "en": "Now hot chicken soup goes in one bowl, rice is on one clean plate, and we eat with a spoon and fork.",
-        "bn": "এখন বাটিতে গরম স্যুপ ও থালায় ভাত নিয়ে আমরা চামচ আর কাঁটাচামচ দিয়ে মজা করে খাই।",
-        "used_words": [
-          "Bowl",
-          "Fork",
-          "Plate",
-          "Soup",
-          "Spoon"
-        ]
-      },
-      {
-        "en": "Then our own group help wash the pot and pan clean!",
-        "bn": "সব শেষে আমাদের নিজস্ব দল হাঁড়ি ও তাওয়া ধুয়ে সবকিছু আবার ঝকঝকে পরিষ্কার করে রাখে!",
-        "used_words": [
-          "Pan",
-          "Pot",
-          "Wash",
           "Own",
-          "Group"
+          "Bowl",
+          "Soup"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "রান্নাঘরের ধাপগুলো (\"wash -> cut -> boil -> fry -> eat -> wash\") সঠিক পাত্রের preposition (\"in pot / on plate / with knife\") দিয়ে সাজানো।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "in a pot/bowl, with a knife/spoon/fork, এবং সহজ SVO রান্নার বাক্য।",
       "rules_used": [
         {
-          "rule_bn": "পাত্রের ভেতরে \"in\" ও থালায় \"on\"",
-          "en": "boil water in the big pot ... rice on each clean plate",
-          "bn": "বড় হাঁড়িতে পানি ফোটানো ... থালায় ভাত"
+          "rule_bn": "in a pot",
+          "en": "Boil hot soup in the pot.",
+          "bn": "হাঁড়িতে গরম স্যুপ ফোটায়।"
         },
         {
-          "rule_bn": "যন্ত্র দিয়ে কাজ করতে \"with a ...\"",
-          "en": "with a spoon and fork",
-          "bn": "চামচ ও কাঁটাচামচ দিয়ে"
+          "rule_bn": "can + ক্রিয়া",
+          "en": "A group can cook a dish.",
+          "bn": "একটি দল একটি পদ রান্না করতে পারে।"
         },
         {
-          "rule_bn": "নিজস্ব বোঝাতে \"own\"",
-          "en": "our own student group",
-          "bn": "আমাদের নিজস্ব শিক্ষার্থীর দল"
+          "rule_bn": "on / in / with",
+          "en": "In a bright city.",
+          "bn": "একটি উজ্জ্বল শহরে।"
         },
         {
-          "rule_bn": "শহর ও খাবারের নাম",
-          "en": "in a busy city ... a warm dish",
-          "bn": "ব্যস্ত শহরে ... একটি গরম খাবার"
+          "rule_bn": "SVO তালিকা",
+          "en": "Wash a bowl, a pot, and a plate.",
+          "bn": "বাটি, হাঁড়ি ও থালা ধোয়।"
         }
       ],
-      "easy_tip_bn": "রান্নার সব জিনিস ধোয়া = \"wash clean\", আর প্লেটের ওপর রাখলেই \"on the plate\"!"
+      "easy_tip_bn": "\"boil\" = ফোটানো, \"fry\" = ভাজা, \"cut\" = কাটা!"
     },
     "conversions": [
       {
-        "prompt_bn": "আমাদের নিজস্ব দল শহরের রান্নায় পানি ফোটায় ও রান্না করে।",
-        "expected_en": "Our own group can boil water and cook in the city.",
+        "prompt_bn": "তারা একটি হাঁড়িতে গরম স্যুপ ফোটায়।",
+        "expected_en": "They boil hot soup in a pot.",
         "accepted_variants": [
-          "In the city, our own group can cook and boil water."
+          "They boil warm soup in the pot."
         ],
         "required_keywords": [
-          "own",
-          "group",
-          "city"
+          "boil",
+          "soup",
+          "pot"
         ],
         "word_tiles": [
-          "Our",
-          "own",
-          "group",
-          "can",
+          "They",
           "boil",
-          "water",
-          "and",
-          "cook",
+          "hot",
+          "soup",
           "in",
-          "the",
-          "city",
-          "cook",
-          "boil"
+          "a",
+          "pot",
+          "pan",
+          "bowl"
         ]
       },
       {
-        "prompt_bn": "ছুরি দিয়ে পেঁয়াজ কাটো এবং মাখন দিয়ে তাওয়ায় ভাজো।",
-        "expected_en": "Cut the onion with a knife, and fry with butter in the pan.",
+        "prompt_bn": "একটি কাঁটাচামচ ও একটি চামচ থালায় আছে।",
+        "expected_en": "A fork and a spoon are on the plate.",
         "accepted_variants": [
-          "Cut the onion with a knife and fry with butter in the pan."
+          "A spoon and a fork are on the plate."
+        ],
+        "required_keywords": [
+          "fork",
+          "spoon",
+          "plate"
+        ],
+        "word_tiles": [
+          "A",
+          "fork",
+          "and",
+          "a",
+          "spoon",
+          "are",
+          "on",
+          "the",
+          "plate",
+          "knife",
+          "pan"
+        ]
+      },
+      {
+        "prompt_bn": "আমরা ছুরি দিয়ে একটি পেঁয়াজ কাটি।",
+        "expected_en": "We cut an onion with a knife.",
+        "accepted_variants": [
+          "We cut an onion with the knife."
         ],
         "required_keywords": [
           "cut",
@@ -5298,76 +4893,37 @@ export const A0_CAPSTONES = [
           "knife"
         ],
         "word_tiles": [
-          "Cut",
-          "the",
+          "We",
+          "cut",
+          "an",
           "onion",
           "with",
           "a",
           "knife",
-          "and",
           "fry",
-          "with",
-          "butter",
-          "in",
-          "the",
-          "pan",
-          "fry",
-          "butter",
-          "pan"
+          "butter"
         ]
       },
       {
-        "prompt_bn": "হাঁড়িতে গরম স্যুপ, বাটিতে মাখন, আর বোতলে পানি রাখো।",
-        "expected_en": "Put soup in the pot, a bowl here, and water in the bottle.",
+        "prompt_bn": "একটি দল শহরে খাবার রান্না করে।",
+        "expected_en": "A group cooks food in the city.",
         "accepted_variants": [
-          "Soup is in the pot, a bowl is here, and water is in a bottle."
+          "A group cooks in a city."
         ],
         "required_keywords": [
-          "soup",
-          "pot",
-          "bowl"
-        ],
-        "word_tiles": [
-          "Put",
-          "soup",
-          "in",
-          "the",
-          "pot",
-          "a",
-          "bowl",
-          "here",
-          "and",
-          "water",
-          "in",
-          "the",
-          "bottle",
-          "bottle"
-        ]
-      },
-      {
-        "prompt_bn": "থালা, চামচ ও কাঁটাচামচ ধোও; খাবারটি ভালো।",
-        "expected_en": "Wash the plate, dish, spoon, and fork; it is good.",
-        "accepted_variants": [
-          "Wash the dish, plate, spoon, and fork.",
-          "Wash a dish, plate, spoon, and fork."
-        ],
-        "required_keywords": [
-          "wash",
-          "dish",
-          "spoon"
-        ],
-        "word_tiles": [
-          "Wash",
-          "the",
-          "plate",
-          "dish",
-          "spoon",
-          "and",
-          "fork",
-          "it",
-          "is",
-          "good",
+          "group",
           "city"
+        ],
+        "word_tiles": [
+          "A",
+          "group",
+          "cooks",
+          "food",
+          "in",
+          "the",
+          "city",
+          "dish",
+          "wash"
         ]
       }
     ]
@@ -5375,8 +4931,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u013",
     "capstone_index": 1,
-    "episode_title_en": "Unit 13 Story 2: Rainy Night Soup Night",
-    "episode_title_bn": "ইউনিট ১৩ গল্প ২: বৃষ্টির রাতে গরম স্যুপ তৈরি",
+    "episode_title_en": "Unit 13 Story 2: Clean Pot and Warm Soup",
+    "episode_title_bn": "ইউনিট ১৩ গল্প ২: পরিষ্কার হাঁড়ি ও গরম স্যুপ",
     "target_words": [
       "Boil",
       "Bottle",
@@ -5401,203 +4957,168 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, rain is in the city, and our own group cook a warm dish and soup at night.",
-        "bn": "প্রথমে শহরে বৃষ্টি নামে, আর আমাদের নিজস্ব দল রাতে গরম খাবার ও স্যুপ রান্না করে।",
+        "en": "A small group in the city likes a calm cook evening.",
+        "bn": "শহরের একটি ছোট দল শান্ত রান্নার সন্ধ্যা পছন্দ করে।",
         "used_words": [
-          "Cook",
-          "Soup",
-          "City",
-          "Own",
           "Group",
-          "Dish"
+          "City",
+          "Cook"
         ]
       },
       {
-        "en": "Mother and my aunt help us wash a clean bottle, bowl, and white plate.",
-        "bn": "মা ও খালা প্রথমেই পানির বোতল, বাটি ও সাদা থালা ধুতে সাহায্য করেন।",
+        "en": "First they wash a pot, a pan, a bowl, a plate, and a bottle.",
+        "bn": "প্রথমে তারা একটি হাঁড়ি, কড়াই, বাটি, থালা ও বোতল ধোয়।",
         "used_words": [
-          "Bottle",
+          "Wash",
+          "Pot",
+          "Pan",
           "Bowl",
           "Plate",
-          "Wash"
+          "Bottle"
         ]
       },
       {
-        "en": "Then we cut a white onion with a knife, put yellow butter in a pan, and fry the onion gold.",
-        "bn": "তারপর ছুরি দিয়ে সাদা পেঁয়াজ কেটে তাওয়ায় হলুদ মাখন দিয়ে পেঁয়াজ সোনালি করে ভেজে নিই।",
+        "en": "They cut an onion with a knife and fry it with soft butter.",
+        "bn": "তারা ছুরি দিয়ে একটি পেঁয়াজ কাটে এবং নরম মাখন দিয়ে তা ভাজে।",
         "used_words": [
-          "Butter",
           "Cut",
-          "Fry",
-          "Knife",
           "Onion",
-          "Pan"
+          "Knife",
+          "Fry",
+          "Butter"
         ]
       },
       {
-        "en": "Now we boil water in a big pot to cook warm soup, and put hot soup in the bowl with a spoon and fork near our plate.",
-        "bn": "এখন বড় হাঁড়িতে পানি ফুটিয়ে স্যুপ বানাই এবং থালার পাশে চামচ ও কাঁটাচামচ সাজিয়ে বাটিতে স্যুপ পরিবেশন করি।",
+        "en": "Soon they boil a rich dish of soup and serve with a spoon and fork.",
+        "bn": "শীঘ্রই তারা স্যুপের একটি সুন্দর পদ ফোটায় এবং চামচ ও কাঁটাচামচ দিয়ে পরিবেশন করে।",
         "used_words": [
           "Boil",
-          "Bowl",
-          "Cook",
-          "Fork",
-          "Plate",
-          "Pot",
+          "Dish",
           "Soup",
-          "Spoon"
+          "Spoon",
+          "Fork"
         ]
       },
       {
-        "en": "Our own group like warm soup and wash clean at night in the city!",
-        "bn": "শহরের বৃষ্টিমুখর রাতে আমাদের দলের সবাই গরম স্যুপ উপভোগ করে সব ধুয়ে রাখি!",
+        "en": "We own clean plates and have warm smiles.",
+        "bn": "আমাদের নিজের পরিষ্কার থালা ও উষ্ণ হাসি আছে।",
         "used_words": [
-          "Soup",
-          "Wash",
-          "City",
-          "Own",
-          "Group"
+          "Own"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "রান্নার প্রতিটি কাজের ধারাবাহিকতা এবং শহরের নিজস্ব দলের কথা \"our own group\" দিয়ে গুছিয়ে বলা হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "in/with, সহজ বর্তমান কাল, এবং পাত্রের সঠিক ব্যবহার।",
       "rules_used": [
         {
-          "rule_bn": "ছুরি দিয়ে কাটা \"cut ... with a knife\"",
-          "en": "cut a white onion with a knife",
-          "bn": "ছুরি দিয়ে সাদা পেঁয়াজ কাটা"
+          "rule_bn": "with a knife/spoon",
+          "en": "Serve with a spoon and fork.",
+          "bn": "চামচ ও কাঁটাচামচ দিয়ে পরিবেশন করে।"
         },
         {
-          "rule_bn": "পাত্রের অবস্থান",
-          "en": "boil water in a big pot ... butter in a pan",
-          "bn": "হাঁড়িতে পানি ফোটানো ... তাওয়ায় মাখন"
+          "rule_bn": "has / have / own",
+          "en": "We own clean plates.",
+          "bn": "আমাদের নিজের পরিষ্কার থালা আছে।"
         },
         {
-          "rule_bn": "বাটি ও বোতল",
-          "en": "put hot soup in the bowl",
-          "bn": "বাটিতে গরম স্যুপ রাখা"
+          "rule_bn": "in + জায়গা",
+          "en": "A group in the city.",
+          "bn": "শহরের একটি দল।"
         },
         {
-          "rule_bn": "গরম খাবারের বর্ণনা",
-          "en": "a warm dish and soup",
-          "bn": "একটি গরম খাবার ও স্যুপ"
+          "rule_bn": "an + স্বরধ্বনি",
+          "en": "Cut an onion.",
+          "bn": "একটি পেঁয়াজ কাটে।"
         }
       ],
-      "easy_tip_bn": "\"Boil\" হলো পানি ফোটানো, আর তেল-মাখনে ভাজা হলো \"Fry\"!"
+      "easy_tip_bn": "\"a bowl of soup\" = এক বাটি স্যুপ!"
     },
     "conversions": [
       {
-        "prompt_bn": "আমরা শহরের নিজস্ব দলের জন্য স্যুপ রান্না করি ও পানি ফোটাই।",
-        "expected_en": "We cook soup and boil water with our own group in the city.",
+        "prompt_bn": "তারা নরম মাখন দিয়ে পেঁয়াজ ভাজে।",
+        "expected_en": "They fry onion with soft butter.",
         "accepted_variants": [
-          "Our own group in the city can cook soup and boil water."
+          "They fry an onion with butter."
         ],
         "required_keywords": [
-          "cook",
+          "fry",
+          "onion",
+          "butter"
+        ],
+        "word_tiles": [
+          "They",
+          "fry",
+          "onion",
+          "with",
+          "soft",
+          "butter",
           "boil",
           "soup"
+        ]
+      },
+      {
+        "prompt_bn": "আমরা বোতল ও থালা ধুই।",
+        "expected_en": "We wash the bottle and plate.",
+        "accepted_variants": [
+          "We wash a bottle and a plate."
+        ],
+        "required_keywords": [
+          "wash",
+          "bottle",
+          "plate"
         ],
         "word_tiles": [
           "We",
-          "cook",
-          "soup",
-          "and",
-          "boil",
-          "water",
-          "with",
-          "our",
-          "own",
-          "group",
-          "in",
-          "the",
-          "city",
-          "city",
-          "own",
-          "group"
-        ]
-      },
-      {
-        "prompt_bn": "বাটিতে মাখন ও বোতলে পানি রাখো; হাঁড়ি ধোও।",
-        "expected_en": "Put butter in the bowl and water in the bottle; wash the pot.",
-        "accepted_variants": [
-          "Wash the pot, put butter in a bowl, and water in the bottle."
-        ],
-        "required_keywords": [
-          "butter",
-          "bowl",
-          "bottle"
-        ],
-        "word_tiles": [
-          "Put",
-          "butter",
-          "in",
-          "the",
-          "bowl",
-          "and",
-          "water",
-          "in",
-          "the",
-          "bottle;",
           "wash",
           "the",
-          "pot",
-          "wash",
+          "bottle",
+          "and",
+          "plate",
+          "bowl",
           "pot"
         ]
       },
       {
-        "prompt_bn": "ছুরি দিয়ে পেঁয়াজ কাটো ও তাওয়ায় ভাজো।",
-        "expected_en": "Cut the onion with a knife and fry in the pan.",
+        "prompt_bn": "প্রতিটি বন্ধুর একটি পরিষ্কার চামচ আছে।",
+        "expected_en": "Each friend has a clean spoon.",
         "accepted_variants": [
-          "Cut an onion with the knife and fry in a pan."
+          "A friend has a clean spoon."
         ],
         "required_keywords": [
-          "cut",
-          "onion",
-          "knife"
-        ],
-        "word_tiles": [
-          "Cut",
-          "the",
-          "onion",
-          "with",
-          "a",
-          "knife",
-          "and",
-          "fry",
-          "in",
-          "the",
-          "pan",
-          "fry",
-          "pan"
-        ]
-      },
-      {
-        "prompt_bn": "থালা, কাঁটাচামচ, চামচ ও খাবারটি আনো।",
-        "expected_en": "Bring the plate, fork, spoon, and the warm dish.",
-        "accepted_variants": [
-          "Bring the plate, dish, fork, and spoon.",
-          "Take a dish, plate, fork, and spoon."
-        ],
-        "required_keywords": [
-          "plate",
-          "dish",
-          "spoon"
-        ],
-        "word_tiles": [
-          "Bring",
-          "the",
-          "plate",
-          "fork",
           "spoon",
-          "and",
-          "the",
-          "warm",
+          "has"
+        ],
+        "word_tiles": [
+          "Each",
+          "friend",
+          "has",
+          "a",
+          "clean",
+          "spoon",
+          "fork",
+          "dish"
+        ]
+      },
+      {
+        "prompt_bn": "দলটি একটি সুন্দর পদ ফোটায়।",
+        "expected_en": "The group boils a nice dish.",
+        "accepted_variants": [
+          "A group boils a nice dish."
+        ],
+        "required_keywords": [
+          "group",
+          "dish"
+        ],
+        "word_tiles": [
+          "The",
+          "group",
+          "boils",
+          "a",
+          "nice",
           "dish",
-          "bowl",
-          "pot"
+          "city",
+          "own"
         ]
       }
     ]
@@ -5605,8 +5126,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u014",
     "capstone_index": 0,
-    "episode_title_en": "Unit 14 Story 1: First Visit Greeting Everyone",
-    "episode_title_bn": "ইউনিট ১৪ গল্প ১: নতুন জায়গায় ভদ্র সম্ভাষণ",
+    "episode_title_en": "Unit 14 Story 1: Polite Day at a Local Cafe",
+    "episode_title_bn": "ইউনিট ১৪ গল্প ১: স্থানীয় ক্যাফেতে ভদ্র দিন",
     "target_words": [
       "First time",
       "Let it go",
@@ -5631,401 +5152,364 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, early at the open window, I tell a local woman, \"Hi! Good morning! It is my first time here!\"",
-        "bn": "প্রথমে ভোরে খোলা জানালার পাশে একজন স্থানীয় নারীকে শুভেচ্ছা জানাই: \"হাই! শুভ সকাল! এখানে এটি আমার প্রথমবার!\"",
+        "en": "It is a first time at a local cafe, and we sit at a window seat.",
+        "bn": "একটি স্থানীয় ক্যাফেতে এটি প্রথমবার, এবং আমরা জানালার পাশের আসনে বসি।",
         "used_words": [
           "First time",
           "Local",
-          "Window",
+          "Window"
+        ]
+      },
+      {
+        "en": "We say, \"Hi\" and \"Good morning,\" and we show a warm smile.",
+        "bn": "আমরা \"ওহে\" ও \"শুভ সকাল\" বলি এবং একটি উষ্ণ হাসি দেখাই।",
+        "used_words": [
+          "Hi",
           "Good morning",
-          "Hi"
+          "Show"
         ]
       },
       {
-        "en": "Then I ask, \"Excuse me, please show me the fruit tree—is it alright?\"",
-        "bn": "তারপর ভদ্রভাবে জিজ্ঞাসা করি, \"মাফ করবেন, গাছটি দেখাবেন কি? সব ঠিক আছে তো?\"",
+        "en": "Friends say, \"Excuse me,\" \"Pardon,\" and \"Please,\" and a host says, \"Sure\" and \"Of course.\"",
+        "bn": "বন্ধুরা বলে \"মাফ করবেন\", \"ক্ষমা করবেন\" ও \"দয়া করে\", আর অভ্যর্থনাকারী বলেন \"নিশ্চয়ই\" ও \"অবশ্যই।\"",
         "used_words": [
-          "Show",
-          "Alright",
           "Excuse me",
-          "Please"
-        ]
-      },
-      {
-        "en": "She tells us, \"Of course! Okay, sure!\" and in fast wind, she asks, \"Pardon?\" \"No, let it go!\"",
-        "bn": "তিনি বলেন, \"অবশ্যই! ঠিক আছে!\" আর দমকা বাতাসে \"ক্ষমা করবেন?\" বললে আমি বলি, \"না, কিছু না, ছেড়ে দিন!\"",
-        "used_words": [
-          "Let it go",
-          "No",
-          "Of course",
-          "Okay",
           "Pardon",
-          "Sure"
+          "Please",
+          "Sure",
+          "Of course"
         ]
       },
       {
-        "en": "Now at lunch people walk by and tell \"Good afternoon!\", and in the cool night wind neighbors speak \"Good evening!\"",
-        "bn": "এখন দুপুরে সবাই বলে \"শুভ অপরাহ্ণ!\", আর শীতল সন্ধ্যায় প্রতিবেশীরা বলেন \"শুভ সন্ধ্যা!\"",
+        "en": "One cup is cold, and I say, \"No, a warm cup is alright, and okay, let it go.\"",
+        "bn": "একটি কাপ ঠান্ডা, এবং আমি বলি, \"না, একটি উষ্ণ কাপই ঠিক আছে, ও ঠিক আছে, ছেড়ে দাও।\"",
+        "used_words": [
+          "No",
+          "Alright",
+          "Okay",
+          "Let it go"
+        ]
+      },
+      {
+        "en": "We say, \"Good afternoon,\" \"Good evening,\" \"See you,\" \"Bye,\" and \"Good night\" at home.",
+        "bn": "আমরা \"শুভ দুপুর\", \"শুভ সন্ধ্যা\", \"আবার দেখা হবে\", \"বিদায়\" এবং বাসায় \"শুভ রাত্রি\" বলি।",
         "used_words": [
           "Good afternoon",
-          "Good evening"
-        ]
-      },
-      {
-        "en": "At night, we speak cleanly at the window: \"Bye! See you, and good night!\"",
-        "bn": "রাতে জানালার পাশ থেকে আমরা ভদ্রভাবে বিদায় নিই: \"বিদায়! আবার দেখা হবে, এবং শুভ রাত্রি!\"",
-        "used_words": [
-          "Window",
+          "Good evening",
+          "See you",
           "Bye",
-          "Good night",
-          "See you"
+          "Good night"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "সকাল থেকে রাত পর্যন্ত কখন কোন ভদ্র সম্ভাষণ (\"Good morning / afternoon / evening / night\") আর অনুরোধ (\"Please / Excuse me\") বলতে হয় তার বাস্তব প্রয়োগ।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "সহজ \"I say / We say / A host says\" কাঠামো দিয়েই ২০টি ভদ্র অভিবাদন শেখা যায়।",
       "rules_used": [
         {
-          "rule_bn": "প্রথমবার পরিচিত হওয়া",
-          "en": "Hi! Good morning! It is my first time here!",
-          "bn": "হাই! শুভ সকাল! এখানে এটি আমার প্রথমবার!"
+          "rule_bn": "I / We say",
+          "en": "We say, \"Hi\" and \"Good morning.\"",
+          "bn": "আমরা \"ওহে\" ও \"শুভ সকাল\" বলি।"
         },
         {
-          "rule_bn": "অনুরোধ ও দৃষ্টি আকর্ষণ",
-          "en": "Excuse me, please show me...",
-          "bn": "মাফ করবেন, অনুগ্রহ করে আমাকে দেখান..."
+          "rule_bn": "He / She says",
+          "en": "A host says, \"Sure.\"",
+          "bn": "অভ্যর্থনাকারী বলেন, \"নিশ্চয়ই।\""
         },
         {
-          "rule_bn": "সম্মতি ও ছেড়ে দেওয়া",
-          "en": "Of course! Okay, sure! ... Let it go!",
-          "bn": "অবশ্যই! ঠিক আছে! ... ছেড়ে দাও!"
+          "rule_bn": "at a / in a",
+          "en": "At a local cafe.",
+          "bn": "একটি স্থানীয় ক্যাফেতে।"
         },
         {
-          "rule_bn": "সকাল-দুপুর-সন্ধ্যা-রাত",
-          "en": "Good afternoon! ... Good evening! ... Good night!",
-          "bn": "শুভ অপরাহ্ণ ... শুভ সন্ধ্যা ... শুভ রাত্রি!"
+          "rule_bn": "It is",
+          "en": "It is a first time.",
+          "bn": "এটি প্রথমবার।"
         }
       ],
-      "easy_tip_bn": "দেখা হলে \"Good evening\", আর রাতে ঘুমাতে বিদায় নিলেই \"Good night!\""
+      "easy_tip_bn": "একজন হলে \"says\", একের বেশি হলে \"say\"!"
     },
     "conversions": [
       {
-        "prompt_bn": "হাই, শুভ সকাল! এটি আমার প্রথমবার; অনুগ্রহ করে জানালাটি দেখান।",
-        "expected_en": "Hi, good morning! It is my first time; please show the window.",
+        "prompt_bn": "এই স্থানীয় ক্যাফেতে এটি প্রথমবার।",
+        "expected_en": "It is a first time at a local cafe.",
         "accepted_variants": [
-          "Hi! Good morning, this is my first time, please show the window."
+          "It is a first time in a local cafe."
         ],
         "required_keywords": [
-          "hi",
-          "good morning",
-          "first time"
+          "first time",
+          "local"
         ],
         "word_tiles": [
-          "Hi",
-          "good",
-          "morning",
           "It",
           "is",
-          "my",
+          "a",
           "first",
-          "time;",
-          "please",
-          "show",
-          "the",
-          "window",
-          "please",
-          "show",
-          "window"
-        ]
-      },
-      {
-        "prompt_bn": "মাফ করবেন, আপনি কি স্থানীয়? অবশ্যই, সব ঠিক আছে।",
-        "expected_en": "Excuse me, are you a local person? Of course, alright.",
-        "accepted_variants": [
-          "Excuse me, local person? Of course, it is alright."
-        ],
-        "required_keywords": [
-          "excuse me",
-          "local",
-          "of course"
-        ],
-        "word_tiles": [
-          "Excuse",
-          "me",
-          "are",
-          "you",
+          "time",
+          "at",
           "a",
           "local",
-          "person",
-          "Of",
-          "course",
-          "alright",
-          "alright"
-        ]
-      },
-      {
-        "prompt_bn": "শুভ অপরাহ্ণ এবং শুভ সন্ধ্যা! ক্ষমা করবেন, না, ছেড়ে দিন।",
-        "expected_en": "Good afternoon and good evening! Pardon, no, let it go.",
-        "accepted_variants": [
-          "Good afternoon, good evening, pardon, no, let it go."
-        ],
-        "required_keywords": [
-          "good afternoon",
-          "good evening",
-          "pardon"
-        ],
-        "word_tiles": [
-          "Good",
-          "afternoon",
-          "and",
-          "good",
-          "evening",
-          "Pardon",
-          "no",
-          "let",
-          "it",
-          "go",
-          "no",
-          "let it go"
-        ]
-      },
-      {
-        "prompt_bn": "ঠিক আছে, অবশ্যই, দেখা হবে! বিদায় ও শুভ রাত্রি।",
-        "expected_en": "Okay, sure, see you! Bye, and good night.",
-        "accepted_variants": [
-          "Okay, sure, see you, bye, good night."
-        ],
-        "required_keywords": [
-          "okay",
-          "sure",
-          "see you"
-        ],
-        "word_tiles": [
-          "Okay",
-          "sure",
-          "see",
-          "you",
-          "Bye",
-          "and",
-          "good",
-          "night",
-          "bye",
-          "good night"
-        ]
-      }
-    ]
-  },
-  {
-    "unit_id": "u014",
-    "capstone_index": 1,
-    "episode_title_en": "Unit 14 Story 2: Polite Neighbor Talk All Day",
-    "episode_title_bn": "ইউনিট ১৪ গল্প ২: সারাদিনের সুন্দর ভদ্র কথাবার্তা",
-    "target_words": [
-      "First time",
-      "Let it go",
-      "Local",
-      "Show",
-      "Window",
-      "Alright",
-      "Bye",
-      "Excuse me",
-      "Good afternoon",
-      "Good evening",
-      "Good morning",
-      "Good night",
-      "Hi",
-      "No",
-      "Of course",
-      "Okay",
-      "Pardon",
-      "Please",
-      "See you",
-      "Sure"
-    ],
-    "story_lines": [
-      {
-        "en": "First, a local girl near our window tells our neighbor, \"Hi! Good morning!\"",
-        "bn": "প্রথমে আমাদের জানালার কাছে স্থানীয় মেয়েটি প্রতিবেশীকে শুভেচ্ছা জানায়: \"হাই! শুভ সকাল!\"",
-        "used_words": [
-          "Local",
-          "Window",
-          "Good morning",
-          "Hi"
-        ]
-      },
-      {
-        "en": "At breakfast she sees our plate and asks, \"Pardon? It is my first time—can I look?\" \"Of course, alright!\"",
-        "bn": "নাশতার থালা দেখে সে বলে, \"ক্ষমা করবেন? আমার প্রথমবার—আমি কি দেখতে পারি?\" আমরা বলি, \"অবশ্যই, ঠিক আছে!\"",
-        "used_words": [
-          "First time",
-          "Alright",
-          "Of course",
-          "Pardon"
-        ]
-      },
-      {
-        "en": "With one small problem, Mother tells, \"No, let it go! Please show that mango juice!\"",
-        "bn": "ছোট কোনো সমস্যা হলে মা বলেন, \"না, ছেড়ে দাও! অনুগ্রহ করে ওই আমের জুস দাও!\"",
-        "used_words": [
-          "Let it go",
-          "Show",
-          "No",
-          "Please"
-        ]
-      },
-      {
-        "en": "Then at lunch Father walks in: \"Good afternoon!\" \"Excuse me, can I sit?\" \"Okay, sure!\"",
-        "bn": "তারপর দুপুরে বাবা আসেন: \"শুভ অপরাহ্ণ!\" ভাই বলে, \"মাফ করবেন, আমি কি বসতে পারি?\" \"অবশ্যই!\"",
-        "used_words": [
-          "Excuse me",
-          "Good afternoon",
-          "Okay",
-          "Sure"
-        ]
-      },
-      {
-        "en": "Now at night wind we tell \"Good evening!\", and at sleep by the cool window, \"Bye! See you, and good night!\"",
-        "bn": "এখন সন্ধ্যায় বলি \"শুভ সন্ধ্যা!\", আর রাতে ঘুমানোর সময় \"বিদায়! দেখা হবে, শুভ রাত্রি!\"",
-        "used_words": [
-          "Window",
-          "Bye",
-          "Good evening",
-          "Good night",
-          "See you"
-        ]
-      }
-    ],
-    "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "দৈনন্দিন কথাবার্তায় বিনয়ী প্রশ্ন, হাসিমুখে উত্তর এবং বিদায়ের সুন্দর বাক্যগুলো গল্পে একসাথে ব্যবহার হয়েছে।",
-      "rules_used": [
-        {
-          "rule_bn": "বিনয়ী উত্তর",
-          "en": "Of course, alright! ... Okay, sure!",
-          "bn": "অবশ্যই, ঠিক আছে!"
-        },
-        {
-          "rule_bn": "না শুনতে পেলে প্রশ্ন",
-          "en": "Pardon?",
-          "bn": "ক্ষমা করবেন (আবার বলবেন)?"
-        },
-        {
-          "rule_bn": "দৃষ্টি আকর্ষণ",
-          "en": "Excuse me, can I sit?",
-          "bn": "মাফ করবেন, আমি কি বসতে পারি?"
-        },
-        {
-          "rule_bn": "বিদায়ের সম্ভাষণ",
-          "en": "Bye! See you, and good night!",
-          "bn": "বিদায়! দেখা হবে, এবং শুভ রাত্রি!"
-        }
-      ],
-      "easy_tip_bn": "\"Please\" আর \"Excuse me\" কথা শুরুতে রাখলে যেকোনো প্রশ্ন খুব সুন্দর শোনায়!"
-    },
-    "conversions": [
-      {
-        "prompt_bn": "হাই, মাফ করবেন! এটি আমার প্রথমবার; অনুগ্রহ করে স্থানীয় গাছটি দেখান।",
-        "expected_en": "Hi, excuse me! It is my first time; please show the local tree.",
-        "accepted_variants": [
-          "Hi, excuse me, this is my first time, please show a local flower."
-        ],
-        "required_keywords": [
-          "hi",
-          "excuse me",
-          "first time"
-        ],
-        "word_tiles": [
-          "Hi",
-          "excuse",
-          "me",
-          "It",
-          "is",
-          "my",
-          "first",
-          "time;",
-          "please",
-          "show",
-          "the",
-          "local",
-          "tree",
-          "please",
-          "local",
+          "cafe",
+          "window",
           "show"
         ]
       },
       {
-        "prompt_bn": "শুভ সকাল! আমরা কি জানালা খুলতে পারি? অবশ্যই, সব ঠিক আছে।",
-        "expected_en": "Good morning! Can we open the window? Of course, alright.",
+        "prompt_bn": "আমরা \"শুভ সকাল\" এবং \"শুভ রাত্রি\" বলি।",
+        "expected_en": "We say, \"Good morning\" and \"Good night.\"",
         "accepted_variants": [
-          "Good morning, can we open a window? Of course, it is alright."
+          "We say good morning and good night."
         ],
         "required_keywords": [
           "good morning",
-          "window",
-          "of course"
+          "good night"
         ],
         "word_tiles": [
+          "We",
+          "say",
           "Good",
           "morning",
-          "Can",
-          "we",
-          "open",
-          "the",
-          "window",
-          "Of",
-          "course",
-          "alright",
-          "alright"
+          "and",
+          "Good",
+          "night",
+          "bye",
+          "hi"
         ]
       },
       {
-        "prompt_bn": "শুভ অপরাহ্ণ! ক্ষমা করবেন? না, ছেড়ে দিন।",
-        "expected_en": "Good afternoon! Pardon? No, let it go.",
+        "prompt_bn": "বন্ধুরা \"মাফ করবেন\" এবং \"দয়া করে\" বলে।",
+        "expected_en": "Friends say, \"Excuse me\" and \"Please.\"",
         "accepted_variants": [
-          "Good afternoon, pardon, no, let it go."
+          "Friends say excuse me and please."
         ],
         "required_keywords": [
-          "good afternoon",
-          "pardon",
-          "no"
+          "excuse me",
+          "please"
         ],
         "word_tiles": [
-          "Good",
-          "afternoon",
-          "Pardon",
-          "No",
-          "let",
-          "it",
-          "go",
-          "let it go"
+          "Friends",
+          "say",
+          "Excuse",
+          "me",
+          "and",
+          "Please",
+          "pardon",
+          "okay"
         ]
       },
       {
-        "prompt_bn": "শুভ সন্ধ্যা! ঠিক আছে, অবশ্যই! বিদায়, দেখা হবে, এবং শুভ রাত্রি।",
-        "expected_en": "Good evening! Okay, sure! Bye, see you, and good night.",
+        "prompt_bn": "আমরা \"আবার দেখা হবে\" এবং \"বিদায়\" বলি।",
+        "expected_en": "We say, \"See you\" and \"Bye.\"",
         "accepted_variants": [
-          "Good evening, okay, sure, bye, see you, good night."
+          "We say see you and bye."
         ],
         "required_keywords": [
-          "good evening",
-          "okay",
+          "see you",
+          "bye"
+        ],
+        "word_tiles": [
+          "We",
+          "say",
+          "See",
+          "you",
+          "and",
+          "Bye",
+          "sure",
+          "alright"
+        ]
+      }
+    ]
+  },
+  {
+    "unit_id": "u014",
+    "capstone_index": 1,
+    "episode_title_en": "Unit 14 Story 2: Kind Words From Dawn to Night",
+    "episode_title_bn": "ইউনিট ১৪ গল্প ২: ভোর থেকে রাত পর্যন্ত ভদ্র কথা",
+    "target_words": [
+      "First time",
+      "Let it go",
+      "Local",
+      "Show",
+      "Window",
+      "Alright",
+      "Bye",
+      "Excuse me",
+      "Good afternoon",
+      "Good evening",
+      "Good morning",
+      "Good night",
+      "Hi",
+      "No",
+      "Of course",
+      "Okay",
+      "Pardon",
+      "Please",
+      "See you",
+      "Sure"
+    ],
+    "story_lines": [
+      {
+        "en": "At dawn, I say, \"Hi\" and \"Good morning\" by a clean window in a local shop.",
+        "bn": "ভোরে একটি স্থানীয় দোকানে পরিষ্কার জানালার পাশে আমি \"ওহে\" ও \"শুভ সকাল\" বলি।",
+        "used_words": [
+          "Hi",
+          "Good morning",
+          "Window",
+          "Local"
+        ]
+      },
+      {
+        "en": "It is a first time for a new guest, and we show a nice seat.",
+        "bn": "একজন নতুন অতিথির জন্য এটি প্রথমবার, এবং আমরা একটি সুন্দর আসন দেখাই।",
+        "used_words": [
+          "First time",
+          "Show"
+        ]
+      },
+      {
+        "en": "She says, \"Excuse me\" and \"Pardon,\" and I say, \"Of course,\" \"Sure,\" and \"Please.\"",
+        "bn": "সে বলে \"মাফ করবেন\" ও \"ক্ষমা করবেন\", এবং আমি বলি \"অবশ্যই\", \"নিশ্চয়ই\" ও \"দয়া করে।\"",
+        "used_words": [
+          "Excuse me",
+          "Pardon",
+          "Of course",
+          "Sure",
+          "Please"
+        ]
+      },
+      {
+        "en": "A tiny mix is here, and he says, \"No, it is alright, okay, let it go.\"",
+        "bn": "এখানে ছোট একটি ভুল আছে, এবং সে বলে, \"না, সব ঠিক আছে, ঠিক আছে, ছেড়ে দাও।\"",
+        "used_words": [
+          "No",
+          "Alright",
+          "Okay",
+          "Let it go"
+        ]
+      },
+      {
+        "en": "At noon and dusk we say, \"Good afternoon,\" \"Good evening,\" \"See you,\" \"Bye,\" and \"Good night.\"",
+        "bn": "দুপুরে ও সন্ধ্যায় আমরা বলি \"শুভ দুপুর\", \"শুভ সন্ধ্যা\", \"আবার দেখা হবে\", \"বিদায়\" ও \"শুভ রাত্রি।\"",
+        "used_words": [
+          "Good afternoon",
+          "Good evening",
+          "See you",
+          "Bye",
+          "Good night"
+        ]
+      }
+    ],
+    "unitGrammarRecap": {
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "অভিবাদনের সাথে \"by\", \"in\", \"at\", ও সহজ \"say / says\" অনুশীলন।",
+      "rules_used": [
+        {
+          "rule_bn": "by a window",
+          "en": "By a clean window.",
+          "bn": "একটি পরিষ্কার জানালার পাশে।"
+        },
+        {
+          "rule_bn": "show + জিনিস",
+          "en": "We show a nice seat.",
+          "bn": "আমরা একটি সুন্দর আসন দেখাই।"
+        },
+        {
+          "rule_bn": "say / says",
+          "en": "She says, \"Excuse me.\"",
+          "bn": "সে বলে, \"মাফ করবেন।\""
+        },
+        {
+          "rule_bn": "at noon / dusk",
+          "en": "We say, \"Good evening.\"",
+          "bn": "আমরা বলি, \"শুভ সন্ধ্যা।\""
+        }
+      ],
+      "easy_tip_bn": "\"Of course\" এবং \"Sure\" — দুটোই হ্যাঁ বোঝাতে দারুণ ভদ্র!"
+    },
+    "conversions": [
+      {
+        "prompt_bn": "আমরা একটি সুন্দর আসন দেখাই।",
+        "expected_en": "We show a nice seat.",
+        "accepted_variants": [
+          "We show a clean seat."
+        ],
+        "required_keywords": [
+          "show",
+          "seat"
+        ],
+        "word_tiles": [
+          "We",
+          "show",
+          "a",
+          "nice",
+          "seat",
+          "window",
+          "local"
+        ]
+      },
+      {
+        "prompt_bn": "আমি \"অবশ্যই\" এবং \"নিশ্চয়ই\" বলি।",
+        "expected_en": "I say, \"Of course\" and \"Sure.\"",
+        "accepted_variants": [
+          "I say of course and sure."
+        ],
+        "required_keywords": [
+          "of course",
           "sure"
         ],
         "word_tiles": [
+          "I",
+          "say",
+          "Of",
+          "course",
+          "and",
+          "Sure",
+          "please",
+          "okay"
+        ]
+      },
+      {
+        "prompt_bn": "সব ঠিক আছে, আমি বলি \"ঠিক আছে।\"",
+        "expected_en": "It is alright, and I say, \"Okay.\"",
+        "accepted_variants": [
+          "It is alright and I say okay."
+        ],
+        "required_keywords": [
+          "alright",
+          "okay"
+        ],
+        "word_tiles": [
+          "It",
+          "is",
+          "alright",
+          "and",
+          "I",
+          "say",
+          "Okay",
+          "no",
+          "bye"
+        ]
+      },
+      {
+        "prompt_bn": "সে \"শুভ দুপুর\" ও \"শুভ সন্ধ্যা\" বলে।",
+        "expected_en": "She says, \"Good afternoon\" and \"Good evening.\"",
+        "accepted_variants": [
+          "He says good afternoon and good evening."
+        ],
+        "required_keywords": [
+          "good afternoon",
+          "good evening"
+        ],
+        "word_tiles": [
+          "She",
+          "says",
+          "Good",
+          "afternoon",
+          "and",
           "Good",
           "evening",
-          "Okay",
-          "sure",
-          "Bye",
-          "see",
-          "you",
-          "and",
-          "good",
-          "night",
-          "bye",
-          "see you",
-          "good night"
+          "hi",
+          "pardon"
         ]
       }
     ]
@@ -6033,8 +5517,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u015",
     "capstone_index": 0,
-    "episode_title_en": "Unit 15 Story 1: Welcoming Best Friends Home",
-    "episode_title_bn": "ইউনিট ১৫ গল্প ১: বাড়িতে সেরা বন্ধুদের আপ্যায়ন",
+    "episode_title_en": "Unit 15 Story 1: Best Friends at a Safe Home",
+    "episode_title_bn": "ইউনিট ১৫ গল্প ১: নিরাপদ বাড়িতে সেরা বন্ধুরা",
     "target_words": [
       "Thank you",
       "Thanks",
@@ -6059,204 +5543,174 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, at our white house, Father takes a key to open the lock on the big door: \"Welcome home!\"",
-        "bn": "প্রথমে আমাদের সাদা বাড়িতে বাবা চাবি দিয়ে বড় দরজার তালা খুলে হাসিমুখে বলেন: \"বাড়িতে স্বাগতম!\"",
+        "en": "Two best friends arrive at a clean house for a quick check-in and say, \"Welcome.\"",
+        "bn": "দুই সেরা বন্ধু দ্রুত চেক-ইনের জন্য একটি পরিষ্কার বাড়িতে আসে এবং বলে, \"স্বাগতম।\"",
         "used_words": [
-          "Welcome",
-          "Door",
-          "Home",
+          "Best friends",
           "House",
-          "Key",
-          "Lock"
+          "Check-in",
+          "Welcome"
         ]
       },
       {
-        "en": "My best friends tell, \"Yes, thank you! Thanks! We are so close and well!\"",
-        "bn": "আমার সেরা বন্ধুরা বলে, \"হ্যাঁ, অনেক ধন্যবাদ! আমরা খুব কাছাকাছি ও ভালো আছি!\"",
+        "en": "We believe in a safe home, and there is a good reason for a warm meal order.",
+        "bn": "আমরা একটি নিরাপদ আবাসে বিশ্বাস করি, এবং গরম খাবার অর্ডারের একটি ভালো কারণ আছে।",
         "used_words": [
+          "Believe",
+          "Home",
+          "Reason",
+          "Order"
+        ]
+      },
+      {
+        "en": "They say, \"Yes,\" \"Thank you,\" and \"Thanks,\" and wash hands with clean soap.",
+        "bn": "তারা বলে \"হ্যাঁ\", \"ধন্যবাদ\" ও \"ধন্যবাদ\", এবং পরিষ্কার সাবান দিয়ে হাত ধোয়।",
+        "used_words": [
+          "Yes",
           "Thank you",
           "Thanks",
-          "Yes",
-          "Best friends",
-          "Close",
+          "Soap"
+        ]
+      },
+      {
+        "en": "Inside the calm room and soft bedroom, they rest well.",
+        "bn": "শান্ত ঘর ও নরম শোবার ঘরের ভেতরে তারা ভালোভাবে বিশ্রাম নেয়।",
+        "used_words": [
+          "Room",
+          "Bedroom",
           "Well"
         ]
       },
       {
-        "en": "Then we wash with clean white soap, sit in our bright room, and have a good check-in.",
-        "bn": "তারপর আমরা পরিষ্কার সাদা সাবান দিয়ে হাত ধুয়ে উজ্জ্বল কক্ষে বসে আড্ডা ও খোঁজখবর নিই।",
+        "en": "At night, the day is over, and we close the door and lock it with a key.",
+        "bn": "রাতে দিনটি শেষ হয়, এবং আমরা দরজা বন্ধ করি ও চাবি দিয়ে তালা দিই।",
         "used_words": [
-          "Check-in",
-          "Room",
-          "Soap"
-        ]
-      },
-      {
-        "en": "Now look over the cool bedroom by the window—I put plates in clean order and believe there is a good reason our house is safe.",
-        "bn": "এখন জানালার পাশের শোবার ঘরটি দেখো—আমি থালা-বাটি পরিপাটি গুছিয়ে রাখি এবং বিশ্বাস করি ভালোবাসাই বাড়ি নিরাপদ থাকার কারণ।",
-        "used_words": [
-          "Believe",
-          "Order",
-          "Reason",
           "Over",
-          "Bedroom",
-          "House"
-        ]
-      },
-      {
-        "en": "At night, we close the door well, lock the house with the key, and sleep at home!",
-        "bn": "রাতে দরজা ভালোভাবে বন্ধ করে, চাবি দিয়ে তালা লাগিয়ে আমরা বাড়িতে শান্তিতে ঘুমাই!",
-        "used_words": [
           "Close",
           "Door",
-          "Well",
-          "Home",
-          "House",
-          "Key",
-          "Lock"
+          "Lock",
+          "Key"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "\"house\" বনাম \"home\", কৃতজ্ঞতা (\"Thank you / I believe\"), এবং ঘরের ভেতরের কাজ (\"open/close/lock\") একত্রে গাঁথা হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "in the room, with soap/a key, believe in, এবং সহজ বর্তমান কালের পূর্ণ গল্প।",
       "rules_used": [
         {
-          "rule_bn": "স্বাগতম ও ধন্যবাদ",
-          "en": "Welcome home! ... Yes, thank you!",
-          "bn": "বাড়িতে স্বাগতম! হ্যাঁ, ধন্যবাদ!"
+          "rule_bn": "believe in",
+          "en": "We believe in a safe home.",
+          "bn": "আমরা নিরাপদ আবাসে বিশ্বাস করি।"
         },
         {
-          "rule_bn": "ঘনিষ্ঠ সম্পর্ক ও কারণ",
-          "en": "My best friends ... there is a good reason",
-          "bn": "আমার সেরা বন্ধুরা ... একটি ভালো কারণ আছে"
+          "rule_bn": "with + জিনিস",
+          "en": "Lock it with a key.",
+          "bn": "চাবি দিয়ে তালা দিই।"
         },
         {
-          "rule_bn": "দরজার ওপরে ও ভালোভাবে",
-          "en": "look over the bedroom ... close the door well",
-          "bn": "শোবার ঘর দেখা ... ভালোভাবে দরজা বন্ধ করা"
+          "rule_bn": "at + স্থান",
+          "en": "At a clean house.",
+          "bn": "একটি পরিষ্কার বাড়িতে।"
         },
         {
-          "rule_bn": "\"house\" ও \"home\" ব্যবহার",
-          "en": "in our white house ... sleep at home",
-          "bn": "আমাদের সাদা বাড়িতে ... বাড়িতে ঘুমানো"
+          "rule_bn": "There is",
+          "en": "There is a good reason.",
+          "bn": "একটি ভালো কারণ আছে।"
         }
       ],
-      "easy_tip_bn": "\"house\" হলো দালান, আর নিজের আপন ঘর বোঝাতেই \"Welcome home / at home\"!"
+      "easy_tip_bn": "\"with soap\" = সাবান দিয়ে, \"with a key\" = চাবি দিয়ে!"
     },
     "conversions": [
       {
-        "prompt_bn": "বাড়িতে স্বাগতম! হ্যাঁ, অনেক ধন্যবাদ—আমি বিশ্বাস করি তুমি ভালো আছো।",
-        "expected_en": "Welcome home! Yes, thank you and thanks—I believe you are well.",
+        "prompt_bn": "দুই সেরা বন্ধু নিরাপদ বাড়িতে আছে।",
+        "expected_en": "Two best friends are at a safe home.",
         "accepted_variants": [
-          "Welcome! Yes, thank you, thanks, I believe it is well."
-        ],
-        "required_keywords": [
-          "welcome",
-          "yes",
-          "thank you"
-        ],
-        "word_tiles": [
-          "Welcome",
-          "home",
-          "Yes",
-          "thank",
-          "you",
-          "and",
-          "thanks—I",
-          "believe",
-          "you",
-          "are",
-          "well",
-          "thanks",
-          "believe",
-          "well"
-        ]
-      },
-      {
-        "prompt_bn": "সেরা বন্ধুরা ভালো কারণে চেক-ইনে কাছাকাছি শৃঙ্খলায় থাকে।",
-        "expected_en": "Best friends are close at check-in in order with a good reason.",
-        "accepted_variants": [
-          "Our best friends are close in order with a good reason at check-in."
+          "Two best friends are in a safe home."
         ],
         "required_keywords": [
           "best friends",
-          "close",
-          "reason"
+          "home"
         ],
         "word_tiles": [
-          "Best",
+          "Two",
+          "best",
           "friends",
           "are",
-          "close",
           "at",
-          "check-in",
-          "in",
-          "order",
+          "a",
+          "safe",
+          "home",
+          "house",
+          "room"
+        ]
+      },
+      {
+        "prompt_bn": "আমরা দরজা বন্ধ করি ও চাবি দিয়ে তালা দিই।",
+        "expected_en": "We close the door and lock it with a key.",
+        "accepted_variants": [
+          "We close and lock the door with a key."
+        ],
+        "required_keywords": [
+          "close",
+          "door",
+          "lock",
+          "key"
+        ],
+        "word_tiles": [
+          "We",
+          "close",
+          "the",
+          "door",
+          "and",
+          "lock",
+          "it",
           "with",
           "a",
-          "good",
-          "reason",
-          "check-in",
-          "order"
-        ]
-      },
-      {
-        "prompt_bn": "দরজার কাছে যাও, কক্ষ ও শোবার ঘরের ওপর দেখো।",
-        "expected_en": "Go close to the door, look over the room, and see the bedroom.",
-        "accepted_variants": [
-          "Look over the room, door, and bedroom."
-        ],
-        "required_keywords": [
-          "door",
-          "room",
-          "bedroom"
-        ],
-        "word_tiles": [
-          "Go",
-          "close",
-          "to",
-          "the",
-          "door",
-          "look",
-          "over",
-          "the",
-          "room",
-          "and",
-          "see",
-          "the",
-          "bedroom",
-          "over"
-        ]
-      },
-      {
-        "prompt_bn": "চাবি ও তালা বাড়ি নিরাপদ করে, আর আমরা সাবান নিই।",
-        "expected_en": "The key and lock make our house and home safe, and we have soap.",
-        "accepted_variants": [
-          "A key and lock make our house and home safe, and we like soap."
-        ],
-        "required_keywords": [
           "key",
-          "lock",
-          "house"
-        ],
-        "word_tiles": [
-          "The",
-          "key",
-          "and",
-          "lock",
-          "make",
-          "our",
-          "house",
-          "and",
-          "home",
-          "safe",
-          "and",
-          "we",
-          "have",
           "soap",
-          "home",
-          "soap"
+          "room"
+        ]
+      },
+      {
+        "prompt_bn": "তারা সাবান দিয়ে হাত ধোয়।",
+        "expected_en": "They wash hands with soap.",
+        "accepted_variants": [
+          "They wash with clean soap."
+        ],
+        "required_keywords": [
+          "soap",
+          "wash"
+        ],
+        "word_tiles": [
+          "They",
+          "wash",
+          "hands",
+          "with",
+          "soap",
+          "order",
+          "reason"
+        ]
+      },
+      {
+        "prompt_bn": "তারা শান্ত শোবার ঘরে ভালোভাবে বিশ্রাম নেয়।",
+        "expected_en": "They rest well in the calm bedroom.",
+        "accepted_variants": [
+          "They rest well in the bedroom."
+        ],
+        "required_keywords": [
+          "bedroom",
+          "well"
+        ],
+        "word_tiles": [
+          "They",
+          "rest",
+          "well",
+          "in",
+          "the",
+          "calm",
+          "bedroom",
+          "over",
+          "yes"
         ]
       }
     ]
@@ -6264,8 +5718,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u015",
     "capstone_index": 1,
-    "episode_title_en": "Unit 15 Story 2: Evening Check-in in Our Bedroom",
-    "episode_title_bn": "ইউনিট ১৫ গল্প ২: বাড়িতে পরিবারের সন্ধ্যার খোঁজখবর",
+    "episode_title_en": "Unit 15 Story 2: Clean Key, Door, and Warm Welcome",
+    "episode_title_bn": "ইউনিট ১৫ গল্প ২: পরিষ্কার চাবি, দরজা ও উষ্ণ স্বাগতম",
     "target_words": [
       "Thank you",
       "Thanks",
@@ -6290,198 +5744,159 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, my sister comes home in the city, washes well with white soap, and opens the big door to see our parents.",
-        "bn": "প্রথমে শহর থেকে ফিরে বোন সাদা সাবান দিয়ে হাত ধুয়ে মা-বাবাকে দেখতে দরজা খোলে।",
+        "en": "At a bright house, a kind host says, \"Welcome\" and guides a fast check-in.",
+        "bn": "একটি উজ্জ্বল বাড়িতে একজন সদয় গৃহকর্তা \"স্বাগতম\" বলেন এবং দ্রুত চেক-ইন করান।",
         "used_words": [
-          "Door",
-          "Well",
-          "Home",
+          "House",
+          "Welcome",
+          "Check-in"
+        ]
+      },
+      {
+        "en": "Best friends say, \"Yes,\" \"Thank you,\" and \"Thanks,\" and they believe in kind care.",
+        "bn": "সেরা বন্ধুরা বলে \"হ্যাঁ\", \"ধন্যবাদ\" ও \"ধন্যবাদ\", এবং তারা সদয় যত্নে বিশ্বাস করে।",
+        "used_words": [
+          "Best friends",
+          "Yes",
+          "Thank you",
+          "Thanks",
+          "Believe"
+        ]
+      },
+      {
+        "en": "They order warm tea for a good reason and wash with fresh soap.",
+        "bn": "তারা একটি ভালো কারণে গরম চা অর্ডার করে এবং তাজা সাবান দিয়ে ধোয়।",
+        "used_words": [
+          "Order",
+          "Reason",
           "Soap"
         ]
       },
       {
-        "en": "\"Welcome!\" our parents tell, and she asks, \"Yes, thank you—thanks! I believe my best friends are close!\"",
-        "bn": "\"স্বাগতম!\" মা-বাবা বলেন, আর সে বলে, \"হ্যাঁ, ধন্যবাদ! আমি বিশ্বাস করি আমার সেরা বন্ধুরাও কাছেই থাকে!\"",
+        "en": "The room and the bedroom feel like a calm home, and friends sleep well.",
+        "bn": "ঘর ও শোবার ঘর একটি শান্ত আবাসের মতো লাগে, এবং বন্ধুরা ভালো ঘুমায়।",
         "used_words": [
-          "Thank you",
-          "Thanks",
-          "Welcome",
-          "Yes",
-          "Believe",
-          "Best friends",
-          "Close"
-        ]
-      },
-      {
-        "en": "Then we sit in the clean room for our night check-in and put bowls in clean order.",
-        "bn": "তারপর সবাই পরিষ্কার কক্ষে রাতের আড্ডায় বসে বাটিগুলো পরিপাটি গুছিয়ে রাখি।",
-        "used_words": [
-          "Check-in",
-          "Order",
-          "Room"
-        ]
-      },
-      {
-        "en": "Now look over the bedroom: the window and door are clean for a good reason!",
-        "bn": "এখন শোবার ঘরটি দেখো: আরামের জন্য জানালা ও দরজা সুন্দরভাবে গোছানো!",
-        "used_words": [
-          "Reason",
-          "Door",
-          "Over",
-          "Bedroom"
-        ]
-      },
-      {
-        "en": "At night, my brother watches the key and lock on the house door, so our home sleeps well!",
-        "bn": "রাতে ভাই দরজার চাবি ও তালা দেখে নেয়, যেন আমাদের বাড়ি নিরাপদে শান্তিতে ঘুমাতে পারে!",
-        "used_words": [
-          "Door",
-          "Well",
+          "Room",
+          "Bedroom",
           "Home",
-          "House",
-          "Key",
-          "Lock"
+          "Well"
+        ]
+      },
+      {
+        "en": "The long trip is over, and they close the door with a strong lock and a shiny key.",
+        "bn": "দীর্ঘ ভ্রমণ শেষ হয়, এবং তারা শক্ত তালা ও চকচকে চাবি দিয়ে দরজা বন্ধ করে।",
+        "used_words": [
+          "Over",
+          "Close",
+          "Door",
+          "Lock",
+          "Key"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "পারিবারিক আড্ডা (\"check-in\"), ঘরের গুছানো নিয়ম (\"order\") এবং নিরাপদ তালা-চাবি ব্যবহারের সহজ বাক্য দেখানো হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "in, with, for, এবং সহজ বর্তমান কালের বাক্য গঠন।",
       "rules_used": [
         {
-          "rule_bn": "বিশ্বাস ও কৃতজ্ঞতা",
-          "en": "I believe ... thank you, thanks",
-          "bn": "আমি বিশ্বাস করি ... ধন্যবাদ"
+          "rule_bn": "say / says",
+          "en": "A kind host says, \"Welcome.\"",
+          "bn": "সদয় গৃহকর্তা বলেন, \"স্বাগতম।\""
         },
         {
-          "rule_bn": "গুছিয়ে রাখা",
-          "en": "in clean order",
-          "bn": "পরিপাটি অবস্থায় রাখা"
+          "rule_bn": "with + উপকরণ",
+          "en": "Wash with fresh soap.",
+          "bn": "তাজা সাবান দিয়ে ধোয়।"
         },
         {
-          "rule_bn": "উপরে ও ভেতরে",
-          "en": "look over the warm bedroom",
-          "bn": "উষ্ণ শোবার ঘরের ওপর চোখ বোলানো"
+          "rule_bn": "is over",
+          "en": "The long trip is over.",
+          "bn": "দীর্ঘ ভ্রমণ শেষ।"
         },
         {
-          "rule_bn": "নিরাপত্তার চাবি-তালা",
-          "en": "the key and lock on the house door",
-          "bn": "বাড়ির দরজার চাবি ও তালা"
+          "rule_bn": "close / lock",
+          "en": "They close the door.",
+          "bn": "তারা দরজা বন্ধ করে।"
         }
       ],
-      "easy_tip_bn": "\"sleep well / washes well\" — ভালোভাবে কিছু করা হলে শেষে শুধু \"well\" যোগ করো!"
+      "easy_tip_bn": "\"The trip is over\" = ভ্রমণটি শেষ!"
     },
     "conversions": [
       {
-        "prompt_bn": "স্বাগতম, হ্যাঁ, ধন্যবাদ ও অনেক ধন্যবাদ! আমি বিশ্বাস করি সব ভালো।",
-        "expected_en": "Welcome, yes, thank you, and thanks! I believe it is well.",
+        "prompt_bn": "একজন গৃহকর্তা বলেন, \"স্বাগতম।\"",
+        "expected_en": "A host says, \"Welcome.\"",
         "accepted_variants": [
-          "Welcome! Yes, thanks and thank you, I believe it is well."
+          "The host says welcome."
         ],
         "required_keywords": [
-          "welcome",
+          "welcome"
+        ],
+        "word_tiles": [
+          "A",
+          "host",
+          "says",
+          "Welcome",
+          "yes",
+          "thanks"
+        ]
+      },
+      {
+        "prompt_bn": "আমি \"হ্যাঁ\" এবং \"ধন্যবাদ\" বলি।",
+        "expected_en": "I say, \"Yes\" and \"Thank you.\"",
+        "accepted_variants": [
+          "I say yes and thank you."
+        ],
+        "required_keywords": [
           "yes",
           "thank you"
         ],
         "word_tiles": [
-          "Welcome",
-          "yes",
-          "thank",
-          "you",
-          "and",
-          "thanks",
           "I",
-          "believe",
-          "it",
-          "is",
-          "well",
+          "say",
+          "Yes",
+          "and",
+          "Thank",
+          "you",
           "thanks",
-          "believe",
-          "well"
+          "believe"
         ]
       },
       {
-        "prompt_bn": "সেরা বন্ধুরা কাছাকাছি ও শৃঙ্খলায় ভালো কারণে চেক-ইন করে।",
-        "expected_en": "Best friends are close with a good reason and hold order at check-in.",
+        "prompt_bn": "ভ্রমণটি শেষ।",
+        "expected_en": "The trip is over.",
         "accepted_variants": [
-          "Best friends are close in order with a reason at check-in."
+          "A long trip is over."
         ],
         "required_keywords": [
-          "best friends",
-          "close",
-          "reason"
-        ],
-        "word_tiles": [
-          "Best",
-          "friends",
-          "are",
-          "close",
-          "with",
-          "a",
-          "good",
-          "reason",
-          "and",
-          "hold",
-          "order",
-          "at",
-          "check-in",
-          "check-in",
-          "order"
-        ]
-      },
-      {
-        "prompt_bn": "দরজা বন্ধ করে শোবার ঘর ও কক্ষের ওপর দেখো।",
-        "expected_en": "Close the door and look over the room and bedroom.",
-        "accepted_variants": [
-          "Look over the door, the room, and the bedroom."
-        ],
-        "required_keywords": [
-          "door",
-          "room",
-          "bedroom"
-        ],
-        "word_tiles": [
-          "Close",
-          "the",
-          "door",
-          "and",
-          "look",
           "over",
-          "the",
-          "room",
-          "and",
-          "bedroom",
-          "over"
-        ]
-      },
-      {
-        "prompt_bn": "আমাদের বাড়ির চাবি ও তালা ভালো, আর ঘরে সাবান আছে।",
-        "expected_en": "The key and lock in our house are good, and our home has soap.",
-        "accepted_variants": [
-          "At home in our house, we have a key, a lock, and soap."
-        ],
-        "required_keywords": [
-          "key",
-          "lock",
-          "house"
+          "trip"
         ],
         "word_tiles": [
           "The",
-          "key",
-          "and",
-          "lock",
-          "in",
-          "our",
-          "house",
-          "are",
-          "good",
-          "and",
-          "our",
-          "home",
-          "has",
-          "soap",
-          "home",
-          "soap"
+          "trip",
+          "is",
+          "over",
+          "room",
+          "door"
+        ]
+      },
+      {
+        "prompt_bn": "আমরা গরম চা অর্ডার করি।",
+        "expected_en": "We order warm tea.",
+        "accepted_variants": [
+          "We order hot tea."
+        ],
+        "required_keywords": [
+          "order",
+          "tea"
+        ],
+        "word_tiles": [
+          "We",
+          "order",
+          "warm",
+          "tea",
+          "reason",
+          "key"
         ]
       }
     ]
@@ -6489,8 +5904,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u016",
     "capstone_index": 0,
-    "episode_title_en": "Unit 16 Story 1: Lost and Found by the Garden Pond",
-    "episode_title_bn": "ইউনিট ১৬ গল্প ১: পুকুরের পাশে হারানো বই ও কলম খোঁজা",
+    "episode_title_en": "Unit 16 Story 1: Cat, Dog, and Found Key by the Pond",
+    "episode_title_bn": "ইউনিট ১৬ গল্প ১: পুকুরের পাশে বিড়াল, কুকুর ও পাওয়া চাবি",
     "target_words": [
       "Towel",
       "Bag",
@@ -6515,358 +5930,114 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, early on my bed, I wash and take a clean white towel, then look for my red book and blue pen in my bag.",
-        "bn": "প্রথমে ভোরে বিছানা থেকে উঠে পরিষ্কার তোয়ালে নিই, তারপর ব্যাগে আমার লাল বই ও নীল কলম খুঁজি।",
+        "en": "By day, the bright sun shines on the roof, and we ride a blue bus near a red car.",
+        "bn": "দিনে উজ্জ্বল সূর্য ছাদে জ্বলে, এবং আমরা লাল গাড়ির কাছে একটি নীল বাসে চড়ি।",
         "used_words": [
-          "Towel",
-          "Bag",
-          "Bed",
-          "Book",
-          "Pen"
-        ]
-      },
-      {
-        "en": "I look at the clean floor and near a chair, and tell Mother, \"I take no bus and no car because my mind is busy.\"",
-        "bn": "আমি মেঝে ও চেয়ারের কাছে খুঁজি এবং মাকে বলি, \"আমার মন চিন্তিত বলে আমি বাস বা গাড়িতে যাচ্ছি না।\"",
-        "used_words": [
-          "Bus",
-          "Car",
-          "Floor",
-          "Mind",
-          "Because",
-          "Chair"
-        ]
-      },
-      {
-        "en": "Then I call my brother on the phone, and our small dog and white cat run to the green pond!",
-        "bn": "তারপর আমি ফোনে ভাইকে কল করি, আর ঠিক তখনই আমাদের ছোট কুকুর ও সাদা বিড়াল সবুজ পুকুরের দিকে দৌড় দেয়!",
-        "used_words": [
-          "Cat",
-          "Dog",
-          "Phone",
-          "Pond",
-          "Call"
-        ]
-      },
-      {
-        "en": "Now look in the bright yellow sun—by the pond and chair, I found my bag, book, and pen!",
-        "bn": "এখন রোদের আলোয় পুকুর ও চেয়ারের পাশে দেখো—সেখানেই আমি আমার ব্যাগ, বই ও কলম খুঁজে পেলাম!",
-        "used_words": [
-          "Bag",
-          "Book",
-          "Pen",
           "Sun",
-          "Pond",
-          "Chair",
-          "Found"
-        ]
-      },
-      {
-        "en": "So I sit by our red roof and watch the warm sun and the first night star!",
-        "bn": "তাই আমি লাল ছাদের পাশে বসে অস্তগামী সূর্য ও রাতের প্রথম তারা দেখি!",
-        "used_words": [
           "Roof",
-          "Star",
-          "Sun"
-        ]
-      }
-    ],
-    "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "ব্যাগে (\"in bag\"), মেঝেতে (\"on floor\"), বাসে (\"by bus\"), ও \"because\" দিয়ে কারণ বোঝানো হয়েছে।",
-      "rules_used": [
-        {
-          "rule_bn": "ভেতরে বনাম ওপরে",
-          "en": "in my bag ... on my bed ... on the floor",
-          "bn": "ব্যাগে ... বিছানায় ... মেঝেতে"
-        },
-        {
-          "rule_bn": "বাস ও গাড়ি",
-          "en": "by bus or car",
-          "bn": "বাসে বা গাড়িতে"
-        },
-        {
-          "rule_bn": "কারণ যুক্ত করা \"because\"",
-          "en": "because my mind is busy",
-          "bn": "কারণ আমার মন ব্যস্ত"
-        },
-        {
-          "rule_bn": "পাওয়া ও ডাকা",
-          "en": "call on the phone ... found my bag",
-          "bn": "ফোনে কল করা ... ব্যাগ খুঁজে পাওয়া"
-        }
-      ],
-      "easy_tip_bn": "\"Because\" থাকলেই বুঝতে পারবে এর পরেই আগের কাজের আসল কারণটি লেখা আছে!"
-    },
-    "conversions": [
-      {
-        "prompt_bn": "তোয়ালে ও বই বিছানায় আছে, আর আমি ব্যাগ ও বাসে যাই।",
-        "expected_en": "The towel and book are on the bed, and I take a bag on the bus.",
-        "accepted_variants": [
-          "A towel and book are on the bed, and I go with my bag on the bus."
-        ],
-        "required_keywords": [
-          "towel",
-          "book",
-          "bed"
-        ],
-        "word_tiles": [
-          "The",
-          "towel",
-          "and",
-          "book",
-          "are",
-          "on",
-          "the",
-          "bed",
-          "and",
-          "I",
-          "take",
-          "a",
-          "bag",
-          "on",
-          "the",
-          "bus",
-          "bag",
-          "bus"
-        ]
-      },
-      {
-        "prompt_bn": "মেঝের ওপর বিড়াল ও কুকুর আছে, আর কলমটি গাড়ির ভেতর।",
-        "expected_en": "The cat and dog are on the floor, and the pen is in the car.",
-        "accepted_variants": [
-          "A cat and dog are on the floor, and a pen is in the car."
-        ],
-        "required_keywords": [
-          "cat",
-          "dog",
-          "floor"
-        ],
-        "word_tiles": [
-          "The",
-          "cat",
-          "and",
-          "dog",
-          "are",
-          "on",
-          "the",
-          "floor",
-          "and",
-          "the",
-          "pen",
-          "is",
-          "in",
-          "the",
-          "car",
-          "pen",
-          "car"
-        ]
-      },
-      {
-        "prompt_bn": "সূর্য ও তারা ছাদের ওপর; আমি মন দিয়ে ফোনে কথা বলি।",
-        "expected_en": "The sun and star are over the roof; I hold the phone in mind.",
-        "accepted_variants": [
-          "Sun and star are over the roof; I think of course on phone and mind."
-        ],
-        "required_keywords": [
-          "sun",
-          "star",
-          "roof"
-        ],
-        "word_tiles": [
-          "The",
-          "sun",
-          "and",
-          "star",
-          "are",
-          "over",
-          "the",
-          "roof;",
-          "I",
-          "hold",
-          "the",
-          "phone",
-          "in",
-          "mind",
-          "phone",
-          "mind"
-        ]
-      },
-      {
-        "prompt_bn": "আমি চেয়ারের পাশে পুকুরে এটি খুঁজে পেয়েছি, কারণ আমি কল করেছিলাম।",
-        "expected_en": "I found it by the pond and chair, because I call.",
-        "accepted_variants": [
-          "I found it near the pond and chair because I can call."
-        ],
-        "required_keywords": [
-          "found",
-          "pond",
-          "chair"
-        ],
-        "word_tiles": [
-          "I",
-          "found",
-          "it",
-          "by",
-          "the",
-          "pond",
-          "and",
-          "chair",
-          "because",
-          "I",
-          "call",
-          "because",
-          "call"
-        ]
-      }
-    ]
-  },
-  {
-    "unit_id": "u016",
-    "capstone_index": 1,
-    "episode_title_en": "Unit 16 Story 2: Evening Under One Bright Star",
-    "episode_title_bn": "ইউনিট ১৬ গল্প ২: ছাদে বসে এক উজ্জ্বল তারার সন্ধ্যা",
-    "target_words": [
-      "Towel",
-      "Bag",
-      "Bed",
-      "Book",
-      "Bus",
-      "Car",
-      "Cat",
-      "Dog",
-      "Floor",
-      "Pen",
-      "Phone",
-      "Roof",
-      "Star",
-      "Sun",
-      "Mind",
-      "Pond",
-      "Because",
-      "Call",
-      "Chair",
-      "Found"
-    ],
-    "story_lines": [
-      {
-        "en": "First, I see a clean white car go by, and I go home on the bright yellow bus.",
-        "bn": "প্রথমে হলুদ বাসে করে ফেরার পথে আমি একটি পরিষ্কার সাদা গাড়ি যেতে দেখি।",
-        "used_words": [
           "Bus",
           "Car"
         ]
       },
       {
-        "en": "At home, I take my clean towel, put my blue bag near the bed, and sit on a soft chair.",
-        "bn": "বাড়িতে ফিরে আমি তোয়ালে নিই, বিছানার কাছে ব্যাগ রেখে নরম চেয়ারে বসি।",
+        "en": "At home, a towel and a book sit on the bed, and a pen and a bag sit on the floor.",
+        "bn": "বাসায় একটি তোয়ালে ও একটি বই বিছানায়, এবং একটি কলম ও একটি ব্যাগ মেঝেতে আছে।",
         "used_words": [
           "Towel",
-          "Bag",
+          "Book",
           "Bed",
-          "Chair"
+          "Pen",
+          "Bag",
+          "Floor"
         ]
       },
       {
-        "en": "Then our white cat can sleep on the clean floor, and our dog sits near my red book and blue pen.",
-        "bn": "তারপর সাদা বিড়ালটি মেঝেতে ঘুমায়, আর কুকুরটি আমার বই ও কলমের পাশে বসে থাকে।",
+        "en": "A small cat and a calm dog rest by a blue chair near a calm pond.",
+        "bn": "একটি ছোট বিড়াল ও শান্ত কুকুর একটি শান্ত পুকুরের কাছে নীল চেয়ারের পাশে বিশ্রাম নেয়।",
         "used_words": [
-          "Book",
           "Cat",
           "Dog",
-          "Floor",
-          "Pen"
+          "Chair",
+          "Pond"
         ]
       },
       {
-        "en": "Now the bright yellow sun goes low near the green pond, and I walk to our roof because I want to see one bright star.",
-        "bn": "এখন সূর্য পুকুরের পাশে নেমে যায়, আর আমি ছাদে যাই কারণ আমি রাতের একটি তারা দেখতে চাই।",
+        "en": "I hold a phone for a short call, and we relax here because the air is fresh.",
+        "bn": "একটি ছোট কলের জন্য আমি একটি ফোন ধরি, এবং আমরা এখানে বিশ্রাম নিই কারণ বাতাস তাজা।",
         "used_words": [
-          "Roof",
-          "Star",
-          "Sun",
-          "Pond",
+          "Phone",
+          "Call",
           "Because"
         ]
       },
       {
-        "en": "Then I call Mother on the phone—Sister found my bag! My mind is cool by the roof at night!",
-        "bn": "তারপর ফোনে মাকে কল করি—বোন আমার ব্যাগ পেয়েছে! ছাদের পাশে শান্ত মন নিয়ে আমি রাতে ঘুমাতে যাই!",
+        "en": "A found coin gives a happy mind, and at night a white star shines high.",
+        "bn": "একটি খুঁজে পাওয়া মুদ্রা খুশি মন দেয়, এবং রাতে একটি সাদা তারা ওপরে জ্বলে।",
         "used_words": [
-          "Bag",
-          "Phone",
-          "Roof",
+          "Found",
           "Mind",
-          "Call",
-          "Found"
+          "Star"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "প্রতিদিনের জিনিসপত্র, পোষা প্রাণী ও প্রকৃতির ছবিগুলোকে সময়ের ক্রমে (\"First -> At home -> Then -> Now\") বাঁধা হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "in/on/by/near/at দিয়ে ২০টি দৈনন্দিন শব্দ। \"because\" ও \"found\" এখানে এই ইউনিটের বাধ্যতামূলক শব্দ।",
       "rules_used": [
         {
-          "rule_bn": "যানবাহন চেনা",
-          "en": "on the yellow bus ... white car",
-          "bn": "হলুদ বাসে ... সাদা গাড়ি"
+          "rule_bn": "on / near / by",
+          "en": "A cat rests by a chair.",
+          "bn": "একটি বিড়াল চেয়ারের পাশে বিশ্রাম নেয়।"
         },
         {
-          "rule_bn": "আসবাবপত্রের অবস্থান",
-          "en": "near the bed ... on a soft chair ... on the floor",
-          "bn": "বিছানার কাছে ... চেয়ারে ... মেঝেতে"
+          "rule_bn": "at night / by day",
+          "en": "A star shines at night.",
+          "bn": "রাতে একটি তারা জ্বলে।"
         },
         {
-          "rule_bn": "নির্দিষ্ট একক জিনিসে \"the sun\"",
-          "en": "the bright yellow sun",
-          "bn": "উজ্জ্বল হলুদ সূর্য"
+          "rule_bn": "Plural + Verb",
+          "en": "A towel and a book sit on the bed.",
+          "bn": "একটি তোয়ালে ও বই বিছানায় আছে।"
         },
         {
-          "rule_bn": "কারণ বলা \"because\"",
-          "en": "because I want to see one bright star",
-          "bn": "কারণ আমি একটি তারা দেখতে চাই"
+          "rule_bn": "have / hold",
+          "en": "I hold a phone for a call.",
+          "bn": "কলের জন্য আমি একটি ফোন ধরি।"
         }
       ],
-      "easy_tip_bn": "সূর্য একটিই তাই \"the sun\", আর আকাশে অনেক তারার একটি তাই \"one bright star\"!"
+      "easy_tip_bn": "ছোট বাক্যে \"on the bed\", \"by the pond\" বলো!"
     },
     "conversions": [
       {
-        "prompt_bn": "বিছানার পাশে তোয়ালে ও ব্যাগ আছে, আর আমি বাসে বই নিই।",
-        "expected_en": "The towel and bag are by the bed, and I take a book on the bus.",
+        "prompt_bn": "একটি তোয়ালে ও বই বিছানার ওপর আছে।",
+        "expected_en": "A towel and a book are on the bed.",
         "accepted_variants": [
-          "A towel and bag sit near the bed, and a book goes on the bus."
+          "A book and a towel are on the bed."
         ],
         "required_keywords": [
           "towel",
-          "bag",
+          "book",
           "bed"
         ],
         "word_tiles": [
-          "The",
+          "A",
           "towel",
           "and",
-          "bag",
-          "are",
-          "by",
-          "the",
-          "bed",
-          "and",
-          "I",
-          "take",
           "a",
           "book",
+          "are",
           "on",
           "the",
-          "bus",
-          "book",
-          "bus"
+          "bed",
+          "bag",
+          "pen"
         ]
       },
       {
-        "prompt_bn": "বিড়াল ও কুকুর মেঝেতে বসে, গাড়ি ও কলমের কাছে।",
-        "expected_en": "The cat and dog sit on the floor near the car and pen.",
+        "prompt_bn": "একটি বিড়াল ও একটি কুকুর মেঝেতে আছে।",
+        "expected_en": "A cat and a dog are on the floor.",
         "accepted_variants": [
-          "In the car and on the floor, a cat, dog, and pen are near."
+          "A dog and a cat are on the floor."
         ],
         "required_keywords": [
           "cat",
@@ -6874,80 +6045,264 @@ export const A0_CAPSTONES = [
           "floor"
         ],
         "word_tiles": [
-          "The",
+          "A",
           "cat",
           "and",
+          "a",
           "dog",
-          "sit",
+          "are",
           "on",
           "the",
           "floor",
-          "near",
-          "the",
-          "car",
-          "and",
-          "pen",
-          "car",
-          "pen"
+          "chair",
+          "pond"
         ]
       },
       {
-        "prompt_bn": "সূর্য ও একটি তারা ছাদের ওপর; ফোন আমার মনে আছে।",
-        "expected_en": "The sun and a star are over the roof; I hold my phone in mind.",
+        "prompt_bn": "আমরা এখানে বসি কারণ বাতাস তাজা।",
+        "expected_en": "We sit here because the air is fresh.",
         "accepted_variants": [
-          "The sun and one star are over the roof; I hold my phone in mind."
+          "We sit here because air is fresh."
         ],
         "required_keywords": [
-          "sun",
+          "because",
+          "fresh"
+        ],
+        "word_tiles": [
+          "We",
+          "sit",
+          "here",
+          "because",
+          "the",
+          "air",
+          "is",
+          "fresh",
+          "call",
+          "phone"
+        ]
+      },
+      {
+        "prompt_bn": "রাতে একটি তারা ছাদের ওপরে জ্বলে।",
+        "expected_en": "At night a star shines on the roof.",
+        "accepted_variants": [
+          "A star shines above the roof at night."
+        ],
+        "required_keywords": [
           "star",
           "roof"
         ],
         "word_tiles": [
-          "The",
-          "sun",
-          "and",
+          "At",
+          "night",
           "a",
           "star",
-          "are",
-          "over",
+          "shines",
+          "on",
           "the",
-          "roof;",
-          "I",
-          "hold",
-          "my",
-          "phone",
-          "in",
-          "mind",
-          "phone",
-          "mind"
+          "roof",
+          "sun",
+          "bus"
+        ]
+      }
+    ]
+  },
+  {
+    "unit_id": "u016",
+    "capstone_index": 1,
+    "episode_title_en": "Unit 16 Story 2: Calm Evening Under Sun and Star",
+    "episode_title_bn": "ইউনিট ১৬ গল্প ২: সূর্য ও তারার নিচে শান্ত সন্ধ্যা",
+    "target_words": [
+      "Towel",
+      "Bag",
+      "Bed",
+      "Book",
+      "Bus",
+      "Car",
+      "Cat",
+      "Dog",
+      "Floor",
+      "Pen",
+      "Phone",
+      "Roof",
+      "Star",
+      "Sun",
+      "Mind",
+      "Pond",
+      "Because",
+      "Call",
+      "Chair",
+      "Found"
+    ],
+    "story_lines": [
+      {
+        "en": "A yellow bus and a black car pass a house with a flat roof under the warm sun.",
+        "bn": "উষ্ণ সূর্যের নিচে একটি হলুদ বাস ও কালো গাড়ি সমতল ছাদের একটি বাড়ি পার হয়।",
+        "used_words": [
+          "Bus",
+          "Car",
+          "Roof",
+          "Sun"
         ]
       },
       {
-        "prompt_bn": "আমি পুকুরের পাশে চেয়ারে এটি খুঁজে পেয়েছি কারণ আমি কল করেছিলাম।",
-        "expected_en": "I found it on the chair near the pond because I call.",
+        "en": "A boy puts a bag, a clean towel, a pen, and a book by the soft bed on a smooth floor.",
+        "bn": "একটি ছেলে মসৃণ মেঝেতে নরম বিছানার পাশে একটি ব্যাগ, পরিষ্কার তোয়ালে, কলম ও বই রাখে।",
+        "used_words": [
+          "Bag",
+          "Towel",
+          "Pen",
+          "Book",
+          "Bed",
+          "Floor"
+        ]
+      },
+      {
+        "en": "A friendly dog and a quiet cat sit near a wooden chair at the pond.",
+        "bn": "পুকুরে কাঠের চেয়ারের কাছে একটি বন্ধুত্বপূর্ণ কুকুর ও একটি শান্ত বিড়াল বসে।",
+        "used_words": [
+          "Dog",
+          "Cat",
+          "Chair",
+          "Pond"
+        ]
+      },
+      {
+        "en": "A calm mind stays glad because a phone call brings good news.",
+        "bn": "একটি শান্ত মন খুশি থাকে কারণ একটি ফোন কল ভালো খবর আনে।",
+        "used_words": [
+          "Mind",
+          "Because",
+          "Phone",
+          "Call"
+        ]
+      },
+      {
+        "en": "She holds a found blue shell and sees a bright star in the sky.",
+        "bn": "সে একটি খুঁজে পাওয়া নীল শামুক ধরে এবং আকাশে একটি উজ্জ্বল তারা দেখে।",
+        "used_words": [
+          "Found",
+          "Star"
+        ]
+      }
+    ],
+    "unitGrammarRecap": {
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "is/has/puts/sees এবং প্রিপোজিশন দিয়ে তৈরি ২০ শব্দের বাস্তব গল্প।",
+      "rules_used": [
+        {
+          "rule_bn": "by / near / at",
+          "en": "Near a chair at the pond.",
+          "bn": "পুকুরে একটি চেয়ারের কাছে।"
+        },
+        {
+          "rule_bn": "under",
+          "en": "Under the warm sun.",
+          "bn": "উষ্ণ সূর্যের নিচে।"
+        },
+        {
+          "rule_bn": "Subject + Verb",
+          "en": "She holds a found shell.",
+          "bn": "সে একটি খুঁজে পাওয়া শামুক ধরে।"
+        },
+        {
+          "rule_bn": "and দিয়ে তালিকা",
+          "en": "A bag, a pen, and a book.",
+          "bn": "একটি ব্যাগ, একটি কলম ও একটি বই।"
+        }
+      ],
+      "easy_tip_bn": "\"a dog and a cat\" = দুজন, তাই ক্রিয়ায় \"-s\" নেই!"
+    },
+    "conversions": [
+      {
+        "prompt_bn": "একটি কুকুর ও একটি বিড়াল পুকুরের কাছে বসে।",
+        "expected_en": "A dog and a cat sit near the pond.",
         "accepted_variants": [
-          "I call you because I found it on a chair by the pond."
+          "A cat and a dog sit near the pond."
         ],
         "required_keywords": [
-          "pond",
-          "chair",
-          "found"
+          "dog",
+          "cat",
+          "pond"
         ],
         "word_tiles": [
-          "I",
-          "found",
-          "it",
-          "on",
-          "the",
-          "chair",
+          "A",
+          "dog",
+          "and",
+          "a",
+          "cat",
+          "sit",
           "near",
           "the",
           "pond",
-          "because",
-          "I",
-          "call",
-          "because",
+          "car",
+          "bus"
+        ]
+      },
+      {
+        "prompt_bn": "একটি ফোন কল ভালো খবর আনে।",
+        "expected_en": "A phone call brings good news.",
+        "accepted_variants": [
+          "The phone call brings good news."
+        ],
+        "required_keywords": [
+          "phone",
           "call"
+        ],
+        "word_tiles": [
+          "A",
+          "phone",
+          "call",
+          "brings",
+          "good",
+          "news",
+          "mind",
+          "star"
+        ]
+      },
+      {
+        "prompt_bn": "একটি ব্যাগ ও একটি কলম মেঝেতে আছে।",
+        "expected_en": "A bag and a pen are on the floor.",
+        "accepted_variants": [
+          "A pen and a bag are on the floor."
+        ],
+        "required_keywords": [
+          "bag",
+          "pen",
+          "floor"
+        ],
+        "word_tiles": [
+          "A",
+          "bag",
+          "and",
+          "a",
+          "pen",
+          "are",
+          "on",
+          "the",
+          "floor",
+          "bed",
+          "towel"
+        ]
+      },
+      {
+        "prompt_bn": "একটি চেয়ার ছাদের নিচে আছে।",
+        "expected_en": "A chair is under the roof.",
+        "accepted_variants": [
+          "The chair is under the roof."
+        ],
+        "required_keywords": [
+          "chair",
+          "roof"
+        ],
+        "word_tiles": [
+          "A",
+          "chair",
+          "is",
+          "under",
+          "the",
+          "roof",
+          "sun",
+          "found"
         ]
       }
     ]
@@ -6955,8 +6310,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u017",
     "capstone_index": 0,
-    "episode_title_en": "Unit 17 Story 1: Friends Build a Bright Report Together",
-    "episode_title_bn": "ইউনিট ১৭ গল্প ১: বন্ধুরা মিলে প্রতিবেদন তৈরি",
+    "episode_title_en": "Unit 17 Story 1: Friends Read and Start Small",
+    "episode_title_bn": "ইউনিট ১৭ গল্প ১: বন্ধুরা পড়ে ও ছোট করে শুরু করে",
     "target_words": [
       "Friends",
       "One at a time",
@@ -6981,872 +6336,756 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, our good friends meet in our room—we take off dirty shoes by the door and sit together in a strong team.",
-        "bn": "প্রথমে ভালো বন্ধুরা আমাদের ঘরে মিলিত হয়ে দরজায় জুতো খুলে একসাথে দল বেঁধে বসে।",
+        "en": "Happy friends sit together in a calm team and read pages one at a time.",
+        "bn": "খুশি বন্ধুরা একটি শান্ত দলে একসাথে বসে এবং একবারে একটি করে পাতা পড়ে।",
         "used_words": [
-          "Friends",
-          "Team",
-          "Together",
-          "Take off"
-        ]
-      },
-      {
-        "en": "One boy loses a pen and said, \"Sorry! Can I start over?\"",
-        "bn": "একটি ছেলে কলম হারিয়ে বলে, \"দুঃখিত! আমি কি আবার শুরু করতে পারি?\"",
-        "used_words": [
-          "Said",
-          "Sorry",
-          "Start over"
-        ]
-      },
-      {
-        "en": "I tell good friends, \"Start small! We can read one at a time and buy a new pen together!\"",
-        "bn": "আমি বন্ধুদের বলি, \"ছোট করে শুরু করো! আমরা একে একে পড়ব ও পরে একসাথে নতুন কলম কিনব!\"",
-        "used_words": [
-          "Friends",
-          "One at a time",
-          "Read",
-          "Start small",
-          "Together",
-          "Buy"
-        ]
-      },
-      {
-        "en": "Then my sister comes with a big question: \"Wait—tell me a story, and then you finish that clean report!\"",
-        "bn": "তারপর বোন একটি প্রশ্ন নিয়ে আসে: \"দাঁড়াও—আমাকে একটি গল্প বলো, আর তারপর প্রতিবেদন শেষ করো!\"",
-        "used_words": [
-          "Tell me a story",
-          "Wait",
-          "Question",
-          "Story",
-          "Report"
-        ]
-      },
-      {
-        "en": "We know true friends mean well, and look—our happy team look at a bright future together!",
-        "bn": "আমরা জানি বন্ধুরা ভালো চায়, আর দেখো—আমাদের খুশি দল একসাথে উজ্জ্বল ভবিষ্যতের দিকে তাকাচ্ছে!",
-        "used_words": [
-          "Friends",
-          "Team",
-          "Together",
           "Happy",
-          "Mean well",
-          "Look",
-          "Future"
-        ]
-      }
-    ],
-    "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "বন্ধুত্বের অভিব্যক্তি (\"said sorry\", \"one at a time\", \"start small\", \"mean well\") ব্যবহার করে দলের গল্প লেখা হয়েছে।",
-      "rules_used": [
-        {
-          "rule_bn": "আগে বলেছে \"said\" ও একে একে",
-          "en": "One boy said, \"Sorry!\" ... read one at a time",
-          "bn": "ছেলেটি দুঃখিত বলল ... একে একে পড়া"
-        },
-        {
-          "rule_bn": "দলবদ্ধ কাজের কথা",
-          "en": "Start small ... sit together in a strong team",
-          "bn": "ছোট করে শুরু ... দল বেঁধে একসাথে বসা"
-        },
-        {
-          "rule_bn": "কাপড়/জুতো খোলা",
-          "en": "take off dirty shoes",
-          "bn": "নোংরা জুতো খুলে রাখা"
-        },
-        {
-          "rule_bn": "অনুরোধ ও সদিচ্ছা",
-          "en": "Wait—tell me a story! ... friends mean well",
-          "bn": "দাঁড়াও—আমাকে গল্প বলো! ... বন্ধুরা ভালো চায়"
-        }
-      ],
-      "easy_tip_bn": "\"One at a time\" ও \"Start small\" — যেকোনো কঠিন কাজ সহজ করতে এই দুটো কথা দারুণ কাজে লাগে!"
-    },
-    "conversions": [
-      {
-        "prompt_bn": "আমার বন্ধুরা একে একে পড়ে; একজন বলেছে, দুঃখিত।",
-        "expected_en": "My friends read one at a time; one said sorry.",
-        "accepted_variants": [
-          "Friends read together one at a time, and she said sorry."
-        ],
-        "required_keywords": [
-          "friends",
-          "read",
-          "one at a time"
-        ],
-        "word_tiles": [
-          "My",
-          "friends",
-          "read",
-          "one",
-          "at",
-          "a",
-          "time;",
-          "one",
-          "said",
-          "sorry",
-          "said",
-          "sorry"
-        ]
-      },
-      {
-        "prompt_bn": "আবার শুরু করো, ছোট করে শুরু করো এবং দল হয়ে একসাথে কাজ করো।",
-        "expected_en": "Start over, start small, and work together in a team.",
-        "accepted_variants": [
-          "Our team can start small, start over, and work together."
-        ],
-        "required_keywords": [
-          "start over",
-          "start small",
-          "team"
-        ],
-        "word_tiles": [
-          "Start",
-          "over",
-          "start",
-          "small",
-          "and",
-          "work",
-          "together",
-          "in",
-          "a",
-          "team",
-          "together"
-        ]
-      },
-      {
-        "prompt_bn": "অপেক্ষা করো, আমাকে একটি গল্প বলো! খুশি বন্ধুরা সৎ উদ্দেশ্যেই প্রশ্ন করে।",
-        "expected_en": "Wait, tell me a story! With this question, happy friends mean well.",
-        "accepted_variants": [
-          "Wait, tell me a story—this happy story and question mean well."
-        ],
-        "required_keywords": [
-          "wait",
-          "tell me a story",
-          "happy"
-        ],
-        "word_tiles": [
-          "Wait",
-          "tell",
-          "me",
-          "a",
-          "story",
-          "With",
-          "this",
-          "question",
-          "happy",
-          "friends",
-          "mean",
-          "well",
-          "question",
-          "mean well"
-        ]
-      },
-      {
-        "prompt_bn": "জুতা খুলে রাখো, বই কেনো, প্রতিবেদন দেখো ও ভবিষ্যৎ ভাবো!",
-        "expected_en": "Take off the shoes, buy a book, look at the report, and think on the future!",
-        "accepted_variants": [
-          "Take off shoes, buy a pen, look at this report on the future."
-        ],
-        "required_keywords": [
-          "take off",
-          "buy",
-          "report"
-        ],
-        "word_tiles": [
-          "Take",
-          "off",
-          "the",
-          "shoes",
-          "buy",
-          "a",
-          "book",
-          "look",
-          "at",
-          "the",
-          "report",
-          "and",
-          "think",
-          "on",
-          "the",
-          "future",
-          "look",
-          "future"
-        ]
-      }
-    ]
-  },
-  {
-    "unit_id": "u017",
-    "capstone_index": 1,
-    "episode_title_en": "Unit 17 Story 2: One Happy Story at a Time",
-    "episode_title_bn": "ইউনিট ১৭ গল্প ২: একে একে সবার আনন্দের গল্প",
-    "target_words": [
-      "Friends",
-      "One at a time",
-      "Read",
-      "Said",
-      "Sorry",
-      "Start over",
-      "Start small",
-      "Team",
-      "Tell me a story",
-      "Together",
-      "Wait",
-      "Happy",
-      "Mean well",
-      "Question",
-      "Story",
-      "Take off",
-      "Buy",
-      "Report",
-      "Look",
-      "Future"
-    ],
-    "story_lines": [
-      {
-        "en": "First, rain stops by the door, so we take off our coat and sit with good friends.",
-        "bn": "প্রথমে দরজার পাশে বৃষ্টি থামলে আমরা কোট খুলে বন্ধুদের সাথে বসি।",
-        "used_words": [
           "Friends",
-          "Take off"
-        ]
-      },
-      {
-        "en": "Our grandmother sits with us: \"Wait! Read my clean report—it is good!\"",
-        "bn": "দাদি আমাদের সাথে বসেন: \"অপেক্ষা করো! আমার সুন্দর প্রতিবেদনটি পড়ো!\"",
-        "used_words": [
+          "Together",
+          "Team",
           "Read",
-          "Wait",
-          "Report"
+          "One at a time"
         ]
       },
       {
-        "en": "Then my brother asks, \"Tell me a story first, Grandmother!\"",
-        "bn": "তারপর ভাই বলে, \"আগে আমাকে একটি গল্প বলো, দাদি!\"",
+        "en": "A boy says, \"Sorry\" for a small slip, and we start small and start over with a good story.",
+        "bn": "একটি ছেলে ছোট ভুলের জন্য বলে \"দুঃখিত\", এবং আমরা একটি ভালো গল্প নিয়ে ছোট করে ও আবার শুরু করি।",
         "used_words": [
-          "Tell me a story",
+          "Sorry",
+          "Start small",
+          "Start over",
           "Story"
         ]
       },
       {
-        "en": "She knows children mean well! \"Okay, we buy fruit, start small, then sit together in a team and read one at a time—with a wrong word, one girl said sorry to start over.\"",
-        "bn": "দাদি জানেন বাচ্চারা ভালো মনেই বলে! তিনি বলেন, \"ঠিক আছে, আমরা ফল কিনি, ছোট করে শুরু করি এবং একে একে পড়ি—ভুল হলে একজন মেয়ে দুঃখিত বলে আবার শুরু করে!\"",
+        "en": "A child asks, \"Tell me a story,\" and a helper has a clear question.",
+        "bn": "একটি শিশু বলে \"আমাকে একটা গল্প বলো\", এবং একজন সহকারীর একটি স্পষ্ট প্রশ্ন আছে।",
         "used_words": [
-          "One at a time",
-          "Read",
-          "Said",
-          "Sorry",
-          "Start over",
-          "Start small",
-          "Team",
-          "Together",
-          "Mean well",
-          "Buy"
+          "Tell me a story",
+          "Question"
         ]
       },
       {
-        "en": "Now one kind question helps our happy team look at a bright future!",
-        "bn": "এখন একটি সুন্দর প্রশ্ন ও গল্প আমাদের দলকে উজ্জ্বল ভবিষ্যতের পথে এগিয়ে নেয়!",
+        "en": "Kind helpers mean well, wait at the desk, and keep the word said on a clean note.",
+        "bn": "সদয় সহকারীরা ভালো চায়, ডেস্কে অপেক্ষা করে এবং একটি পরিষ্কার নোটে \"said\" শব্দটি রাখে।",
         "used_words": [
-          "Team",
-          "Happy",
-          "Question",
+          "Mean well",
+          "Wait",
+          "Said"
+        ]
+      },
+      {
+        "en": "We buy a neat report, keep a smart look, see planes take off, and build a bright future.",
+        "bn": "আমরা একটি পরিপাটি প্রতিবেদন কিনি, স্মার্ট চেহারা রাখি, বিমান উড়তে দেখি ও উজ্জ্বল ভবিষ্যৎ গড়ি।",
+        "used_words": [
+          "Buy",
+          "Report",
           "Look",
+          "Take off",
           "Future"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "ভালো ব্যবহার, ভুল স্বীকার (\"said sorry / start over\") ও আগামীর আশা (\"look ... future\") একই সূত্রে বাঁধা হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "সহজ বর্তমান কাল, \"one at a time\", ও \"a smart look\"। \"said\" এখানে এই ইউনিটের বাধ্যতামূলক শব্দ।",
       "rules_used": [
         {
-          "rule_bn": "কোট খোলা",
-          "en": "take off our coat",
-          "bn": "আমাদের কোট খুলে রাখা"
+          "rule_bn": "Subject + Verb",
+          "en": "Friends read pages one at a time.",
+          "bn": "বন্ধুরা একে একে পাতা পড়ে।"
         },
         {
-          "rule_bn": "আবার শুরু করা",
-          "en": "tell sorry and start over",
-          "bn": "দুঃখিত বলা ও আবার শুরু করা"
+          "rule_bn": "a smart look",
+          "en": "Keep a smart look.",
+          "bn": "একটি স্মার্ট চেহারা রাখো।"
         },
         {
-          "rule_bn": "গল্প শুনতে চাওয়া",
-          "en": "Tell me a story ... happy team",
-          "bn": "আমাকে একটি গল্প বলো ... খুশি দল"
+          "rule_bn": "have / has",
+          "en": "A helper has a clear question.",
+          "bn": "একজন সহকারীর স্পষ্ট প্রশ্ন আছে।"
         },
         {
-          "rule_bn": "ভবিষ্যতের দিকে তাকানো",
-          "en": "buy fruit ... look at a bright future",
-          "bn": "ফল কেনা ... উজ্জ্বল ভবিষ্যতের দিকে তাকানো"
+          "rule_bn": "and তালিকা",
+          "en": "We buy a report and wait.",
+          "bn": "আমরা প্রতিবেদন কিনি ও অপেক্ষা করি।"
         }
       ],
-      "easy_tip_bn": "\"Tell me a story\" দিয়ে সহজেই কারও কাছে গল্প শুনতে চাইতে পারো!"
+      "easy_tip_bn": "\"start small\" = ছোট করে শুরু, \"start over\" = আবার শুরু!"
     },
     "conversions": [
       {
-        "prompt_bn": "বন্ধুরা একসাথে একে একে পড়ে; একজন বলেছে দুঃখিত ও সৎ উদ্দেশ্য ছিল।",
-        "expected_en": "Friends read together one at a time; he said sorry and friends mean well.",
+        "prompt_bn": "বন্ধুরা একসাথে বসে এবং পড়ে।",
+        "expected_en": "Friends sit together and read.",
         "accepted_variants": [
-          "Friends read one at a time; she said sorry and friends mean well."
+          "The friends sit together and read."
         ],
         "required_keywords": [
           "friends",
-          "read",
-          "one at a time"
+          "together",
+          "read"
         ],
         "word_tiles": [
           "Friends",
-          "read",
+          "sit",
           "together",
-          "one",
-          "at",
-          "a",
-          "time;",
-          "he",
-          "said",
-          "sorry",
           "and",
-          "friends",
-          "mean",
-          "well",
-          "said",
-          "sorry",
-          "mean well"
+          "read",
+          "wait",
+          "sorry"
         ]
       },
       {
-        "prompt_bn": "আমাদের দল আবার শুরু করে ও ছোট করে শুরু করে।",
-        "expected_en": "Our team can start over and start small together.",
+        "prompt_bn": "আমরা একটি পরিপাটি প্রতিবেদন কিনি।",
+        "expected_en": "We buy a neat report.",
         "accepted_variants": [
-          "Together, our team can start over and start small."
+          "We buy a clean report."
         ],
         "required_keywords": [
+          "buy",
+          "report"
+        ],
+        "word_tiles": [
+          "We",
+          "buy",
+          "a",
+          "neat",
+          "report",
+          "future",
+          "look"
+        ]
+      },
+      {
+        "prompt_bn": "একটি খুশি দলে আমরা ছোট করে শুরু করি।",
+        "expected_en": "In a happy team we start small.",
+        "accepted_variants": [
+          "We start small in a happy team."
+        ],
+        "required_keywords": [
+          "happy",
           "team",
-          "start over",
           "start small"
         ],
         "word_tiles": [
-          "Our",
-          "team",
-          "can",
-          "start",
-          "over",
-          "and",
-          "start",
-          "small",
-          "together",
-          "together"
-        ]
-      },
-      {
-        "prompt_bn": "অপেক্ষা করো! আমাকে একটি খুশি গল্প বলো ও প্রশ্ন করো।",
-        "expected_en": "Wait! Tell me a story, a happy story, and ask a question.",
-        "accepted_variants": [
-          "Wait, tell me a story—one happy story with a question."
-        ],
-        "required_keywords": [
-          "wait",
-          "tell me a story",
-          "happy"
-        ],
-        "word_tiles": [
-          "Wait",
-          "Tell",
-          "me",
-          "a",
-          "story",
+          "In",
           "a",
           "happy",
-          "story",
-          "and",
-          "ask",
-          "a",
-          "question",
+          "team",
+          "we",
+          "start",
+          "small",
           "story",
           "question"
         ]
       },
       {
-        "prompt_bn": "কোট খোলো, বই কেনো এবং ভবিষ্যতের প্রতিবেদনটি দেখো।",
-        "expected_en": "Take off the coat, buy a book, and look at the report on the future.",
+        "prompt_bn": "বিমানগুলো এখানে উড্ডয়ন করে।",
+        "expected_en": "Planes take off here.",
         "accepted_variants": [
-          "Take off a coat, buy a book, and look at the future report."
+          "The planes take off here."
         ],
         "required_keywords": [
           "take off",
-          "buy",
-          "report"
+          "planes"
         ],
         "word_tiles": [
-          "Take",
+          "Planes",
+          "take",
           "off",
-          "the",
-          "coat",
+          "here",
           "buy",
-          "a",
-          "book",
-          "and",
-          "look",
-          "at",
-          "the",
-          "report",
-          "on",
-          "the",
-          "future",
-          "look",
-          "future"
+          "wait"
         ]
       }
     ]
   },
   {
-    "unit_id": "u018",
-    "capstone_index": 0,
-    "episode_title_en": "Unit 18 Story 1: Moonrise Numbers on the Table",
-    "episode_title_bn": "ইউনিট ১৮ গল্প ১: চাঁদ ওঠার সন্ধ্যায় টেবিলের হিসাব",
-    "target_words": [
-      "Friend",
-      "Goodbye",
-      "Moon",
-      "Number",
-      "Paper",
-      "Rise",
-      "Deal",
-      "Love",
-      "Table",
-      "Eight",
-      "Eighteen",
-      "Eighty",
-      "Eleven",
-      "Fifteen",
-      "Fifty",
-      "Five",
-      "Forty",
-      "Four",
-      "Fourteen",
-      "Half"
-    ],
-    "story_lines": [
-      {
-        "en": "First, early at night, we see the bright moon rise, and a close friend walks in.",
-        "bn": "প্রথমে সন্ধ্যাবেলা উজ্জ্বল চাঁদ উঠতে দেখে আমাদের কাছের বন্ধু ঘরে আসে।",
-        "used_words": [
-          "Friend",
-          "Moon",
-          "Rise"
-        ]
-      },
-      {
-        "en": "We sit at the clean table with white paper and write our phone number.",
-        "bn": "আমরা পরিষ্কার টেবিলে সাদা কাগজ নিয়ে নিজেদের নম্বর লিখি।",
-        "used_words": [
-          "Number",
-          "Paper",
-          "Table"
-        ]
-      },
-      {
-        "en": "Then my aunt can make a good deal with love: four children, five friends, and eight fish—she can cut one mango in half!",
-        "bn": "তারপর খালা ভালোবাসা দিয়ে সুন্দর হিসাব করেন: চারজন শিশু, পাঁচ বন্ধু ও আটটি মাছ—এবং তিনি একটি আম সমান অর্ধেক করে কাটেন।",
-        "used_words": [
-          "Deal",
-          "Love",
-          "Eight",
-          "Five",
-          "Four",
-          "Half"
-        ]
-      },
-      {
-        "en": "Look at the numbers on paper: eleven sheep, fourteen fish, fifteen friends, eighteen children, forty, fifty, and eighty!",
-        "bn": "কাগজে সংখ্যাগুলো দেখো: এগারো, চৌদ্দ, পনেরো, আঠারো, চল্লিশ, পঞ্চাশ ও আশি!",
-        "used_words": [
-          "Paper",
-          "Eighteen",
-          "Eighty",
-          "Eleven",
-          "Fifteen",
-          "Fifty",
-          "Forty",
-          "Fourteen"
-        ]
-      },
-      {
-        "en": "Now night is cool by the white moon, and our happy friend tells, \"Goodbye!\"",
-        "bn": "এখন সাদা চাঁদের নিচে রাত শীতল, আর আমাদের বন্ধু হাসিমুখে বলে, \"বিদায়!\"",
-        "used_words": [
-          "Friend",
-          "Goodbye",
-          "Moon"
-        ]
-      }
-    ],
-    "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "সংখ্যা (\"four\" থেকে \"eighty\"), কাগজের ওপর লেখা (\"on white paper\"), এবং সমান ভাগ (\"in half\") ব্যবহার করে দৈনন্দিন হিসাবের গল্প সাজানো।",
-      "rules_used": [
-        {
-          "rule_bn": "কাগজের ওপর সংখ্যা লেখা",
-          "en": "write our number on white paper",
-          "bn": "সাদা কাগজে আমাদের নম্বর লেখা"
-        },
-        {
-          "rule_bn": "ভালোবাসা ও ন্যায্য চুক্তি",
-          "en": "a good deal with love",
-          "bn": "ভালোবাসার সাথে সুন্দর হিসাব"
-        },
-        {
-          "rule_bn": "-teen (১৪-১৮) ও -ty (৪০-৮০) সংখ্যা",
-          "en": "fourteen, fifteen, eighteen ... forty, fifty, eighty",
-          "bn": "চৌদ্দ, পনেরো, আঠারো ... চল্লিশ, পঞ্চাশ, আশি"
-        },
-        {
-          "rule_bn": "সমান ভাগ \"in half\" ও চাঁদ ওঠা",
-          "en": "moon rise ... in half",
-          "bn": "চাঁদ ওঠা ... অর্ধেক করে"
-        }
-      ],
-      "easy_tip_bn": "সংখ্যা যত বড়ই হোক (forty/fifty/eighty), শেষে \"-ty\" মানেই দশকের ঘর!"
-    },
-    "conversions": [
-      {
-        "prompt_bn": "আমার বন্ধু কাগজে একটি নম্বর লেখে এবং বিদায় বলে; চাঁদ উঠেছে।",
-        "expected_en": "My friend can write a number on paper and tell goodbye, and the moon can rise.",
-        "accepted_variants": [
-          "With the moon rise, my friend put a number on paper and said goodbye."
-        ],
-        "required_keywords": [
-          "friend",
-          "moon",
-          "number"
-        ],
-        "word_tiles": [
-          "My",
-          "friend",
-          "can",
-          "write",
-          "a",
-          "number",
-          "on",
-          "paper",
-          "and",
-          "tell",
-          "goodbye",
-          "and",
-          "the",
-          "moon",
-          "can",
-          "rise",
-          "paper",
-          "goodbye",
-          "rise"
-        ]
-      },
-      {
-        "prompt_bn": "টেবিলে আটটি মাছ আছে; ভালোবাসা দিয়ে আমরা চুক্তি করি ও অর্ধেক নিই।",
-        "expected_en": "There are eight fish at the table; with love, we make a deal and take half.",
-        "accepted_variants": [
-          "Eight friends at the table love a good deal and cut half."
-        ],
-        "required_keywords": [
-          "eight",
-          "table",
-          "love"
-        ],
-        "word_tiles": [
-          "There",
-          "are",
-          "eight",
-          "fish",
-          "at",
-          "the",
-          "table;",
-          "with",
-          "love",
-          "we",
-          "make",
-          "a",
-          "deal",
-          "and",
-          "take",
-          "half",
-          "deal",
-          "half"
-        ]
-      },
-      {
-        "prompt_bn": "চার, পাঁচ, এগারো, চৌদ্দ, পনেরো ও আঠারো কাগজে লেখো।",
-        "expected_en": "Write four, five, eleven, fourteen, fifteen, and eighteen on paper.",
-        "accepted_variants": [
-          "Put four, five, eleven, fourteen, fifteen, and eighteen here."
-        ],
-        "required_keywords": [
-          "four",
-          "five",
-          "eleven"
-        ],
-        "word_tiles": [
-          "Write",
-          "four",
-          "five",
-          "eleven",
-          "fourteen",
-          "fifteen",
-          "and",
-          "eighteen",
-          "on",
-          "paper",
-          "fourteen",
-          "fifteen",
-          "eighteen"
-        ]
-      },
-      {
-        "prompt_bn": "এখানে চল্লিশ, পঞ্চাশ ও আশি লেখা আছে।",
-        "expected_en": "Forty, fifty, and eighty are on white paper.",
-        "accepted_variants": [
-          "Forty sheep, fifty fish, and eighty people are here."
-        ],
-        "required_keywords": [
-          "forty",
-          "fifty",
-          "eighty"
-        ],
-        "word_tiles": [
-          "Forty",
-          "fifty",
-          "and",
-          "eighty",
-          "are",
-          "on",
-          "white",
-          "paper",
-          "eighteen"
-        ]
-      }
-    ]
-  },
-  {
-    "unit_id": "u018",
+    "unit_id": "u017",
     "capstone_index": 1,
-    "episode_title_en": "Unit 18 Story 2: Sharing Love Under the Moon",
-    "episode_title_bn": "ইউনিট ১৮ গল্প ২: চাঁদের আলোয় ভালোবাসা ও সংখ্যা",
+    "episode_title_en": "Unit 17 Story 2: Team Story for a Bright Future",
+    "episode_title_bn": "ইউনিট ১৭ গল্প ২: উজ্জ্বল ভবিষ্যতের জন্য দলের গল্প",
     "target_words": [
-      "Friend",
-      "Goodbye",
-      "Moon",
-      "Number",
-      "Paper",
-      "Rise",
-      "Deal",
-      "Love",
-      "Table",
-      "Eight",
-      "Eighteen",
-      "Eighty",
-      "Eleven",
-      "Fifteen",
-      "Fifty",
-      "Five",
-      "Forty",
-      "Four",
-      "Fourteen",
-      "Half"
+      "Friends",
+      "One at a time",
+      "Read",
+      "Said",
+      "Sorry",
+      "Start over",
+      "Start small",
+      "Team",
+      "Tell me a story",
+      "Together",
+      "Wait",
+      "Happy",
+      "Mean well",
+      "Question",
+      "Story",
+      "Take off",
+      "Buy",
+      "Report",
+      "Look",
+      "Future"
     ],
     "story_lines": [
       {
-        "en": "First, the early moon can rise over the pond, and my close friend sits with me by the round table.",
-        "bn": "প্রথমে পুকুরের ওপর চাঁদ উঠতে শুরু করলে আমার প্রিয় বন্ধু গোল টেবিলে আমার পাশে বসে।",
+        "en": "A happy team of friends meets together and tries a small question one at a time.",
+        "bn": "বন্ধুদের একটি সুখী দল একসাথে দেখা করে এবং একবারে একটি করে ছোট প্রশ্ন চেষ্টা করে।",
         "used_words": [
-          "Friend",
-          "Moon",
-          "Rise",
-          "Table"
+          "Happy",
+          "Team",
+          "Friends",
+          "Together",
+          "Question",
+          "One at a time"
         ]
       },
       {
-        "en": "We take white paper to write our house number—fourteen, forty, fifty, and eighty!",
-        "bn": "আমরা সাদা কাগজে বাড়ির নম্বর লিখি—চৌদ্দ, চল্লিশ, পঞ্চাশ ও আশি!",
+        "en": "We read a calm story, and a girl smiles and says, \"Tell me a story.\"",
+        "bn": "আমরা একটি শান্ত গল্প পড়ি, এবং একটি মেয়ে হেসে বলে, \"আমাকে একটা গল্প বলো।\"",
         "used_words": [
-          "Number",
-          "Paper",
-          "Eighty",
-          "Fifty",
-          "Forty",
-          "Fourteen"
+          "Read",
+          "Story",
+          "Tell me a story"
         ]
       },
       {
-        "en": "Then we make a good deal with my sister: four sheep, five fish, and eight bananas.",
-        "bn": "তারপর বোনের সাথে সুন্দর চুক্তি করি: চারটি ভেড়া, পাঁচটি মাছ ও আটটি কলা।",
+        "en": "Friends mean well, say \"Sorry\" with care, and note the word said from a line.",
+        "bn": "বন্ধুরা ভালো চায়, যত্নের সাথে \"দুঃখিত\" বলে এবং একটি লাইন থেকে \"said\" শব্দটি লেখে।",
         "used_words": [
-          "Deal",
-          "Eight",
-          "Five",
-          "Four"
+          "Mean well",
+          "Sorry",
+          "Said"
         ]
       },
       {
-        "en": "Then we find eleven parents, fifteen people, and eighteen friends, and eat half an apple with love!",
-        "bn": "এরপর আমরা এগারোজন অভিভাবক, পনেরোজন মানুষ ও আঠারো বন্ধু দেখি, এবং ভালোবাসা নিয়ে অর্ধেক আপেল খাই!",
+        "en": "We wait by the gate, start small, and can start over on a fresh sheet.",
+        "bn": "আমরা গেটের পাশে অপেক্ষা করি, ছোট করে শুরু করি এবং নতুন পাতায় আবার শুরু করতে পারি।",
         "used_words": [
-          "Love",
-          "Eighteen",
-          "Eleven",
-          "Fifteen",
-          "Half"
+          "Wait",
+          "Start small",
+          "Start over"
         ]
       },
       {
-        "en": "Now by the bright moon, our friend stops at the door: \"Goodbye!\"",
-        "bn": "এখন উজ্জ্বল চাঁদের আলোয় আমাদের বন্ধু দরজায় দাঁড়িয়ে বিদায় নেয়: \"বিদায়!\"",
+        "en": "Planes take off high, and we buy a new report with a clean look for the future.",
+        "bn": "বিমানগুলো উঁচুতে উড্ডয়ন করে, এবং ভবিষ্যতের জন্য আমরা পরিচ্ছন্ন চেহারার একটি নতুন প্রতিবেদন কিনি।",
         "used_words": [
-          "Friend",
-          "Goodbye",
-          "Moon"
+          "Take off",
+          "Buy",
+          "Report",
+          "Look",
+          "Future"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "টেবিলের ওপর খাবার ভাগ (\"eight, four, five, half\"), বাড়ির নম্বর ও বিদায় সম্ভাষণ একসাথে অনুশীলন করা হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "can, and, in/by/with/for এবং ২০টি দরকারি শব্দ দিয়ে তৈরি স্বাভাবিক গল্প।",
       "rules_used": [
         {
-          "rule_bn": "চাঁদ ওঠা ও বিদায়",
-          "en": "moon begins to rise ... \"Goodbye!\"",
-          "bn": "চাঁদ উঠতে শুরু করে ... বিদায়"
+          "rule_bn": "can + Verb",
+          "en": "We can start over.",
+          "bn": "আমরা আবার শুরু করতে পারি।"
         },
         {
-          "rule_bn": "টেবিলে চুক্তি ও ভালোবাসা",
-          "en": "by the round table ... a good deal",
-          "bn": "গোল টেবিলে ... ভালো চুক্তি"
+          "rule_bn": "one at a time",
+          "en": "A small question one at a time.",
+          "bn": "একবারে একটি ছোট প্রশ্ন।"
         },
         {
-          "rule_bn": "বহুবচনের সাথে সংখ্যা",
-          "en": "eleven parents, fifteen people, eighteen friends",
-          "bn": "এগারো অভিভাবক, পনেরো মানুষ, আঠারো বন্ধু"
+          "rule_bn": "by the gate",
+          "en": "We wait by the gate.",
+          "bn": "আমরা গেটের পাশে অপেক্ষা করি।"
         },
         {
-          "rule_bn": "অর্ধেক ভাগ",
-          "en": "half an apple with love",
-          "bn": "ভালোবাসা নিয়ে অর্ধেক আপেল"
+          "rule_bn": "clean look",
+          "en": "With a clean look.",
+          "bn": "একটি পরিচ্ছন্ন চেহারা নিয়ে।"
         }
       ],
-      "easy_tip_bn": "\"Fourteen (১৪)\"-এর দশক হলো \"Forty (৪০)\" — বানানে \"u\" বাদ যায়, এটাই মজার কৌশল!"
+      "easy_tip_bn": "\"mean well\" = ভালো চাওয়া, \"sorry\" = দুঃখিত!"
     },
     "conversions": [
       {
-        "prompt_bn": "চাঁদ উঠতে শুরু করে; আমার বন্ধু কাগজে একটি নম্বর লেখে ও বিদায় বলে।",
-        "expected_en": "The moon can rise; my friend can write a number on paper and tell goodbye.",
+        "prompt_bn": "একটি সুখী দল একটি শান্ত গল্প পড়ে।",
+        "expected_en": "A happy team reads a calm story.",
         "accepted_variants": [
-          "At moon rise, a friend put a number on paper and said goodbye."
+          "The happy team reads a calm story."
         ],
         "required_keywords": [
-          "moon",
-          "rise",
-          "friend"
+          "happy",
+          "team",
+          "story"
         ],
         "word_tiles": [
-          "The",
-          "moon",
-          "can",
-          "rise;",
-          "my",
-          "friend",
-          "can",
-          "write",
+          "A",
+          "happy",
+          "team",
+          "reads",
           "a",
-          "number",
-          "on",
-          "paper",
-          "and",
-          "tell",
-          "goodbye",
-          "number",
-          "paper",
-          "goodbye"
+          "calm",
+          "story",
+          "wait",
+          "report"
         ]
       },
       {
-        "prompt_bn": "টেবিলে ভালোবাসা ও ভালো চুক্তি আছে; অর্ধেক ও আটটি মাছ নাও।",
-        "expected_en": "There is love and a good deal at the table; take half and eight fish.",
+        "prompt_bn": "আমরা আবার শুরু করতে পারি।",
+        "expected_en": "We can start over.",
         "accepted_variants": [
-          "A good deal with love at the table has eight fish and half."
+          "They can start over."
         ],
         "required_keywords": [
-          "deal",
-          "love",
-          "table"
-        ],
-        "word_tiles": [
-          "There",
-          "is",
-          "love",
-          "and",
-          "a",
-          "good",
-          "deal",
-          "at",
-          "the",
-          "table;",
-          "take",
-          "half",
-          "and",
-          "eight",
-          "fish",
-          "eight",
-          "half"
-        ]
-      },
-      {
-        "prompt_bn": "চার, পাঁচ, এগারো ও চৌদ্দ কাগজে আছে।",
-        "expected_en": "Four, five, eleven, and fourteen are on paper.",
-        "accepted_variants": [
-          "Here are four, five, eleven, and fourteen on paper."
-        ],
-        "required_keywords": [
-          "four",
-          "five",
-          "eleven"
-        ],
-        "word_tiles": [
-          "Four",
-          "five",
-          "eleven",
-          "and",
-          "fourteen",
-          "are",
-          "on",
-          "paper",
-          "fourteen"
-        ]
-      },
-      {
-        "prompt_bn": "আমরা পনেরো, আঠারো, চল্লিশ, পঞ্চাশ ও আশি লিখতে পারি।",
-        "expected_en": "We can write fifteen, eighteen, forty, fifty, and eighty.",
-        "accepted_variants": [
-          "Write fifteen, eighteen, forty, fifty, and eighty."
-        ],
-        "required_keywords": [
-          "fifteen",
-          "eighteen",
-          "forty"
+          "can",
+          "start over"
         ],
         "word_tiles": [
           "We",
           "can",
-          "write",
-          "fifteen",
-          "eighteen",
-          "forty",
-          "fifty",
+          "start",
+          "over",
+          "start small",
+          "sorry"
+        ]
+      },
+      {
+        "prompt_bn": "আমরা গেটের পাশে অপেক্ষা করি।",
+        "expected_en": "We wait by the gate.",
+        "accepted_variants": [
+          "We wait near the gate."
+        ],
+        "required_keywords": [
+          "wait",
+          "gate"
+        ],
+        "word_tiles": [
+          "We",
+          "wait",
+          "by",
+          "the",
+          "gate",
+          "read",
+          "future"
+        ]
+      },
+      {
+        "prompt_bn": "উজ্জ্বল ভবিষ্যৎ এখানে আছে।",
+        "expected_en": "The bright future is here.",
+        "accepted_variants": [
+          "A bright future is here."
+        ],
+        "required_keywords": [
+          "future",
+          "bright"
+        ],
+        "word_tiles": [
+          "The",
+          "bright",
+          "future",
+          "is",
+          "here",
+          "buy",
+          "look"
+        ]
+      }
+    ]
+  },
+  {
+    "unit_id": "u018",
+    "capstone_index": 0,
+    "episode_title_en": "Unit 18 Story 1: Numbers on Paper by the Moon",
+    "episode_title_bn": "ইউনিট ১৮ গল্প ১: চাঁদের আলোয় কাগজে সংখ্যা",
+    "target_words": [
+      "Friend",
+      "Goodbye",
+      "Moon",
+      "Number",
+      "Paper",
+      "Rise",
+      "Deal",
+      "Love",
+      "Table",
+      "Eight",
+      "Eighteen",
+      "Eighty",
+      "Eleven",
+      "Fifteen",
+      "Fifty",
+      "Five",
+      "Forty",
+      "Four",
+      "Fourteen",
+      "Half"
+    ],
+    "story_lines": [
+      {
+        "en": "A kind friend sits at a wooden table with white paper and a calm number list.",
+        "bn": "একজন সদয় বন্ধু সাদা কাগজ ও একটি শান্ত সংখ্যার তালিকা নিয়ে কাঠের টেবিলে বসে।",
+        "used_words": [
+          "Friend",
+          "Table",
+          "Paper",
+          "Number"
+        ]
+      },
+      {
+        "en": "Four cups, five apples, eight spoons, and eleven books rest near fourteen pens.",
+        "bn": "চৌদ্দটি কলমের কাছে চারটি কাপ, পাঁচটি আপেল, আটটি চামচ ও এগারোটি বই আছে।",
+        "used_words": [
+          "Four",
+          "Five",
+          "Eight",
+          "Eleven",
+          "Fourteen"
+        ]
+      },
+      {
+        "en": "We count fifteen seeds, eighteen coins, forty beads, fifty notes, and eighty leaves.",
+        "bn": "আমরা পনেরোটি বীজ, আঠারোটি মুদ্রা, চল্লিশটি পুঁতি, পঞ্চাশটি নোট ও আশিটি পাতা গুনি।",
+        "used_words": [
+          "Fifteen",
+          "Eighteen",
+          "Forty",
+          "Fifty",
+          "Eighty"
+        ]
+      },
+      {
+        "en": "We share half a cake with warm love and make a fair deal for the shop.",
+        "bn": "আমরা উষ্ণ ভালোবাসা নিয়ে অর্ধেক কেক ভাগ করি এবং দোকানের জন্য ন্যায্য চুক্তি করি।",
+        "used_words": [
+          "Half",
+          "Love",
+          "Deal"
+        ]
+      },
+      {
+        "en": "The round moon can rise high as friends wave and say, \"Goodbye.\"",
+        "bn": "গোল চাঁদ উঁচুতে উঠতে পারে, আর বন্ধুরা হাত নেড়ে বলে, \"বিদায়।\"",
+        "used_words": [
+          "Moon",
+          "Rise",
+          "Goodbye"
+        ]
+      }
+    ],
+    "unitGrammarRecap": {
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "সব সংখ্যার সাথে বহুবচন (-s), \"half a cake\", ও \"can rise\" দিয়ে সহজ গণনার গল্প।",
+      "rules_used": [
+        {
+          "rule_bn": "সংখ্যা + Plural -s",
+          "en": "Four cups and eight spoons.",
+          "bn": "চারটি কাপ ও আটটি চামচ।"
+        },
+        {
+          "rule_bn": "at a table",
+          "en": "Sits at a wooden table.",
+          "bn": "কাঠের টেবিলে বসে।"
+        },
+        {
+          "rule_bn": "can rise",
+          "en": "The moon can rise high.",
+          "bn": "চাঁদ উঁচুতে উঠতে পারে।"
+        },
+        {
+          "rule_bn": "half a",
+          "en": "Half a cake.",
+          "bn": "অর্ধেক কেক।"
+        }
+      ],
+      "easy_tip_bn": "একের বেশি যেকোনো সংখ্যা = নামের শেষে \"-s\"!"
+    },
+    "conversions": [
+      {
+        "prompt_bn": "একজন বন্ধু টেবিলের কাছে কাগজে একটি সংখ্যা লেখে।",
+        "expected_en": "A friend writes a number on paper at the table.",
+        "accepted_variants": [
+          "A friend writes a number on paper."
+        ],
+        "required_keywords": [
+          "friend",
+          "number",
+          "paper",
+          "table"
+        ],
+        "word_tiles": [
+          "A",
+          "friend",
+          "writes",
+          "a",
+          "number",
+          "on",
+          "paper",
+          "at",
+          "the",
+          "table",
+          "moon",
+          "deal"
+        ]
+      },
+      {
+        "prompt_bn": "আটটি চামচ ও পাঁচটি আপেল এখানে আছে।",
+        "expected_en": "Eight spoons and five apples are here.",
+        "accepted_variants": [
+          "Five apples and eight spoons are here."
+        ],
+        "required_keywords": [
+          "eight",
+          "five"
+        ],
+        "word_tiles": [
+          "Eight",
+          "spoons",
           "and",
-          "eighty",
+          "five",
+          "apples",
+          "are",
+          "here",
+          "four",
+          "eleven"
+        ]
+      },
+      {
+        "prompt_bn": "আমরা অর্ধেক কেক ভালোবাসা নিয়ে ভাগ করি।",
+        "expected_en": "We share half a cake with love.",
+        "accepted_variants": [
+          "We share half a cake."
+        ],
+        "required_keywords": [
+          "half",
+          "love"
+        ],
+        "word_tiles": [
+          "We",
+          "share",
+          "half",
+          "a",
+          "cake",
+          "with",
+          "love",
+          "deal",
+          "rise"
+        ]
+      },
+      {
+        "prompt_bn": "দোকানে পঞ্চাশটি নোট ও আশিটি পাতা আছে।",
+        "expected_en": "The shop has fifty notes and eighty leaves.",
+        "accepted_variants": [
+          "There are fifty notes and eighty leaves."
+        ],
+        "required_keywords": [
           "fifty",
           "eighty"
+        ],
+        "word_tiles": [
+          "The",
+          "shop",
+          "has",
+          "fifty",
+          "notes",
+          "and",
+          "eighty",
+          "leaves",
+          "forty",
+          "fifteen"
+        ]
+      }
+    ]
+  },
+  {
+    "unit_id": "u018",
+    "capstone_index": 1,
+    "episode_title_en": "Unit 18 Story 2: Fair Deal With Eight, Forty, and Eighty",
+    "episode_title_bn": "ইউনিট ১৮ গল্প ২: আট, চল্লিশ ও আশির ন্যায্য চুক্তি",
+    "target_words": [
+      "Friend",
+      "Goodbye",
+      "Moon",
+      "Number",
+      "Paper",
+      "Rise",
+      "Deal",
+      "Love",
+      "Table",
+      "Eight",
+      "Eighteen",
+      "Eighty",
+      "Eleven",
+      "Fifteen",
+      "Fifty",
+      "Five",
+      "Forty",
+      "Four",
+      "Fourteen",
+      "Half"
+    ],
+    "story_lines": [
+      {
+        "en": "By the bright moon, a friend puts a number on clean paper on a table.",
+        "bn": "উজ্জ্বল চাঁদের আলোয় একজন বন্ধু টেবিলের ওপর পরিষ্কার কাগজে একটি সংখ্যা রাখে।",
+        "used_words": [
+          "Moon",
+          "Friend",
+          "Number",
+          "Paper",
+          "Table"
+        ]
+      },
+      {
+        "en": "Four jars, five bags, eight lamps, eleven cards, and fourteen pins sit in rows.",
+        "bn": "চারটি বয়াম, পাঁচটি ব্যাগ, আটটি বাতি, এগারোটি কার্ড ও চৌদ্দটি পিন সারিতে আছে।",
+        "used_words": [
+          "Four",
+          "Five",
+          "Eight",
+          "Eleven",
+          "Fourteen"
+        ]
+      },
+      {
+        "en": "Fifteen bowls, eighteen keys, forty cups, fifty coins, and eighty flags fill a box.",
+        "bn": "পনেরোটি বাটি, আঠারোটি চাবি, চল্লিশটি কাপ, পঞ্চাশটি মুদ্রা ও আশিটি পতাকা একটি বাক্স ভরে দেয়।",
+        "used_words": [
+          "Fifteen",
+          "Eighteen",
+          "Forty",
+          "Fifty",
+          "Eighty"
+        ]
+      },
+      {
+        "en": "Two shops make a fair deal with love and share half the profit.",
+        "bn": "দুটি দোকান ভালোবাসা নিয়ে ন্যায্য চুক্তি করে এবং অর্ধেক লাভ ভাগ করে।",
+        "used_words": [
+          "Deal",
+          "Love",
+          "Half"
+        ]
+      },
+      {
+        "en": "Early birds rise at dawn, and happy guests say, \"Goodbye.\"",
+        "bn": "ভোরের পাখিরা সকালে ওঠে, এবং খুশি অতিথিরা বলে, \"বিদায়।\"",
+        "used_words": [
+          "Rise",
+          "Goodbye"
+        ]
+      }
+    ],
+    "unitGrammarRecap": {
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "in rows, on paper, Plural -s, ও সহজ বর্তমান কালের ক্রিয়া।",
+      "rules_used": [
+        {
+          "rule_bn": "সংখ্যা + বহুবচন",
+          "en": "Fourteen pins sit in rows.",
+          "bn": "চৌদ্দটি পিন সারিতে আছে।"
+        },
+        {
+          "rule_bn": "with love",
+          "en": "A fair deal with love.",
+          "bn": "ভালোবাসা নিয়ে ন্যায্য চুক্তি।"
+        },
+        {
+          "rule_bn": "at dawn",
+          "en": "Early birds rise at dawn.",
+          "bn": "ভোরের পাখিরা ভোরে ওঠে।"
+        },
+        {
+          "rule_bn": "say",
+          "en": "Guests say, \"Goodbye.\"",
+          "bn": "অতিথিরা বলে, \"বিদায়।\""
+        }
+      ],
+      "easy_tip_bn": "\"fourteen = ১৪, forty = ৪০\" — বানানটা খেয়াল রেখো!"
+    },
+    "conversions": [
+      {
+        "prompt_bn": "চারটি বয়াম ও এগারোটি কার্ড এখানে আছে।",
+        "expected_en": "Four jars and eleven cards are here.",
+        "accepted_variants": [
+          "Eleven cards and four jars are here."
+        ],
+        "required_keywords": [
+          "four",
+          "eleven"
+        ],
+        "word_tiles": [
+          "Four",
+          "jars",
+          "and",
+          "eleven",
+          "cards",
+          "are",
+          "here",
+          "eight",
+          "five"
+        ]
+      },
+      {
+        "prompt_bn": "পনেরোটি বাটি ও আঠারোটি চাবি বাক্সে আছে।",
+        "expected_en": "Fifteen bowls and eighteen keys are in the box.",
+        "accepted_variants": [
+          "There are fifteen bowls and eighteen keys."
+        ],
+        "required_keywords": [
+          "fifteen",
+          "eighteen"
+        ],
+        "word_tiles": [
+          "Fifteen",
+          "bowls",
+          "and",
+          "eighteen",
+          "keys",
+          "are",
+          "in",
+          "the",
+          "box",
+          "fourteen",
+          "forty"
+        ]
+      },
+      {
+        "prompt_bn": "দুটি দোকান একটি ন্যায্য চুক্তি করে।",
+        "expected_en": "Two shops make a fair deal.",
+        "accepted_variants": [
+          "The two shops make a fair deal."
+        ],
+        "required_keywords": [
+          "deal",
+          "shops"
+        ],
+        "word_tiles": [
+          "Two",
+          "shops",
+          "make",
+          "a",
+          "fair",
+          "deal",
+          "love",
+          "half"
+        ]
+      },
+      {
+        "prompt_bn": "চাঁদের আলোয় আমরা \"বিদায়\" বলি।",
+        "expected_en": "By the moon we say, \"Goodbye.\"",
+        "accepted_variants": [
+          "We say goodbye by the moon."
+        ],
+        "required_keywords": [
+          "moon",
+          "goodbye"
+        ],
+        "word_tiles": [
+          "By",
+          "the",
+          "moon",
+          "we",
+          "say",
+          "Goodbye",
+          "rise",
+          "paper"
         ]
       }
     ]
@@ -7854,8 +7093,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u019",
     "capstone_index": 0,
-    "episode_title_en": "Unit 19 Story 1: Counting Together in the Hall",
-    "episode_title_bn": "ইউনিট ১৯ গল্প ১: সবাই মিলে বড় সংখ্যা গণনা",
+    "episode_title_en": "Unit 19 Story 1: From One to One Million",
+    "episode_title_bn": "ইউনিট ১৯ গল্প ১: এক থেকে এক মিলিয়ন পর্যন্ত",
     "target_words": [
       "Hundred",
       "Million",
@@ -7880,224 +7119,8 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, in our bright city group, friends sit to make one clean total on white paper.",
-        "bn": "প্রথমে আমাদের শহরের দল সাদা কাগজে একটি পরিষ্কার মোট হিসাব করতে একসাথে বসে।",
-        "used_words": [
-          "One",
-          "Total"
-        ]
-      },
-      {
-        "en": "At table one, we write three, six, and seven, and a second student writes nine, ten, and thirteen.",
-        "bn": "এক নম্বর টেবিলে আমরা তিন, ছয় ও সাত লিখি, আর দ্বিতীয় শিক্ষার্থী নয়, দশ ও তেরো লেখে।",
-        "used_words": [
-          "Nine",
-          "One",
-          "Second",
-          "Seven",
-          "Six",
-          "Ten",
-          "Thirteen",
-          "Three"
-        ]
-      },
-      {
-        "en": "Then at the third table, my sister writes sixteen, seventeen, and nineteen cleanly.",
-        "bn": "তারপর তৃতীয় টেবিলে আমার বোন ষোলো, সতেরো ও উনিশ পরিষ্কার করে লেখে।",
-        "used_words": [
-          "Nineteen",
-          "Seventeen",
-          "Sixteen",
-          "Third"
-        ]
-      },
-      {
-        "en": "Our friend puts thirty, sixty, seventy, and ninety to make the total one hundred!",
-        "bn": "আমাদের বন্ধু ত্রিশ, ষাট, সত্তর ও নব্বই যোগ করে মোট সংখ্যা একশো করে!",
-        "used_words": [
-          "Hundred",
-          "Ninety",
-          "One",
-          "Seventy",
-          "Sixty",
-          "Thirty",
-          "Total"
-        ]
-      },
-      {
-        "en": "Now look at our big city by the sea: one thousand fish are in the sea, and one million people like this city!",
-        "bn": "এখন সমুদ্রের ধারের বড় শহরটি দেখো: সমুদ্রে এক হাজার মাছ আছে, আর এক মিলিয়ন মানুষ এই শহর ভালোবাসে!",
-        "used_words": [
-          "Million",
-          "One",
-          "Thousand"
-        ]
-      }
-    ],
-    "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "ক্রমবাচক সংখ্যা (\"one / second / third\"), বড় সংখ্যা (\"hundred / thousand / million\"), এবং \"total\" দিয়ে গোছানো হিসাবের গল্প।",
-      "rules_used": [
-        {
-          "rule_bn": "ক্রম বোঝানো (১ম, ২য়, ৩য়)",
-          "en": "table one ... a second student ... the third table",
-          "bn": "টেবিল এক ... দ্বিতীয় শিক্ষার্থী ... তৃতীয় টেবিল"
-        },
-        {
-          "rule_bn": "বড় সংখ্যায় \"-s\" লাগে না",
-          "en": "one hundred, one thousand, one million",
-          "bn": "একশো, এক হাজার, এক মিলিয়ন"
-        },
-        {
-          "rule_bn": "যোগফল বলা",
-          "en": "make one clean total",
-          "bn": "একটি পরিষ্কার মোট হিসাব করা"
-        },
-        {
-          "rule_bn": "দশক ও কিশোর সংখ্যা জোড়া",
-          "en": "sixteen, seventeen, nineteen ... sixty, seventy, ninety",
-          "bn": "ষোলো, সতেরো, উনিশ ... ষাট, সত্তর, নব্বই"
-        }
-      ],
-      "easy_tip_bn": "\"One hundred / one thousand / one million\"-এ সংখ্যা বেশি হলেও শেষে কখনো \"-s\" বসাবে না!"
-    },
-    "conversions": [
-      {
-        "prompt_bn": "এক, দ্বিতীয় ও তৃতীয় সারিতে তিন, ছয় ও সাত লেখা আছে।",
-        "expected_en": "One, second, and third paper have three, six, and seven.",
-        "accepted_variants": [
-          "Three, six, and seven sit on one, second, and third paper."
-        ],
-        "required_keywords": [
-          "one",
-          "second",
-          "third"
-        ],
-        "word_tiles": [
-          "One",
-          "second",
-          "and",
-          "third",
-          "paper",
-          "have",
-          "three",
-          "six",
-          "and",
-          "seven",
-          "three",
-          "six",
-          "seven"
-        ]
-      },
-      {
-        "prompt_bn": "নয়, দশ, তেরো, ষোলো, সতেরো ও উনিশ আমাদের কাগজে আছে।",
-        "expected_en": "Nine, ten, thirteen, sixteen, seventeen, and nineteen are on paper.",
-        "accepted_variants": [
-          "Write nine, ten, thirteen, sixteen, seventeen, and nineteen."
-        ],
-        "required_keywords": [
-          "nine",
-          "ten",
-          "thirteen"
-        ],
-        "word_tiles": [
-          "Nine",
-          "ten",
-          "thirteen",
-          "sixteen",
-          "seventeen",
-          "and",
-          "nineteen",
-          "are",
-          "on",
-          "paper",
-          "sixteen",
-          "seventeen",
-          "nineteen"
-        ]
-      },
-      {
-        "prompt_bn": "ত্রিশ, ষাট, সত্তর ও নব্বই মিলে বড় মোট হয়।",
-        "expected_en": "Thirty, sixty, seventy, and ninety make a big total.",
-        "accepted_variants": [
-          "Put thirty, sixty, seventy, and ninety to see the total."
-        ],
-        "required_keywords": [
-          "thirty",
-          "sixty",
-          "seventy"
-        ],
-        "word_tiles": [
-          "Thirty",
-          "sixty",
-          "seventy",
-          "and",
-          "ninety",
-          "make",
-          "a",
-          "big",
-          "total",
-          "ninety",
-          "total"
-        ]
-      },
-      {
-        "prompt_bn": "একশো, এক হাজার ও এক মিলিয়ন বড় সংখ্যা।",
-        "expected_en": "One hundred, one thousand, and one million are big.",
-        "accepted_variants": [
-          "Hundred, thousand, and million are big on paper."
-        ],
-        "required_keywords": [
-          "hundred",
-          "thousand",
-          "million"
-        ],
-        "word_tiles": [
-          "One",
-          "hundred",
-          "one",
-          "thousand",
-          "and",
-          "one",
-          "million",
-          "are",
-          "big",
-          "total"
-        ]
-      }
-    ]
-  },
-  {
-    "unit_id": "u019",
-    "capstone_index": 1,
-    "episode_title_en": "Unit 19 Story 2: Starry Night Number Count",
-    "episode_title_bn": "ইউনিট ১৯ গল্প ২: ছাদে বসে সংখ্যার মজার খেলা",
-    "target_words": [
-      "Hundred",
-      "Million",
-      "Nine",
-      "Nineteen",
-      "Ninety",
-      "One",
-      "Second",
-      "Seven",
-      "Seventeen",
-      "Seventy",
-      "Six",
-      "Sixteen",
-      "Sixty",
-      "Ten",
-      "Third",
-      "Thirteen",
-      "Thirty",
-      "Thousand",
-      "Three",
-      "Total"
-    ],
-    "story_lines": [
-      {
-        "en": "First, on a cool roof at night, three children go in order: one bright star, a second cloud, and a third high tree.",
-        "bn": "প্রথমে রাতে শীতল ছাদে তিনটি শিশু একে একে গনে: একটি তারা, দ্বিতীয় মেঘ এবং তৃতীয় উঁচু গাছ।",
+        "en": "One girl is at desk one, a second boy is near, and a third kid sits in row three.",
+        "bn": "একটি মেয়ে প্রথম ডেস্কে, দ্বিতীয় ছেলেটি কাছে, এবং তৃতীয় বাচ্চাটি তৃতীয় সারিতে বসে।",
         "used_words": [
           "One",
           "Second",
@@ -8106,177 +7129,361 @@ export const A0_CAPSTONES = [
         ]
       },
       {
-        "en": "Then my brother sees six sheep, seven fish, nine shoes, and ten socks near our pond.",
-        "bn": "তারপর ভাই পুকুরের কাছে ছয়টি ভেড়া, সাতটি মাছ, নয়টি জুতো ও দশটি মোজা দেখতে পায়।",
+        "en": "We count six pens, seven books, nine cups, and ten bags on the mat.",
+        "bn": "আমরা মাদুরের ওপর ছয়টি কলম, সাতটি বই, নয়টি কাপ ও দশটি ব্যাগ গুনি।",
         "used_words": [
-          "Nine",
-          "Seven",
           "Six",
+          "Seven",
+          "Nine",
           "Ten"
         ]
       },
       {
-        "en": "On white paper, my sister writes thirteen, sixteen, seventeen, and nineteen, and Grandfather writes thirty, sixty, seventy, and ninety.",
-        "bn": "সাদা কাগজে বোন তেরো, ষোলো, সতেরো ও উনিশ লেখে, আর দাদা ত্রিশ, ষাট, সত্তর ও নব্বই লেখেন।",
+        "en": "Thirteen kids, sixteen birds, seventeen stars, and nineteen ants move in calm lines.",
+        "bn": "তেরোজন বাচ্চা, ষোলোটি পাখি, সতেরোটি তারা ও উনিশটি পিঁপড়া শান্ত সারিতে চলে।",
         "used_words": [
-          "Nineteen",
-          "Ninety",
-          "Seventeen",
-          "Seventy",
-          "Sixteen",
-          "Sixty",
           "Thirteen",
-          "Thirty"
+          "Sixteen",
+          "Seventeen",
+          "Nineteen"
         ]
       },
       {
-        "en": "Look! Grandmother tells us one hundred, one thousand, and one million people have one earth.",
-        "bn": "দাদি বলেন যে একশো, এক হাজার আর এক মিলিয়ন মানুষের জন্য এই এক পৃথিবী।",
+        "en": "Thirty seeds, sixty leaves, seventy roses, and ninety stones fill a neat garden.",
+        "bn": "ত্রিশটি বীজ, ষাটটি পাতা, সত্তরটি গোলাপ ও নব্বইটি পাথর একটি পরিপাটি বাগান ভরিয়ে দেয়।",
+        "used_words": [
+          "Thirty",
+          "Sixty",
+          "Seventy",
+          "Ninety"
+        ]
+      },
+      {
+        "en": "A hundred lamps, a thousand chairs, and a million stars make a grand total.",
+        "bn": "একশ বাতি, এক হাজার চেয়ার ও দশ লাখ তারা একটি বড় মোট সংখ্যা তৈরি করে।",
         "used_words": [
           "Hundred",
+          "Thousand",
           "Million",
-          "One",
-          "Thousand"
-        ]
-      },
-      {
-        "en": "Now we put our numbers to make one happy total on paper!",
-        "bn": "এখন সব সংখ্যা একসাথে করে আমরা কাগজে একটি সুন্দর মোট হিসাব শেষ করি!",
-        "used_words": [
-          "One",
           "Total"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "আকাশ আর প্রকৃতি দেখে ১ থেকে ১ মিলিয়ন পর্যন্ত ক্রম ও মোট সংখ্যা সুন্দর গল্পের আকারে সাজানো হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "one/second/third ক্রম, সব বড় সংখ্যার সাথে Plural -s, এবং on/in প্রিপোজিশন।",
       "rules_used": [
         {
-          "rule_bn": "ক্রমবাচক সংখ্যা ব্যবহার",
-          "en": "one star, a second cloud, a third tree",
-          "bn": "একটি তারা, দ্বিতীয় মেঘ, তৃতীয় গাছ"
+          "rule_bn": "একবচন বনাম বহুবচন",
+          "en": "One girl; six pens.",
+          "bn": "একটি মেয়ে; ছয়টি কলম।"
         },
         {
-          "rule_bn": "সংখ্যা + বহুবচন প্রাণী/জিনিস",
-          "en": "six sheep, seven fish, nine shoes, ten socks",
-          "bn": "ছয় ভেড়া, সাত মাছ, নয় জুতো, দশ মোজা"
+          "rule_bn": "ক্রম",
+          "en": "A second boy; a third kid.",
+          "bn": "দ্বিতীয় ছেলে; তৃতীয় বাচ্চা।"
         },
         {
-          "rule_bn": "শত-হাজার-মিলিয়ন",
-          "en": "one hundred, one thousand, one million",
-          "bn": "একশো, এক হাজার, এক মিলিয়ন"
+          "rule_bn": "বড় সংখ্যা",
+          "en": "A hundred lamps and a thousand chairs.",
+          "bn": "একশ বাতি ও এক হাজার চেয়ার।"
         },
         {
-          "rule_bn": "মোট হিসাব",
-          "en": "make one happy total",
-          "bn": "একটি সুন্দর মোট করা"
+          "rule_bn": "on / in",
+          "en": "On the mat; in a garden.",
+          "bn": "মাদুরের ওপর; বাগানে।"
         }
       ],
-      "easy_tip_bn": "\"Second (২য়)\" আর \"Third (৩য়)\" বলার আগে প্রায়ই \"the\" বা \"a\" বসাতে হয়!"
+      "easy_tip_bn": "\"a hundred / a thousand / a million\" — এই তিনটির পরও বহুবচন \"-s\"!"
     },
     "conversions": [
       {
-        "prompt_bn": "এক, দ্বিতীয় ও তৃতীয় সারিতে তিন, ছয়, সাত, নয় ও দশ আছে।",
-        "expected_en": "One, second, and third paper have three, six, seven, nine, and ten.",
+        "prompt_bn": "একটি মেয়ে ও তিনটি কলম এখানে আছে।",
+        "expected_en": "One girl and three pens are here.",
         "accepted_variants": [
-          "Three, six, seven, nine, and ten are on one, second, and third paper."
+          "Three pens and one girl are here."
         ],
         "required_keywords": [
           "one",
-          "second",
-          "third"
+          "three"
         ],
         "word_tiles": [
           "One",
-          "second",
+          "girl",
           "and",
-          "third",
-          "paper",
-          "have",
           "three",
-          "six",
-          "seven",
-          "nine",
-          "and",
-          "ten",
-          "three",
-          "six",
-          "seven",
-          "nine",
-          "ten"
-        ]
-      },
-      {
-        "prompt_bn": "তেরো, ষোলো, সতেরো ও উনিশ শিশুদের কাগজে আছে।",
-        "expected_en": "Thirteen, sixteen, seventeen, and nineteen children are here.",
-        "accepted_variants": [
-          "Thirteen, sixteen, seventeen, and nineteen are on paper."
-        ],
-        "required_keywords": [
-          "thirteen",
-          "sixteen",
-          "seventeen"
-        ],
-        "word_tiles": [
-          "Thirteen",
-          "sixteen",
-          "seventeen",
-          "and",
-          "nineteen",
-          "children",
+          "pens",
           "are",
           "here",
-          "nineteen"
+          "six",
+          "nine"
         ]
       },
       {
-        "prompt_bn": "মোট সংখ্যা ত্রিশ, ষাট, সত্তর ও নব্বই।",
-        "expected_en": "The total has thirty, sixty, seventy, and ninety.",
+        "prompt_bn": "তৃতীয় চেয়ারটি দ্বিতীয় টেবিলের কাছে আছে।",
+        "expected_en": "The third chair is near the second table.",
         "accepted_variants": [
-          "Our total is thirty, sixty, seventy, and ninety."
+          "A third chair is near a second table."
+        ],
+        "required_keywords": [
+          "third",
+          "second"
+        ],
+        "word_tiles": [
+          "The",
+          "third",
+          "chair",
+          "is",
+          "near",
+          "the",
+          "second",
+          "table",
+          "one",
+          "seven"
+        ]
+      },
+      {
+        "prompt_bn": "বাগানে সত্তরটি গোলাপ ও নব্বইটি পাথর আছে।",
+        "expected_en": "Seventy roses and ninety stones are in the garden.",
+        "accepted_variants": [
+          "There are seventy roses and ninety stones."
+        ],
+        "required_keywords": [
+          "seventy",
+          "ninety"
+        ],
+        "word_tiles": [
+          "Seventy",
+          "roses",
+          "and",
+          "ninety",
+          "stones",
+          "are",
+          "in",
+          "the",
+          "garden",
+          "sixty",
+          "thirty"
+        ]
+      },
+      {
+        "prompt_bn": "মোট সংখ্যাটি এক হাজার।",
+        "expected_en": "The total number is a thousand.",
+        "accepted_variants": [
+          "The total is one thousand."
         ],
         "required_keywords": [
           "total",
-          "thirty",
-          "sixty"
+          "thousand"
         ],
         "word_tiles": [
           "The",
           "total",
-          "has",
-          "thirty",
-          "sixty",
-          "seventy",
-          "and",
-          "ninety",
-          "seventy",
-          "ninety"
+          "number",
+          "is",
+          "a",
+          "thousand",
+          "hundred",
+          "million"
+        ]
+      }
+    ]
+  },
+  {
+    "unit_id": "u019",
+    "capstone_index": 1,
+    "episode_title_en": "Unit 19 Story 2: Counting Lamps for the Total",
+    "episode_title_bn": "ইউনিট ১৯ গল্প ২: মোট হিসাবের জন্য বাতি গোনা",
+    "target_words": [
+      "Hundred",
+      "Million",
+      "Nine",
+      "Nineteen",
+      "Ninety",
+      "One",
+      "Second",
+      "Seven",
+      "Seventeen",
+      "Seventy",
+      "Six",
+      "Sixteen",
+      "Sixty",
+      "Ten",
+      "Third",
+      "Thirteen",
+      "Thirty",
+      "Thousand",
+      "Three",
+      "Total"
+    ],
+    "story_lines": [
+      {
+        "en": "One helper starts the list, a second adds lamps, and a third checks three rows.",
+        "bn": "একজন সহকারী তালিকা শুরু করে, দ্বিতীয়জন বাতি যোগ করে ও তৃতীয়জন তিনটি সারি দেখে।",
+        "used_words": [
+          "One",
+          "Second",
+          "Third",
+          "Three"
         ]
       },
       {
-        "prompt_bn": "এখানে একশো, এক হাজার ও এক মিলিয়ন মানুষ আছে।",
-        "expected_en": "One hundred, one thousand, and one million people are here.",
+        "en": "Six jars, seven plates, nine hats, and ten shoes wait in a clean room.",
+        "bn": "ছয়টি বয়াম, সাতটি থালা, নয়টি টুপি ও দশটি জুতো একটি পরিষ্কার ঘরে আছে।",
+        "used_words": [
+          "Six",
+          "Seven",
+          "Nine",
+          "Ten"
+        ]
+      },
+      {
+        "en": "Thirteen pencils, sixteen caps, seventeen cups, and nineteen maps sit in boxes.",
+        "bn": "তেরোটি পেন্সিল, ষোলোটি ক্যাপ, সতেরোটি কাপ ও উনিশটি মানচিত্র বাক্সে আছে।",
+        "used_words": [
+          "Thirteen",
+          "Sixteen",
+          "Seventeen",
+          "Nineteen"
+        ]
+      },
+      {
+        "en": "Thirty desks, sixty trays, seventy pots, and ninety chairs stand in a wide hall.",
+        "bn": "ত্রিশটি ডেস্ক, ষাটটি ট্রে, সত্তরটি হাঁড়ি ও নব্বইটি চেয়ার বড় হলঘরে আছে।",
+        "used_words": [
+          "Thirty",
+          "Sixty",
+          "Seventy",
+          "Ninety"
+        ]
+      },
+      {
+        "en": "A hundred flags, a thousand lights, and a million smiles make the total bright.",
+        "bn": "একশ পতাকা, এক হাজার আলো ও দশ লাখ হাসি মোট হিসাবকে উজ্জ্বল করে।",
+        "used_words": [
+          "Hundred",
+          "Thousand",
+          "Million",
+          "Total"
+        ]
+      }
+    ],
+    "unitGrammarRecap": {
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "একবচন (one helper starts) ও বহুবচন (six jars wait) পাশাপাশি দেখে সহজে শেখা যায়।",
+      "rules_used": [
+        {
+          "rule_bn": "একবচনে -s",
+          "en": "One helper starts the list.",
+          "bn": "একজন সহকারী তালিকা শুরু করে।"
+        },
+        {
+          "rule_bn": "বহুবচনে -s নেই",
+          "en": "Six jars wait in a room.",
+          "bn": "ছয়টি বয়াম ঘরে আছে।"
+        },
+        {
+          "rule_bn": "a hundred / thousand",
+          "en": "A hundred flags and a thousand lights.",
+          "bn": "একশ পতাকা ও এক হাজার আলো।"
+        },
+        {
+          "rule_bn": "the total",
+          "en": "Make the total bright.",
+          "bn": "মোট হিসাবকে উজ্জ্বল করে।"
+        }
+      ],
+      "easy_tip_bn": "\"six = ৬, sixteen = ১৬, sixty = ৬০\" — একই ছন্দে মনে রাখো!"
+    },
+    "conversions": [
+      {
+        "prompt_bn": "একজন সহকারী তালিকা শুরু করে।",
+        "expected_en": "One helper starts the list.",
         "accepted_variants": [
-          "There are a hundred, a thousand, and a million people."
+          "A helper starts the list."
         ],
         "required_keywords": [
-          "hundred",
-          "thousand",
-          "million"
+          "one",
+          "list"
         ],
         "word_tiles": [
           "One",
-          "hundred",
-          "one",
-          "thousand",
+          "helper",
+          "starts",
+          "the",
+          "list",
+          "second",
+          "third"
+        ]
+      },
+      {
+        "prompt_bn": "ছয়টি বয়াম ও দশটি জুতো ঘরে আছে।",
+        "expected_en": "Six jars and ten shoes are in the room.",
+        "accepted_variants": [
+          "Ten shoes and six jars are in the room."
+        ],
+        "required_keywords": [
+          "six",
+          "ten"
+        ],
+        "word_tiles": [
+          "Six",
+          "jars",
           "and",
-          "one",
-          "million",
-          "people",
+          "ten",
+          "shoes",
+          "are",
+          "in",
+          "the",
+          "room",
+          "seven",
+          "nine"
+        ]
+      },
+      {
+        "prompt_bn": "ত্রিশটি ডেস্ক ও ষাটটি ট্রে এখানে আছে।",
+        "expected_en": "Thirty desks and sixty trays are here.",
+        "accepted_variants": [
+          "Here are thirty desks and sixty trays."
+        ],
+        "required_keywords": [
+          "thirty",
+          "sixty"
+        ],
+        "word_tiles": [
+          "Thirty",
+          "desks",
+          "and",
+          "sixty",
+          "trays",
           "are",
           "here",
-          "nine"
+          "thirteen",
+          "sixteen"
+        ]
+      },
+      {
+        "prompt_bn": "একশ পতাকা ও এক মিলিয়ন হাসি সুন্দর।",
+        "expected_en": "A hundred flags and a million smiles are nice.",
+        "accepted_variants": [
+          "One hundred flags and a million smiles are nice."
+        ],
+        "required_keywords": [
+          "hundred",
+          "million"
+        ],
+        "word_tiles": [
+          "A",
+          "hundred",
+          "flags",
+          "and",
+          "a",
+          "million",
+          "smiles",
+          "are",
+          "nice",
+          "thousand",
+          "total"
         ]
       }
     ]
@@ -8284,8 +7491,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u020",
     "capstone_index": 0,
-    "episode_title_en": "Unit 20 Story 1: Early Walk Between the Trees",
-    "episode_title_bn": "ইউনিট ২০ গল্প ১: ভোরের হাঁটা ও আলো জ্বালানো",
+    "episode_title_en": "Unit 20 Story 1: Dawn Routine and Clear Places",
+    "episode_title_bn": "ইউনিট ২০ গল্প ১: ভোরের রুটিন ও স্পষ্ট অবস্থান",
     "target_words": [
       "Twelve",
       "Twenty",
@@ -8310,206 +7517,178 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, at six, my sister and I get up early—both like cool early light with zero black cloud.",
-        "bn": "প্রথমে ছয়টায় আমি ও বোন ভোরে উঠি—উভয়ই শূন্য কালো মেঘে ভোরের শীতল আলো ভালোবাসি।",
+        "en": "Both friends get up early at six with zero stress and a calm thought.",
+        "bn": "উভয় বন্ধু শূন্য দুশ্চিন্তা ও একটি শান্ত চিন্তা নিয়ে ভোরে ছয়টায় ঘুম থেকে ওঠে।",
         "used_words": [
-          "Zero",
           "Both",
           "Get up",
-          "At"
+          "At",
+          "Zero",
+          "Thought"
         ]
       },
       {
-        "en": "In our room, we put on warm coats, turn on the light at the door, and look down.",
-        "bn": "ঘরে আমরা গরম কোট পরি, দরজায় বাতি জ্বালাই এবং নিচে পায়ের দিকে তাকাই।",
+        "en": "We put on warm coats, turn on a lamp, and count two mugs, twelve spoons, and twenty berries.",
+        "bn": "আমরা উষ্ণ কোট পরি, বাতি জ্বালাই এবং দুটি মগ, বারোটি চামচ ও বিশটি ফল গুনি।",
         "used_words": [
           "Put on",
           "Turn on",
-          "At",
-          "Down",
-          "In"
-        ]
-      },
-      {
-        "en": "Then we go left and walk between the tree and house—the pond is no far walk!",
-        "bn": "তারপর বামে গিয়ে গাছ ও বাড়ির মাঝ দিয়ে হাঁটি—পুকুরটি মোটেও দূরে নয়!",
-        "used_words": [
-          "Between",
-          "Far",
-          "Left"
-        ]
-      },
-      {
-        "en": "In the water and grass, we see two fish, twelve sheep, and twenty children—I thought of few children, but many friends play with much love!",
-        "bn": "সেখানে দুটি মাছ, বারোটি ভেড়া ও বিশজন শিশু—আমি ভেবেছিলাম অল্প বাচ্চা, কিন্তু অনেক বন্ধু ভালোবাসা নিয়ে খেলে!",
-        "used_words": [
-          "Twelve",
-          "Twenty",
           "Two",
+          "Twelve",
+          "Twenty"
+        ]
+      },
+      {
+        "en": "A few nuts, many green leaves, and much cold water are in the clean kitchen.",
+        "bn": "পরিষ্কার রান্নাঘরে অল্প বাদাম, অনেক সবুজ পাতা ও অনেক ঠান্ডা পানি আছে।",
+        "used_words": [
           "Few",
           "Many",
           "Much",
-          "Thought",
           "In"
         ]
       },
       {
-        "en": "Now all our family come in and turn off the light cleanly!",
-        "bn": "এখন পরিবারের সবাই ঘরে ফিরে সুন্দরভাবে ঘরের বাতি বন্ধ করে!",
+        "en": "All kids walk down the stairs to a shop on the left side, between two parks.",
+        "bn": "সব বাচ্চা সিঁড়ি দিয়ে নিচে নেমে দুটি পার্কের মাঝে বাম পাশের দোকানে যায়।",
         "used_words": [
           "All",
-          "Turn off",
-          "In"
+          "Down",
+          "Left",
+          "Between"
+        ]
+      },
+      {
+        "en": "The sea is far, and at dusk they turn off every lamp and rest.",
+        "bn": "সমুদ্রটি দূরে, এবং সন্ধ্যায় তারা প্রতিটি বাতি নিভিয়ে বিশ্রাম নেয়।",
+        "used_words": [
+          "Far",
+          "At",
+          "Turn off"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "দুই শব্দের নিত্যকাজ (\"get up / put on / turn on / turn off\"), পরিমাণ (\"many / few / much / all / both\") এবং দিক (\"between / left / down\") একত্রে দেখানো।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "get up/put on/turn on/turn off, many/much/few, এবং between/down/in/at/left।",
       "rules_used": [
         {
-          "rule_bn": "দুই শব্দের কাজ",
-          "en": "get up ... put on coats ... turn on / turn off the light",
-          "bn": "ঘুম থেকে ওঠা ... কোট পরা ... আলো জ্বালানো/নেভানো"
+          "rule_bn": "Phrasal Verbs",
+          "en": "Get up early; put on a coat.",
+          "bn": "ভোরে ওঠো; কোট পরো।"
         },
         {
-          "rule_bn": "উভয় ও সব",
-          "en": "both like ... all our family",
-          "bn": "উভয়ই পছন্দ করে ... আমাদের পুরো পরিবার"
+          "rule_bn": "many / much / few",
+          "en": "Many leaves and much water.",
+          "bn": "অনেক পাতা ও অনেক পানি।"
         },
         {
-          "rule_bn": "গোনা ও না-গোনা পরিমাণ",
-          "en": "few children ... many friends ... much love",
-          "bn": "অল্প বাচ্চা ... অনেক বন্ধু ... অনেক ভালোবাসা"
+          "rule_bn": "between / on the left",
+          "en": "Between two parks on the left.",
+          "bn": "দুটি পার্কের মাঝে বাম পাশে।"
         },
         {
-          "rule_bn": "দিক ও অবস্থান",
-          "en": "go left ... look down ... between the tree and house",
-          "bn": "বামে যাও ... নিচে দেখো ... গাছ ও বাড়ির মাঝে"
+          "rule_bn": "turn on / off",
+          "en": "Turn on a lamp; turn off every lamp.",
+          "bn": "বাতি জ্বালাও; বাতি নেভাও।"
         }
       ],
-      "easy_tip_bn": "\"Put on\" মানে পরা, \"Take off\" মানে খোলা — আর আলোতে \"Turn on / Turn off\"!"
+      "easy_tip_bn": "\"between\" = দুটির মাঝে, \"a few\" = অল্প কয়েকটি!"
     },
     "conversions": [
       {
-        "prompt_bn": "দুটি, বারোটি ও বিশটি মাছ আছে—শূন্য সমস্যা এবং সবাই খুশি।",
-        "expected_en": "Two, twelve, and twenty fish are here—zero problem and all are happy.",
+        "prompt_bn": "আমরা ছয়টায় ঘুম থেকে উঠি এবং কোট পরি।",
+        "expected_en": "We get up at six and put on coats.",
         "accepted_variants": [
-          "All two, twelve, and twenty fish have zero problem."
+          "We get up at six and put on a coat."
         ],
         "required_keywords": [
-          "two",
-          "twelve",
-          "twenty"
+          "get up",
+          "at",
+          "put on"
         ],
         "word_tiles": [
-          "Two",
-          "twelve",
+          "We",
+          "get",
+          "up",
+          "at",
+          "six",
           "and",
-          "twenty",
-          "fish",
-          "are",
-          "here—zero",
-          "problem",
+          "put",
+          "on",
+          "coats",
+          "turn on",
+          "turn off"
+        ]
+      },
+      {
+        "prompt_bn": "ঘরে অনেক পাতা ও অনেক পানি আছে।",
+        "expected_en": "Many leaves and much water are in the room.",
+        "accepted_variants": [
+          "There are many leaves and much water in the room."
+        ],
+        "required_keywords": [
+          "many",
+          "much",
+          "in"
+        ],
+        "word_tiles": [
+          "Many",
+          "leaves",
           "and",
-          "all",
+          "much",
+          "water",
           "are",
-          "happy",
-          "zero",
+          "in",
+          "the",
+          "room",
+          "few",
           "all"
         ]
       },
       {
-        "prompt_bn": "আমরা উভয়ই ভোরে উঠি; এখানে অনেক বন্ধু ও অল্প মন খারাপ আছে।",
-        "expected_en": "Both friends get up early; there are many friends and few sad children with much love.",
+        "prompt_bn": "দোকানটি দুটি পার্কের মাঝে বাম পাশে আছে।",
+        "expected_en": "The shop is between two parks on the left.",
         "accepted_variants": [
-          "Both get up; many friends and few sad children have much love."
+          "A shop is between two parks on the left."
+        ],
+        "required_keywords": [
+          "between",
+          "left"
+        ],
+        "word_tiles": [
+          "The",
+          "shop",
+          "is",
+          "between",
+          "two",
+          "parks",
+          "on",
+          "the",
+          "left",
+          "down",
+          "far"
+        ]
+      },
+      {
+        "prompt_bn": "উভয় বন্ধু বাতিটি নিভিয়ে দেয়।",
+        "expected_en": "Both friends turn off the lamp.",
+        "accepted_variants": [
+          "Both friends turn off a lamp."
         ],
         "required_keywords": [
           "both",
-          "get up",
-          "much"
+          "turn off"
         ],
         "word_tiles": [
           "Both",
           "friends",
-          "get",
-          "up",
-          "early;",
-          "there",
-          "are",
-          "many",
-          "friends",
-          "and",
-          "few",
-          "sad",
-          "children",
-          "with",
-          "much",
-          "love",
-          "many",
-          "few"
-        ]
-      },
-      {
-        "prompt_bn": "কোট পরো, বাতি জ্বালাও, আর ঘরের বাতি বন্ধ করো বলে আমি ভেবেছিলাম।",
-        "expected_en": "Put on a coat, turn on light, and turn off light at night—I thought good.",
-        "accepted_variants": [
-          "I thought we can put on shoes, turn on light, and turn off phone at night."
-        ],
-        "required_keywords": [
-          "put on",
-          "turn on",
-          "turn off"
-        ],
-        "word_tiles": [
-          "Put",
-          "on",
-          "a",
-          "coat",
-          "turn",
-          "on",
-          "light",
-          "and",
           "turn",
           "off",
-          "light",
-          "at",
-          "night—I",
-          "thought",
-          "good",
-          "thought",
-          "at"
-        ]
-      },
-      {
-        "prompt_bn": "গাছের মাঝে ও বাটিতে দূরে নয়; নিচে ও বামে দেখো।",
-        "expected_en": "Between the tree and bowl, look in, down, and left—close and no far walk.",
-        "accepted_variants": [
-          "No far walk down and left, between tree and pond, look in the bowl."
-        ],
-        "required_keywords": [
-          "between",
-          "in",
-          "far"
-        ],
-        "word_tiles": [
-          "Between",
           "the",
-          "tree",
-          "and",
-          "bowl",
-          "look",
-          "in",
-          "down",
-          "and",
-          "left—close",
-          "and",
-          "no",
-          "far",
-          "walk",
-          "down",
-          "left"
+          "lamp",
+          "turn on",
+          "zero"
         ]
       }
     ]
@@ -8517,8 +7696,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u020",
     "capstone_index": 1,
-    "episode_title_en": "Unit 20 Story 2: Twenty Friends Near the Pond",
-    "episode_title_bn": "ইউনিট ২০ গল্প ২: পুকুরের পাড়ে বিশজন বন্ধু",
+    "episode_title_en": "Unit 20 Story 2: Many Apples, Zero Mess",
+    "episode_title_bn": "ইউনিট ২০ গল্প ২: অনেক আপেল, শূন্য অগোছালো ভাব",
     "target_words": [
       "Twelve",
       "Twenty",
@@ -8543,193 +7722,173 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, both children get up at five—I have a good thought with zero rain near the pond.",
-        "bn": "প্রথমে উভয় শিশু পাঁচটায় ওঠে—শূন্য বৃষ্টি দেখে আমার মাথায় দারুণ ভাবনা আসে।",
+        "en": "At dawn, all helpers get up with a bright thought and turn on the hall lights.",
+        "bn": "ভোরে সব সহকারী একটি উজ্জ্বল চিন্তা নিয়ে ঘুম থেকে ওঠে এবং হলঘরের আলো জ্বালায়।",
         "used_words": [
-          "Zero",
-          "Both",
+          "At",
+          "All",
           "Get up",
           "Thought",
-          "At"
+          "Turn on"
         ]
       },
       {
-        "en": "All grass is clean between our house and the pond, so we put on shoes, go down, go left, and walk in.",
-        "bn": "বাড়ি ও পুকুরের মাঝে সব ঘাস পরিষ্কার, তাই জুতো পরে নিচে নেমে বামে ঘুরে ভেতরে ঢুকি।",
+        "en": "Both teams put on clean aprons and arrange two trays, twelve cups, and twenty plates.",
+        "bn": "উভয় দল পরিষ্কার অ্যাপ্রোন পরে এবং দুটি ট্রে, বারোটি কাপ ও বিশটি থালা সাজায়।",
         "used_words": [
-          "All",
+          "Both",
           "Put on",
-          "Between",
+          "Two",
+          "Twelve",
+          "Twenty"
+        ]
+      },
+      {
+        "en": "There is zero dust, a few napkins, many apples, and much fresh milk in the pot.",
+        "bn": "হাঁড়িতে শূন্য ধুলো, অল্প ন্যাপকিন, অনেক আপেল ও অনেক তাজা দুধ আছে।",
+        "used_words": [
+          "Zero",
+          "Few",
+          "Many",
+          "Much",
+          "In"
+        ]
+      },
+      {
+        "en": "We carry a basket down the road, far past the gate, and stop between two trees on the left.",
+        "bn": "আমরা ঝুড়ি নিয়ে রাস্তায় নিচে, গেট ছাড়িয়ে দূরে যাই এবং বাম পাশে দুটি গাছের মাঝে থামি।",
+        "used_words": [
           "Down",
-          "In",
+          "Far",
+          "Between",
           "Left"
         ]
       },
       {
-        "en": "Few houses sit far, and twelve sheep and twenty fish play near two white birds.",
-        "bn": "অল্প বাড়ি দূরে আছে, আর বারোটি ভেড়া ও বিশটি মাছ দুটি সাদা পাখির কাছে খেলে।",
+        "en": "At night, we turn off every bright lamp with calm hearts.",
+        "bn": "রাতে আমরা শান্ত মন নিয়ে প্রতিটি উজ্জ্বল বাতি নিভিয়ে দিই।",
         "used_words": [
-          "Twelve",
-          "Twenty",
-          "Two",
-          "Few",
-          "Far"
-        ]
-      },
-      {
-        "en": "Then at home, Mother gives much love: we turn on the room light and turn off the phone at lunch.",
-        "bn": "তারপর বাড়িতে মায়ের অনেক আদর: আমরা ঘরের বাতি জ্বালাই এবং খাওয়ার সময় ফোন বন্ধ রাখি।",
-        "used_words": [
-          "Much",
-          "Turn off",
-          "Turn on",
-          "At"
-        ]
-      },
-      {
-        "en": "Now many kind friends sit between the trees with all love!",
-        "bn": "এখন অনেক ভালো বন্ধু গাছের মাঝখানে ভালোবাসার সাথে বসে!",
-        "used_words": [
-          "All",
-          "Many",
-          "Between"
+          "At",
+          "Turn off"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "শূন্য (\"zero\") থেকে বিশ (\"twenty\"), \"at\" সময়, ও দিক নির্দেশনার সহজ বাক্যগুলো বাস্তব গল্পে গাঁথা হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "At/in/between/down/left প্রিপোজিশন, সংখ্যা + Plural -s, এবং many/much ব্যবহার।",
       "rules_used": [
         {
-          "rule_bn": "সময়ের আগে \"at\"",
-          "en": "get up at five ... at home ... at lunch",
-          "bn": "পাঁচটায় ওঠা ... বাড়িতে ... দুপুরে"
+          "rule_bn": "at dawn / at night",
+          "en": "At night, we turn off lamps.",
+          "bn": "রাতে আমরা বাতি নিভিয়ে দিই।"
         },
         {
-          "rule_bn": "পরিমাণ বোঝানো",
-          "en": "zero rain ... few houses ... many friends ... much care",
-          "bn": "শূন্য বৃষ্টি ... অল্প বাড়ি ... অনেক বন্ধু ... অনেক যত্ন"
+          "rule_bn": "put on / turn on",
+          "en": "Put on clean aprons.",
+          "bn": "পরিষ্কার অ্যাপ্রোন পরে।"
         },
         {
-          "rule_bn": "গতি ও দিক",
-          "en": "go down, go left, and walk in",
-          "bn": "নিচে যাওয়া, বামে যাওয়া ও ভেতরে ঢোকা"
+          "rule_bn": "much বনাম many",
+          "en": "Many apples and much milk.",
+          "bn": "অনেক আপেল ও অনেক দুধ।"
         },
         {
-          "rule_bn": "যন্ত্র চালু/বন্ধ",
-          "en": "turn on the light and turn off the phone",
-          "bn": "আলো জ্বালানো ও ফোন বন্ধ করা"
+          "rule_bn": "zero / all / both",
+          "en": "Zero dust; all helpers.",
+          "bn": "শূন্য ধুলো; সব সহকারী।"
         }
       ],
-      "easy_tip_bn": "\"I thought\" দিয়ে নিজের মনে কী ভেবেছি তা খুব সহজে অতীত আকারে বলা যায়!"
+      "easy_tip_bn": "\"zero dust\" = কোনো ধুলো নেই, \"both teams\" = দুটি দলই!"
     },
     "conversions": [
       {
-        "prompt_bn": "উভয় বন্ধু ভোরে ওঠে; আমি ভেবেছিলাম সব ঠিক আছে।",
-        "expected_en": "Both friends get up; I thought all is well.",
+        "prompt_bn": "সব সহকারী ভোরে ঘুম থেকে ওঠে।",
+        "expected_en": "All helpers get up at dawn.",
         "accepted_variants": [
-          "Both get up, and I thought all twelve and twenty are here."
+          "All helpers get up early."
         ],
         "required_keywords": [
-          "both",
+          "all",
           "get up",
-          "thought"
+          "at"
         ],
         "word_tiles": [
-          "Both",
-          "friends",
+          "All",
+          "helpers",
           "get",
-          "up;",
-          "I",
-          "thought",
-          "all",
-          "is",
-          "well",
-          "all"
+          "up",
+          "at",
+          "dawn",
+          "both",
+          "far"
         ]
       },
       {
-        "prompt_bn": "দুটি, বারোটি ও বিশটি মাছ আছে এবং শূন্য সমস্যা।",
-        "expected_en": "Two, twelve, and twenty fish are here with zero problem.",
+        "prompt_bn": "উভয় দল আলো জ্বালায়।",
+        "expected_en": "Both teams turn on the lights.",
         "accepted_variants": [
-          "Two, twelve, and twenty are on paper with zero problem."
+          "Both teams turn on lights."
         ],
         "required_keywords": [
-          "two",
-          "twelve",
-          "twenty"
+          "both",
+          "turn on"
         ],
         "word_tiles": [
-          "Two",
-          "twelve",
+          "Both",
+          "teams",
+          "turn",
+          "on",
+          "the",
+          "lights",
+          "turn off",
+          "put on"
+        ]
+      },
+      {
+        "prompt_bn": "ঝুড়িতে অল্প ন্যাপকিন ও অনেক আপেল আছে।",
+        "expected_en": "A few napkins and many apples are in the basket.",
+        "accepted_variants": [
+          "Many apples and a few napkins are in the basket."
+        ],
+        "required_keywords": [
+          "few",
+          "many",
+          "in"
+        ],
+        "word_tiles": [
+          "A",
+          "few",
+          "napkins",
           "and",
-          "twenty",
-          "fish",
+          "many",
+          "apples",
           "are",
-          "here",
-          "with",
-          "zero",
-          "problem",
+          "in",
+          "the",
+          "basket",
+          "much",
           "zero"
         ]
       },
       {
-        "prompt_bn": "অল্প মানুষ দূরে থাকে, কিন্তু অনেক মানুষ ও অনেক ভালোবাসা কাছে।",
-        "expected_en": "Few people sit far, and many friends have much love.",
+        "prompt_bn": "বাড়িটি দূরে বাম পাশে আছে।",
+        "expected_en": "The house is far on the left.",
         "accepted_variants": [
-          "Few sit far, many help with much love."
+          "A house is far on the left."
         ],
         "required_keywords": [
-          "few",
           "far",
-          "many"
+          "left"
         ],
         "word_tiles": [
-          "Few",
-          "people",
-          "sit",
+          "The",
+          "house",
+          "is",
           "far",
-          "and",
-          "many",
-          "friends",
-          "have",
-          "much",
-          "love",
-          "much"
-        ]
-      },
-      {
-        "prompt_bn": "জুতো পরো, আলো জ্বালাও, ফোন বন্ধ করো, আর বামে নিচে ঘরের ভেতর যাও।",
-        "expected_en": "Put on shoes, turn on light, turn off phone, and go left down in the room.",
-        "accepted_variants": [
-          "At home, put on a coat, turn on light, turn off phone, look left down in between."
-        ],
-        "required_keywords": [
-          "put on",
-          "turn on",
-          "turn off"
-        ],
-        "word_tiles": [
-          "Put",
           "on",
-          "shoes",
-          "turn",
-          "on",
-          "light",
-          "turn",
-          "off",
-          "phone",
-          "and",
-          "go",
-          "left",
-          "down",
-          "in",
           "the",
-          "room",
-          "at",
           "left",
           "down",
-          "in",
           "between"
         ]
       }
@@ -8738,8 +7897,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u021",
     "capstone_index": 0,
-    "episode_title_en": "Unit 21 Story 1: Helping Her Find His Lost Key",
-    "episode_title_bn": "ইউনিট ২১ গল্প ১: তার হারানো চাবি খুঁজে দেওয়া",
+    "episode_title_en": "Unit 21 Story 1: Friends Near the Park",
+    "episode_title_bn": "ইউনিট ২১ গল্প ১: পার্কের কাছে বন্ধুরা",
     "target_words": [
       "Near",
       "On",
@@ -8764,218 +7923,174 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, I am near the tree with my brother, and he can look under a chair because his sister lost her key.",
-        "bn": "প্রথমে আমি ভাইয়ের সাথে গাছের কাছে আছি, আর সে চেয়ারের নিচে খুঁজছে কারণ তার বোনের চাবি হারিয়ে গেছে।",
+        "en": "I am calm near a tall tree, and a red ball sits on soft grass under a bench.",
+        "bn": "আমি একটি লম্বা গাছের কাছে শান্ত আছি, এবং একটি লাল বল বেঞ্চের নিচে নরম ঘাসের ওপর আছে।",
         "used_words": [
-          "Near",
-          "Under",
+          "I",
           "Am",
-          "Can",
-          "He",
-          "Her",
-          "His",
-          "I"
+          "Near",
+          "On",
+          "Under"
         ]
       },
       {
-        "en": "Did he put it on the table? She asks him, \"Could you help look up on the bed and under the table?\"",
-        "bn": "সে কি চাবিটি টেবিলে রেখেছিল? বোন তাকে বলে, \"তুমি কি বিছানার ওপর ও টেবিলের নিচে দেখতে সাহায্য করবে?\"",
+        "en": "Two white birds fly up high, and we are happy with calm wind.",
+        "bn": "দুটি সাদা পাখি ওপরে উড়ে যায়, এবং শান্ত বাতাসে আমরা খুশি।",
         "used_words": [
-          "On",
-          "Under",
           "Up",
+          "Are"
+        ]
+      },
+      {
+        "en": "He can be kind, and I have a neat bag, and she has her warm scarf.",
+        "bn": "সে সদয় হতে পারে, আমার একটি পরিপাটি ব্যাগ আছে, এবং তার একটি উষ্ণ স্কার্ফ আছে।",
+        "used_words": [
+          "He",
+          "Can",
+          "Be",
+          "I",
+          "Have",
+          "Has",
+          "Her"
+        ]
+      },
+      {
+        "en": "Friends sit with him, and he puts his blue cap by her clean notebook.",
+        "bn": "বন্ধুরা তার সাথে বসে, এবং সে তার নীল ক্যাপটি তার পরিষ্কার খাতার পাশে রাখে।",
+        "used_words": [
+          "Him",
+          "He",
+          "His",
+          "Her"
+        ]
+      },
+      {
+        "en": "We do good work, he does a neat job, and a wall chart shows could, did, and had.",
+        "bn": "আমরা ভালো কাজ করি, সে পরিপাটি কাজ করে, এবং একটি দেয়াল চার্টে \"could\", \"did\" ও \"had\" দেখা যায়।",
+        "used_words": [
+          "Do",
+          "Does",
           "Could",
           "Did",
-          "He",
-          "Him"
-        ]
-      },
-      {
-        "en": "He tells her cleanly, \"I can! You are my sister, and we do good work and can be a strong team.\"",
-        "bn": "ভাই তাকে সুন্দরভাবে বলে, \"আমি পারি! তুমি আমার বোন, আমরা একসাথে দারুণ কাজ করতে পারি!\"",
-        "used_words": [
-          "Are",
-          "Be",
-          "Can",
-          "Do",
-          "He",
-          "Her",
-          "I"
-        ]
-      },
-      {
-        "en": "Does our neighbor have it? Let it go, look! Our dog has the clean bright key near his bowl!",
-        "bn": "প্রতিবেশীর কাছে কি আছে? দেখো! আমাদের কুকুরের বাটির কাছেই চকচকে চাবিটি আছে!",
-        "used_words": [
-          "Near",
-          "Does",
-          "Has",
-          "Have",
-          "His"
-        ]
-      },
-      {
-        "en": "Now I have the key in my hand, he gives it to her, and we are all happy we had good help!",
-        "bn": "এখন আমার হাতে চাবি, সে তার হাতে চাবিটি ফিরিয়ে দেয়, আর কাজটি করতে পেরে আমরা সবাই খুশি!",
-        "used_words": [
-          "Are",
-          "Had",
-          "Have",
-          "He",
-          "Her",
-          "I"
+          "Had"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "অবস্থান (\"near / on / under / up\"), সহায়ক ক্রিয়া (\"am / are / can / could / did / do / does\"), ও ছেলে-মেয়ে সর্বনাম (\"he / his / him / her\") এক গল্পে অনুশীলন।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "am/is/are, have/has, can be, মূল ক্রিয়া do/does এবং অবস্থান। \"could / did / had\" এখানে এই ইউনিটের বাধ্যতামূলক শব্দ।",
       "rules_used": [
         {
-          "rule_bn": "\"am / are / be\" ও অবস্থান",
-          "en": "I am near ... You are my sister ... can be a team",
-          "bn": "আমি কাছে আছি ... তুমি আমার বোন ... দল হতে পারি"
+          "rule_bn": "am / are / can be",
+          "en": "He can be kind.",
+          "bn": "সে সদয় হতে পারে।"
         },
         {
-          "rule_bn": "প্রশ্ন করা (\"Could / Did / Does\")",
-          "en": "Did he put it? ... Could you help? ... Does our neighbor?",
-          "bn": "সে কি রেখেছিল? ... তুমি কি পারবে? ... প্রতিবেশী কি?"
+          "rule_bn": "have / has",
+          "en": "I have a bag; she has a scarf.",
+          "bn": "আমার ব্যাগ আছে; তার স্কার্ফ আছে।"
         },
         {
-          "rule_bn": "আগে ছিল বনাম এখন আছে",
-          "en": "had the key ... I have the key",
-          "bn": "চাবিটি ছিল ... আমার কাছে চাবি আছে"
+          "rule_bn": "মূল ক্রিয়া do / does",
+          "en": "We do good work; he does a job.",
+          "bn": "আমরা ভালো কাজ করি; সে কাজ করে।"
         },
         {
-          "rule_bn": "ছেলে ও মেয়ের সর্বনাম",
-          "en": "he asks him ... his key ... give it to her",
-          "bn": "সে তাকে বলে ... তার চাবি ... মেয়েটিকে দাও"
+          "rule_bn": "near / on / under / up",
+          "en": "Under a bench on soft grass.",
+          "bn": "নরম ঘাসের ওপর বেঞ্চের নিচে।"
         }
       ],
-      "easy_tip_bn": "\"Have/Has\" এখন আছে, আর আগে ছিল বললেই সোজা হয়ে যায় \"Had\"!"
+      "easy_tip_bn": "I/we/they → have ও do; he/she/it → has ও does!"
     },
     "conversions": [
       {
-        "prompt_bn": "আমি টেবিলের কাছে আছি; বিড়াল নিচে আছে, আর বইটি ওপরে।",
-        "expected_en": "I am near the table; the cat is under, and the book is up on it.",
+        "prompt_bn": "আমি একটি গাছের কাছে শান্ত আছি।",
+        "expected_en": "I am calm near a tree.",
         "accepted_variants": [
-          "I am near it; a cat is under and a book is up on the table."
+          "I am calm near the tree."
         ],
         "required_keywords": [
           "am",
-          "near",
-          "on"
+          "near"
         ],
         "word_tiles": [
           "I",
           "am",
+          "calm",
           "near",
-          "the",
-          "table;",
-          "the",
-          "cat",
-          "is",
-          "under",
-          "and",
-          "the",
-          "book",
-          "is",
-          "up",
-          "on",
-          "it",
+          "a",
+          "tree",
           "under",
           "up"
         ]
       },
       {
-        "prompt_bn": "তুমি আমার বন্ধু, আমরা ভালো হতে পারি—তুমি কি তা করেছ ও সাহায্য করতে পারবে?",
-        "expected_en": "You are my friend, we can be good—could you help, and did you?",
+        "prompt_bn": "সে তার নীল ক্যাপটি এখানে রাখে।",
+        "expected_en": "He puts his blue cap here.",
         "accepted_variants": [
-          "We are friends and can be strong; did you help? Could you?"
-        ],
-        "required_keywords": [
-          "are",
-          "be",
-          "can"
-        ],
-        "word_tiles": [
-          "You",
-          "are",
-          "my",
-          "friend",
-          "we",
-          "can",
-          "be",
-          "good—could",
-          "you",
-          "help",
-          "and",
-          "did",
-          "you",
-          "could",
-          "did"
-        ]
-      },
-      {
-        "prompt_bn": "তার একটি বই ছিল; এখন তার কলম আছে—তুমি কি জানো এবং সে কি পড়ে?",
-        "expected_en": "He had a book and has a pen—do you know, does he read, and I have paper.",
-        "accepted_variants": [
-          "I have paper, he has a pen, he had a book; do you read, does he?"
-        ],
-        "required_keywords": [
-          "had",
-          "has",
-          "have"
-        ],
-        "word_tiles": [
-          "He",
-          "had",
-          "a",
-          "book",
-          "and",
-          "has",
-          "a",
-          "pen—do",
-          "you",
-          "know",
-          "does",
-          "he",
-          "read",
-          "and",
-          "I",
-          "have",
-          "paper",
-          "do",
-          "does"
-        ]
-      },
-      {
-        "prompt_bn": "সে আমাকে ও তাকে সাহায্য করে; এটি তার ব্যাগ ও তার বই।",
-        "expected_en": "He can help him and her; I see his bag and her book.",
-        "accepted_variants": [
-          "I help him with his book, and he can help her."
+          "He puts his cap here."
         ],
         "required_keywords": [
           "he",
-          "him",
           "his"
         ],
         "word_tiles": [
           "He",
-          "can",
-          "help",
-          "him",
-          "and",
-          "her;",
-          "I",
-          "see",
+          "puts",
           "his",
-          "bag",
+          "blue",
+          "cap",
+          "here",
+          "her",
+          "him"
+        ]
+      },
+      {
+        "prompt_bn": "আমরা ভালো কাজ করি এবং সে পরিপাটি কাজ করে।",
+        "expected_en": "We do good work and he does a neat job.",
+        "accepted_variants": [
+          "We do work and he does a job."
+        ],
+        "required_keywords": [
+          "do",
+          "does"
+        ],
+        "word_tiles": [
+          "We",
+          "do",
+          "good",
+          "work",
           "and",
-          "her",
-          "book",
-          "her",
-          "i"
+          "he",
+          "does",
+          "a",
+          "neat",
+          "job",
+          "had",
+          "did"
+        ]
+      },
+      {
+        "prompt_bn": "একটি লাল বল বেঞ্চের নিচে আছে।",
+        "expected_en": "A red ball is under the bench.",
+        "accepted_variants": [
+          "A red ball sits under a bench."
+        ],
+        "required_keywords": [
+          "under",
+          "on"
+        ],
+        "word_tiles": [
+          "A",
+          "red",
+          "ball",
+          "is",
+          "under",
+          "the",
+          "bench",
+          "near",
+          "are"
         ]
       }
     ]
@@ -8983,8 +8098,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u021",
     "capstone_index": 1,
-    "episode_title_en": "Unit 21 Story 2: Kind Brother and His Sister",
-    "episode_title_bn": "ইউনিট ২১ গল্প ২: দয়ালু ভাই ও তার বোন",
+    "episode_title_en": "Unit 21 Story 2: Calm Day for Him and Her",
+    "episode_title_bn": "ইউনিট ২১ গল্প ২: তার ও আমার শান্ত দিন",
     "target_words": [
       "Near",
       "On",
@@ -9009,210 +8124,162 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, \"Do you have a blue pen?\" my friend asks me. \"Yes, I have two!\"",
-        "bn": "প্রথমে বন্ধু আমাকে জিজ্ঞাসা করে, \"তোমার কি নীল কলম আছে?\" আমি বলি, \"হ্যাঁ, আমার দুটি আছে!\"",
+        "en": "I am near the lake, and kids are up early on a sunny path.",
+        "bn": "আমি হ্রদের কাছে আছি, এবং বাচ্চারা রোদেলা পথে ভোরে উঠেছে।",
         "used_words": [
-          "Do",
-          "Have",
-          "I"
-        ]
-      },
-      {
-        "en": "I am on a chair near the window, and a bird sits up on the roof.",
-        "bn": "আমি জানালার কাছে চেয়ারে বসে আছি, আর পাখিটি ছাদের ওপরে বসে আছে।",
-        "used_words": [
-          "Near",
-          "On",
-          "Up",
+          "I",
           "Am",
-          "I"
+          "Near",
+          "Are",
+          "Up",
+          "On"
         ]
       },
       {
-        "en": "Does he need his red book? Could you bring him his bag under the bed?",
-        "bn": "তার কি লাল বই লাগবে? তুমি কি বিছানার নিচ থেকে তার ব্যাগ এনে দিতে পারবে?",
+        "en": "A small dog rests under a big umbrella and we can be calm here.",
+        "bn": "একটি ছোট কুকুর একটি বড় ছাতার নিচে বিশ্রাম নেয় এবং আমরা এখানে শান্ত থাকতে পারি।",
         "used_words": [
           "Under",
-          "Could",
-          "Does",
-          "He",
-          "Him",
-          "His"
-        ]
-      },
-      {
-        "en": "Yes, I did! First I give him his book, and he gives her a clean flower.",
-        "bn": "হ্যাঁ, আমি এনে দিয়েছি! আমি তাকে তার বই দিই, আর সে তার বোনকে সুন্দর ফুল দেয়।",
-        "used_words": [
-          "Did",
-          "He",
-          "Her",
-          "Him",
-          "His",
-          "I"
-        ]
-      },
-      {
-        "en": "Mother had warm soup, and Father has good fruit—you are kind, and we can be kind to him, her, and all parents!",
-        "bn": "মায়ের কাছে গরম স্যুপ ছিল, আর বাবার কাছে ভালো ফল আছে—আমরা সবার প্রতি দয়ালু হতে পারি!",
-        "used_words": [
-          "Are",
-          "Be",
           "Can",
-          "Had",
-          "Has",
+          "Be"
+        ]
+      },
+      {
+        "en": "He brings his green mat for her, and friends have warm snacks with him.",
+        "bn": "সে তার জন্য সবুজ মাদুর আনে, এবং বন্ধুরা তার সাথে উষ্ণ নাশতা রাখে।",
+        "used_words": [
+          "He",
+          "His",
           "Her",
+          "Have",
           "Him"
+        ]
+      },
+      {
+        "en": "She has a small bell, we do simple art, and he does a calm tune.",
+        "bn": "তার একটি ছোট ঘণ্টা আছে, আমরা সহজ ছবি আঁকি এবং সে একটি শান্ত সুর বাজায়।",
+        "used_words": [
+          "Has",
+          "Do",
+          "Does"
+        ]
+      },
+      {
+        "en": "On a wooden card near the gate sit three words: could, did, and had.",
+        "bn": "গেটের কাছে একটি কাঠের কার্ডে তিনটি শব্দ আছে: \"could\", \"did\" ও \"had\"।",
+        "used_words": [
+          "Could",
+          "Did",
+          "Had"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "একজনের জিনিস আরেকজনকে দেওয়া-নেওয়ার কথাবার্তায় সর্বনাম ও প্রশ্নের সঠিক রূপ দেখানো হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "am/are, have/has, do/does এবং সর্বনাম he/him/his/her এর সহজ ব্যবহার।",
       "rules_used": [
         {
-          "rule_bn": "\"Do / Does\" প্রশ্ন",
-          "en": "Do you have...? ... Does he need...?",
-          "bn": "তোমার কি আছে? ... তার কি দরকার?"
+          "rule_bn": "I am / We are",
+          "en": "I am near the lake.",
+          "bn": "আমি হ্রদের কাছে আছি।"
         },
         {
-          "rule_bn": "বিনয়ী অনুরোধ ও উত্তর",
-          "en": "Could you bring...? Yes, I did!",
-          "bn": "তুমি কি আনবে? হ্যাঁ, আমি করেছি!"
+          "rule_bn": "can be",
+          "en": "We can be calm here.",
+          "bn": "আমরা এখানে শান্ত থাকতে পারি।"
         },
         {
-          "rule_bn": "উপরে-নিচে অবস্থান",
-          "en": "on the roof ... under the bed ... near the window",
-          "bn": "ছাদের ওপরে ... বিছানার নিচে ... জানালার কাছে"
+          "rule_bn": "do / does",
+          "en": "We do art; he does a tune.",
+          "bn": "আমরা আঁকি; সে সুর বাজায়।"
         },
         {
-          "rule_bn": "ছেলে বনাম মেয়ে সর্বনাম",
-          "en": "give him his book ... give her a flower",
-          "bn": "তাকে তার বই দিই ... মেয়েটিকে ফুল দিই"
+          "rule_bn": "on / under / near",
+          "en": "Under a big umbrella.",
+          "bn": "একটি বড় ছাতার নিচে।"
         }
       ],
-      "easy_tip_bn": "\"He\" হলে \"his / him\", আর \"She\" হলে দুটোতেই শুধু \"her\" — একদম সোজা হিসাব!"
+      "easy_tip_bn": "\"his\" = ছেলের তার, \"her\" = মেয়ের তার!"
     },
     "conversions": [
       {
-        "prompt_bn": "আমি দরজার কাছে আছি; নিচে একটি বিড়াল ও ওপরে একটি তারা আছে।",
-        "expected_en": "I am near the door; a cat is under, and a star is up on the roof.",
+        "prompt_bn": "আমরা এখানে শান্ত থাকতে পারি।",
+        "expected_en": "We can be calm here.",
         "accepted_variants": [
-          "I am near the door; look under the chair and up on the roof."
+          "We can be calm."
         ],
         "required_keywords": [
-          "am",
-          "near",
-          "on"
+          "can",
+          "be"
         ],
         "word_tiles": [
-          "I",
-          "am",
-          "near",
-          "the",
-          "door;",
-          "a",
-          "cat",
-          "is",
-          "under",
-          "and",
-          "a",
-          "star",
-          "is",
-          "up",
-          "on",
-          "the",
-          "roof",
-          "under",
-          "up"
-        ]
-      },
-      {
-        "prompt_bn": "তোমরা বন্ধু হতে পারো—তুমি কি চেষ্টা করেছিলে ও সাহায্য করতে পারবে?",
-        "expected_en": "You are friends and can be strong—did you try, and could you help?",
-        "accepted_variants": [
-          "You are here and can be good; did you try, could you help?"
-        ],
-        "required_keywords": [
-          "are",
-          "be",
-          "can"
-        ],
-        "word_tiles": [
-          "You",
-          "are",
-          "friends",
-          "and",
+          "We",
           "can",
           "be",
-          "strong—did",
-          "you",
-          "try",
-          "and",
-          "could",
-          "you",
-          "help",
-          "could",
-          "did"
+          "calm",
+          "here",
+          "are",
+          "could"
         ]
       },
       {
-        "prompt_bn": "আমার একটি ঘর আছে; তার চাবি আছে ও আমাদের স্যুপ ছিল—তুমি কি রান্না করো এবং সে কি করে?",
-        "expected_en": "I have a house, he has a key, we had soup—do you cook, and does she?",
+        "prompt_bn": "তার একটি ছোট ঘণ্টা আছে।",
+        "expected_en": "She has a small bell.",
         "accepted_variants": [
-          "I have soup, she has fruit, we had bread; do you cook, does he?"
+          "He has a small bell."
         ],
         "required_keywords": [
-          "have",
           "has",
+          "bell"
+        ],
+        "word_tiles": [
+          "She",
+          "has",
+          "a",
+          "small",
+          "bell",
+          "have",
           "had"
-        ],
-        "word_tiles": [
-          "I",
-          "have",
-          "a",
-          "house",
-          "he",
-          "has",
-          "a",
-          "key",
-          "we",
-          "had",
-          "soup—do",
-          "you",
-          "cook",
-          "and",
-          "does",
-          "she",
-          "do",
-          "does"
         ]
       },
       {
-        "prompt_bn": "সে তাকে ও তাকে সাহায্য করে; আমি তার হাত দেখি।",
-        "expected_en": "He can help her and him; I look at his hand.",
+        "prompt_bn": "বন্ধুরা তার সাথে বসে।",
+        "expected_en": "Friends sit with him.",
         "accepted_variants": [
-          "He can give him his pen, and I give her a rose."
+          "The friends sit with him."
         ],
         "required_keywords": [
-          "he",
-          "his",
-          "him"
+          "him",
+          "with"
         ],
         "word_tiles": [
-          "He",
-          "can",
-          "help",
-          "her",
-          "and",
-          "him;",
-          "I",
-          "look",
-          "at",
+          "Friends",
+          "sit",
+          "with",
+          "him",
           "his",
-          "hand",
-          "her",
-          "i"
+          "her"
+        ]
+      },
+      {
+        "prompt_bn": "আমি হ্রদের কাছে আছি।",
+        "expected_en": "I am near the lake.",
+        "accepted_variants": [
+          "I am near a lake."
+        ],
+        "required_keywords": [
+          "i",
+          "am",
+          "near"
+        ],
+        "word_tiles": [
+          "I",
+          "am",
+          "near",
+          "the",
+          "lake",
+          "on",
+          "under"
         ]
       }
     ]
@@ -9220,8 +8287,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u022",
     "capstone_index": 0,
-    "episode_title_en": "Unit 22 Story 1: Sharing With Our Neighbors",
-    "episode_title_bn": "ইউনিট ২২ গল্প ১: প্রতিবেশীদের সাথে আনন্দের ভাগাভাগি",
+    "episode_title_en": "Unit 22 Story 1: This, That, These, and Those",
+    "episode_title_bn": "ইউনিট ২২ গল্প ১: এই, ওই, এগুলো ও ওগুলো",
     "target_words": [
       "Is",
       "It",
@@ -9246,214 +8313,169 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, it was bright and cool—we were on the green grass, and my neighbor shows me a bowl.",
-        "bn": "প্রথমে উজ্জ্বল শীতল পরিবেশে আমরা ঘাসের ওপরে ছিলাম, আর প্রতিবেশী আমাকে একটি বাটি দেখান।",
+        "en": "It is a bright day, and this blue bag near me is my favorite.",
+        "bn": "এটি একটি উজ্জ্বল দিন, এবং আমার কাছের এই নীল ব্যাগটি আমার প্রিয়।",
         "used_words": [
           "It",
-          "Me",
-          "My",
-          "Was",
-          "We",
-          "Were"
-        ]
-      },
-      {
-        "en": "She tells me cleanly, \"This is my good mango, and it must go to their family!\"",
-        "bn": "তিনি আমাকে সুন্দরভাবে বলেন, \"এটি আমার ভালো আম, আর এটি অবশ্যই তাঁদের পরিবারে যেতে হবে!\"",
-        "used_words": [
           "Is",
-          "It",
-          "Me",
-          "Must",
-          "My",
-          "She",
-          "Their",
-          "This"
-        ]
-      },
-      {
-        "en": "Then she tells us we should give these shoes and those socks to them, so they were happy with us.",
-        "bn": "তারপর তিনি বলেন আমাদের উচিত এই জুতো ও ওই মোজা তাঁদের দেওয়া, আর এতে তাঁরা খুব খুশি হলেন।",
-        "used_words": [
-          "She",
-          "Should",
-          "Them",
-          "These",
-          "They",
-          "Those",
-          "Us",
-          "We",
-          "Were"
-        ]
-      },
-      {
-        "en": "Our parents tell us that this food would help their family, and look at that rose tree—this red flower is nice!",
-        "bn": "আমাদের মা-বাবা বলেন এই খাবার তাঁদের সাহায্য করবে, আর দেখো ওই গোলাপ গাছের লাল ফুলটি কত সুন্দর!",
-        "used_words": [
-          "Is",
-          "Our",
-          "That",
-          "Their",
           "This",
-          "Us",
-          "Would"
+          "Me",
+          "My"
         ]
       },
       {
-        "en": "Now my sister brings me cold juice; it was good—we, they, and us all help!",
-        "bn": "এখন বোন আমাকে ঠান্ডা জুস এনে দেয়; এভাবে আমরা ও তাঁরা সবাই মিলে একে অপরকে সাহায্য করি!",
+        "en": "She visits our clean room and checks that red clock on the wall.",
+        "bn": "সে আমাদের পরিষ্কার ঘরে আসে এবং দেয়ালের ওই লাল ঘড়িটি দেখে।",
         "used_words": [
-          "It",
-          "Me",
-          "My",
+          "She",
+          "Our",
+          "That"
+        ]
+      },
+      {
+        "en": "These white cups are clean, and those green trees sway by the gate.",
+        "bn": "এই সাদা কাপগুলো পরিষ্কার, এবং ওই সবুজ গাছগুলো গেটের পাশে দোলে।",
+        "used_words": [
+          "These",
+          "Those"
+        ]
+      },
+      {
+        "en": "They bring warm bread for us, and we share fresh fruit with them and their kids.",
+        "bn": "তারা আমাদের জন্য গরম রুটি আনে, এবং আমরা তাদের ও তাদের বাচ্চাদের সাথে তাজা ফল ভাগ করি।",
+        "used_words": [
           "They",
           "Us",
+          "We",
+          "Them",
+          "Their"
+        ]
+      },
+      {
+        "en": "A calm note on my desk shows five vocab words: must, should, was, were, and would.",
+        "bn": "আমার ডেস্কের একটি শান্ত নোটে পাঁচটি শব্দভাণ্ডারের শব্দ আছে: \"must\", \"should\", \"was\", \"were\" ও \"would\"।",
+        "used_words": [
+          "Must",
+          "Should",
           "Was",
-          "We"
+          "Were",
+          "Would"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "বাধ্যতা (\"must\"), পরামর্শ (\"should\"), অতীতের \"was / were / would\", ও কাছের-দূরের বহুবচন (\"these / those\") একত্রে গাঁথা হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "this/that/these/those ও সর্বনাম ঝালাই। \"must/should/was/were/would\" এখানে এই ইউনিটের বাধ্যতামূলক শব্দ।",
       "rules_used": [
         {
-          "rule_bn": "অবশ্যই ও উচিত",
-          "en": "it must go ... we should give",
-          "bn": "অবশ্যই যেতে হবে ... আমাদের দেওয়া উচিত"
+          "rule_bn": "this / these",
+          "en": "This bag; these cups.",
+          "bn": "এই ব্যাগ; এই কাপগুলো।"
         },
         {
-          "rule_bn": "কাছের ও দূরের অনেকগুলো",
-          "en": "these shoes and those socks",
-          "bn": "এই জুতো ও ওই মোজা"
+          "rule_bn": "that / those",
+          "en": "That clock; those trees.",
+          "bn": "ওই ঘড়ি; ওই গাছগুলো।"
         },
         {
-          "rule_bn": "আমাকে ও তাদেরকে",
-          "en": "told me ... brought me ... give to them ... told us",
-          "bn": "আমাকে বলল ... তাদেরকে দিল ... আমাদেরকে বলল"
+          "rule_bn": "It is",
+          "en": "It is a bright day.",
+          "bn": "এটি একটি উজ্জ্বল দিন।"
         },
         {
-          "rule_bn": "অতীতের \"was / were\" ও \"would\"",
-          "en": "it was bright ... we were outside ... sharing would help",
-          "bn": "উজ্জ্বল ছিল ... আমরা বাইরে ছিলাম ... সাহায্য করত"
+          "rule_bn": "they / them / us",
+          "en": "They bring bread for us.",
+          "bn": "তারা আমাদের জন্য রুটি আনে।"
         }
       ],
-      "easy_tip_bn": "\"This\" একটি, \"These\" অনেক; আর দূরে হলে \"That\" একটি, \"Those\" অনেক!"
+      "easy_tip_bn": "কাছে = this/these, দূরে = that/those!"
     },
     "conversions": [
       {
-        "prompt_bn": "এটি আমার বই; দয়া করে আমাকে ওটা দাও, এটি অবশ্যই নিরাপদ হবে।",
-        "expected_en": "It is my book; please give it to me, it must be safe.",
+        "prompt_bn": "এই ব্যাগটি পরিষ্কার এবং ওই কাপগুলো সাদা।",
+        "expected_en": "This bag is clean and those cups are white.",
         "accepted_variants": [
-          "This is my book; give it to me, it must be clean."
+          "This bag is clean, and those cups are white."
         ],
         "required_keywords": [
+          "this",
           "is",
+          "those"
+        ],
+        "word_tiles": [
+          "This",
+          "bag",
+          "is",
+          "clean",
+          "and",
+          "those",
+          "cups",
+          "are",
+          "white",
+          "that",
+          "these"
+        ]
+      },
+      {
+        "prompt_bn": "সে আমাদের পরিষ্কার ঘরে আসে।",
+        "expected_en": "She visits our clean room.",
+        "accepted_variants": [
+          "She visits our room."
+        ],
+        "required_keywords": [
+          "she",
+          "our"
+        ],
+        "word_tiles": [
+          "She",
+          "visits",
+          "our",
+          "clean",
+          "room",
+          "their",
+          "they"
+        ]
+      },
+      {
+        "prompt_bn": "তারা আমাদের জন্য গরম রুটি আনে।",
+        "expected_en": "They bring warm bread for us.",
+        "accepted_variants": [
+          "They bring hot bread for us."
+        ],
+        "required_keywords": [
+          "they",
+          "us"
+        ],
+        "word_tiles": [
+          "They",
+          "bring",
+          "warm",
+          "bread",
+          "for",
+          "us",
+          "them",
+          "we"
+        ]
+      },
+      {
+        "prompt_bn": "এটি আমার নীল কলম।",
+        "expected_en": "It is my blue pen.",
+        "accepted_variants": [
+          "This is my blue pen."
+        ],
+        "required_keywords": [
           "it",
+          "is",
           "my"
         ],
         "word_tiles": [
           "It",
           "is",
           "my",
-          "book;",
-          "please",
-          "give",
-          "it",
-          "to",
-          "me",
-          "it",
-          "must",
-          "be",
-          "safe",
+          "blue",
+          "pen",
           "me",
           "must"
-        ]
-      },
-      {
-        "prompt_bn": "সে আমাদের দলের সাথে হাঁটে; আমাদের উচিত ওইটি এবং তাঁদের গাছ দেখা।",
-        "expected_en": "She walk with our group; we should look at that house and their tree.",
-        "accepted_variants": [
-          "She should see that our group help their family."
-        ],
-        "required_keywords": [
-          "she",
-          "our",
-          "should"
-        ],
-        "word_tiles": [
-          "She",
-          "walk",
-          "with",
-          "our",
-          "group;",
-          "we",
-          "should",
-          "look",
-          "at",
-          "that",
-          "house",
-          "and",
-          "their",
-          "tree",
-          "that",
-          "their"
-        ]
-      },
-      {
-        "prompt_bn": "তারা এই আম, এই জুতো ও ওই মোজা পছন্দ করে; আমরা তাঁদেরকে ফল দিই।",
-        "expected_en": "They like this mango, these shoes, and those socks; we give them fruit.",
-        "accepted_variants": [
-          "They want these shoes and those socks; give them this book."
-        ],
-        "required_keywords": [
-          "this",
-          "these",
-          "those"
-        ],
-        "word_tiles": [
-          "They",
-          "like",
-          "this",
-          "mango",
-          "these",
-          "shoes",
-          "and",
-          "those",
-          "socks;",
-          "we",
-          "give",
-          "them",
-          "fruit",
-          "they",
-          "them"
-        ]
-      },
-      {
-        "prompt_bn": "আমরা এখানে ছিলাম, তা ভালো ছিল, এবং সে আমাদেরকে সাহায্য করত।",
-        "expected_en": "We were here, it was good, and she would help us.",
-        "accepted_variants": [
-          "It was good, we were happy, and they would help us."
-        ],
-        "required_keywords": [
-          "we",
-          "were",
-          "was"
-        ],
-        "word_tiles": [
-          "We",
-          "were",
-          "here",
-          "it",
-          "was",
-          "good",
-          "and",
-          "she",
-          "would",
-          "help",
-          "us",
-          "would",
-          "us"
         ]
       }
     ]
@@ -9461,8 +8483,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u022",
     "capstone_index": 1,
-    "episode_title_en": "Unit 22 Story 2: Cozy Afternoon in Our Room",
-    "episode_title_bn": "ইউনিট ২২ গল্প ২: বৃষ্টির দিনে আমাদের ঘরে বন্ধুরা",
+    "episode_title_en": "Unit 22 Story 2: Our Room and Their Garden",
+    "episode_title_bn": "ইউনিট ২২ গল্প ২: আমাদের ঘর ও তাদের বাগান",
     "target_words": [
       "Is",
       "It",
@@ -9487,203 +8509,166 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, rain was on the grass, and all six friends were in our warm room.",
-        "bn": "প্রথমে ঘাসে বৃষ্টি পড়ছিল, আর ছয়জন বন্ধু আমাদের উষ্ণ কক্ষের ভেতর ছিল।",
+        "en": "This small yard is our calm spot, and it is nice with me and my sister.",
+        "bn": "এই ছোট উঠোনটি আমাদের শান্ত জায়গা, এবং আমার ও আমার বোনের সাথে এটি সুন্দর।",
         "used_words": [
+          "This",
           "Our",
-          "Was",
-          "Were"
-        ]
-      },
-      {
-        "en": "\"This is my nice book,\" I tell them. \"We must put it on the table—and we should put these shoes and those socks there!\"",
-        "bn": "\"এটি আমার সুন্দর বই,\" আমি তাঁদের বলি। \"আমাদের এটি টেবিলে রাখতে হবে—আর ওই জুতো-মোজা ওখানে রাখা উচিত!\"",
-        "used_words": [
           "Is",
           "It",
-          "Must",
-          "My",
-          "Should",
-          "Them",
-          "These",
-          "This",
-          "Those",
-          "We"
+          "Me",
+          "My"
         ]
       },
       {
-        "en": "Then she brings us their clean towel, and they help me clean my chair—their help was so good to us!",
-        "bn": "তারপর সে আমাদের জন্য তাঁদের পরিষ্কার তোয়ালে আনে, আর তারা আমাকে চেয়ার পরিষ্কার করতে সাহায্য করে!",
+        "en": "She likes that yellow rose and these pink flowers near the bench.",
+        "bn": "সে ওই হলুদ গোলাপটি ও বেঞ্চের কাছের এই গোলাপি ফুলগুলো পছন্দ করে।",
         "used_words": [
-          "Me",
-          "My",
           "She",
+          "That",
+          "These"
+        ]
+      },
+      {
+        "en": "Those tall pines stand in their garden, and they care for them daily.",
+        "bn": "ওই লম্বা পাইন গাছগুলো তাদের বাগানে আছে, এবং তারা প্রতিদিন সেগুলোর যত্ন নেয়।",
+        "used_words": [
+          "Those",
           "Their",
           "They",
-          "Us",
-          "Was"
+          "Them"
         ]
       },
       {
-        "en": "That time was cool, and we would read a story together, and friends would bring warm tea and bread to us.",
-        "bn": "সেই সময়টি শীতল ছিল, আর আমরা একসাথে গল্প পড়তাম যখন বন্ধুরা আমাদের জন্য চা ও রুটি আনত।",
+        "en": "We greet them warmly, and they bring sweet fruit to us.",
+        "bn": "আমরা তাদের উষ্ণ অভিবাদন জানাই, এবং তারা আমাদের মিষ্টি ফল দেয়।",
         "used_words": [
-          "That",
-          "Us",
-          "Was",
           "We",
-          "Would"
+          "Them",
+          "They",
+          "Us"
         ]
       },
       {
-        "en": "Now look at these good friends—we, they, and our team win together!",
-        "bn": "এখন এই ভালো বন্ধুদের দেখো—আমাদের দল একসাথেই জিতে যায়!",
+        "en": "On a wooden board sit five words from class: must, should, was, were, and would.",
+        "bn": "একটি কাঠের বোর্ডে শ্রেণির পাঁচটি শব্দ আছে: \"must\", \"should\", \"was\", \"were\" ও \"would\"।",
         "used_words": [
-          "Our",
-          "These",
-          "They",
-          "We"
+          "Must",
+          "Should",
+          "Was",
+          "Were",
+          "Would"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "কক্ষের ভেতরের কথোপকথনে \"must / should\", \"my / our / their\", এবং অতীত অভ্যাস \"would\"-এর স্বাভাবিক ব্যবহার।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "it is, this/that/these/those, এবং সর্বনাম (we/us, they/them) এর সহজ অনুশীলন।",
       "rules_used": [
         {
-          "rule_bn": "দায়িত্ব ও পরামর্শ",
-          "en": "We must keep it ... we should put",
-          "bn": "আমাদের রাখতেই হবে ... রাখা উচিত"
+          "rule_bn": "this / that",
+          "en": "This yard; that yellow rose.",
+          "bn": "এই উঠোন; ওই হলুদ গোলাপ।"
         },
         {
-          "rule_bn": "কার কোন জিনিস",
-          "en": "my book ... our room ... their towel",
-          "bn": "আমার বই ... আমাদের ঘর ... তাদের তোয়ালে"
+          "rule_bn": "these / those",
+          "en": "These flowers; those pines.",
+          "bn": "এই ফুলগুলো; ওই পাইনগুলো।"
         },
         {
-          "rule_bn": "অতীতে ছিল",
-          "en": "rain was ... all six friends were",
-          "bn": "বৃষ্টি হচ্ছিল ... সবাই ছিল"
+          "rule_bn": "we / us",
+          "en": "They bring fruit to us.",
+          "bn": "তারা আমাদের ফল দেয়।"
         },
         {
-          "rule_bn": "আগের নিয়মিত কাজ",
-          "en": "we would read ... friends would bring tea to us",
-          "bn": "আমরা পড়তাম ... বন্ধুরা চা আনত"
+          "rule_bn": "they / them",
+          "en": "We greet them warmly.",
+          "bn": "আমরা তাদের উষ্ণ অভিবাদন জানাই।"
         }
       ],
-      "easy_tip_bn": "আগে প্রায়ই যা করতে তা বলতে কাজের আগে বসাবে \"would\" (যেমন: we would read)!"
+      "easy_tip_bn": "we → us, they → them, I → me!"
     },
     "conversions": [
       {
-        "prompt_bn": "এটি আমার কলম; আমাকে দাও—এটি অবশ্যই টেবিলে থাকবে।",
-        "expected_en": "It is my pen; give it to me—it must be on the table.",
+        "prompt_bn": "এই ফুলগুলো সুন্দর এবং ওই গাছগুলো লম্বা।",
+        "expected_en": "These flowers are nice and those trees are tall.",
         "accepted_variants": [
-          "It must be my pen; give it to me on this table."
+          "These flowers are nice, and those trees are tall."
         ],
         "required_keywords": [
-          "it",
-          "is",
-          "my"
-        ],
-        "word_tiles": [
-          "It",
-          "is",
-          "my",
-          "pen;",
-          "give",
-          "it",
-          "to",
-          "me—it",
-          "must",
-          "be",
-          "on",
-          "the",
-          "table",
-          "me",
-          "must"
-        ]
-      },
-      {
-        "prompt_bn": "সে বলে যে আমাদের ওই ঘর ও তাঁদের বই দেখা উচিত।",
-        "expected_en": "She tell that we should look at our room and their book.",
-        "accepted_variants": [
-          "She should know that our team like their work."
-        ],
-        "required_keywords": [
-          "she",
-          "that",
-          "should"
-        ],
-        "word_tiles": [
-          "She",
-          "tell",
-          "that",
-          "we",
-          "should",
-          "look",
-          "at",
-          "our",
-          "room",
-          "and",
-          "their",
-          "book",
-          "our",
-          "their"
-        ]
-      },
-      {
-        "prompt_bn": "এই বিড়াল, এই জুতো ও ওই মোজা সুন্দর; তারা তাদেরকে সাহায্য করে।",
-        "expected_en": "This cat, these shoes, and those socks are nice; they help them.",
-        "accepted_variants": [
-          "They see these shoes and those socks and help them with this bowl."
-        ],
-        "required_keywords": [
-          "this",
           "these",
           "those"
         ],
         "word_tiles": [
-          "This",
-          "cat",
-          "these",
-          "shoes",
+          "These",
+          "flowers",
+          "are",
+          "nice",
           "and",
           "those",
-          "socks",
+          "trees",
           "are",
-          "nice;",
-          "they",
-          "help",
-          "them",
-          "they",
-          "them"
+          "tall",
+          "this",
+          "that"
         ]
       },
       {
-        "prompt_bn": "আমরা সবাই এখানে ছিলাম, তা উষ্ণ ছিল, এবং বাবা আমাদেরকে ডাকতেন।",
-        "expected_en": "We were all here, it was warm, and father would call us.",
+        "prompt_bn": "আমরা তাদের উষ্ণ অভিবাদন জানাই।",
+        "expected_en": "We greet them warmly.",
         "accepted_variants": [
-          "He would help us in the house and it was cold."
+          "We greet them."
         ],
         "required_keywords": [
           "we",
-          "were",
-          "was"
+          "them"
         ],
         "word_tiles": [
           "We",
-          "were",
-          "all",
-          "here",
-          "it",
-          "was",
-          "warm",
-          "and",
-          "father",
-          "would",
-          "call",
+          "greet",
+          "them",
+          "warmly",
           "us",
-          "would",
+          "they"
+        ]
+      },
+      {
+        "prompt_bn": "সে ওই হলুদ গোলাপটি পছন্দ করে।",
+        "expected_en": "She likes that yellow rose.",
+        "accepted_variants": [
+          "She likes that rose."
+        ],
+        "required_keywords": [
+          "she",
+          "that"
+        ],
+        "word_tiles": [
+          "She",
+          "likes",
+          "that",
+          "yellow",
+          "rose",
+          "this",
+          "our"
+        ]
+      },
+      {
+        "prompt_bn": "তারা তাদের বাগানের যত্ন নেয়।",
+        "expected_en": "They care for their garden.",
+        "accepted_variants": [
+          "They care for the garden."
+        ],
+        "required_keywords": [
+          "they",
+          "their"
+        ],
+        "word_tiles": [
+          "They",
+          "care",
+          "for",
+          "their",
+          "garden",
+          "our",
           "us"
         ]
       }
@@ -9692,8 +8677,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u023",
     "capstone_index": 0,
-    "episode_title_en": "Unit 23 Story 1: Curious Questions Along the Walk",
-    "episode_title_bn": "ইউনিট ২৩ গল্প ১: পথের ধারের মজার সব প্রশ্ন",
+    "episode_title_en": "Unit 23 Story 1: Clear Answers in the Park",
+    "episode_title_bn": "ইউনিট ২৩ গল্প ১: পার্কে স্পষ্ট উত্তর",
     "target_words": [
       "You",
       "Your",
@@ -9718,199 +8703,164 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, my neighbor looks at me: \"Good morning! How are you, and what is in your hand?\"",
-        "bn": "প্রথমে প্রতিবেশী আমার দিকে তাকিয়ে বলেন: \"শুভ সকাল! কেমন আছো, আর তোমার হাতে ওটা কী?\"",
+        "en": "Here is your blue map, and you know how nice this park is.",
+        "bn": "এখানে তোমার নীল মানচিত্র আছে, এবং তুমি জানো এই পার্কটি কত সুন্দর।",
         "used_words": [
-          "You",
+          "Here",
           "Your",
-          "How",
-          "What"
+          "You",
+          "How"
         ]
       },
       {
-        "en": "I show him my blue book and ask, \"Where do you walk, and how far is the lake—how long does it take to walk?\"",
-        "bn": "আমি নীল বই দেখিয়ে জিজ্ঞাসা করি, \"আপনি কোথায় হাঁটছেন, হ্রদ কত দূর এবং হাঁটতে কতক্ষণ লাগে?\"",
+        "en": "We check how far the lake is, how long the trail is, and where the gate sits.",
+        "bn": "আমরা দেখি হ্রদটি কত দূরে, পথটি কত লম্বা এবং গেটটি কোথায় আছে।",
         "used_words": [
-          "You",
-          "How",
           "How far",
           "How long",
           "Where"
         ]
       },
       {
-        "en": "Then a student runs up and asks, \"Whose bag is this, which chair is free, and when can our friend come?\"",
-        "bn": "তারপর এক শিক্ষার্থী দৌড়ে এসে জানতে চায়, \"এই ব্যাগটি কার, কোন চেয়ার খালি, আর বন্ধু কখন আসবে?\"",
+        "en": "I count how many ducks swim and how much calm water fills the pond.",
+        "bn": "আমি গুনি কয়টি হাঁস সাঁতার কাটে ও পুকুরে কতটুকু শান্ত পানি আছে।",
         "used_words": [
-          "When",
-          "Which",
-          "Whose"
+          "How many",
+          "How much"
         ]
       },
       {
-        "en": "Sister asks, \"How many sheep do we have, and how much juice is there—who can open the door, why is it open, and whom did you call?\"",
-        "bn": "বোন জানতে চায়, \"আমাদের কয়টি ভেড়া আছে, কতটুকু জুস আছে—দরজা কে খুলেছে, কেন খুলেছে আর কাকে ডেকেছ?\"",
+        "en": "She knows what is in the bag, when the bus stops, and which seat is dry.",
+        "bn": "সে জানে ব্যাগে কী আছে, বাস কখন থামে এবং কোন আসনটি শুকনো।",
         "used_words": [
-          "You",
-          "How",
-          "How many",
-          "How much",
+          "What",
+          "When",
+          "Which"
+        ]
+      },
+      {
+        "en": "We see who waves, whom he greets, whose hat is here, and why kids smile. Still, maybe we visit really soon again.",
+        "bn": "আমরা দেখি কে হাত নাড়ে, সে কাকে অভিবাদন জানায়, কার টুপি এখানে এবং বাচ্চারা কেন হাসে। এখনো হয়তো আমরা সত্যিই আবার আসি।",
+        "used_words": [
           "Who",
           "Whom",
-          "Why"
-        ]
-      },
-      {
-        "en": "Grandmother tells us, \"Maybe it is really our small dog again, still here near the tree!\"",
-        "bn": "দাদি বলেন, \"হয়তো সত্যিই আমাদের ছোট কুকুরটাই আবার এখানে গাছের কাছে আছে!\"",
-        "used_words": [
-          "Again",
-          "Here",
+          "Whose",
+          "Why",
+          "Still",
           "Maybe",
           "Really",
-          "Still"
+          "Again"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "সকল প্রশ্নবোধক শব্দ (\"How, What, When, Where, Which, Who, Whom, Whose, Why\") এবং \"again / still / maybe / really / here\" এক কথোপকথনে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "প্রশ্নবাচক সব শব্দকে সহজ বিবৃতিমূলক বাক্যে (\"I know / We see / She knows\") ব্যবহার করা হয়েছে।",
       "rules_used": [
         {
-          "rule_bn": "দূরত্ব ও সময় জানা",
-          "en": "how far is the lake—how long does it take",
-          "bn": "হ্রদ কত দূর—হাঁটতে কতক্ষণ লাগে"
+          "rule_bn": "how far / how long",
+          "en": "We check how far the lake is.",
+          "bn": "আমরা দেখি হ্রদটি কত দূরে।"
         },
         {
-          "rule_bn": "সংখ্যা বনাম পরিমাণ",
-          "en": "How many sheep ... how much juice",
-          "bn": "কয়টি ভেড়া ... কতটুকু জুস"
+          "rule_bn": "how many / how much",
+          "en": "How many ducks; how much water.",
+          "bn": "কয়টি হাঁস; কতটুকু পানি।"
         },
         {
-          "rule_bn": "কার, কোনটি, কে, কেন",
-          "en": "Whose bag ... which chair ... who opened ... why is it open",
-          "bn": "কার ব্যাগ ... কোন চেয়ার ... কে খুলল ... কেন খোলা"
+          "rule_bn": "who / whose / why",
+          "en": "We see who waves.",
+          "bn": "আমরা দেখি কে হাত নাড়ে।"
         },
         {
-          "rule_bn": "উত্তর ও অবস্থা",
-          "en": "Maybe it is really our dog again, still here",
-          "bn": "হয়তো সত্যিই আবার কুকুরটা, এখনো এখানে"
+          "rule_bn": "here / still / again",
+          "en": "Here is your blue map.",
+          "bn": "এখানে তোমার নীল মানচিত্র।"
         }
       ],
-      "easy_tip_bn": "সব প্রশ্নশব্দ (What / When / Where / Why / Who / How) বাক্যের একদম শুরুতেই বসে!"
+      "easy_tip_bn": "\"I know / We see + wh-শব্দ\" — প্রশ্নবোধক চিহ্ন ছাড়াই খুব সহজ!"
     },
     "conversions": [
       {
-        "prompt_bn": "তুমি কেমন আছো? তোমার বাড়ি কত দূর এবং সেখানে কতক্ষণ থাকবে?",
-        "expected_en": "How are you? How far is your house, and how long can you be there?",
+        "prompt_bn": "এখানে তোমার নীল মানচিত্র আছে।",
+        "expected_en": "Here is your blue map.",
         "accepted_variants": [
-          "How are you? How far and how long is your walk?"
+          "Your blue map is here."
         ],
         "required_keywords": [
-          "you",
-          "your",
-          "how"
+          "here",
+          "your"
         ],
         "word_tiles": [
-          "How",
-          "are",
-          "you",
-          "How",
-          "far",
+          "Here",
           "is",
           "your",
-          "house",
-          "and",
-          "how",
-          "long",
-          "can",
+          "blue",
+          "map",
           "you",
-          "be",
-          "there",
-          "how far",
-          "how long"
+          "still"
         ]
       },
       {
-        "prompt_bn": "কয়টি মাছ, কতটুকু পানি, কখন, কোথায় ও কী লাগবে?",
-        "expected_en": "What do we need, how many fish, how much water, when, and where?",
+        "prompt_bn": "আমরা দেখি হ্রদটি কত দূরে।",
+        "expected_en": "We check how far the lake is.",
         "accepted_variants": [
-          "How many fish and how much water? What, when, and where?"
+          "We see how far the lake is."
         ],
         "required_keywords": [
-          "what",
-          "when",
-          "where"
+          "how far",
+          "lake"
         ],
         "word_tiles": [
-          "What",
-          "do",
-          "we",
-          "need",
+          "We",
+          "check",
           "how",
-          "many",
-          "fish",
-          "how",
-          "much",
-          "water",
-          "when",
-          "and",
-          "where",
-          "how many",
-          "how much"
+          "far",
+          "the",
+          "lake",
+          "is",
+          "how long",
+          "where"
         ]
       },
       {
-        "prompt_bn": "কে এটি করেছে, কাকে ডেকেছ, কার বই, কোনটি ও কেন?",
-        "expected_en": "Who did it, whom did you call, whose book, which pen, and why?",
+        "prompt_bn": "আমি গুনি কয়টি হাঁস সাঁতার কাটে।",
+        "expected_en": "I count how many ducks swim.",
         "accepted_variants": [
-          "Who, whom, whose pen, which book, and why is it here?"
+          "We count how many ducks swim."
+        ],
+        "required_keywords": [
+          "how many",
+          "ducks"
+        ],
+        "word_tiles": [
+          "I",
+          "count",
+          "how",
+          "many",
+          "ducks",
+          "swim",
+          "how much",
+          "what"
+        ]
+      },
+      {
+        "prompt_bn": "আমরা দেখি কে হাত নাড়ে।",
+        "expected_en": "We see who waves.",
+        "accepted_variants": [
+          "We know who waves."
         ],
         "required_keywords": [
           "who",
+          "waves"
+        ],
+        "word_tiles": [
+          "We",
+          "see",
+          "who",
+          "waves",
           "whom",
           "whose"
-        ],
-        "word_tiles": [
-          "Who",
-          "did",
-          "it",
-          "whom",
-          "did",
-          "you",
-          "call",
-          "whose",
-          "book",
-          "which",
-          "pen",
-          "and",
-          "why",
-          "which",
-          "why"
-        ]
-      },
-      {
-        "prompt_bn": "হয়তো সে সত্যিই এখনো এখানে আছে—এখানে আবার বলো।",
-        "expected_en": "Maybe he is really still here—speak here again.",
-        "accepted_variants": [
-          "Maybe it is really good here; try still again."
-        ],
-        "required_keywords": [
-          "maybe",
-          "really",
-          "still"
-        ],
-        "word_tiles": [
-          "Maybe",
-          "he",
-          "is",
-          "really",
-          "still",
-          "here—speak",
-          "here",
-          "again",
-          "here",
-          "again"
         ]
       }
     ]
@@ -9918,8 +8868,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u023",
     "capstone_index": 1,
-    "episode_title_en": "Unit 23 Story 2: Question Time With Family",
-    "episode_title_bn": "ইউনিট ২৩ গল্প ২: পরিবারের সাথে প্রশ্নের আসর",
+    "episode_title_en": "Unit 23 Story 2: Knowing Who, Where, and Why",
+    "episode_title_bn": "ইউনিট ২৩ গল্প ২: কে, কোথায় ও কেন জানা",
     "target_words": [
       "You",
       "Your",
@@ -9944,204 +8894,166 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, my young brother sits on the chair: \"Who has this warm bread, and why is it so soft?\"",
-        "bn": "প্রথমে আমার ছোট ভাই চেয়ারে বসে প্রশ্ন করে, \"এই গরম রুটি কে এনেছে, আর এটি এত নরম কেন?\"",
-        "used_words": [
-          "Who",
-          "Why"
-        ]
-      },
-      {
-        "en": "He asks again, \"Which bowl is my bowl, whose yellow cap is on your chair, and how many questions can I ask?\"",
-        "bn": "সে আবার জিজ্ঞাসা করে, \"কোন বাটি আমার, তোমার চেয়ারে কার হলুদ ক্যাপ, আর আমি আর কয়টি প্রশ্ন করব?\"",
-        "used_words": [
-          "Your",
-          "How",
-          "How many",
-          "Which",
-          "Whose",
-          "Again"
-        ]
-      },
-      {
-        "en": "Aunt tells him, \"How long can you sit here? Maybe ask father where he put his book and when he comes home!\"",
-        "bn": "খালা বলেন, \"তুমি এখানে কতক্ষণ বসবে? বাবা কোথায় বই রেখেছেন আর কখন ফিরবেন তা জিজ্ঞাসা করো!\"",
+        "en": "You bring your calm dog here, and we know how glad he feels.",
+        "bn": "তুমি তোমার শান্ত কুকুরকে এখানে আনো, এবং আমরা জানি সে কত খুশি বোধ করে।",
         "used_words": [
           "You",
-          "How",
-          "How long",
+          "Your",
+          "Here",
+          "How"
+        ]
+      },
+      {
+        "en": "Friends ask in a note how far the hill is and how long the calm walk takes.",
+        "bn": "বন্ধুরা একটি নোটে লেখে পাহাড়টি কত দূরে এবং শান্ত হাঁটাটি কতক্ষণ লাগে।",
+        "used_words": [
+          "How far",
+          "How long"
+        ]
+      },
+      {
+        "en": "I see how many chairs wait, how much tea sits in the pot, and what food is ready.",
+        "bn": "আমি দেখি কয়টি চেয়ার আছে, হাঁড়িতে কতটুকু চা আছে ও কী খাবার প্রস্তুত।",
+        "used_words": [
+          "How many",
+          "How much",
+          "What"
+        ]
+      },
+      {
+        "en": "She knows when the bell rings, where the shop sits, and which door opens.",
+        "bn": "সে জানে ঘণ্টা কখন বাজে, দোকানটি কোথায় আছে এবং কোন দরজা খোলে।",
+        "used_words": [
           "When",
           "Where",
-          "Here",
-          "Maybe"
+          "Which"
         ]
       },
       {
-        "en": "Then the young boy asks, \"How far is the moon, how much water is in the sea, and whom should I ask?\"",
-        "bn": "তারপর ছোট ছেলেটি জানতে চায়, \"চাঁদ কত দূর, সমুদ্রে কতটুকু পানি, আর আমি কাকে জিজ্ঞাসা করব?\"",
+        "en": "He tells who runs fast, whom she helps, whose key is on the mat, and why dogs bark. Maybe you really stay still and visit again.",
+        "bn": "সে বলে কে দ্রুত দৌড়ায়, সে কাকে সাহায্য করে, কার চাবি মাদুরে আছে এবং কুকুর কেন ডাকে। হয়তো তুমি সত্যিই শান্ত থাকো ও আবার আসো।",
         "used_words": [
-          "How",
-          "How far",
-          "How much",
-          "Whom"
-        ]
-      },
-      {
-        "en": "What a bright mind—with how, what, why, still, and really here, he understands!",
-        "bn": "কী চমৎকার কৌতূহল—এমন প্রশ্নের মধ্য দিয়ে সে ভালোভাবে বুঝতে পারছে!",
-        "used_words": [
-          "How",
-          "What",
+          "Who",
+          "Whom",
+          "Whose",
           "Why",
-          "Here",
+          "Maybe",
+          "You",
           "Really",
-          "Still"
+          "Still",
+          "Again"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "প্রশ্ন করে শেখার মাধ্যমে কৌতূহলী কথা বলা এবং \"your\" (তোমার) ব্যবহার স্পষ্ট করা হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "you/your, সব wh-শব্দ সহজ বিবৃতিমূলক বাক্যে (\"I see / She knows\"), এবং here/still/again।",
       "rules_used": [
         {
-          "rule_bn": "তোমার ও তুমি",
-          "en": "sit here ... on your chair",
-          "bn": "এখানে বসো ... তোমার চেয়ারে"
+          "rule_bn": "what / when / where",
+          "en": "She knows where the shop sits.",
+          "bn": "সে জানে দোকানটি কোথায় আছে।"
         },
         {
-          "rule_bn": "কত দূর / কতক্ষণ / কয়টি / কতটুকু",
-          "en": "How long ... How far ... how many ... how much",
-          "bn": "কতক্ষণ ... কত দূর ... কয়টি ... কতটুকু"
+          "rule_bn": "which / whose",
+          "en": "Which door opens.",
+          "bn": "কোন দরজা খোলে।"
         },
         {
-          "rule_bn": "ব্যক্তি ও মালিক",
-          "en": "Who made ... whose cap ... whom should I ask",
-          "bn": "কে বানিয়েছে ... কার ক্যাপ ... কাকে জিজ্ঞাসা করব"
+          "rule_bn": "you / your",
+          "en": "You bring your calm dog here.",
+          "bn": "তুমি তোমার শান্ত কুকুরকে এখানে আনো।"
         },
         {
-          "rule_bn": "আবার ও এখনো",
-          "en": "asks again ... really here ... maybe",
-          "bn": "আবার জিজ্ঞাসা করে ... সত্যিই এখানে ... হয়তো"
+          "rule_bn": "maybe / really / again",
+          "en": "Maybe you visit again.",
+          "bn": "হয়তো তুমি আবার আসো।"
         }
       ],
-      "easy_tip_bn": "\"Who\" হলো কে কাজটি করল, আর \"Whom\" হলো কাকে জিজ্ঞাসা করব বা দেব!"
+      "easy_tip_bn": "\"when = কখন\", \"where = কোথায়\", \"which = কোনটি\"!"
     },
     "conversions": [
       {
-        "prompt_bn": "তোমার বন্ধু কেমন আছে? ওই বাড়ি কত দূর এবং কতক্ষণ হাঁটতে পারো?",
-        "expected_en": "How is your friend? How far is it, and how long do you walk?",
+        "prompt_bn": "তুমি তোমার কুকুরকে এখানে আনো।",
+        "expected_en": "You bring your dog here.",
         "accepted_variants": [
-          "How are you? How far and how long is your walk?"
+          "You bring your calm dog here."
         ],
         "required_keywords": [
-          "how",
+          "you",
           "your",
-          "how far"
+          "here"
         ],
         "word_tiles": [
-          "How",
-          "is",
+          "You",
+          "bring",
           "your",
-          "friend",
-          "How",
-          "far",
-          "is",
-          "it",
-          "and",
-          "how",
-          "long",
-          "do",
-          "you",
-          "walk",
-          "how long",
-          "you"
+          "dog",
+          "here",
+          "still",
+          "again"
         ]
       },
       {
-        "prompt_bn": "কয়টি শিশু, কতটুকু দুধ, কী কাজ, কখন ও কোথায় যাব?",
-        "expected_en": "What do you want, how many children, how much milk, when, and where?",
+        "prompt_bn": "সে জানে দোকানটি কোথায় আছে।",
+        "expected_en": "She knows where the shop sits.",
         "accepted_variants": [
-          "How many friends and how much milk? What, when, and where?"
+          "She knows where the shop is."
         ],
         "required_keywords": [
-          "how many",
-          "how much",
-          "what"
-        ],
-        "word_tiles": [
-          "What",
-          "do",
-          "you",
-          "want",
-          "how",
-          "many",
-          "children",
-          "how",
-          "much",
-          "milk",
-          "when",
-          "and",
           "where",
+          "shop"
+        ],
+        "word_tiles": [
+          "She",
+          "knows",
+          "where",
+          "the",
+          "shop",
+          "sits",
           "when",
-          "where"
+          "what"
         ]
       },
       {
-        "prompt_bn": "কার ব্যাগ, কোনটি নেব, কে ডাকল, কাকে দেব, আর কেন?",
-        "expected_en": "Whose bag, which one, who did it, whom do we see, and why?",
+        "prompt_bn": "আমরা দেখি কোন দরজাটি খোলে।",
+        "expected_en": "We see which door opens.",
         "accepted_variants": [
-          "Who is there, whom do we tell, whose bag, which pot, and why?"
+          "She knows which door opens."
         ],
         "required_keywords": [
-          "whose",
           "which",
-          "who"
+          "door"
         ],
         "word_tiles": [
-          "Whose",
-          "bag",
-          "which",
-          "one",
-          "who",
-          "did",
-          "it",
-          "whom",
-          "do",
-          "we",
+          "We",
           "see",
-          "and",
-          "why",
-          "whom",
+          "which",
+          "door",
+          "opens",
+          "whose",
           "why"
         ]
       },
       {
-        "prompt_bn": "আমি সত্যিই খুশি; এখনো এখানে শীতল আছে, হয়তো আবার গান গাইবে।",
-        "expected_en": "I am really happy; it is still cool here, maybe we sing again.",
+        "prompt_bn": "হয়তো তুমি সত্যিই আবার আসো।",
+        "expected_en": "Maybe you really visit again.",
         "accepted_variants": [
-          "Here I am still happy; maybe he can really sing again."
+          "Maybe you visit again."
         ],
         "required_keywords": [
+          "maybe",
           "really",
-          "still",
-          "here"
+          "again"
         ],
         "word_tiles": [
-          "I",
-          "am",
+          "Maybe",
+          "you",
           "really",
-          "happy;",
-          "it",
-          "is",
-          "still",
-          "cool",
-          "here",
-          "maybe",
-          "we",
-          "sing",
+          "visit",
           "again",
-          "maybe",
-          "again"
+          "still",
+          "who"
         ]
       }
     ]
@@ -10149,8 +9061,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u024",
     "capstone_index": 0,
-    "episode_title_en": "Unit 24 Story 1: First Week at the Old University",
-    "episode_title_bn": "ইউনিট ২৪ গল্প ১: পুরনো বিশ্ববিদ্যালয়ে প্রথম সপ্তাহ",
+    "episode_title_en": "Unit 24 Story 1: Calm Life at the University",
+    "episode_title_bn": "ইউনিট ২৪ গল্প ১: বিশ্ববিদ্যালয়ে শান্ত জীবন",
     "target_words": [
       "There",
       "Too",
@@ -10175,424 +9087,372 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, I and my brother study at an old university right in the middle of our city, and we usually walk there through green grass to show up early.",
-        "bn": "প্রথমে আমি ও আমার ভাই শহরের মাঝখানে একটি পুরনো বিশ্ববিদ্যালয়ে পড়ি, আর সাধারণত সবুজ ঘাসের মধ্য দিয়ে হেঁটে তাড়াতাড়ি উপস্থিত হই।",
-        "used_words": [
-          "There",
-          "Usually",
-          "University",
-          "Old",
-          "Show up",
-          "Middle",
-          "Through"
-        ]
-      },
-      {
-        "en": "There in the room, it is very nice, and he likes to see real friends, sit near the big blackboard, and talk cleanly on life!",
-        "bn": "সেখানে কক্ষের পরিবেশ খুব সুন্দর, সে বন্ধুদের সাথে দেখা করে, বড় ব্ল্যাকবোর্ডের কাছে বসে ও জীবন নিয়ে কথা বলে!",
+        "en": "There is a very calm life at the university, and kids usually arrive early too.",
+        "bn": "বিশ্ববিদ্যালয়ে একটি খুব শান্ত জীবন আছে, এবং বাচ্চারাও সাধারণত ভোরে আসে।",
         "used_words": [
           "There",
           "Very",
           "Life",
-          "Real",
-          "See",
-          "Talk",
-          "Blackboard"
-        ]
-      },
-      {
-        "en": "When a student walks near his chair, they tell, \"Excuse me!\" \"No problem,\" he tells them too.",
-        "bn": "এক শিক্ষার্থী চেয়ারের পাশে গেলে বিনয়ের সাথে বলে \"মাফ করবেন!\", আর সেও বলে \"কোনো সমস্যা নেই!\"",
-        "used_words": [
-          "Too",
-          "Excuse"
-        ]
-      },
-      {
-        "en": "Then at late night study, Father calls: \"Let go of problems and take care of your body—do not stay up too long!\"",
-        "bn": "তারপর গভীর রাতে বাবা কল করেন: \"সমস্যা ভুলে নিজের শরীরের যত্ন নাও—বেশি রাত জেগো না!\"",
-        "used_words": [
-          "Too",
-          "Late night",
-          "Body",
-          "Let go",
-          "Stay",
-          "Take care"
-        ]
-      },
-      {
-        "en": "Now Brother knows: show up with love, stay kind through hard work, and real good life stays with you!",
-        "bn": "এখন ভাই জানে: ভালোবাসা নিয়ে উপস্থিত হও, পরিশ্রমের মাঝেও দয়ালু থাকো, আর ভালো জীবন সবসময় সাথে থাকবে!",
-        "used_words": [
-          "Life",
-          "Real",
-          "Show up",
-          "Through",
-          "Stay"
-        ]
-      }
-    ],
-    "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "নিয়মিত কাজ (\"usually\"), জোর দেওয়া (\"very\"), \"-ও\" (\"too\"), মধ্য দিয়ে (\"through / middle\"), ও শরীর-মনের যত্ন (\"let go / take care\") এক গল্পে গাঁথা।",
-      "rules_used": [
-        {
-          "rule_bn": "নিয়মিত অভ্যাস ও অবস্থান",
-          "en": "usually walks there ... very peaceful ... too",
-          "bn": "সাধারণত সেখানে হাঁটে ... খুব শান্ত ... ও"
-        },
-        {
-          "rule_bn": "মধ্য দিয়ে ও মাঝখানে",
-          "en": "in the middle ... through green grass",
-          "bn": "মাঝখানে ... সবুজ ঘাসের মধ্য দিয়ে"
-        },
-        {
-          "rule_bn": "বিনয় ও বাস্তব জীবন",
-          "en": "Excuse me! ... talk warmly on life ... real friends",
-          "bn": "মাফ করবেন ... জীবন নিয়ে কথা বলা ... আসল বন্ধু"
-        },
-        {
-          "rule_bn": "নিজের যত্ন ও সময়",
-          "en": "at late night ... let go ... take care of your body ... stay kind",
-          "bn": "গভীর রাতে ... ছেড়ে দেওয়া ... শরীরের যত্ন নেওয়া"
-        }
-      ],
-      "easy_tip_bn": "\"Usually\" মানে প্রায় প্রতিদিনই করি, আর \"Too\" সবসময় বাক্যের শেষে বসলে \"-ও\" বোঝায়!"
-    },
-    "conversions": [
-      {
-        "prompt_bn": "সেখানে সাধারণত খুব শান্ত থাকে; আমাকেও ক্ষমা করো।",
-        "expected_en": "There it is usually very good; excuse me too.",
-        "accepted_variants": [
-          "Excuse me, I usually stay there too, it is very nice."
-        ],
-        "required_keywords": [
-          "there",
-          "usually",
-          "very"
-        ],
-        "word_tiles": [
-          "There",
-          "it",
-          "is",
-          "usually",
-          "very",
-          "good;",
-          "excuse",
-          "me",
-          "too",
-          "too",
-          "excuse"
-        ]
-      },
-      {
-        "prompt_bn": "বিশ্ববিদ্যালয়ে আমরা জীবন ও বাস্তব কথা দেখি এবং কথা বলি।",
-        "expected_en": "At the university, we see real life and talk well.",
-        "accepted_variants": [
-          "We see real life and talk together at university."
-        ],
-        "required_keywords": [
-          "university",
-          "see",
-          "real"
-        ],
-        "word_tiles": [
-          "At",
-          "the",
-          "university",
-          "we",
-          "see",
-          "real",
-          "life",
-          "and",
-          "talk",
-          "well",
-          "life",
-          "talk"
-        ]
-      },
-      {
-        "prompt_bn": "পুরনো ব্ল্যাকবোর্ডের সামনে গভীর রাতে শরীরকে বিশ্রাম দিতে সব ছেড়ে দাও।",
-        "expected_en": "Look at the old blackboard, and at late night let go and sleep—take care of your body!",
-        "accepted_variants": [
-          "At late night, leave the old blackboard, let go, and help your body."
-        ],
-        "required_keywords": [
-          "old",
-          "blackboard",
-          "late night"
-        ],
-        "word_tiles": [
-          "Look",
-          "at",
-          "the",
-          "old",
-          "blackboard",
-          "and",
-          "at",
-          "late",
-          "night",
-          "let",
-          "go",
-          "and",
-          "sleep—take",
-          "care",
-          "of",
-          "your",
-          "body",
-          "let go",
-          "body"
-        ]
-      },
-      {
-        "prompt_bn": "মাঝখানে থাকো, মধ্য দিয়ে হেঁটে উপস্থিত হও এবং নিজের যত্ন নাও।",
-        "expected_en": "Stay in the middle, walk through to show up, and take care.",
-        "accepted_variants": [
-          "Walk through the grass, stay in the middle, show up, and take care."
-        ],
-        "required_keywords": [
-          "stay",
-          "middle",
-          "through"
-        ],
-        "word_tiles": [
-          "Stay",
-          "in",
-          "the",
-          "middle",
-          "walk",
-          "through",
-          "to",
-          "show",
-          "up",
-          "and",
-          "take",
-          "care",
-          "show up",
-          "take care"
-        ]
-      }
-    ]
-  },
-  {
-    "unit_id": "u024",
-    "capstone_index": 1,
-    "episode_title_en": "Unit 24 Story 2: Evening Talk Near Old Trees",
-    "episode_title_bn": "ইউনিট ২৪ গল্প ২: পুরনো গাছের নিচে সন্ধ্যার আড্ডা",
-    "target_words": [
-      "There",
-      "Too",
-      "Usually",
-      "Very",
-      "Excuse",
-      "Life",
-      "Real",
-      "See",
-      "Talk",
-      "University",
-      "Late night",
-      "Blackboard",
-      "Body",
-      "Let go",
-      "Old",
-      "Show up",
-      "Middle",
-      "Through",
-      "Stay",
-      "Take care"
-    ],
-    "story_lines": [
-      {
-        "en": "First, my sister and I usually walk through the door to see our old grandfather there in the cool light.",
-        "bn": "প্রথমে আমি ও বোন সাধারণত দরজার মধ্য দিয়ে হেঁটে আমাদের বয়স্ক দাদার সাথে দেখা করি।",
-        "used_words": [
-          "There",
+          "University",
           "Usually",
+          "Too"
+        ]
+      },
+      {
+        "en": "We show up on time, skip a weak excuse, and see an old blackboard in the middle of the hall.",
+        "bn": "আমরা সময়মতো উপস্থিত হই, দুর্বল অজুহাত বাদ দিই এবং হলঘরের মাঝখানে একটি পুরনো ব্ল্যাকবোর্ড দেখি।",
+        "used_words": [
+          "Show up",
+          "Excuse",
           "See",
           "Old",
-          "Through"
-        ]
-      },
-      {
-        "en": "He sits in the middle of the chair and tells a real story on university life—and friends show up too!",
-        "bn": "তিনি চেয়ারের মাঝখানে বসে বিশ্ববিদ্যালয় জীবনের বাস্তব গল্প বলেন, আর বন্ধুরাও চলে আসে!",
-        "used_words": [
-          "Too",
-          "Life",
-          "Real",
-          "University",
-          "Show up",
+          "Blackboard",
           "Middle"
         ]
       },
       {
-        "en": "When my brother comes late with no book, he tells cleanly, \"Excuse me!\" \"Let go of cry,\" Grandfather tells us.",
-        "bn": "ভাই বই ছাড়া দেরি করে এসে \"মাফ করবেন!\" বললে দাদা বলেন, \"চিন্তা ছেড়ে দাও!\"",
+        "en": "Friends walk through the gate and have a real, warm talk by a tree.",
+        "bn": "বন্ধুরা গেটের মধ্য দিয়ে হাঁটে এবং গাছের পাশে একটি বাস্তব, উষ্ণ আলাপ করে।",
         "used_words": [
-          "Excuse",
+          "Through",
+          "Real",
+          "Talk"
+        ]
+      },
+      {
+        "en": "On a late night, a tired body needs calm rest, and we let go of stress.",
+        "bn": "একটি গভীর রাতে ক্লান্ত শরীরের শান্ত বিশ্রাম দরকার, এবং আমরা চাপ ছেড়ে দিই।",
+        "used_words": [
+          "Late night",
+          "Body",
           "Let go"
         ]
       },
       {
-        "en": "Grandfather remembers how he did write on a very big blackboard, and asks, \"Take care of your body at late night!\"",
-        "bn": "দাদা পুরনো বড় ব্ল্যাকবোর্ডে লেখার স্মৃতি বলে সতর্ক করেন: \"গভীর রাতে শরীরের যত্ন নিও!\"",
+        "en": "Kind peers stay calm and take care of every friend.",
+        "bn": "সদয় সহপাঠীরা শান্ত থাকে এবং প্রতিটি বন্ধুর যত্ন নেয়।",
         "used_words": [
-          "Very",
-          "Late night",
-          "Blackboard",
-          "Body",
+          "Stay",
           "Take care"
-        ]
-      },
-      {
-        "en": "Now we stay warm at home through late night, happy for old stories and real talk!",
-        "bn": "এখন গভীর রাতেও আমরা ঘরে নিরাপদ থাকি আর দাদার মধুর গল্প উপভোগ করি!",
-        "used_words": [
-          "Real",
-          "Talk",
-          "Late night",
-          "Old",
-          "Through",
-          "Stay"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "পরিবারের মুরব্বির গল্পের ভেতর দিয়ে দৈনন্দিন ভদ্রতা, পুরনো স্মৃতি ও যত্নের সহজ ইংরেজি ব্যবহার।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "There is, an old blackboard, in the middle of, walk through এবং সব ১০টি A0 নিয়ম।",
       "rules_used": [
         {
-          "rule_bn": "অভ্যাস ও \"-ও\"",
-          "en": "usually walk through ... show up too",
-          "bn": "সাধারণত হাঁটি ... উপস্থিত হয়-ও"
+          "rule_bn": "There is",
+          "en": "There is a very calm life.",
+          "bn": "একটি খুব শান্ত জীবন আছে।"
         },
         {
-          "rule_bn": "অতি ও পুরনো",
-          "en": "a very big blackboard ... old grandfather",
-          "bn": "খুব বড় ব্ল্যাকবোর্ড ... বয়স্ক দাদা"
+          "rule_bn": "an + স্বরধ্বনি",
+          "en": "An old blackboard.",
+          "bn": "একটি পুরনো ব্ল্যাকবোর্ড।"
         },
         {
-          "rule_bn": "মাঝখান ও বিষয়",
-          "en": "in the middle ... talk on university life",
-          "bn": "মাঝখানে ... বিশ্ববিদ্যালয় জীবন নিয়ে কথা"
+          "rule_bn": "through / in the middle of",
+          "en": "Walk through the gate.",
+          "bn": "গেটের মধ্য দিয়ে হাঁটে।"
         },
         {
-          "rule_bn": "গভীর রাতের উপদেশ",
-          "en": "let go ... take care of your body at late night ... stay warm",
-          "bn": "ছেড়ে দেওয়া ... গভীর রাতে শরীরের যত্ন নেওয়া"
+          "rule_bn": "take care of",
+          "en": "Take care of every friend.",
+          "bn": "প্রতিটি বন্ধুর যত্ন নেয়।"
         }
       ],
-      "easy_tip_bn": "\"Show up\" হলো কোথাও উপস্থিত হওয়া, আর \"Take care\" হলো যত্ন নেওয়া!"
+      "easy_tip_bn": "\"show up\" = উপস্থিত হওয়া, \"let go\" = ছেড়ে দেওয়া!"
     },
     "conversions": [
       {
-        "prompt_bn": "সেখানে সাধারণত খুব ভালো; দয়া করে আমাকেও ক্ষমা করো।",
-        "expected_en": "There it is usually very good; excuse me too.",
+        "prompt_bn": "বিশ্ববিদ্যালয়ে একটি খুব শান্ত জীবন আছে।",
+        "expected_en": "There is a very calm life at the university.",
         "accepted_variants": [
-          "Excuse me too; I usually sit there, very nice."
+          "A very calm life is at the university."
         ],
         "required_keywords": [
           "there",
-          "usually",
-          "very"
+          "very",
+          "life",
+          "university"
         ],
         "word_tiles": [
           "There",
-          "it",
           "is",
-          "usually",
+          "a",
           "very",
-          "good;",
-          "excuse",
-          "me",
-          "too",
-          "too",
-          "excuse"
-        ]
-      },
-      {
-        "prompt_bn": "বাস্তব জীবনে বিশ্ববিদ্যালয় দেখতে গিয়ে বন্ধুদের সাথে কথা বলি।",
-        "expected_en": "To see real life at the university, we go there and talk.",
-        "accepted_variants": [
-          "At university, I see real friends and talk on life."
-        ],
-        "required_keywords": [
-          "see",
-          "real",
-          "life"
-        ],
-        "word_tiles": [
-          "To",
-          "see",
-          "real",
+          "calm",
           "life",
           "at",
           "the",
           "university",
-          "we",
-          "go",
-          "there",
-          "and",
-          "talk",
-          "university",
+          "too",
+          "old"
+        ]
+      },
+      {
+        "prompt_bn": "আমরা হলঘরের মাঝখানে একটি পুরনো ব্ল্যাকবোর্ড দেখি।",
+        "expected_en": "We see an old blackboard in the middle of the hall.",
+        "accepted_variants": [
+          "We see an old blackboard in the middle."
+        ],
+        "required_keywords": [
+          "old",
+          "blackboard",
+          "middle"
+        ],
+        "word_tiles": [
+          "We",
+          "see",
+          "an",
+          "old",
+          "blackboard",
+          "in",
+          "the",
+          "middle",
+          "of",
+          "the",
+          "hall",
+          "body",
           "talk"
         ]
       },
       {
-        "prompt_bn": "পুরনো ব্ল্যাকবোর্ডে গভীর রাতে সব ছেড়ে দিয়ে শরীরের যত্ন নাও।",
-        "expected_en": "By the old blackboard at late night, let go and help your body sleep.",
+        "prompt_bn": "বন্ধুরা গেটের মধ্য দিয়ে হাঁটে।",
+        "expected_en": "Friends walk through the gate.",
         "accepted_variants": [
-          "At late night, leave the old blackboard, let go, and help your body."
+          "Friends walk through a gate."
         ],
         "required_keywords": [
-          "old",
-          "blackboard",
-          "late night"
+          "through",
+          "gate"
         ],
         "word_tiles": [
-          "By",
+          "Friends",
+          "walk",
+          "through",
           "the",
-          "old",
-          "blackboard",
-          "at",
-          "late",
-          "night",
-          "let",
-          "go",
-          "and",
-          "help",
-          "your",
-          "body",
-          "sleep",
-          "let go",
-          "body"
+          "gate",
+          "stay",
+          "show up"
         ]
       },
       {
-        "prompt_bn": "মাঝখান দিয়ে হেঁটে এসে উপস্থিত হও, থাকো এবং নিজের যত্ন নাও।",
-        "expected_en": "Walk through the middle, show up, stay warm, and take care.",
+        "prompt_bn": "তারা শান্ত থাকে এবং যত্ন নেয়।",
+        "expected_en": "They stay calm and take care.",
         "accepted_variants": [
-          "Walk through the middle, show up here, stay well, and take care."
+          "We stay calm and take care."
         ],
         "required_keywords": [
-          "through",
-          "middle",
-          "show up"
+          "stay",
+          "take care"
         ],
         "word_tiles": [
-          "Walk",
-          "through",
-          "the",
-          "middle",
-          "show",
-          "up",
+          "They",
           "stay",
-          "warm",
+          "calm",
           "and",
           "take",
           "care",
+          "let go",
+          "excuse"
+        ]
+      }
+    ]
+  },
+  {
+    "unit_id": "u024",
+    "capstone_index": 1,
+    "episode_title_en": "Unit 24 Story 2: Old Blackboard and Real Talk",
+    "episode_title_bn": "ইউনিট ২৪ গল্প ২: পুরনো ব্ল্যাকবোর্ড ও বাস্তব আলাপ",
+    "target_words": [
+      "There",
+      "Too",
+      "Usually",
+      "Very",
+      "Excuse",
+      "Life",
+      "Real",
+      "See",
+      "Talk",
+      "University",
+      "Late night",
+      "Blackboard",
+      "Body",
+      "Let go",
+      "Old",
+      "Show up",
+      "Middle",
+      "Through",
+      "Stay",
+      "Take care"
+    ],
+    "story_lines": [
+      {
+        "en": "Usually we see friends show up at the university, and teachers stay there too.",
+        "bn": "সাধারণত আমরা বন্ধুদের বিশ্ববিদ্যালয়ে উপস্থিত হতে দেখি, এবং শিক্ষকরাও ওখানে থাকেন।",
+        "used_words": [
+          "Usually",
+          "See",
+          "Show up",
+          "University",
+          "Stay",
+          "There",
+          "Too"
+        ]
+      },
+      {
+        "en": "A very neat old blackboard sits in the middle of a bright room.",
+        "bn": "একটি উজ্জ্বল ঘরের মাঝখানে একটি খুব পরিপাটি পুরনো ব্ল্যাকবোর্ড আছে।",
+        "used_words": [
+          "Very",
+          "Old",
+          "Blackboard",
+          "Middle"
+        ]
+      },
+      {
+        "en": "We skip every weak excuse and share a real talk about campus life.",
+        "bn": "আমরা প্রতিটি দুর্বল অজুহাত বাদ দিই এবং ক্যাম্পাস জীবন নিয়ে একটি বাস্তব আলাপ করি।",
+        "used_words": [
+          "Excuse",
+          "Real",
+          "Talk",
+          "Life"
+        ]
+      },
+      {
+        "en": "Calm steps through a green yard refresh the tired body.",
+        "bn": "সবুজ উঠোনের মধ্য দিয়ে শান্ত পদক্ষেপ ক্লান্ত শরীরকে সতেজ করে।",
+        "used_words": [
+          "Through",
+          "Body"
+        ]
+      },
+      {
+        "en": "At late night we let go of worry and take care with calm sleep.",
+        "bn": "গভীর রাতে আমরা চিন্তা ছেড়ে দিই এবং শান্ত ঘুম দিয়ে যত্ন নিই।",
+        "used_words": [
+          "Late night",
+          "Let go",
+          "Take care"
+        ]
+      }
+    ],
+    "unitGrammarRecap": {
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "at the university, through a yard, an old blackboard, ও সহজ বর্তমান কালের পূর্ণ অনুচ্ছেদ।",
+      "rules_used": [
+        {
+          "rule_bn": "in the middle",
+          "en": "In the middle of a bright room.",
+          "bn": "একটি উজ্জ্বল ঘরের মাঝখানে।"
+        },
+        {
+          "rule_bn": "at the university",
+          "en": "Show up at the university.",
+          "bn": "বিশ্ববিদ্যালয়ে উপস্থিত হয়।"
+        },
+        {
+          "rule_bn": "let go",
+          "en": "We let go of worry.",
+          "bn": "আমরা চিন্তা ছেড়ে দিই।"
+        },
+        {
+          "rule_bn": "have / share a talk",
+          "en": "Share a real talk.",
+          "bn": "একটি বাস্তব আলাপ ভাগ করে।"
+        }
+      ],
+      "easy_tip_bn": "\"real talk\" = সত্যিকারের আলাপ, \"take care\" = যত্ন নেওয়া!"
+    },
+    "conversions": [
+      {
+        "prompt_bn": "আমরা সাধারণত বিশ্ববিদ্যালয়ে উপস্থিত হই।",
+        "expected_en": "We usually show up at the university.",
+        "accepted_variants": [
+          "We show up at the university usually."
+        ],
+        "required_keywords": [
+          "usually",
+          "show up",
+          "university"
+        ],
+        "word_tiles": [
+          "We",
+          "usually",
+          "show",
+          "up",
+          "at",
+          "the",
+          "university",
+          "there",
+          "too"
+        ]
+      },
+      {
+        "prompt_bn": "আমরা একটি বাস্তব আলাপ করি।",
+        "expected_en": "We share a real talk.",
+        "accepted_variants": [
+          "We have a real talk."
+        ],
+        "required_keywords": [
+          "real",
+          "talk"
+        ],
+        "word_tiles": [
+          "We",
+          "share",
+          "a",
+          "real",
+          "talk",
+          "life",
+          "excuse"
+        ]
+      },
+      {
+        "prompt_bn": "গভীর রাতে আমরা চিন্তা ছেড়ে দিই।",
+        "expected_en": "At late night we let go of worry.",
+        "accepted_variants": [
+          "We let go of worry at late night."
+        ],
+        "required_keywords": [
+          "late night",
+          "let go"
+        ],
+        "word_tiles": [
+          "At",
+          "late",
+          "night",
+          "we",
+          "let",
+          "go",
+          "of",
+          "worry",
+          "body",
+          "old"
+        ]
+      },
+      {
+        "prompt_bn": "বন্ধুরা শান্ত থাকে এবং যত্ন নেয়।",
+        "expected_en": "Friends stay calm and take care.",
+        "accepted_variants": [
+          "The friends stay calm and take care."
+        ],
+        "required_keywords": [
           "stay",
           "take care"
+        ],
+        "word_tiles": [
+          "Friends",
+          "stay",
+          "calm",
+          "and",
+          "take",
+          "care",
+          "middle",
+          "through"
         ]
       }
     ]
@@ -10600,8 +9460,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u025",
     "capstone_index": 0,
-    "episode_title_en": "Unit 25 Story 1: Cricket Match and Evening Movie",
-    "episode_title_bn": "ইউনিট ২৫ গল্প ১: বিকেলের ক্রিকেট ও সন্ধ্যার সিনেমা",
+    "episode_title_en": "Unit 25 Story 1: Cricket, Music, and a Strong Will",
+    "episode_title_bn": "ইউনিট ২৫ গল্প ১: ক্রিকেট, গান ও দৃঢ় ইচ্ছাশক্তি",
     "target_words": [
       "Cricket",
       "Football",
@@ -10626,212 +9486,174 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, our team love a bright afternoon—we always play cricket first, and then football on the grass!",
-        "bn": "প্রথমে আমাদের দল উজ্জ্বল বিকেল ভালোবাসে—আমরা সবসময় আগে ক্রিকেট, তারপর ঘাসে ফুটবল খেলি!",
+        "en": "On a sunny day, kids always play cricket and football in the afternoon.",
+        "bn": "একটি রোদেলা দিনে বাচ্চারা বিকেলে সবসময় ক্রিকেট ও ফুটবল খেলে।",
         "used_words": [
+          "Day",
+          "Always",
           "Cricket",
           "Football",
-          "First",
-          "Afternoon",
-          "Always"
+          "Afternoon"
         ]
       },
       {
-        "en": "In the past, I thought one hour was too long, but at this hour I feel strong—did you ever see a friend run with so much heart and will?",
-        "bn": "অতীতে আমি ভাবতাম এক ঘণ্টা অনেক লম্বা সময়, কিন্তু এখন শক্তিশালী লাগে—তুমি কি কখনো দেখেছো একজন বন্ধু এত হৃদয় ও ইচ্ছাশক্তি নিয়ে ছুটছে?",
+        "en": "A brave heart and a strong will make this the first calm match ever.",
+        "bn": "একটি সাহসী হৃদয় ও দৃঢ় ইচ্ছাশক্তি এটিকে কখনো হওয়া প্রথম শান্ত ম্যাচ বানায়।",
         "used_words": [
-          "Feel",
           "Heart",
-          "Past",
           "Will",
-          "Ever",
-          "Too long",
-          "Hour"
+          "First",
+          "Ever"
         ]
       },
       {
-        "en": "In the late light we make no stop—we always help the following friend!",
-        "bn": "বিকেলের আলোতে আমরা থামি না—সবসময় পরের বন্ধুকে সাহায্য করি!",
+        "en": "We learn from history and the past for an hour without a wait that is too long.",
+        "bn": "আমরা বেশি দীর্ঘ অপেক্ষা ছাড়াই এক ঘণ্টা ধরে ইতিহাস ও অতীত থেকে শিখি।",
         "used_words": [
-          "Following",
-          "Always",
-          "Late"
-        ]
-      },
-      {
-        "en": "An hour later, the bright day turns into a cool evening at home, and we listen to soft music and watch a history movie.",
-        "bn": "এক ঘণ্টা পরে উজ্জ্বল দিন শীতল সন্ধ্যায় বদলে যায়, আর বাড়িতে আমরা মৃদু সংগীত শুনে ইতিহাসের একটি সিনেমা দেখি।",
-        "used_words": [
-          "Movie",
-          "Music",
           "History",
-          "Day",
-          "Evening",
+          "Past",
           "Hour",
-          "Later"
+          "Too long"
         ]
       },
       {
-        "en": "Our hearts feel warm—afternoon cricket and an evening movie will always make us happy!",
-        "bn": "সবার মন আনন্দে ভরে আছে—বিকেলের ক্রিকেট ও সন্ধ্যার সিনেমা সবসময় আমাদের খুশি রাখবে!",
+        "en": "In the evening, soft music and a warm movie make us feel glad.",
+        "bn": "সন্ধ্যায় মৃদু সংগীত ও একটি উষ্ণ সিনেমা আমাদের খুশি বোধ করায়।",
         "used_words": [
-          "Cricket",
+          "Evening",
+          "Music",
           "Movie",
-          "Feel",
-          "Will",
-          "Afternoon",
-          "Always",
-          "Evening"
+          "Feel"
+        ]
+      },
+      {
+        "en": "We arrive on time, and a late bus stops later by the gate. The following morning starts bright.",
+        "bn": "আমরা সময়মতো আসি, এবং একটি দেরি করা বাস পরে গেটের পাশে থামে। পরবর্তী সকালটি উজ্জ্বলভাবে শুরু হয়।",
+        "used_words": [
+          "Late",
+          "Following",
+          "Later"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "খেলাধুলা (\"cricket / football\"), অনুভূতি (\"feel\"), ভবিষ্যৎ (\"will\"), নিয়মিত কাজ (\"always\"), এবং সময়ের ব্যবধান (\"an hour later\") ব্যবহার।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "in the afternoon/evening, an hour, play cricket/football, এবং \"a strong will\" (বিশেষ্য)।",
       "rules_used": [
         {
-          "rule_bn": "অনুভূতি প্রকাশ: \"feel\"",
-          "en": "feel strong ... hearts feel warm",
-          "bn": "শক্তিশালী অনুভব করা ... হৃদয় উষ্ণ হওয়া"
+          "rule_bn": "play + খেলা",
+          "en": "Play cricket and football.",
+          "bn": "ক্রিকেট ও ফুটবল খেলে।"
         },
         {
-          "rule_bn": "অতীত বনাম ভবিষ্যৎ",
-          "en": "In the past ... will always bring joy",
-          "bn": "অতীতে ... সবসময় আনন্দ আনবে"
+          "rule_bn": "in the afternoon / evening",
+          "en": "In the afternoon; in the evening.",
+          "bn": "বিকেলে; সন্ধ্যায়।"
         },
         {
-          "rule_bn": "সবসময় ও পরবর্তী",
-          "en": "always play first ... the following friend",
-          "bn": "সবসময় আগে খেলা ... পরবর্তী বন্ধু"
+          "rule_bn": "an hour",
+          "en": "For an hour.",
+          "bn": "এক ঘণ্টা ধরে।"
         },
         {
-          "rule_bn": "সময়ের পরে \"later\" ও সন্ধ্যা",
-          "en": "An hour later ... a cool evening ... too long",
-          "bn": "এক ঘণ্টা পরে ... শীতল সন্ধ্যা ... খুব দীর্ঘ"
+          "rule_bn": "a strong will",
+          "en": "A brave heart and a strong will.",
+          "bn": "সাহসী হৃদয় ও দৃঢ় ইচ্ছাশক্তি।"
         }
       ],
-      "easy_tip_bn": "\"In the past\" হলো আগে ঘটেছে, আর \"will\" হলো সামনে ঘটবে!"
+      "easy_tip_bn": "\"an hour\" ও \"a strong will\" — দুটোই দারুণ কাজে লাগে!"
     },
     "conversions": [
       {
-        "prompt_bn": "বিকেলে ক্রিকেট ও ফুটবল খেলতে ভালো লাগে, আর সন্ধ্যায় গান ও সিনেমা দেখি।",
-        "expected_en": "In the afternoon we play cricket and football; in the evening we feel good with music and a movie.",
+        "prompt_bn": "বিকেলে বাচ্চারা ক্রিকেট ও ফুটবল খেলে।",
+        "expected_en": "In the afternoon kids play cricket and football.",
         "accepted_variants": [
-          "We feel happy with cricket, football, music, and a movie."
+          "Kids play cricket and football in the afternoon."
         ],
         "required_keywords": [
+          "afternoon",
           "cricket",
-          "football",
-          "feel"
+          "football"
         ],
         "word_tiles": [
           "In",
           "the",
           "afternoon",
-          "we",
+          "kids",
           "play",
           "cricket",
           "and",
-          "football;",
-          "in",
-          "the",
-          "evening",
-          "we",
-          "feel",
-          "good",
-          "with",
-          "music",
-          "and",
-          "a",
+          "football",
           "movie",
-          "music",
-          "movie"
+          "music"
         ]
       },
       {
-        "prompt_bn": "অতীতে প্রথমবার আমার মনে হয়েছিল, আমরা কি কখনো ইচ্ছাশক্তি দিয়ে জিতব?",
-        "expected_en": "In the past at first, my heart ask—will we ever win?",
+        "prompt_bn": "একটি দৃঢ় ইচ্ছাশক্তি ও সাহসী হৃদয় ভালো ফল দেয়।",
+        "expected_en": "A strong will and a brave heart give good results.",
         "accepted_variants": [
-          "Did you ever have strong will and a kind heart in the past at first?"
+          "A brave heart and a strong will give good results."
         ],
         "required_keywords": [
-          "past",
-          "first",
+          "will",
           "heart"
         ],
         "word_tiles": [
-          "In",
-          "the",
-          "past",
-          "at",
-          "first",
-          "my",
-          "heart",
-          "ask—will",
-          "we",
-          "ever",
-          "win",
+          "A",
+          "strong",
           "will",
+          "and",
+          "a",
+          "brave",
+          "heart",
+          "give",
+          "good",
+          "results",
+          "past",
           "ever"
         ]
       },
       {
-        "prompt_bn": "পরবর্তী বিকেলে আমরা সবসময় ইতিহাস পড়ি; এটি বেশি দীর্ঘ নয়।",
-        "expected_en": "In the following afternoon, we always read history, with no too long talk.",
+        "prompt_bn": "সন্ধ্যায় আমরা একটি শান্ত সিনেমা দেখি।",
+        "expected_en": "In the evening we watch a calm movie.",
         "accepted_variants": [
-          "In the afternoon, we always study the following history, no too long talk."
+          "We watch a calm movie in the evening."
         ],
         "required_keywords": [
-          "following",
-          "afternoon",
-          "always"
+          "evening",
+          "movie"
         ],
         "word_tiles": [
           "In",
           "the",
-          "following",
-          "afternoon",
+          "evening",
           "we",
-          "always",
-          "read",
-          "history",
-          "with",
-          "no",
-          "too",
-          "long",
-          "talk",
-          "history",
-          "too long"
+          "watch",
+          "a",
+          "calm",
+          "movie",
+          "music",
+          "day"
         ]
       },
       {
-        "prompt_bn": "সন্ধ্যায় দেরি কোরো না—এক ঘণ্টা পরে দিন শেষ হবে।",
-        "expected_en": "Be early in the evening, no late walk—an hour later the day will finish.",
+        "prompt_bn": "পরবর্তী দিনটি উজ্জ্বল।",
+        "expected_en": "The following day is bright.",
         "accepted_variants": [
-          "One hour later in the evening, do good work on this day, no late walk."
+          "A following day is bright."
         ],
         "required_keywords": [
-          "late",
-          "evening",
-          "hour"
+          "following",
+          "day"
         ],
         "word_tiles": [
-          "Be",
-          "early",
-          "in",
-          "the",
-          "evening",
-          "no",
-          "late",
-          "walk—an",
-          "hour",
-          "later",
-          "the",
+          "The",
+          "following",
           "day",
-          "will",
-          "finish",
-          "later",
-          "day"
+          "is",
+          "bright",
+          "late",
+          "later"
         ]
       }
     ]
@@ -10839,8 +9661,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u025",
     "capstone_index": 1,
-    "episode_title_en": "Unit 25 Story 2: Music and History From the Past",
-    "episode_title_bn": "ইউনিট ২৫ গল্প ২: অতীতের সুর ও ইতিহাসের সন্ধ্যা",
+    "episode_title_en": "Unit 25 Story 2: Music and History in the Evening",
+    "episode_title_bn": "ইউনিট ২৫ গল্প ২: সন্ধ্যায় গান ও ইতিহাস",
     "target_words": [
       "Cricket",
       "Football",
@@ -10865,203 +9687,165 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, on a cool day, Grandfather opens an old book of local history in our room.",
-        "bn": "প্রথমে একটি শীতল দিনে দাদা আমাদের ঘরে স্থানীয় ইতিহাসের একটি পুরনো বই খোলেন।",
+        "en": "Each bright day starts with a calm heart, a strong will, and the first note of music.",
+        "bn": "প্রতিটি উজ্জ্বল দিন শুরু হয় শান্ত হৃদয়, দৃঢ় ইচ্ছাশক্তি ও গানের প্রথম সুর দিয়ে।",
         "used_words": [
-          "First",
-          "History",
-          "Day"
-        ]
-      },
-      {
-        "en": "In the past, he would play football in the afternoon and cricket with all his heart—will we ever see play like that?",
-        "bn": "অতীতে তিনি বিকেলে মনপ্রাণ দিয়ে ফুটবল ও ক্রিকেট খেলতেন—আমরা কি আর তেমন খেলা দেখব?",
-        "used_words": [
-          "Cricket",
-          "Football",
+          "Day",
           "Heart",
-          "Past",
           "Will",
-          "Ever",
-          "Afternoon"
+          "First",
+          "Music"
         ]
       },
       {
-        "en": "\"Did you ever hear old music?\" he asks, then turns on good music, and one hour goes fast!",
-        "bn": "\"তুমি কি কখনো পুরনো গান শুনেছ?\" জিজ্ঞাসা করে তিনি সুন্দর সুর চালান, আর দেখতে দেখতে এক ঘণ্টা কেটে যায়!",
+        "en": "In the afternoon, we read history from the past for one short hour.",
+        "bn": "বিকেলে আমরা এক ছোট ঘণ্টার জন্য অতীতের ইতিহাস পড়ি।",
         "used_words": [
-          "Music",
-          "Ever",
+          "Afternoon",
+          "History",
+          "Past",
           "Hour"
         ]
       },
       {
-        "en": "Sister tells us, \"Wait—that following music was in our good movie too!\" Zero time feels too long with family; it is not late to listen, and we always feel warm!",
-        "bn": "বোন বলে, \"আরে—পরের সুরটি আমাদের ভালো সিনেমাতেও ছিল!\" পরিবারের সাথে সময় বেশি দীর্ঘ মনে হয় না; শুনতে এখনো দেরি হয়নি, আর আমরা সবসময় উষ্ণ অনুভব করি!",
+        "en": "Friends always feel glad with cricket, football, and a warm movie later.",
+        "bn": "বন্ধুরা সবসময় ক্রিকেট, ফুটবল ও পরে একটি উষ্ণ সিনেমায় খুশি বোধ করে।",
         "used_words": [
-          "Movie",
-          "Music",
-          "Feel",
-          "Following",
-          "Too long",
           "Always",
+          "Feel",
+          "Cricket",
+          "Football",
+          "Movie",
+          "Later"
+        ]
+      },
+      {
+        "en": "The wait feels too long once, and the bus is late.",
+        "bn": "একবার অপেক্ষাটা অনেক বেশি দীর্ঘ মনে হয়, এবং বাসটি দেরিতে আসে।",
+        "used_words": [
+          "Too long",
           "Late"
         ]
       },
       {
-        "en": "At first we listen cleanly, and later in the evening our big family sing together with happy will!",
-        "bn": "প্রথমে আমরা মন দিয়ে শুনি, আর পরে সন্ধ্যায় পুরো পরিবার একসাথে আনন্দে গান গাই!",
+        "en": "In the evening, we plan the following day, the first calm plan ever.",
+        "bn": "সন্ধ্যায় আমরা পরবর্তী দিনটির পরিকল্পনা করি, যা কখনো হওয়া প্রথম শান্ত পরিকল্পনা।",
         "used_words": [
-          "Will",
-          "First",
           "Evening",
-          "Later"
+          "Following",
+          "Ever"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "পরিবারের সাথে সুর ও ইতিহাসের গল্পের মধ্যে দিয়ে \"ever, first, following, later, too long\" শিখে নেওয়া।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "in the afternoon / evening, feel + গুণ, এবং \"will\" (ইচ্ছাশক্তি) ও \"following\" (পরবর্তী)।",
       "rules_used": [
         {
-          "rule_bn": "প্রশ্ন ও অভিজ্ঞতা",
-          "en": "Did you ever hear...? ... will we ever",
-          "bn": "তুমি কি কখনো শুনেছ? ... কখনো কি"
+          "rule_bn": "feel + গুণ",
+          "en": "Friends always feel glad.",
+          "bn": "বন্ধুরা সবসময় খুশি বোধ করে।"
         },
         {
-          "rule_bn": "পরবর্তী ও অতিরিক্ত দীর্ঘ",
-          "en": "that following song ... feels too long",
-          "bn": "পরের গানটি ... বেশি দীর্ঘ লাগে"
+          "rule_bn": "history / past",
+          "en": "History from the past.",
+          "bn": "অতীতের ইতিহাস।"
         },
         {
-          "rule_bn": "দিনের ভাগ",
-          "en": "on a quiet day ... in the afternoon ... later in the evening",
-          "bn": "এক দিনে ... বিকেলে ... সন্ধ্যায়"
+          "rule_bn": "too long",
+          "en": "The wait feels too long.",
+          "bn": "অপেক্ষাটা অনেক বেশি দীর্ঘ লাগে।"
         },
         {
-          "rule_bn": "মনের অনুভূতি",
-          "en": "with all his heart ... happy will",
-          "bn": "পুরো হৃদয় দিয়ে ... আনন্দিত ইচ্ছা"
+          "rule_bn": "following day",
+          "en": "The following day.",
+          "bn": "পরবর্তী দিনটি।"
         }
       ],
-      "easy_tip_bn": "\"At first\" দিয়ে শুরুর অবস্থা বলো, আর \"Later\" দিয়ে পরের অবস্থা!"
+      "easy_tip_bn": "খেলার আগে \"a/the\" লাগে না: play cricket!"
     },
     "conversions": [
       {
-        "prompt_bn": "ক্রিকেট, ফুটবল, গান ও সিনেমা আমাকে খুশি অনুভব করায়।",
-        "expected_en": "Cricket, football, music, and a good movie make my heart feel happy.",
+        "prompt_bn": "বন্ধুরা সবসময় গানে খুশি বোধ করে।",
+        "expected_en": "Friends always feel glad with music.",
         "accepted_variants": [
-          "I feel happy with cricket, football, music, and a movie."
+          "Friends always feel glad with good music."
         ],
         "required_keywords": [
-          "cricket",
-          "football",
+          "always",
+          "feel",
           "music"
         ],
         "word_tiles": [
-          "Cricket",
-          "football",
-          "music",
-          "and",
-          "a",
-          "good",
-          "movie",
-          "make",
-          "my",
-          "heart",
-          "feel",
-          "happy",
-          "movie",
-          "feel"
-        ]
-      },
-      {
-        "prompt_bn": "অতীতে প্রথমবার আমরা কি কখনো ভেবেছিলাম যে আমরা জিতব?",
-        "expected_en": "In the past at first, did we ever think we will win with heart?",
-        "accepted_variants": [
-          "With a strong heart, will we ever win for the first time in the past?"
-        ],
-        "required_keywords": [
-          "past",
-          "first",
-          "ever"
-        ],
-        "word_tiles": [
-          "In",
-          "the",
-          "past",
-          "at",
-          "first",
-          "did",
-          "we",
-          "ever",
-          "think",
-          "we",
-          "will",
-          "win",
-          "with",
-          "heart",
-          "will",
-          "heart"
-        ]
-      },
-      {
-        "prompt_bn": "পরবর্তী বিকেলে আমরা সবসময় ইতিহাস নিয়ে কথা বলি, খুব দীর্ঘ নয়।",
-        "expected_en": "In the following afternoon, we always talk history, no too long talk.",
-        "accepted_variants": [
-          "We always read the following history in the afternoon, no too long talk."
-        ],
-        "required_keywords": [
-          "following",
-          "afternoon",
-          "always"
-        ],
-        "word_tiles": [
-          "In",
-          "the",
-          "following",
-          "afternoon",
-          "we",
+          "Friends",
           "always",
-          "talk",
+          "feel",
+          "glad",
+          "with",
+          "music",
+          "movie",
+          "day"
+        ]
+      },
+      {
+        "prompt_bn": "বিকেলে আমরা ইতিহাস পড়ি।",
+        "expected_en": "In the afternoon we read history.",
+        "accepted_variants": [
+          "We read history in the afternoon."
+        ],
+        "required_keywords": [
+          "afternoon",
+          "history"
+        ],
+        "word_tiles": [
+          "In",
+          "the",
+          "afternoon",
+          "we",
+          "read",
           "history",
-          "no",
+          "past",
+          "hour"
+        ]
+      },
+      {
+        "prompt_bn": "অপেক্ষাটা অনেক বেশি দীর্ঘ।",
+        "expected_en": "The wait is too long.",
+        "accepted_variants": [
+          "A wait is too long."
+        ],
+        "required_keywords": [
+          "too long",
+          "wait"
+        ],
+        "word_tiles": [
+          "The",
+          "wait",
+          "is",
           "too",
           "long",
-          "talk",
-          "history",
-          "too long"
+          "late",
+          "later"
         ]
       },
       {
-        "prompt_bn": "দিনটি সুন্দর; সন্ধ্যায় দেরি নয়—এক ঘণ্টা পরে এসো।",
-        "expected_en": "It is a good day; in the evening come an hour later, no late hour.",
+        "prompt_bn": "তার দৃঢ় ইচ্ছাশক্তি আছে।",
+        "expected_en": "He has a strong will.",
         "accepted_variants": [
-          "Come early in the evening, no late walk; come an hour later on this day."
+          "She has a strong will."
         ],
         "required_keywords": [
-          "day",
-          "evening",
-          "hour"
+          "will",
+          "strong"
         ],
         "word_tiles": [
-          "It",
-          "is",
+          "He",
+          "has",
           "a",
-          "good",
-          "day;",
-          "in",
-          "the",
-          "evening",
-          "come",
-          "an",
-          "hour",
-          "later",
-          "no",
-          "late",
-          "hour",
-          "later",
-          "late"
+          "strong",
+          "will",
+          "heart",
+          "first"
         ]
       }
     ]
@@ -11069,8 +9853,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u026",
     "capstone_index": 0,
-    "episode_title_en": "Unit 26 Story 1: Every Season and Every Day of the Week",
-    "episode_title_bn": "ইউনিট ২৬ গল্প ১: সপ্তাহের প্রতিটি দিন ও ঋতুর গল্প",
+    "episode_title_en": "Unit 26 Story 1: One Week From Monday to Saturday",
+    "episode_title_bn": "ইউনিট ২৬ গল্প ১: সোমবার থেকে শনিবার পর্যন্ত একটি সপ্তাহ",
     "target_words": [
       "Midnight",
       "Monday",
@@ -11095,194 +9879,168 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, in winter and summer, one bright season and one full year bring good love!",
-        "bn": "প্রথমে শীত ও গ্রীষ্ম — আমাদের উজ্জ্বল ঋতু ও পুরো বছরই ভালো আনন্দ নিয়ে আসে!",
+        "en": "Today is Monday morning, and this fresh week starts a bright new month in a cool season.",
+        "bn": "আজ সোমবার সকাল, এবং এই তাজা সপ্তাহ একটি শীতল ঋতুতে একটি উজ্জ্বল নতুন মাস শুরু করে।",
         "used_words": [
-          "Season",
+          "Today",
+          "Monday",
+          "Morning",
+          "Week",
+          "Month",
+          "Season"
+        ]
+      },
+      {
+        "en": "On Tuesday, Wednesday, and Thursday, we study well at noon and sleep at midnight.",
+        "bn": "মঙ্গলবার, বুধবার ও বৃহস্পতিবার আমরা দুপুরে ভালোভাবে পড়ি এবং মধ্যরাতে ঘুমাই।",
+        "used_words": [
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Noon",
+          "Midnight"
+        ]
+      },
+      {
+        "en": "On Saturday, friends often walk together, and we never skip a warm greeting.",
+        "bn": "শনিবারে বন্ধুরা প্রায়ই একসাথে হাঁটে, এবং আমরা কখনো উষ্ণ অভিবাদন বাদ দিই না।",
+        "used_words": [
+          "Saturday",
+          "Often",
+          "Never"
+        ]
+      },
+      {
+        "en": "Now is the end of warm summer, and cool winter arrives soon this year.",
+        "bn": "এখন উষ্ণ গ্রীষ্মের শেষ, এবং এই বছর শীঘ্রই শীতল শীতকাল আসে।",
+        "used_words": [
+          "Now",
           "Summer",
           "Winter",
+          "Soon",
           "Year"
         ]
       },
       {
-        "en": "We never stop a walk on Monday morning, and on Tuesday we help parents cleanly through the month.",
-        "bn": "আমরা কখনোই সোমবার সকালের হাঁটা থামাই না, আর মঙ্গলবার মা-বাবাকে সাহায্য করি।",
+        "en": "Tomorrow brings clear sun and calm joy for the whole house.",
+        "bn": "আগামীকাল পুরো বাড়ির জন্য পরিষ্কার রোদ ও শান্ত আনন্দ আনে।",
         "used_words": [
-          "Monday",
-          "Month",
-          "Morning",
-          "Never",
-          "Tuesday"
-        ]
-      },
-      {
-        "en": "By Wednesday noon, half our work is good—and today is Thursday, so soon we sleep well tomorrow!",
-        "bn": "বুধবার দুপুরের মধ্যে আমাদের অর্ধেক কাজ হয়ে যায়—আর আজ বৃহস্পতিবার, তাই শীঘ্রই আগামীকাল ভালো বিশ্রাম আসবে!",
-        "used_words": [
-          "Noon",
-          "Soon",
-          "Thursday",
-          "Today",
-          "Tomorrow",
-          "Wednesday"
-        ]
-      },
-      {
-        "en": "On Saturday afternoon we often drink hot tea now, happy for this cool week!",
-        "bn": "এখন প্রতি শনিবার বিকেলে আমরা প্রায়ই গরম চা পান করে সপ্তাহের আনন্দ ভাগাভাগি করি!",
-        "used_words": [
-          "Now",
-          "Often",
-          "Saturday",
-          "Week"
-        ]
-      },
-      {
-        "en": "Remember: never sit up at midnight in bright summer, so one good morning starts cleanly!",
-        "bn": "মনে রেখো: উজ্জ্বল গ্রীষ্মেও কখনোই মধ্যরাত পর্যন্ত জেগে থাকবে না, যাতে সকাল সুন্দরভাবে শুরু হয়!",
-        "used_words": [
-          "Midnight",
-          "Morning",
-          "Never",
-          "Summer"
+          "Tomorrow"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "সপ্তাহের বার (\"on Monday\"), নির্দিষ্ট সময় (\"at noon / at midnight\"), সময়সূচী (\"today / tomorrow / soon\"), ও ঋতু (\"in winter/summer\") একসাথে সাজানো।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "বারের আগে on (on Monday), ঋতুর আগে in (in summer/winter), এবং noon/midnight এর আগে at।",
       "rules_used": [
         {
-          "rule_bn": "বারের আগে \"on\"",
-          "en": "on Monday morning ... on Tuesday ... By Wednesday noon",
-          "bn": "সোমবার সকালে ... মঙ্গলবারে ... বুধবার দুপুরে"
+          "rule_bn": "on + বার",
+          "en": "On Monday, Tuesday, and Saturday.",
+          "bn": "সোমবার, মঙ্গলবার ও শনিবারে।"
         },
         {
-          "rule_bn": "দুপুর ও মধ্যরাতে \"at\"",
-          "en": "at noon ... at midnight",
-          "bn": "দুপুরে ... মধ্যরাতে"
+          "rule_bn": "at + সময়",
+          "en": "At noon and at midnight.",
+          "bn": "দুপুরে ও মধ্যরাতে।"
         },
         {
-          "rule_bn": "\"Today / Tomorrow\"-তে আগে কিছুই বসে না",
-          "en": "Today is Thursday ... soon tomorrow brings rest",
-          "bn": "আজ বৃহস্পতিবার ... শীঘ্রই আগামীকাল"
+          "rule_bn": "in + ঋতু",
+          "en": "In summer and in winter.",
+          "bn": "গ্রীষ্মে ও শীতে।"
         },
         {
-          "rule_bn": "অভ্যাস ও ঋতু",
-          "en": "never miss ... often drink ... in winter and summer",
-          "bn": "কখনো বাদ দিই না ... প্রায়ই খাই ... শীত ও গ্রীষ্মে"
+          "rule_bn": "Today is",
+          "en": "Today is Monday morning.",
+          "bn": "আজ সোমবার সকাল।"
         }
       ],
-      "easy_tip_bn": "বার = \"on\", ঋতু/মাস = \"in\", নির্দিষ্ট সময় (noon/midnight) = \"at\", আর \"today/tomorrow\" = খালি বসবে!"
+      "easy_tip_bn": "on + বার, at + noon/midnight, in + ঋতু!"
     },
     "conversions": [
       {
-        "prompt_bn": "সোমবার সকালে ও এই মাসে আমরা কখনো মধ্যরাত পর্যন্ত জাগি না।",
-        "expected_en": "On Monday morning in this month, we never stay up at midnight.",
+        "prompt_bn": "আজ সোমবার সকাল।",
+        "expected_en": "Today is Monday morning.",
         "accepted_variants": [
-          "Never be up at midnight on Monday morning this month."
+          "Monday morning is today."
         ],
         "required_keywords": [
+          "today",
           "monday",
+          "morning"
+        ],
+        "word_tiles": [
+          "Today",
+          "is",
+          "Monday",
           "morning",
-          "month"
+          "tomorrow",
+          "week"
+        ]
+      },
+      {
+        "prompt_bn": "মঙ্গলবার ও বুধবার আমরা দুপুরে পড়ি।",
+        "expected_en": "On Tuesday and Wednesday we study at noon.",
+        "accepted_variants": [
+          "We study at noon on Tuesday and Wednesday."
+        ],
+        "required_keywords": [
+          "tuesday",
+          "wednesday",
+          "noon"
         ],
         "word_tiles": [
           "On",
-          "Monday",
-          "morning",
-          "in",
-          "this",
-          "month",
+          "Tuesday",
+          "and",
+          "Wednesday",
           "we",
-          "never",
-          "stay",
-          "up",
+          "study",
           "at",
-          "midnight",
-          "never",
+          "noon",
+          "thursday",
           "midnight"
         ]
       },
       {
-        "prompt_bn": "শনিবার দুপুরে আমরা প্রায়ই এখন এই ঋতুতে বাইরে বসি।",
-        "expected_en": "On Saturday at noon, we often sit here now in this season.",
+        "prompt_bn": "শনিবারে আমরা প্রায়ই একসাথে হাঁটি।",
+        "expected_en": "On Saturday we often walk together.",
         "accepted_variants": [
-          "Now in this season, we often sit at noon on Saturday."
+          "We often walk together on Saturday."
         ],
         "required_keywords": [
           "saturday",
-          "noon",
           "often"
         ],
         "word_tiles": [
           "On",
           "Saturday",
-          "at",
-          "noon",
           "we",
           "often",
-          "sit",
-          "here",
-          "now",
-          "in",
-          "this",
-          "season",
-          "now",
+          "walk",
+          "together",
+          "never",
           "season"
         ]
       },
       {
-        "prompt_bn": "আজ বৃহস্পতিবার গ্রীষ্মকাল; শীঘ্রই আগামীকাল ভালো দিন আসবে।",
-        "expected_en": "Today is Thursday in summer; soon tomorrow will come bright.",
+        "prompt_bn": "এই বছর শীঘ্রই শীতকাল আসে।",
+        "expected_en": "Winter arrives soon this year.",
         "accepted_variants": [
-          "In summer, today is Thursday and tomorrow is here soon."
+          "Soon winter arrives this year."
         ],
         "required_keywords": [
-          "today",
-          "thursday",
-          "summer"
-        ],
-        "word_tiles": [
-          "Today",
-          "is",
-          "Thursday",
-          "in",
-          "summer;",
-          "soon",
-          "tomorrow",
-          "will",
-          "come",
-          "bright",
-          "soon",
-          "tomorrow"
-        ]
-      },
-      {
-        "prompt_bn": "মঙ্গলবার ও বুধবার এই সপ্তাহে এবং পুরো বছরে শীতকাল সুন্দর।",
-        "expected_en": "Tuesday and Wednesday this week, and winter all year, are nice.",
-        "accepted_variants": [
-          "Winter this week on Tuesday and Wednesday is nice all year."
-        ],
-        "required_keywords": [
-          "tuesday",
-          "wednesday",
-          "week"
-        ],
-        "word_tiles": [
-          "Tuesday",
-          "and",
-          "Wednesday",
-          "this",
-          "week",
-          "and",
           "winter",
-          "all",
-          "year",
-          "are",
-          "nice",
-          "winter",
+          "soon",
           "year"
+        ],
+        "word_tiles": [
+          "Winter",
+          "arrives",
+          "soon",
+          "this",
+          "year",
+          "summer",
+          "month"
         ]
       }
     ]
@@ -11290,8 +10048,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u026",
     "capstone_index": 1,
-    "episode_title_en": "Unit 26 Story 2: Calendar of Our Happy Year",
-    "episode_title_bn": "ইউনিট ২৬ গল্প ২: আমাদের আনন্দময় বছরের দিনপঞ্জি",
+    "episode_title_en": "Unit 26 Story 2: Bright Summer and Cool Winter Year",
+    "episode_title_bn": "ইউনিট ২৬ গল্প ২: উজ্জ্বল গ্রীষ্ম ও শীতল শীতের বছর",
     "target_words": [
       "Midnight",
       "Monday",
@@ -11316,198 +10074,164 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, look at our bright year: this month and season look nice in winter and summer!",
-        "bn": "প্রথমে আমাদের উজ্জ্বল বছরটি দেখো: শীত ও গ্রীষ্মের এই মাস ও ঋতু সুন্দর দেখায়!",
+        "en": "One full year holds every calm season, from hot summer to cool winter.",
+        "bn": "একটি পূর্ণ বছরে গরম গ্রীষ্ম থেকে শীতল শীত পর্যন্ত প্রতিটি শান্ত ঋতু থাকে।",
         "used_words": [
-          "Month",
+          "Year",
           "Season",
-          "Summer",
-          "Winter",
-          "Year"
-        ]
-      },
-      {
-        "en": "In winter we put on soft coats; in summer we like yellow mango at noon, and on Monday morning our study begins—never late now!",
-        "bn": "শীতে নরম কোট পরি, গ্রীষ্মের দুপুরে আম খাই, আর সোমবার সকালে আমাদের পড়া শুরু হয়—এখন আর দেরি নয়!",
-        "used_words": [
-          "Monday",
-          "Morning",
-          "Never",
-          "Noon",
-          "Now",
           "Summer",
           "Winter"
         ]
       },
       {
-        "en": "On Tuesday we read story books, on Wednesday we write paper, and today is Thursday—soon this week finishes at tomorrow and Saturday!",
-        "bn": "মঙ্গলবার গল্প পড়ি, বুধবার লিখি, আর আজ বৃহস্পতিবার—শীঘ্রই সপ্তাহ পেরিয়ে আগামীকাল ও শনিবার চলে আসবে!",
+        "en": "Each month and week brings a fresh morning on Monday, Tuesday, Wednesday, and Thursday.",
+        "bn": "প্রতিটি মাস ও সপ্তাহ সোমবার, মঙ্গলবার, বুধবার ও বৃহস্পতিবারে একটি তাজা সকাল আনে।",
         "used_words": [
-          "Saturday",
-          "Soon",
-          "Thursday",
-          "Today",
-          "Tomorrow",
+          "Month",
+          "Week",
+          "Morning",
+          "Monday",
           "Tuesday",
           "Wednesday",
-          "Week"
+          "Thursday"
         ]
       },
       {
-        "en": "Our family often meet at noon on Saturday because zero people work then, having warm tea and talk.",
-        "bn": "শনিবার দুপুরে আমরা সবাই কাজ না থাকায় প্রায়ই একত্র হয়ে চা ও গল্পে মেতে উঠি।",
+        "en": "Today is bright at noon, and we rest quietly at midnight.",
+        "bn": "আজ দুপুরে উজ্জ্বল, এবং আমরা মধ্যরাতে শান্তভাবে বিশ্রাম নিই।",
         "used_words": [
+          "Today",
           "Noon",
-          "Often",
-          "Saturday"
+          "Midnight"
         ]
       },
       {
-        "en": "At midnight, children close their books and sleep well through this happy year!",
-        "bn": "মধ্যরাতে বাচ্চারা বই বন্ধ করে ঘুমিয়ে পড়ে এবং সারা বছর আনন্দে কাটায়!",
+        "en": "On Saturday, we often meet friends, and kind smiles never fade.",
+        "bn": "শনিবারে আমরা প্রায়ই বন্ধুদের সাথে দেখা করি, এবং সদয় হাসি কখনো ম্লান হয় না।",
         "used_words": [
-          "Midnight",
-          "Year"
+          "Saturday",
+          "Often",
+          "Never"
+        ]
+      },
+      {
+        "en": "Now the breeze feels cool, and tomorrow brings joy soon.",
+        "bn": "এখন বাতাস শীতল লাগে, এবং আগামীকাল শীঘ্রই আনন্দ আনে।",
+        "used_words": [
+          "Now",
+          "Tomorrow",
+          "Soon"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "গোটা বছরের দিনপঞ্জি বর্ণনা করতে দিন, মাস, ঋতু এবং পুনরাবৃত্তি বোঝানো শব্দগুলো (\"never / often / now / soon\") ব্যবহৃত হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "বার (on Saturday), সময় (at noon/midnight), আজ/কাল/এখন এবং সহজ বর্তমান কালের কাজ।",
       "rules_used": [
         {
-          "rule_bn": "ঋতু ও মাস",
-          "en": "in winter ... in summer ... every month and season",
-          "bn": "শীতকালে ... গ্রীষ্মকালে ... প্রতি মাস ও ঋতু"
+          "rule_bn": "on + বার",
+          "en": "On Saturday we meet friends.",
+          "bn": "শনিবারে আমরা বন্ধুদের সাথে দেখা করি।"
         },
         {
-          "rule_bn": "বার ও দুপুর",
-          "en": "On Tuesday ... on Wednesday ... at noon on Saturday",
-          "bn": "মঙ্গলবারে ... বুধবারে ... শনিবার দুপুরে"
+          "rule_bn": "at noon / midnight",
+          "en": "At noon; at midnight.",
+          "bn": "দুপুরে; মধ্যরাতে।"
         },
         {
-          "rule_bn": "বর্তমান ও কাছের ভবিষ্যৎ",
-          "en": "now ... today is Thursday ... tomorrow ... soon",
-          "bn": "এখন ... আজ বৃহস্পতিবার ... আগামীকাল ... শীঘ্রই"
+          "rule_bn": "every + একবচন",
+          "en": "Every calm season.",
+          "bn": "প্রতিটি শান্ত ঋতু।"
         },
         {
-          "rule_bn": "কখনো না ও প্রায়ই",
-          "en": "never late ... often gather ... before midnight",
-          "bn": "কখনো দেরি নয় ... প্রায়ই একত্র হই ... মধ্যরাতের আগে"
+          "rule_bn": "now / today / tomorrow",
+          "en": "Tomorrow brings joy soon.",
+          "bn": "আগামীকাল শীঘ্রই আনন্দ আনে।"
         }
       ],
-      "easy_tip_bn": "\"Always -> Often -> Never\" এভাবে কাজের পুনরাবৃত্তি সহজেই বোঝানো যায়!"
+      "easy_tip_bn": "\"week = সপ্তাহ\", \"month = মাস\", \"year = বছর\"!"
     },
     "conversions": [
       {
-        "prompt_bn": "এই মাসে সোমবার সকালে কাজ শুরু; মধ্যরাতে কখনো পড়ো না।",
-        "expected_en": "This month Monday morning begin well; never work at midnight.",
+        "prompt_bn": "এক বছরে গ্রীষ্ম ও শীত থাকে।",
+        "expected_en": "A year has summer and winter.",
         "accepted_variants": [
-          "Never study at midnight; start on Monday morning in this month."
+          "One year has summer and winter."
         ],
         "required_keywords": [
-          "month",
-          "monday",
-          "morning"
+          "year",
+          "summer",
+          "winter"
         ],
         "word_tiles": [
-          "This",
-          "month",
-          "Monday",
-          "morning",
-          "begin",
-          "well;",
-          "never",
-          "work",
-          "at",
-          "midnight",
-          "never",
-          "midnight"
+          "A",
+          "year",
+          "has",
+          "summer",
+          "and",
+          "winter",
+          "season",
+          "month"
         ]
       },
       {
-        "prompt_bn": "এখন শনিবার দুপুর, আর এই ঋতুতে আমরা প্রায়ই গান শুনি।",
-        "expected_en": "Now it is Saturday noon, and in this season we often hear music.",
+        "prompt_bn": "এখন দুপুরে বাতাস শীতল।",
+        "expected_en": "Now the breeze is cool at noon.",
         "accepted_variants": [
-          "On Saturday noon now, we often like this season."
+          "The breeze is cool at noon now."
         ],
         "required_keywords": [
           "now",
-          "saturday",
           "noon"
         ],
         "word_tiles": [
           "Now",
-          "it",
-          "is",
-          "Saturday",
-          "noon",
-          "and",
-          "in",
-          "this",
-          "season",
-          "we",
-          "often",
-          "hear",
-          "music",
-          "often",
-          "season"
-        ]
-      },
-      {
-        "prompt_bn": "আজ বৃহস্পতিবার; গ্রীষ্ম শীঘ্রই আসছে ও আগামীকাল বৃষ্টি হবে।",
-        "expected_en": "Today is Thursday; summer is soon and rain is here tomorrow.",
-        "accepted_variants": [
-          "Soon summer will cool; today is Thursday and tomorrow is nice."
-        ],
-        "required_keywords": [
-          "today",
-          "thursday",
-          "summer"
-        ],
-        "word_tiles": [
-          "Today",
-          "is",
-          "Thursday;",
-          "summer",
-          "is",
-          "soon",
-          "and",
-          "rain",
-          "is",
-          "here",
-          "tomorrow",
-          "soon",
-          "tomorrow"
-        ]
-      },
-      {
-        "prompt_bn": "শীতকালে এই সপ্তাহের মঙ্গলবার ও বুধবার সারা বছরের ভালো দিন।",
-        "expected_en": "In winter, Tuesday and Wednesday in this week are nice in the year.",
-        "accepted_variants": [
-          "All year in winter, Tuesday and Wednesday this week are good."
-        ],
-        "required_keywords": [
-          "winter",
-          "week",
-          "tuesday"
-        ],
-        "word_tiles": [
-          "In",
-          "winter",
-          "Tuesday",
-          "and",
-          "Wednesday",
-          "in",
-          "this",
-          "week",
-          "are",
-          "nice",
-          "in",
           "the",
-          "year",
-          "wednesday",
-          "year"
+          "breeze",
+          "is",
+          "cool",
+          "at",
+          "noon",
+          "midnight",
+          "morning"
+        ]
+      },
+      {
+        "prompt_bn": "আগামীকাল বৃহস্পতিবার।",
+        "expected_en": "Tomorrow is Thursday.",
+        "accepted_variants": [
+          "Thursday is tomorrow."
+        ],
+        "required_keywords": [
+          "tomorrow",
+          "thursday"
+        ],
+        "word_tiles": [
+          "Tomorrow",
+          "is",
+          "Thursday",
+          "today",
+          "tuesday"
+        ]
+      },
+      {
+        "prompt_bn": "আমরা মধ্যরাতে শান্তভাবে বিশ্রাম নিই।",
+        "expected_en": "We rest quietly at midnight.",
+        "accepted_variants": [
+          "At midnight we rest quietly."
+        ],
+        "required_keywords": [
+          "midnight",
+          "rest"
+        ],
+        "word_tiles": [
+          "We",
+          "rest",
+          "quietly",
+          "at",
+          "midnight",
+          "monday",
+          "week"
         ]
       }
     ]
@@ -11515,8 +10239,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u027",
     "capstone_index": 0,
-    "episode_title_en": "Unit 27 Story 1: Across Our Green Country",
-    "episode_title_bn": "ইউনিট ২৭ গল্প ১: আমাদের সুন্দর দেশজুড়ে ভ্রমণ",
+    "episode_title_en": "Unit 27 Story 1: Across the Town by Train and Boat",
+    "episode_title_bn": "ইউনিট ২৭ গল্প ১: ট্রেন ও নৌকায় শহর ভ্রমণ",
     "target_words": [
       "Yesterday",
       "Already",
@@ -11541,214 +10265,175 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, yesterday our family had a happy walk in our green country, and I go on my blue bicycle on the street near school and the bank.",
-        "bn": "প্রথমে গতকাল আমাদের পরিবার দেশে আনন্দের সাথে হাঁটল, আর আমি নীল সাইকেলে রাস্তা দিয়ে বিদ্যালয় ও ব্যাংকের পাশ পেরিয়ে এলাম।",
+        "en": "I ride a bicycle down the clean street past the bank, a small shop, and the morning market.",
+        "bn": "আমি পরিষ্কার সড়ক ধরে ব্যাংক, একটি ছোট দোকান ও সকালের বাজার পেরিয়ে একটি সাইকেল চালাই।",
         "used_words": [
-          "Yesterday",
-          "Bank",
           "Bicycle",
-          "Country",
-          "School",
-          "Street"
-        ]
-      },
-      {
-        "en": "Mother already did buy good fruit at the market, and Father can meet us by a small street shop—did you finish yet? Yes, already!",
-        "bn": "মা ইতিমধ্যেই বাজার থেকে ভালো ফল কিনেছেন, আর বাবা রাস্তার দোকানের পাশে দেখা করেন—সব কাজ ইতিমধ্যেই শেষ!",
-        "used_words": [
-          "Already",
-          "Yet",
-          "Market",
+          "Street",
+          "Bank",
           "Shop",
-          "Street"
+          "Market"
         ]
       },
       {
-        "en": "Then by the tall bridge we see a small boat, watch children play in a green park, see a big ship on the sea, and see one plane high up!",
-        "bn": "তারপর উঁচু সেতুর পাশে ছোট নৌকা, পার্কে বাচ্চাদের খেলা, দূরের সমুদ্রে বড় জাহাজ আর ওপর আকাশে উড়োজাহাজ দেখলাম!",
+        "en": "The town school and the sunny park sit along a wide road near a long bridge.",
+        "bn": "শহরের স্কুল ও রোদেলা পার্ক একটি লম্বা সেতুর কাছে বিশাল রাস্তার ধারে আছে।",
+        "used_words": [
+          "Town",
+          "School",
+          "Park",
+          "Road",
+          "Bridge"
+        ]
+      },
+      {
+        "en": "A small boat glides under the bridge, and a big ship crosses the sea of this calm country.",
+        "bn": "একটি ছোট নৌকা সেতুর নিচে ভেসে চলে, এবং একটি বড় জাহাজ এই শান্ত দেশের সমুদ্র পার হয়।",
         "used_words": [
           "Boat",
-          "Bridge",
-          "Park",
-          "Plane",
-          "Ship"
+          "Ship",
+          "Country"
         ]
       },
       {
-        "en": "Soon we walk on a long road into a cool town and come to the bright train station.",
-        "bn": "শীঘ্রই আমরা দীর্ঘ রাস্তা ধরে শীতল শহরের সুন্দর ট্রেন স্টেশনে পৌঁছাই।",
-        "used_words": [
-          "Road",
-          "Station",
-          "Town",
-          "Train"
-        ]
-      },
-      {
-        "en": "Now Father has our paper ticket in his hand, and the long green train stops cleanly at the station!",
-        "bn": "এখন বাবার হাতে ট্রেনের কাগজের টিকিট, আর আমাদের দীর্ঘ সবুজ ট্রেন স্টেশনে এসে থামে!",
+        "en": "At the busy station, I hold a ticket for a fast train, and a plane flies high overhead.",
+        "bn": "ব্যস্ত স্টেশনে আমি একটি দ্রুত ট্রেনের টিকিট ধরি, এবং একটি বিমান অনেক ওপরে ওড়ে।",
         "used_words": [
           "Station",
           "Ticket",
-          "Train"
+          "Train",
+          "Plane"
+        ]
+      },
+      {
+        "en": "The gate is already open, calm yet bright, with a neat note of the word yesterday.",
+        "bn": "গেটটি ইতিমধ্যেই খোলা, শান্ত কিন্তু উজ্জ্বল, আর নোটে \"yesterday\" শব্দটি লেখা আছে।",
+        "used_words": [
+          "Already",
+          "Yet",
+          "Yesterday"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "অতীতের কথা (\"yesterday / already / yet\") আর ভ্রমণের সব স্থান ও যানবাহনের preposition (\"by bicycle, under bridge, at market, on road, in plane, at station\") একত্র হয়েছে।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "অভিনন্দন! সব ১০টি A0 নিয়ম (a/an/the, and, সর্বনাম, am/is/are, this/that, in/on/at/near/with/by, have/has, plural -s, can, Subject+Verb) এখানে পূর্ণ ব্যবহারে আছে।",
       "rules_used": [
         {
-          "rule_bn": "গতকাল, ইতিমধ্যে ও এখনো",
-          "en": "yesterday ... already bought ... yet? Yes, already!",
-          "bn": "গতকাল ... ইতিমধ্যেই কিনেছে ... এখনো কি? হ্যাঁ, ইতিমধ্যে!"
+          "rule_bn": "at / on / under",
+          "en": "At the station; under the bridge.",
+          "bn": "স্টেশনে; সেতুর নিচে।"
         },
         {
-          "rule_bn": "আশপাশের স্থান",
-          "en": "at the market ... in a green park ... at the station",
-          "bn": "বাজারে ... সবুজ পার্কে ... স্টেশনে"
+          "rule_bn": "ride / hold / cross",
+          "en": "I ride a bicycle and hold a ticket.",
+          "bn": "আমি সাইকেল চালাই ও টিকিট ধরি।"
         },
         {
-          "rule_bn": "রাস্তা, সেতু ও দেশ",
-          "en": "across our green country ... by the tall bridge ... down a wide road",
-          "bn": "আমাদের দেশে ... সেতুর পাশে ... চওড়া রাস্তায়"
+          "rule_bn": "a / the + গুণ + নাম",
+          "en": "A fast train and a small boat.",
+          "bn": "একটি দ্রুত ট্রেন ও একটি ছোট নৌকা।"
         },
         {
-          "rule_bn": "যানবাহন চেনা",
-          "en": "bicycle ... boat ... ship ... plane ... train with ticket",
-          "bn": "সাইকেল ... নৌকা ... জাহাজ ... বিমান ... টিকিটসহ ট্রেন"
+          "rule_bn": "Plural -s / এবং",
+          "en": "The bank, a shop, and the market.",
+          "bn": "ব্যাংক, দোকান ও বাজার।"
         }
       ],
-      "easy_tip_bn": "\"Yesterday\" থাকলে গল্পে আগের কাজ হয়, আর স্টেশন-বাজারের আগে সবসময় \"at\" বসে!"
+      "easy_tip_bn": "দারুণ কাজ! তুমি পুরো A0 স্তর সফলভাবে শেষ করেছ!"
     },
     "conversions": [
       {
-        "prompt_bn": "গতকাল আমি সাইকেল নিয়ে ব্যাংকে গিয়েছিলাম; কাজ ইতিমধ্যে ভালো, এখনো বাড়ি ফিরিনি।",
-        "expected_en": "Yesterday I had my bicycle at the bank; it is already good, and are you home yet? No.",
+        "prompt_bn": "আমি পরিষ্কার সড়ক ধরে সাইকেল চালাই।",
+        "expected_en": "I ride a bicycle down the clean street.",
         "accepted_variants": [
-          "Already yesterday my bicycle was at the bank; I am no home yet."
+          "I ride a bicycle on the clean street."
         ],
         "required_keywords": [
-          "yesterday",
           "bicycle",
-          "bank"
+          "street"
         ],
         "word_tiles": [
-          "Yesterday",
           "I",
-          "had",
-          "my",
+          "ride",
+          "a",
           "bicycle",
-          "at",
+          "down",
           "the",
-          "bank;",
-          "it",
-          "is",
-          "already",
-          "good",
-          "and",
-          "are",
-          "you",
-          "home",
-          "yet",
-          "No",
-          "already",
-          "yet"
+          "clean",
+          "street",
+          "road",
+          "bank"
         ]
       },
       {
-        "prompt_bn": "সেতুর নিচে একটি নৌকা আছে, আর আমাদের দেশে বাজার ও পার্ক আছে।",
-        "expected_en": "Under the bridge is a boat, and in our country there is a market and park.",
+        "prompt_bn": "একটি নৌকা সেতুর নিচে ভেসে চলে।",
+        "expected_en": "A boat glides under the bridge.",
         "accepted_variants": [
-          "Our country has a boat under the bridge, a market, and a park."
+          "A small boat floats under the bridge."
         ],
         "required_keywords": [
           "boat",
-          "bridge",
-          "country"
+          "bridge"
         ],
         "word_tiles": [
-          "Under",
+          "A",
+          "boat",
+          "glides",
+          "under",
           "the",
           "bridge",
-          "is",
+          "ship",
+          "plane"
+        ]
+      },
+      {
+        "prompt_bn": "আমি স্টেশনে ট্রেনের একটি টিকিট ধরি।",
+        "expected_en": "I hold a train ticket at the station.",
+        "accepted_variants": [
+          "I hold a ticket for the train at the station."
+        ],
+        "required_keywords": [
+          "ticket",
+          "train",
+          "station"
+        ],
+        "word_tiles": [
+          "I",
+          "hold",
           "a",
-          "boat",
-          "and",
-          "in",
-          "our",
-          "country",
-          "there",
-          "is",
-          "a",
-          "market",
-          "and",
-          "park",
-          "market",
+          "train",
+          "ticket",
+          "at",
+          "the",
+          "station",
+          "town",
           "park"
         ]
       },
       {
-        "prompt_bn": "বিদ্যালয়ের রাস্তায় একটি দোকান আছে; ওপরে বিমান ও সমুদ্রে জাহাজ।",
-        "expected_en": "On the school road is a shop; a plane is up, and a ship is on the sea.",
+        "prompt_bn": "বাজারটি এবং স্কুলটি রাস্তার পাশে আছে।",
+        "expected_en": "The market and the school are by the road.",
         "accepted_variants": [
-          "Near the school road and shop, we see a plane and a big ship."
+          "The school and the market are by the road."
         ],
         "required_keywords": [
+          "market",
           "school",
-          "road",
-          "shop"
+          "road"
         ],
         "word_tiles": [
-          "On",
+          "The",
+          "market",
+          "and",
           "the",
           "school",
+          "are",
+          "by",
+          "the",
           "road",
-          "is",
-          "a",
-          "shop;",
-          "a",
-          "plane",
-          "is",
-          "up",
-          "and",
-          "a",
-          "ship",
-          "is",
-          "on",
-          "the",
-          "sea",
-          "plane",
-          "ship"
-        ]
-      },
-      {
-        "prompt_bn": "শহরের সড়ক দিয়ে স্টেশনে যাও—ট্রেনের টিকিট নিয়ে নাও।",
-        "expected_en": "Go down the town street to the station and hold your train ticket.",
-        "accepted_variants": [
-          "In town, walk on the street to the station with a train ticket."
-        ],
-        "required_keywords": [
-          "town",
-          "street",
-          "station"
-        ],
-        "word_tiles": [
-          "Go",
-          "down",
-          "the",
-          "town",
-          "street",
-          "to",
-          "the",
-          "station",
-          "and",
-          "hold",
-          "your",
-          "train",
-          "ticket",
-          "train",
-          "ticket"
+          "shop",
+          "country"
         ]
       }
     ]
@@ -11756,8 +10441,8 @@ export const A0_CAPSTONES = [
   {
     "unit_id": "u027",
     "capstone_index": 1,
-    "episode_title_en": "Unit 27 Story 2: Homeward Train Through Our Town",
-    "episode_title_bn": "ইউনিট ২৭ গল্প ২: শহর পেরিয়ে বাড়ির পথের ট্রেন",
+    "episode_title_en": "Unit 27 Story 2: Journey Around Our Green Country",
+    "episode_title_bn": "ইউনিট ২৭ গল্প ২: সবুজ দেশে সুন্দর ভ্রমণ",
     "target_words": [
       "Yesterday",
       "Already",
@@ -11782,209 +10467,177 @@ export const A0_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "First, morning sun is bright over our clean town at the station, and Father looks at one ticket—\"Are we on the train yet? Wait!\"",
-        "bn": "প্রথমে শহরের স্টেশনে সকালের রোদ জ্বলজ্বল করছে, আর বাবা টিকিট দেখে বলছেন—\"আমরা কি এখনো ট্রেনে উঠেছি? অপেক্ষা করো!\"",
+        "en": "In this green country, a calm road leads past a bank, a shop, a market, and a happy school.",
+        "bn": "এই সবুজ দেশে একটি শান্ত রাস্তা ব্যাংক, দোকান, বাজার ও একটি সুখী স্কুলের পাশ দিয়ে যায়।",
         "used_words": [
-          "Yet",
-          "Station",
-          "Ticket",
-          "Town",
-          "Train"
-        ]
-      },
-      {
-        "en": "He did already go to the bank yesterday and did stop by a street shop for cold water.",
-        "bn": "তিনি গতকালই ব্যাংকে গিয়েছিলেন ও রাস্তার দোকান থেকে ঠান্ডা পানি কিনে নিয়েছিলেন।",
-        "used_words": [
-          "Yesterday",
-          "Already",
+          "Country",
+          "Road",
           "Bank",
           "Shop",
-          "Street"
-        ]
-      },
-      {
-        "en": "Then through the window, we look at students on a bicycle on the school road.",
-        "bn": "তারপর ট্রেনের জানালা দিয়ে বিদ্যালয়ের রাস্তায় সাইকেল চালানো ছাত্রছাত্রীদের দিকে তাকাই।",
-        "used_words": [
-          "Bicycle",
-          "Road",
+          "Market",
           "School"
         ]
       },
       {
-        "en": "Soon our fast train goes over a high bridge near a small boat by the market, near children in a green park, a far ship at sea, and a bright plane up high!",
-        "bn": "শীঘ্রই আমাদের দ্রুতগামী ট্রেন বাজারের কাছে নৌকার ওপর উঁচু সেতু, পার্কের শিশু, সমুদ্রে জাহাজ ও আকাশে বিমান পেরিয়ে যায়!",
+        "en": "We park a bicycle by the street near a bright park and cross a long stone bridge.",
+        "bn": "আমরা উজ্জ্বল পার্কের কাছে সড়কের পাশে একটি সাইকেল রাখি এবং লম্বা পাথরের সেতু পার হই।",
+        "used_words": [
+          "Bicycle",
+          "Street",
+          "Park",
+          "Bridge"
+        ]
+      },
+      {
+        "en": "Below us, a small boat sails close to a wide ship, and above us a white plane flies high.",
+        "bn": "নিচে একটি ছোট নৌকা একটি বড় জাহাজের কাছে ভাসে, এবং ওপরে একটি সাদা বিমান উঁচুতে ওড়ে।",
         "used_words": [
           "Boat",
-          "Bridge",
-          "Market",
-          "Park",
-          "Plane",
           "Ship",
+          "Plane"
+        ]
+      },
+      {
+        "en": "At the town station, I keep a blue ticket ready for the next fast train.",
+        "bn": "শহরের স্টেশনে আমি পরের দ্রুত ট্রেনের জন্য একটি নীল টিকিট প্রস্তুত রাখি।",
+        "used_words": [
+          "Town",
+          "Station",
+          "Ticket",
           "Train"
         ]
       },
       {
-        "en": "On road and street, in town and country, our long walk and train bring us cleanly home from yesterday to today!",
-        "bn": "রাস্তা, সড়ক, শহর ও দেশ পেরিয়ে আমাদের ভ্রমণ গতকাল থেকে আজ আমাদের সুন্দরভাবে ঘরে ফিরিয়ে আনে!",
+        "en": "The train is already here, calm yet fast, and a desk sign shows the word yesterday.",
+        "bn": "ট্রেনটি ইতিমধ্যেই এখানে, শান্ত কিন্তু দ্রুত, এবং ডেস্কের সাইনটিতে \"yesterday\" শব্দটি আছে।",
         "used_words": [
-          "Yesterday",
-          "Country",
-          "Road",
-          "Street",
-          "Town",
-          "Train"
+          "Already",
+          "Yet",
+          "Yesterday"
         ]
       }
     ],
     "unitGrammarRecap": {
-      "title_bn": "এই গল্পে যে সহজ গ্রামার ব্যবহার হয়েছে",
-      "summary_bn": "A0 স্তরের পুরো ভ্রমণ অভিজ্ঞতা — ট্রেন স্টেশন থেকে বিদ্যালয়, বাজার, পার্ক ও সেতু পার হওয়ার সুন্দর ধারাবাহিকতা।",
+      "title_bn": "এই গল্পে যে সহজ A0 গ্রামার ব্যবহার হয়েছে",
+      "summary_bn": "in/at/by/near/on, সহজ বর্তমান কাল, এবং ২০টি ভ্রমণ ও স্থানের শব্দের স্বাভাবিক সমন্বয়।",
       "rules_used": [
         {
-          "rule_bn": "প্রশ্নে \"yet\" ও উত্তরে \"already\"",
-          "en": "Are we on the train yet? ... already been yesterday",
-          "bn": "এখনো কি ট্রেনে উঠেছি? ... গতকালই ইতিমধ্যে"
+          "rule_bn": "in + দেশ",
+          "en": "In this green country.",
+          "bn": "এই সবুজ দেশে।"
         },
         {
-          "rule_bn": "জানবাহন ও স্থানের অবস্থান",
-          "en": "at the station ... on the train ... along the school road",
-          "bn": "স্টেশনে ... ট্রেনের ওপর ... বিদ্যালয়ের রাস্তায়"
+          "rule_bn": "at the station",
+          "en": "At the town station.",
+          "bn": "শহরের স্টেশনে।"
         },
         {
-          "rule_bn": "সেতু ও বাজার",
-          "en": "crosses a high bridge over a boat near the market",
-          "bn": "বাজারের কাছে নৌকার ওপর সেতু পার হওয়া"
+          "rule_bn": "by the street",
+          "en": "By the street near a park.",
+          "bn": "পার্কের কাছে সড়কের পাশে।"
         },
         {
-          "rule_bn": "নগর থেকে দেশ",
-          "en": "street, shop, town, park, ship, plane, country",
-          "bn": "সড়ক, দোকান, শহর, পার্ক, জাহাজ, বিমান, দেশ"
+          "rule_bn": "a / the + নাম",
+          "en": "A white plane and a fast train.",
+          "bn": "একটি সাদা বিমান ও একটি দ্রুত ট্রেন।"
         }
       ],
-      "easy_tip_bn": "পুরো ভ্রমণের গল্পে \"First -> Yesterday -> Then -> Soon -> Home\" বসালেই দারুণ বর্ণনা তৈরি হয়!"
+      "easy_tip_bn": "A0 শেষ — এবার আত্মবিশ্বাস নিয়ে A1 শুরু করতে পারো!"
     },
     "conversions": [
       {
-        "prompt_bn": "গতকাল আমার সাইকেল ব্যাংকে ছিল; কাজ কি এখনো শেষ? হ্যাঁ, ইতিমধ্যেই হয়েছে।",
-        "expected_en": "Yesterday my bicycle was at the bank; is work good yet? Yes, already!",
+        "prompt_bn": "এই সবুজ দেশে একটি শান্ত রাস্তা আছে।",
+        "expected_en": "There is a calm road in this green country.",
         "accepted_variants": [
-          "It is already good yesterday when I had my bicycle at the bank, no wait yet!"
+          "A calm road is in this green country."
         ],
         "required_keywords": [
-          "yesterday",
-          "bicycle",
-          "bank"
+          "country",
+          "road"
         ],
         "word_tiles": [
-          "Yesterday",
-          "my",
-          "bicycle",
-          "was",
-          "at",
-          "the",
-          "bank;",
+          "There",
           "is",
-          "work",
-          "good",
-          "yet",
-          "Yes",
-          "already",
-          "already",
-          "yet"
+          "a",
+          "calm",
+          "road",
+          "in",
+          "this",
+          "green",
+          "country",
+          "street",
+          "town"
         ]
       },
       {
-        "prompt_bn": "আমাদের দেশে বাজার ও পার্কের মাঝে সেতুর নিচে একটি নৌকা আছে।",
-        "expected_en": "In our country, a boat is under the bridge between the market and park.",
+        "prompt_bn": "একটি সাদা বিমান ও একটি বড় জাহাজ দ্রুত চলে।",
+        "expected_en": "A white plane and a wide ship move fast.",
         "accepted_variants": [
-          "Between the market and park in our country, a boat go under the bridge."
+          "A plane and a ship move fast."
         ],
         "required_keywords": [
-          "country",
-          "boat",
-          "bridge"
+          "plane",
+          "ship"
         ],
         "word_tiles": [
-          "In",
-          "our",
-          "country",
-          "a",
-          "boat",
-          "is",
-          "under",
-          "the",
-          "bridge",
-          "between",
-          "the",
-          "market",
+          "A",
+          "white",
+          "plane",
           "and",
-          "park",
-          "market",
+          "a",
+          "wide",
+          "ship",
+          "move",
+          "fast",
+          "boat",
+          "train"
+        ]
+      },
+      {
+        "prompt_bn": "ট্রেনটি ইতিমধ্যেই শহরের স্টেশনে আছে।",
+        "expected_en": "The train is already at the town station.",
+        "accepted_variants": [
+          "The train is already in the town station."
+        ],
+        "required_keywords": [
+          "already",
+          "train",
+          "town",
+          "station"
+        ],
+        "word_tiles": [
+          "The",
+          "train",
+          "is",
+          "already",
+          "at",
+          "the",
+          "town",
+          "station",
+          "ticket",
           "park"
         ]
       },
       {
-        "prompt_bn": "রাস্তায় বিদ্যালয় ও দোকান আছে, আর ওপরে বিমান ও সমুদ্রে জাহাজ।",
-        "expected_en": "On the road sit a school and shop, with a plane up and ship on sea.",
+        "prompt_bn": "আমি বাজারের কাছে একটি সাইকেল রাখি।",
+        "expected_en": "I park a bicycle near the market.",
         "accepted_variants": [
-          "By the school and shop on the road, a plane go up and a ship go on the sea."
+          "I put a bicycle near the market."
         ],
         "required_keywords": [
-          "road",
-          "school",
+          "bicycle",
+          "market"
+        ],
+        "word_tiles": [
+          "I",
+          "park",
+          "a",
+          "bicycle",
+          "near",
+          "the",
+          "market",
+          "bank",
           "shop"
-        ],
-        "word_tiles": [
-          "On",
-          "the",
-          "road",
-          "sit",
-          "a",
-          "school",
-          "and",
-          "shop",
-          "with",
-          "a",
-          "plane",
-          "up",
-          "and",
-          "ship",
-          "on",
-          "sea",
-          "plane",
-          "ship"
-        ]
-      },
-      {
-        "prompt_bn": "আমাদের শহরের এই রাস্তা স্টেশনে যায়—টিকিট নিয়ে ট্রেনে ওঠো।",
-        "expected_en": "This town street go to the station—take a ticket and go on the train.",
-        "accepted_variants": [
-          "At our town street station, take your ticket and go on the train."
-        ],
-        "required_keywords": [
-          "town",
-          "street",
-          "station"
-        ],
-        "word_tiles": [
-          "This",
-          "town",
-          "street",
-          "go",
-          "to",
-          "the",
-          "station—take",
-          "a",
-          "ticket",
-          "and",
-          "go",
-          "on",
-          "the",
-          "train",
-          "ticket",
-          "train"
         ]
       }
     ]

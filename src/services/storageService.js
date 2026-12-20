@@ -76,7 +76,8 @@ const DEFAULT_USER_STATS = {
   todayDate: getLocalDateString(),
   reviewsTodayCount: 0,
   reviewsTodayDate: getLocalDateString(),
-  milestone: 'M0',
+  totalWordsStudied: 0,
+  milestone: 1,
   updatedAt: Date.now(),
 };
 
@@ -288,7 +289,7 @@ export const storageService = {
       todayWordsCount: typeof raw?.todayWordsCount === 'number' ? raw.todayWordsCount : 0,
       reviewsTodayCount: typeof raw?.reviewsTodayCount === 'number' ? raw.reviewsTodayCount : 0,
       reviewsTodayDate: raw?.reviewsTodayDate || todayStr,
-      milestone: raw?.milestone || 'M0',
+      milestone: raw?.milestone || 1,
     };
     let changed = false;
 
@@ -934,6 +935,65 @@ export const storageService = {
       }
     });
     return true;
+  },
+
+  /**
+   * Resets ALL learning progress (XP, Streak, Words, Weak Words, Batches, Stories, SRS,
+   * Bookmarks, Challenges, Active Session, Milestone -> M1) while preserving user identity,
+   * custom display name/photo, device preferences, speech settings, theme, and owner UID.
+   * Writes through _statsWriteQueue with sync notifications suppressed so no stale queued
+   * mutation can race and restore old progress.
+   */
+  resetLearningProgressPreservingIdentity() {
+    const task = _statsWriteQueue.then(async () => {
+      const now = Date.now();
+      const todayStr = getLocalDateString();
+
+      return this.runWithoutSyncNotify(async () => {
+        const prefs = await this.getUserPreferences();
+        const preservedDailyGoal = typeof prefs?.dailyGoal === 'number' ? prefs.dailyGoal : 20;
+
+        const cleanStats = {
+          xp: 0,
+          streak: 0,
+          longestStreak: 0,
+          lastActiveDate: null,
+          studyDates: [],
+          rescuesAvailable: 1,
+          rescuedDates: [],
+          dailyGoal: preservedDailyGoal,
+          todayWordsCount: 0,
+          todayDate: todayStr,
+          reviewsTodayCount: 0,
+          reviewsTodayDate: todayStr,
+          totalWordsStudied: 0,
+          milestone: 1,
+          resetAt: now,
+          updatedAt: now,
+        };
+
+        await Promise.all([
+          safeSet(STORAGE_KEYS.USER_STATS, cleanStats),
+          safeSet(STORAGE_KEYS.COMPLETED_BATCHES, []),
+          safeSet(STORAGE_KEYS.COMPLETED_STORIES, []),
+          safeSet(STORAGE_KEYS.SRS_ITEMS, {}),
+          safeSet(STORAGE_KEYS.WEAK_WORDS, []),
+          safeSet(STORAGE_KEYS.BOOKMARKS, []),
+          safeSet(STORAGE_KEYS.CHALLENGE_SCORES, {}),
+        ]);
+
+        try {
+          await del(STORAGE_KEYS.ACTIVE_SESSION);
+        } catch {}
+        try {
+          localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
+        } catch {}
+
+        return { resetAt: now, stats: cleanStats };
+      });
+    });
+    _statsWriteQueue = task.catch(() => {});
+    return task;
   },
 
   async resetAllData() {

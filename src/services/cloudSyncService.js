@@ -293,6 +293,9 @@ export function mergeProgressStates(localState, cloudState, googleUser = null) {
     reviewsTodayDate: todayStr,
     totalWordsStudied,
     milestone,
+    ...(Math.max(Number(localStats.resetAt || 0), Number(cloudStats.resetAt || 0)) > 0
+      ? { resetAt: Math.max(Number(localStats.resetAt || 0), Number(cloudStats.resetAt || 0)) }
+      : {}),
     updatedAt: now,
   };
 
@@ -479,35 +482,71 @@ export const cloudSyncService = {
 
       if (progressSnap.exists()) {
         const cloudData = progressSnap.data();
-        const shouldReplaceOnly = isAccountSwitch || isLocalStateEmpty(localState);
+        const localResetAt = Number(localState.stats?.resetAt || 0);
+        const cloudResetAt = Number(cloudData?.stats?.resetAt || 0);
+        const localStatsUpdatedAt = Number(localState.stats?.updatedAt || 0);
+        const cloudUpdatedAt = Number(cloudData?.updatedAt || 0);
+        const localResetIsNewer =
+          !isAccountSwitch && localResetAt > 0 && localResetAt >= cloudUpdatedAt;
+        const cloudResetIsNewer =
+          cloudResetAt > 0 && cloudResetAt > localResetAt && cloudResetAt >= localStatsUpdatedAt;
 
-        if (shouldReplaceOnly) {
-          // Fresh device, cleared cache, or account switch: restore ONLY this account's cloud progress
-          finalState = mergeProgressStates(
-            {
-              ...localState,
-              stats: { ...localState.stats, updatedAt: 0 },
-              profile: {
-                ...localState.profile,
-                displayName: '',
-                customPhotoURL: null,
-                customPhotoUpdatedAt: 0,
-                updatedAt: 0,
-              },
-              preferences: { ...localState.preferences, updatedAt: 0 },
-              customName: '',
-              customPhotoURL: null,
+        if (localResetIsNewer) {
+          // Local reset happened more recently (e.g. while offline): push clean state instead of restoring old cloud data
+          finalState = localState;
+        } else if (cloudResetIsNewer) {
+          // Another device reset this account more recently: replace stale local progress with cloud's post-reset state
+          finalState = {
+            ...cloudData,
+            stats: {
+              ...(cloudData?.stats || {}),
+              resetAt: cloudResetAt,
             },
-            cloudData,
-            user
-          );
+            batches: Array.isArray(cloudData?.batches) ? cloudData.batches : [],
+            stories: Array.isArray(cloudData?.stories) ? cloudData.stories : [],
+            srs: cloudData?.srs && typeof cloudData.srs === 'object' ? cloudData.srs : {},
+            weakWords: Array.isArray(cloudData?.weakWords) ? cloudData.weakWords : [],
+            bookmarks: Array.isArray(cloudData?.bookmarks) ? cloudData.bookmarks : [],
+            challenges: cloudData?.challenges && typeof cloudData.challenges === 'object' ? cloudData.challenges : {},
+            preferences: cloudData?.preferences || localState.preferences,
+            profile: cloudData?.profile || localState.profile,
+            speech: cloudData?.speech || localState.speech,
+            customName: cloudData?.customName ?? localState.customName ?? '',
+            customPhotoURL: cloudData?.customPhotoURL ?? localState.customPhotoURL ?? null,
+          };
+          await applyProgressStateLocally(finalState);
+          restored = true;
         } else {
-          // Case A (Guest with progress) or Case C (same account): non-destructive merge
-          finalState = mergeProgressStates(localState, cloudData, user);
-        }
+          const shouldReplaceOnly = isAccountSwitch || isLocalStateEmpty(localState);
 
-        await applyProgressStateLocally(finalState);
-        restored = true;
+          if (shouldReplaceOnly) {
+            // Fresh device, cleared cache, or account switch: restore ONLY this account's cloud progress
+            finalState = mergeProgressStates(
+              {
+                ...localState,
+                stats: { ...localState.stats, updatedAt: 0 },
+                profile: {
+                  ...localState.profile,
+                  displayName: '',
+                  customPhotoURL: null,
+                  customPhotoUpdatedAt: 0,
+                  updatedAt: 0,
+                },
+                preferences: { ...localState.preferences, updatedAt: 0 },
+                customName: '',
+                customPhotoURL: null,
+              },
+              cloudData,
+              user
+            );
+          } else {
+            // Case A (Guest with progress) or Case C (same account): non-destructive merge
+            finalState = mergeProgressStates(localState, cloudData, user);
+          }
+
+          await applyProgressStateLocally(finalState);
+          restored = true;
+        }
       } else if (isAccountSwitch) {
         // New account after switching away from another account: start clean at 0 XP!
         finalState = {
@@ -547,6 +586,56 @@ export const cloudSyncService = {
     storageService.setOwnerUid(user.uid);
     await storageService.setLastSyncTimestamp(now);
     return { status: 'synced', syncedAt: now, restored, state: finalState };
+  },
+
+  /**
+   * Immediately overwrites both Firestore user summary & progress documents with the clean
+   * reset state (no merge!) so old cloud XP/streak/batches/SRS/stories can never be restored.
+   */
+  async overwriteCloudProgress(user, freshState) {
+    if (!firebaseEnabled || !db || !user?.uid) {
+      return { status: 'idle', syncedAt: null };
+    }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      return { status: 'offline', syncedAt: null };
+    }
+
+    const summaryRef = doc(db, 'users', user.uid);
+    const progressRef = doc(db, 'users', user.uid, 'sync', 'progress');
+
+    const summarySnap = await getDoc(summaryRef);
+    const existingCreatedAt = summarySnap.exists() ? summarySnap.data()?.createdAt || null : null;
+
+    const now = Number(freshState?.stats?.resetAt || Date.now());
+    const stateWithTs = {
+      ...freshState,
+      stats: {
+        ...(freshState?.stats || {}),
+        updatedAt: now,
+      },
+      updatedAt: now,
+    };
+
+    const summaryPayload = {
+      ...buildUserSummary(user, stateWithTs, existingCreatedAt),
+      lastActiveAt: now,
+      updatedAt: now,
+    };
+    const progressPayload = sanitizeForFirestore({
+      ...stateWithTs,
+      customName: summaryPayload.customName,
+      customPhotoURL: summaryPayload.customPhotoURL,
+      updatedAt: now,
+    });
+
+    await Promise.all([
+      setDoc(summaryRef, summaryPayload),
+      setDoc(progressRef, progressPayload),
+    ]);
+
+    storageService.setOwnerUid(user.uid);
+    await storageService.setLastSyncTimestamp(now);
+    return { status: 'synced', syncedAt: now };
   },
 
   async fetchGlobalAnnouncement() {

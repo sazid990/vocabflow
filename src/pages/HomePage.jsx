@@ -11,7 +11,7 @@ import { vocabService } from '../services/vocabService';
 import { storageService } from '../services/storageService';
 import { sfxService } from '../services/sfxService';
 import { useAuth } from '../context/useAuth';
-import { getUnitBatchProgress, isBatchStoryUnlocked } from '../services/storyService';
+import { getUnitBatchProgress, isBatchStoryUnlocked, isStoryLevelAvailable } from '../services/storyService';
 import {
   isUnitUnlocked,
   isBatchUnlocked,
@@ -240,8 +240,9 @@ export function HomePage() {
             const unitUnlocked = isUnitUnlocked(unit.id, completedBatchesSet);
             const activeBatchIdx = isBatchFiltered ? selectedBatch : 0;
             const activeBatchUnlockInfo = getBatchUnlockInfo(unit.id, activeBatchIdx, completedBatchesSet);
+            const unitHasStories = isStoryLevelAvailable(unit.level);
             const batchStoryUnlocked =
-              unit.level === 'A0' &&
+              unitHasStories &&
               isBatchStoryUnlocked(unit.id, activeBatchIdx, completedBatchesSet);
             const unitBatchProgress = getUnitBatchProgress(unit.id, completedBatchesSet);
             const displayedWords = isExpanded
@@ -363,7 +364,7 @@ export function HomePage() {
                       </div>
 
                       <div className="flex items-center gap-2 flex-wrap">
-                        {unit.level === 'A0' &&
+                        {unitHasStories &&
                           (batchStoryUnlocked ? (
                             <Button
                               size="sm"
@@ -443,7 +444,7 @@ export function HomePage() {
                       </div>
                     )}
 
-                    {unit.level === 'A0' && (
+                    {unitHasStories && (
                       <div className="space-y-1.5 pt-0.5">
                         {!batchStoryUnlocked && (
                           <p className="text-[11px] font-bengali text-[var(--text-muted)]">

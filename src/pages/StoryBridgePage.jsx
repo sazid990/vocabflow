@@ -17,6 +17,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Volume2,
+  ArrowLeft,
   ArrowRight,
   Home,
   BookOpen,
@@ -51,6 +52,7 @@ import {
   getUnitBatchProgress,
   isBatchStoryUnlocked,
   isCapstoneStoryUnlocked,
+  isStoryLevelAvailable,
 } from '../services/storyService';
 
 const STORY_BRIDGE_XP = 25;
@@ -440,13 +442,25 @@ function Tile({ word, onClick, variant = 'bank', disabled = false }) {
   );
 }
 
-function ConversionExercise({ conversion, index, total, onNext, isLast, isSubmitting }) {
-  const [inputMode, setInputMode] = useState('tiles'); // 'tiles' | 'type'
-  const [tiles, setTiles] = useState(() => buildTileSet(conversion));
-  const [assembled, setAssembled] = useState([]);
-  const [typedText, setTypedText] = useState('');
+function ConversionExercise({
+  conversion,
+  index,
+  total,
+  savedAttempt,
+  isCompleted,
+  onSaveAttempt,
+  onClearRevealed,
+  onPrev,
+  onNext,
+  isLast,
+  isSubmitting,
+}) {
+  const [inputMode, setInputMode] = useState(() => savedAttempt?.inputMode || 'tiles'); // 'tiles' | 'type'
+  const [tiles, setTiles] = useState(() => savedAttempt?.tiles || buildTileSet(conversion));
+  const [assembled, setAssembled] = useState(() => savedAttempt?.assembled || []);
+  const [typedText, setTypedText] = useState(() => savedAttempt?.typedText || '');
   const [isListeningMic, setIsListeningMic] = useState(false);
-  const [validation, setValidation] = useState(null); // { passed, matchType, missingKeywords, tooShort, revealed }
+  const [validation, setValidation] = useState(() => savedAttempt?.validation || null); // { passed, matchType, missingKeywords, tooShort, revealed }
   const [showHint, setShowHint] = useState(false);
   const recognitionRef = useRef(null);
 
@@ -487,7 +501,17 @@ function ConversionExercise({ conversion, index, total, onNext, isLast, isSubmit
 
     if (outcome.passed) {
       sfxService.playCorrect();
-      setValidation({ ...outcome, revealed: false });
+      const nextVal = { ...outcome, revealed: false };
+      setValidation(nextVal);
+      onSaveAttempt(index, {
+        validation: nextVal,
+        inputMode,
+        tiles,
+        assembled,
+        typedText,
+        completed: true,
+        passedAnswer: true,
+      });
       ttsService.speak(conversion.expected_en);
     } else {
       sfxService.playWrong();
@@ -497,16 +521,30 @@ function ConversionExercise({ conversion, index, total, onNext, isLast, isSubmit
 
   const handleRetry = () => {
     sfxService.playTap();
+    const freshTiles = buildTileSet(conversion);
     setAssembled([]);
-    setTiles(buildTileSet(conversion));
+    setTiles(freshTiles);
     setTypedText('');
     setValidation(null);
     setShowHint(false);
+    if (validation?.revealed) {
+      onClearRevealed(index);
+    }
   };
 
   const handleShowAnswer = () => {
     sfxService.playTap();
-    setValidation({ passed: true, matchType: 'revealed', missingKeywords: [], revealed: true });
+    const revealedVal = { passed: true, matchType: 'revealed', missingKeywords: [], revealed: true };
+    setValidation(revealedVal);
+    onSaveAttempt(index, {
+      validation: revealedVal,
+      inputMode,
+      tiles,
+      assembled,
+      typedText,
+      completed: true,
+      passedAnswer: false,
+    });
     ttsService.speak(conversion.expected_en);
   };
 
@@ -544,12 +582,15 @@ function ConversionExercise({ conversion, index, total, onNext, isLast, isSubmit
     }
   };
 
+  const canGoPrev = index > 0 && !isSubmitting;
+  const canGoNext = (isCompleted || Boolean(validation?.passed)) && !isSubmitting;
+
   return (
     <div className="space-y-4">
       {/* Progress & Input Mode Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--secondary)]">
-          Prompt {index + 1} of {total}
+          Sentence {index + 1} of {total}
         </span>
 
         {!validation && (
@@ -831,38 +872,68 @@ function ConversionExercise({ conversion, index, total, onNext, isLast, isSubmit
           </>
         ) : (
           <div className="space-y-2">
-            {!validation.passed && (
+            {validation.revealed ? (
               <button
                 type="button"
                 onClick={handleRetry}
                 disabled={isSubmitting}
-                className="w-full py-3 px-5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] text-[var(--text)] font-bold text-sm flex items-center justify-center gap-2 touch-target cursor-pointer"
+                className="w-full py-3 px-5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--text)] font-bold text-sm flex items-center justify-center gap-2 touch-target cursor-pointer transition-all"
               >
                 <RotateCcw className="w-4 h-4" />
-                <span>Try Again</span>
+                <span>Hide Answer &amp; Try Again</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={handleRetry}
+                disabled={isSubmitting}
+                className="w-full py-3 px-5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--text)] font-bold text-sm flex items-center justify-center gap-2 touch-target cursor-pointer transition-all"
+              >
+                <RotateCcw className="w-4 h-4" />
+                <span>{validation.passed ? 'Practice Again' : 'Try Again'}</span>
               </button>
             )}
-
-            <button
-              type="button"
-              disabled={isSubmitting}
-              onClick={() => {
-                sfxService.playTap();
-                onNext();
-              }}
-              className="w-full py-3.5 px-5 rounded-2xl bg-[var(--primary)] hover:bg-[var(--primary-hover)] disabled:opacity-60 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm touch-target cursor-pointer transition-all"
-            >
-              <span>
-                {isSubmitting
-                  ? 'Saving Progress...'
-                  : isLast
-                  ? 'Finish Speaking Bridge'
-                  : 'Next Prompt'}
-              </span>
-              {!isSubmitting && <ArrowRight className="w-4 h-4" />}
-            </button>
           </div>
         )}
+
+        {/* Back / Forward Sentence Navigation */}
+        <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-[var(--border-light)]">
+          <button
+            type="button"
+            disabled={!canGoPrev}
+            onClick={() => {
+              if (!canGoPrev) return;
+              sfxService.playTap();
+              onPrev();
+            }}
+            className="py-3 px-4 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] hover:border-[var(--primary)] disabled:opacity-40 text-[var(--text)] font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 touch-target cursor-pointer disabled:cursor-not-allowed transition-all"
+          >
+            <ArrowLeft className="w-4 h-4 shrink-0" />
+            <span>Previous</span>
+          </button>
+
+          <button
+            type="button"
+            disabled={!canGoNext}
+            onClick={() => {
+              if (!canGoNext) return;
+              sfxService.playTap();
+              onNext();
+            }}
+            title={!canGoNext ? 'Complete this sentence to continue' : undefined}
+            className="py-3 px-4 rounded-2xl bg-[var(--primary)] hover:bg-[var(--primary-hover)] disabled:opacity-45 disabled:bg-[var(--surface-hover)] disabled:text-[var(--text-muted)] disabled:border disabled:border-[var(--border)] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm disabled:shadow-none touch-target cursor-pointer disabled:cursor-not-allowed transition-all"
+          >
+            {!canGoNext && !isSubmitting && <Lock className="w-3.5 h-3.5 shrink-0" />}
+            <span>
+              {isSubmitting
+                ? 'Saving...'
+                : isLast
+                ? 'Finish Speaking Bridge'
+                : 'Next Sentence'}
+            </span>
+            {canGoNext && !isSubmitting && <ArrowRight className="w-4 h-4 shrink-0" />}
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -870,13 +941,16 @@ function ConversionExercise({ conversion, index, total, onNext, isLast, isSubmit
 
 function ConversionBridgeStage({ story, onFinish, isSubmitting }) {
   const [conversionIndex, setConversionIndex] = useState(0);
+  const [completedIndices, setCompletedIndices] = useState(() => new Set());
+  const [passedIndices, setPassedIndices] = useState(() => new Set());
+  const [attemptsByIndex, setAttemptsByIndex] = useState({});
   const conversions = story?.conversions || [];
 
   if (conversions.length === 0) {
     return (
       <div className="p-6 lg:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-md flex flex-col items-center justify-center gap-4 py-14 text-center">
         <Mic className="w-12 h-12 text-[var(--text-muted)]" />
-        <p className="text-sm text-[var(--text-muted)]">No conversion prompts found for this story.</p>
+        <p className="text-sm text-[var(--text-muted)]">No speaking sentences found for this story.</p>
         <button
           type="button"
           onClick={() => {
@@ -893,7 +967,47 @@ function ConversionBridgeStage({ story, onFinish, isSubmitting }) {
 
   const isLast = conversionIndex >= conversions.length - 1;
 
+  const handleSaveAttempt = (idx, payload) => {
+    setAttemptsByIndex((prev) => ({ ...prev, [idx]: payload }));
+    if (payload.completed) {
+      setCompletedIndices((prev) => {
+        const next = new Set(prev);
+        next.add(idx);
+        return next;
+      });
+    }
+    if (payload.passedAnswer) {
+      setPassedIndices((prev) => {
+        const next = new Set(prev);
+        next.add(idx);
+        return next;
+      });
+    }
+  };
+
+  const handleClearRevealed = (idx) => {
+    setAttemptsByIndex((prev) => {
+      const next = { ...prev };
+      delete next[idx];
+      return next;
+    });
+    if (!passedIndices.has(idx)) {
+      setCompletedIndices((prev) => {
+        const next = new Set(prev);
+        next.delete(idx);
+        return next;
+      });
+    }
+  };
+
+  const handlePrev = () => {
+    if (conversionIndex > 0) {
+      setConversionIndex((prev) => prev - 1);
+    }
+  };
+
   const handleNext = () => {
+    if (!completedIndices.has(conversionIndex)) return;
     if (!isLast) {
       setConversionIndex((prev) => prev + 1);
     } else {
@@ -926,6 +1040,11 @@ function ConversionBridgeStage({ story, onFinish, isSubmitting }) {
             conversion={conversions[conversionIndex]}
             index={conversionIndex}
             total={conversions.length}
+            savedAttempt={attemptsByIndex[conversionIndex]}
+            isCompleted={completedIndices.has(conversionIndex)}
+            onSaveAttempt={handleSaveAttempt}
+            onClearRevealed={handleClearRevealed}
+            onPrev={handlePrev}
             onNext={handleNext}
             isLast={isLast}
             isSubmitting={isSubmitting}
@@ -1150,7 +1269,7 @@ function StoryBridgeContent({ unitId, batchIndex, isCapstone, capstoneIndex }) {
     if (!unit) return;
     let active = true;
     const loader = isCapstone
-      ? getUnitCapstoneStory(unitId, capstoneIndex)
+      ? getUnitCapstoneStory(unitId, capstoneIndex, unit.level)
       : vocabService.getStoryForBatch(unit.level, unitId, batchIndex);
 
     Promise.all([loader, storageService.getCompletedBatches()])
@@ -1264,7 +1383,7 @@ function StoryBridgeContent({ unitId, batchIndex, isCapstone, capstoneIndex }) {
   const showBengaliAssist = prefs.bengaliAssist !== false;
   const showCheers = prefs.motivationalCheers !== false;
 
-  const isGatedUnit = unit.level === 'A0';
+  const isGatedUnit = isStoryLevelAvailable(unit.level);
   const unitProgress = getUnitBatchProgress(unit.id, completedBatches);
   const isStoryUnlocked = !isGatedUnit
     ? true

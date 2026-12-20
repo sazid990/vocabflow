@@ -6,7 +6,7 @@ import { vocabService } from '../services/vocabService';
 import { storageService } from '../services/storageService';
 import { srsService } from '../services/srsService';
 import { sfxService } from '../services/sfxService';
-import { getUnitCapstoneStories } from '../services/storyService';
+import { getUnitCapstoneStories, isStoryLevelAvailable } from '../services/storyService';
 import { getBatchUnlockInfo, getNextSequentialTarget } from '../services/progressionService';
 import { getMilestoneProgress } from '../constants/milestones';
 import { ProgressBar } from '../components/common/ProgressBar';
@@ -85,7 +85,7 @@ export function LearnSessionPage() {
     Promise.all([
       vocabService.getStoryForBatch(unit.level, unitId, batchIndex),
       storageService.isStoryCompleted(unitId, batchIndex),
-      unit.level === 'A0' ? getUnitCapstoneStories(unitId) : Promise.resolve([]),
+      isStoryLevelAvailable(unit.level) ? getUnitCapstoneStories(unitId, unit.level) : Promise.resolve([]),
       storageService.getCompletedStories(),
       storageService.getCompletedBatches(),
     ])
@@ -97,7 +97,7 @@ export function LearnSessionPage() {
           setIsStoryCompleted(Boolean(done));
           setUnitCapstones(Array.isArray(capList) ? capList : []);
           setCompletedStoriesSet(new Set(Array.isArray(doneStories) ? doneStories : []));
-          if (unit.level === 'A0') {
+          if (isStoryLevelAvailable(unit.level)) {
             setUnitAllBatchesDone([0, 1, 2, 3].every((idx) => batchesArr.includes(`${unitId}_b${idx}`)));
           }
         }
@@ -195,7 +195,7 @@ export function LearnSessionPage() {
     const batchesNow = await storageService.getCompletedBatches();
     const safeBatches = Array.isArray(batchesNow) ? batchesNow : [];
     setCompletedBatches(safeBatches);
-    if (unit?.level === 'A0') {
+    if (isStoryLevelAvailable(unit?.level)) {
       setUnitAllBatchesDone([0, 1, 2, 3].every((idx) => safeBatches.includes(`${unitId}_b${idx}`)));
     }
     sfxService.playComplete();
@@ -555,7 +555,7 @@ export function LearnSessionPage() {
                   </button>
                 )}
 
-                {unit?.level === 'A0' && unitAllBatchesDone && unitCapstones.length > 0 && (
+                {isStoryLevelAvailable(unit?.level) && unitAllBatchesDone && unitCapstones.length > 0 && (
                   <div className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-[var(--primary)]/35 text-left space-y-3">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--primary-text)] flex items-center gap-1.5">

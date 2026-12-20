@@ -25,7 +25,7 @@ import { sfxService } from '../services/sfxService';
 export function SettingsPage() {
   const navigate = useNavigate();
   const { theme, setTheme } = useTheme();
-  const { dataVersion, user } = useAuth();
+  const { dataVersion, user, resetAllLearningProgress } = useAuth();
   const fileInputRef = useRef(null);
 
   // States
@@ -42,6 +42,8 @@ export function SettingsPage() {
   const [speech, setSpeech] = useState({ rate: 0.85, accent: 'en-US' });
   const [saveStatus, setSaveStatus] = useState('');
   const [showResetModal, setShowResetModal] = useState(false);
+  const [resetting, setResetting] = useState(false);
+  const [resetFeedback, setResetFeedback] = useState(null);
 
   useEffect(() => {
     let active = true;
@@ -167,10 +169,45 @@ export function SettingsPage() {
   };
 
   const handleResetConfirmed = async () => {
-    await storageService.resetAllData();
-    setShowResetModal(false);
-    navigate('/home');
-    window.location.reload();
+    if (resetting) return;
+    sfxService.playTap();
+    setResetting(true);
+    setResetFeedback(null);
+
+    try {
+      const result = await resetAllLearningProgress();
+      setShowResetModal(false);
+
+      if (result.cloudStatus === 'synced') {
+        setResetFeedback({
+          type: 'success',
+          text: 'All learning progress has been reset both on this device and in your Google cloud backup. Your account, display name, and theme are preserved.',
+        });
+      } else if (result.cloudStatus === 'guest') {
+        setResetFeedback({
+          type: 'success',
+          text: 'All local learning progress has been reset to zero. Your display name and theme are preserved.',
+        });
+      } else if (result.cloudStatus === 'offline') {
+        setResetFeedback({
+          type: 'warning',
+          text: 'Local progress was reset, but you are currently offline so cloud backup could not be updated yet. It will overwrite automatically once you reconnect and sync.',
+        });
+      } else {
+        setResetFeedback({
+          type: 'warning',
+          text: `Local progress was reset, but overwriting cloud backup failed (${result.error?.code || result.error?.message || 'unknown error'}). Try again once online so old cloud progress is replaced.`,
+        });
+      }
+    } catch (err) {
+      setShowResetModal(false);
+      setResetFeedback({
+        type: 'warning',
+        text: `Could not complete reset: ${err?.message || 'unknown error'}.`,
+      });
+    } finally {
+      setResetting(false);
+    }
   };
 
   return (
@@ -684,14 +721,34 @@ export function SettingsPage() {
         </div>
 
         {/* Reset Progress Danger Area */}
-        <div className="pt-3 border-t border-[var(--border-light)]">
+        <div className="pt-3 border-t border-[var(--border-light)] space-y-3">
+          {resetFeedback && (
+            <div
+              role="status"
+              className={`p-3 rounded-2xl border text-xs font-medium leading-relaxed flex items-start justify-between gap-3 ${
+                resetFeedback.type === 'success'
+                  ? 'bg-[#EDF1F7] dark:bg-[#1E2B3D] border-[#C4D2E4] dark:border-[#384F6E] text-[#1B365D] dark:text-[#BFD7FF]'
+                  : 'bg-[#FEF3E2] dark:bg-[#3D260D]/60 border-[#F0D4A8] dark:border-[#6B4416] text-[#9A5B13] dark:text-[#F3BA6A]'
+              }`}
+            >
+              <span>{resetFeedback.text}</span>
+              <button
+                type="button"
+                onClick={() => setResetFeedback(null)}
+                className="text-[11px] font-bold underline cursor-pointer shrink-0"
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
           <button
             type="button"
+            disabled={resetting}
             onClick={() => {
               sfxService.playTap();
               setShowResetModal(true);
             }}
-            className="w-full py-3 px-4 rounded-2xl bg-[#FAF0F0] dark:bg-[#2E1B1B] border border-[#E3BCBC] dark:border-[#5C3131] text-[#8C2D2D] dark:text-[#F0A8A8] text-xs font-bold flex items-center justify-center gap-2 hover:bg-[#F5E1E1] transition-all cursor-pointer"
+            className="w-full py-3 px-4 rounded-2xl bg-[#FAF0F0] dark:bg-[#2E1B1B] border border-[#E3BCBC] dark:border-[#5C3131] text-[#8C2D2D] dark:text-[#F0A8A8] text-xs font-bold flex items-center justify-center gap-2 hover:bg-[#F5E1E1] transition-all cursor-pointer disabled:opacity-60"
           >
             <RotateCcw className="w-4 h-4" />
             <span>Reset All Learning Progress</span>
@@ -709,26 +766,28 @@ export function SettingsPage() {
             <div className="space-y-1">
               <h3 className="text-base font-bold text-[var(--text)]">Reset All Data?</h3>
               <p className="text-xs text-[var(--text-muted)]">
-                This will delete all completed batches, review intervals, XP, and streak records. This action cannot be undone.
+                This will delete all completed batches, stories, review intervals, weak words, bookmarks, XP, and streak records{user ? ' both on this device and in your Google cloud backup' : ''}. Your sign-in, display name, and theme stay preserved.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-2 pt-2">
               <button
                 type="button"
+                disabled={resetting}
                 onClick={() => {
                   sfxService.playTap();
                   setShowResetModal(false);
                 }}
-                className="py-2.5 px-3 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] text-xs font-bold text-[var(--text)] cursor-pointer"
+                className="py-2.5 px-3 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] text-xs font-bold text-[var(--text)] cursor-pointer disabled:opacity-50"
               >
                 Cancel
               </button>
               <button
                 type="button"
+                disabled={resetting}
                 onClick={handleResetConfirmed}
-                className="py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer"
+                className="py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer disabled:opacity-60"
               >
-                Yes, Reset All
+                {resetting ? 'Resetting...' : 'Yes, Reset All'}
               </button>
             </div>
           </div>
