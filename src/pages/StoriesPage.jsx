@@ -151,7 +151,7 @@ export function StoriesPage() {
     });
     return count;
   }, [stories, capstones, completedStories]);
-  const fallbackTotal = selectedLevel === 'A1' ? 228 : 162;
+  const fallbackTotal = selectedLevel === 'A2' ? 330 : selectedLevel === 'A1' ? 228 : 162;
 
   return (
     <div className="space-y-5">
@@ -202,7 +202,7 @@ export function StoriesPage() {
       </div>
 
       {!selectedLevelHasStories ? (
-        /* ─── A2–C1 Coming Soon State Card ─── */
+        /* ─── B1–C1 Coming Soon State Card ─── */
         <Card
           data-testid="level-coming-soon-card"
           className="p-6 sm:p-8 text-center space-y-5 bg-[var(--surface)] border border-[var(--border)]"
@@ -219,7 +219,7 @@ export function StoriesPage() {
               Level {selectedLevel} Stories Coming Soon
             </h3>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] font-bengali leading-relaxed">
-              বর্তমানে <strong className="text-[var(--primary-text)]">Level A0</strong> (১৬২টি গল্প) এবং <strong className="text-[var(--primary-text)]">Level A1</strong> (২২৮টি গল্প) চালু রয়েছে। ধাপে ধাপে <strong className="text-[var(--text)]">{selectedLevel}</strong> স্তরের গল্প ও স্পিকিং অনুশীলন যুক্ত হবে।
+              বর্তমানে <strong className="text-[var(--primary-text)]">Level A0</strong> (১৬২টি গল্প), <strong className="text-[var(--primary-text)]">Level A1</strong> (২২৮টি গল্প) এবং <strong className="text-[var(--primary-text)]">Level A2</strong> (৩৩০টি গল্প) চালু রয়েছে। ধাপে ধাপে <strong className="text-[var(--text)]">{selectedLevel}</strong> স্তরের গল্প ও স্পিকিং অনুশীলন যুক্ত হবে।
             </p>
           </div>
 
@@ -239,6 +239,14 @@ export function StoriesPage() {
             >
               <BookOpen className="w-4 h-4" />
               <span>Explore A1 Stories</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSelectLevel('A2')}
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[var(--primary-subtle)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--primary-text)] text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 touch-target cursor-pointer transition-all"
+            >
+              <BookOpen className="w-4 h-4" />
+              <span>Explore A2 Stories</span>
             </button>
             <Link
               to="/"
@@ -627,10 +635,10 @@ export function StoriesPage() {
           {/* ─── Future Levels Notice ─── */}
           <div className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-dashed border-[var(--border)] text-center space-y-1">
             <span className="text-xs font-bold text-[var(--primary-text)] block">
-              Levels A2–C1 Stories Coming Soon
+              Levels B1–C1 Stories Coming Soon
             </span>
             <p className="text-[11px] text-[var(--text-muted)] font-bengali">
-              বর্তমানে লেভেল A0 (১৬২টি গল্প: ১০৮টি ব্যাচ + ৫৪টি পূর্ণ ইউনিট) এবং লেভেল A1 (২২৮টি গল্প: ১৫২টি ব্যাচ + ৭৬টি পূর্ণ ইউনিট) চালু রয়েছে। পরবর্তী ধাপগুলোতে A2 থেকে C1 যুক্ত হবে।
+              বর্তমানে লেভেল A0 (১৬২টি গল্প: ১০৮টি ব্যাচ + ৫৪টি পূর্ণ ইউনিট), লেভেল A1 (২২৮টি গল্প: ১৫২টি ব্যাচ + ৭৬টি পূর্ণ ইউনিট) এবং লেভেল A2 (৩৩০টি গল্প: ২২০টি ব্যাচ + ১১০টি পূর্ণ ইউনিট) চালু রয়েছে। পরবর্তী ধাপগুলোতে B1 থেকে C1 যুক্ত হবে।
             </p>
           </div>
         </>
