@@ -20,7 +20,7 @@ import { AuthContext } from './authContextDef';
 const DEBOUNCE_MS = 2000;
 const IMMEDIATE_COALESCE_MS = 180;
 const REDIRECT_PENDING_KEY = 'vf_auth_redirect_pending';
-const REDIRECT_TIMEOUT_MS = 10000;
+const REDIRECT_TIMEOUT_MS = 4000;
 
 function readRedirectPending() {
   try {
