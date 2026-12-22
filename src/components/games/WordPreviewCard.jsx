@@ -1,8 +1,9 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ChevronRight, ChevronLeft, Volume2, Sparkles } from 'lucide-react';
+import { ChevronRight, ChevronLeft, Sparkles } from 'lucide-react';
 import { CEFRBadge } from '../common/CEFRBadge';
 import { SpeakButton } from '../common/SpeakButton';
+import { isTrueMultiSyllableWord } from '../../utils/gameUtils';
 import { ttsService } from '../../services/ttsService';
 import { sfxService } from '../../services/sfxService';
 import { storageService } from '../../services/storageService';
@@ -10,6 +11,39 @@ import { storageService } from '../../services/storageService';
 export function WordPreviewCard({ word, index, total, onNext, onPrev }) {
   const prefs = storageService.getPreferencesSync();
   const showBengaliAssist = prefs.bengaliAssist !== false;
+  const [speech, setSpeech] = useState(() => ({
+    accent: ttsService.getSettings().accent || 'en-US',
+    rate: ttsService.getSettings().rate || 0.85,
+    voiceGender: ttsService.getSettings().voiceGender || 'female',
+  }));
+
+  useEffect(() => {
+    let active = true;
+    storageService.getSpeechSettings().then((saved) => {
+      if (active && saved) {
+        setSpeech((prev) => ({ ...prev, ...saved }));
+      }
+    }).catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleQuickSpeech = async (updates) => {
+    sfxService.playTap();
+    setSpeech((prev) => ({ ...prev, ...updates }));
+    ttsService.setSettings(updates);
+    await storageService.updateSpeechSettings(updates);
+    if (word?.word) {
+      ttsService.speak(word.word, {
+        accent: updates.accent ?? speech.accent,
+        rate: updates.rate ?? speech.rate,
+        voiceGender: updates.voiceGender ?? speech.voiceGender,
+        audioId: `preview_word_${word.id}`,
+        userInitiated: true,
+      });
+    }
+  };
 
   // Auto-speak pronunciation only when Auto-Play Audio is enabled
   useEffect(() => {
@@ -23,10 +57,9 @@ export function WordPreviewCard({ word, index, total, onNext, onPrev }) {
 
   if (!word) return null;
 
-  const syllablesText =
-    Array.isArray(word.syllables) && word.syllables.length > 0
-      ? word.syllables.join(' • ')
-      : '';
+  const syllablesText = isTrueMultiSyllableWord(word)
+    ? word.syllables.join(' • ')
+    : '';
 
   return (
     <motion.div
@@ -60,12 +93,71 @@ export function WordPreviewCard({ word, index, total, onNext, onPrev }) {
         </div>
 
         {/* Large Prominent Audio Speaker */}
-        <div className="py-1">
+        <div className="py-1 space-y-2.5">
           <SpeakButton
             text={word.word}
+            audioId={`preview_word_${word.id}`}
+            accent={speech.accent}
+            rate={speech.rate}
             size="lg"
+            showErrorInline={true}
             className="shadow-sm hover:scale-105"
           />
+
+          {/* Compact Inline Quick Voice & Speed Controls */}
+          <div
+            data-testid="flashcard-quick-tts"
+            className="flex flex-wrap items-center justify-center gap-1.5"
+          >
+            <div className="inline-flex items-center p-0.5 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)]">
+              {[
+                { accent: 'en-US', label: 'US' },
+                { accent: 'en-GB', label: 'UK' },
+              ].map((item) => {
+                const isActive = speech.accent === item.accent;
+                return (
+                  <button
+                    key={item.accent}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => handleQuickSpeech({ accent: item.accent })}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
+                      isActive
+                        ? 'bg-[var(--primary)] text-white shadow-2xs'
+                        : 'text-[var(--text-muted)] hover:text-[var(--text)]'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="inline-flex items-center p-0.5 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)]">
+              {[
+                { rate: 0.7, label: '0.7x' },
+                { rate: 0.85, label: '0.85x' },
+                { rate: 1.0, label: '1.0x' },
+              ].map((item) => {
+                const isActive = Math.abs((speech.rate || 0.85) - item.rate) < 0.02;
+                return (
+                  <button
+                    key={item.rate}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => handleQuickSpeech({ rate: item.rate })}
+                    className={`px-2 py-1 rounded-lg text-[11px] font-mono font-bold transition-colors cursor-pointer ${
+                      isActive
+                        ? 'bg-[var(--primary)] text-white shadow-2xs'
+                        : 'text-[var(--text-muted)] hover:text-[var(--text)]'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
         {/* Bengali Meaning */}
@@ -82,14 +174,12 @@ export function WordPreviewCard({ word, index, total, onNext, onPrev }) {
               <p className="text-xs lg:text-sm font-medium text-[var(--text)] leading-relaxed flex-1">
                 "{word.example_en}"
               </p>
-              <button
-                type="button"
-                onClick={() => ttsService.speak(word.example_en)}
-                className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--primary-text)] shrink-0 touch-target"
-                title="Listen to sentence"
-              >
-                <Volume2 className="w-4 h-4" />
-              </button>
+              <SpeakButton
+                text={word.example_en}
+                audioId={`preview_ex_${word.id}`}
+                size="sm"
+                className="shrink-0"
+              />
             </div>
             {showBengaliAssist && word.example_bn && (
               <p className="text-[11px] lg:text-xs font-bengali text-[var(--text-muted)] leading-relaxed">

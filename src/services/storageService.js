@@ -21,6 +21,7 @@ export const STORAGE_KEYS = {
   SPEECH_SETTINGS: 'vocabflow_speech_settings',
   ACTIVE_SESSION: 'vocabflow_active_session',
   CHALLENGE_SCORES: 'vocabflow_challenge_scores',
+  DAILY_CHALLENGE: 'vocabflow_daily_challenge',
   LAST_SYNC: 'vocabflow_last_sync_timestamp',
   OWNER_UID: 'vocabflow_owner_uid',
   CUSTOM_PHOTO: 'vocabflow_custom_photo_url',
@@ -71,11 +72,13 @@ const DEFAULT_USER_STATS = {
   studyDates: [],
   rescuesAvailable: 1,
   rescuedDates: [],
-  dailyGoal: 20,
+  dailyGoal: 10,
   todayWordsCount: 0,
   todayDate: getLocalDateString(),
   reviewsTodayCount: 0,
   reviewsTodayDate: getLocalDateString(),
+  storiesTodayCount: 0,
+  storiesTodayDate: getLocalDateString(),
   totalWordsStudied: 0,
   milestone: 1,
   updatedAt: Date.now(),
@@ -92,7 +95,7 @@ const DEFAULT_USER_PROFILE = {
 };
 
 const DEFAULT_USER_PREFERENCES = {
-  dailyGoal: 20,
+  dailyGoal: 10,
   listeningExercises: true,
   autoPlayAudio: true,
   soundEffects: true,
@@ -107,6 +110,7 @@ const DEFAULT_SPEECH_SETTINGS = {
   pitch: 1.0,
   voiceUri: null,
   accent: 'en-US',
+  voiceGender: 'female',
 };
 
 /**
@@ -285,10 +289,12 @@ export const storageService = {
       streak: typeof raw?.streak === 'number' ? raw.streak : 0,
       longestStreak: typeof raw?.longestStreak === 'number' ? raw.longestStreak : (raw?.streak || 0),
       xp: typeof raw?.xp === 'number' ? raw.xp : 0,
-      dailyGoal: typeof raw?.dailyGoal === 'number' ? raw.dailyGoal : 20,
+      dailyGoal: typeof raw?.dailyGoal === 'number' ? raw.dailyGoal : 10,
       todayWordsCount: typeof raw?.todayWordsCount === 'number' ? raw.todayWordsCount : 0,
       reviewsTodayCount: typeof raw?.reviewsTodayCount === 'number' ? raw.reviewsTodayCount : 0,
       reviewsTodayDate: raw?.reviewsTodayDate || todayStr,
+      storiesTodayCount: typeof raw?.storiesTodayCount === 'number' ? raw.storiesTodayCount : 0,
+      storiesTodayDate: raw?.storiesTodayDate || todayStr,
       milestone: raw?.milestone || 1,
     };
     let changed = false;
@@ -302,6 +308,11 @@ export const storageService = {
     if (stats.reviewsTodayDate !== todayStr) {
       stats.reviewsTodayCount = 0;
       stats.reviewsTodayDate = todayStr;
+      changed = true;
+    }
+    if (stats.storiesTodayDate !== todayStr) {
+      stats.storiesTodayCount = 0;
+      stats.storiesTodayDate = todayStr;
       changed = true;
     }
 
@@ -425,6 +436,60 @@ export const storageService = {
     }, { immediate: true });
   },
 
+  async recordStoryCompletedToday(count = 1) {
+    const today = getLocalDateString();
+    await this.recordStudiedWordCount(0);
+    return this.updateUserStats((prev) => {
+      const isNewStoryDay = prev.storiesTodayDate !== today;
+      const nextStoriesToday = isNewStoryDay
+        ? count
+        : (prev.storiesTodayCount || 0) + count;
+      return {
+        ...prev,
+        storiesTodayCount: nextStoriesToday,
+        storiesTodayDate: today,
+      };
+    }, { immediate: true });
+  },
+
+  async getDailyChallengeState() {
+    const today = getLocalDateString();
+    const saved = await safeGet(STORAGE_KEYS.DAILY_CHALLENGE, null);
+    const stats = await this.getUserStats();
+    const target = 5;
+    const activity =
+      (stats.todayWordsCount || 0) +
+      (stats.reviewsTodayCount || 0) +
+      (stats.storiesTodayCount || 0) * 5;
+    const claimed = saved && saved.date === today ? Boolean(saved.claimed) : false;
+    const bonusPoints = saved && saved.date === today ? Number(saved.bonusPoints) || 0 : 0;
+    const progress = Math.min(target, activity + bonusPoints);
+    const state = {
+      date: today,
+      target,
+      progress,
+      completed: progress >= target,
+      claimed,
+      rewardXP: 30,
+      bonusPoints,
+    };
+    if (!saved || saved.date !== today) {
+      await safeSet(STORAGE_KEYS.DAILY_CHALLENGE, state);
+    }
+    return state;
+  },
+
+  async claimDailyChallengeReward() {
+    const current = await this.getDailyChallengeState();
+    if (!current.completed || current.claimed) {
+      return { claimed: false, state: current };
+    }
+    const next = { ...current, claimed: true };
+    await safeSet(STORAGE_KEYS.DAILY_CHALLENGE, next, { immediate: true });
+    await this.addXP(current.rewardXP);
+    return { claimed: true, state: next };
+  },
+
   async getLearnedWordsCount() {
     const [stats, batches, srs] = await Promise.all([
       this.getUserStats(),
@@ -486,6 +551,7 @@ export const storageService = {
     if (!list.includes(storyKey)) {
       list.push(storyKey);
       await safeSet(STORAGE_KEYS.COMPLETED_STORIES, list, { immediate: true });
+      await this.recordStoryCompletedToday(1);
     }
     return list;
   },

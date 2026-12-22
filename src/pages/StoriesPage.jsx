@@ -282,6 +282,28 @@ export function StoriesPage() {
             </p>
           </Card>
 
+          {/* ─── Locked-Level Friendly Bangla Helper Banner ─── */}
+          {(() => {
+            const unlockedBatchCount = stories.filter((ep) =>
+              completedBatchesSet.has(`${ep.unit_id}_b${ep.batch_index}`)
+            ).length;
+            const totalUnitsReady = stories.length || fallbackTotal;
+            if (unlockedBatchCount < Math.max(2, Math.floor(totalUnitsReady * 0.25))) {
+              return (
+                <div
+                  data-testid="stories-unlock-helper-bn"
+                  className="p-3.5 rounded-2xl bg-[var(--primary-subtle)] border border-[var(--border)] flex items-start gap-2.5"
+                >
+                  <Lock className="w-4 h-4 text-[var(--primary-text)] shrink-0 mt-0.5" />
+                  <p className="text-xs font-bengali font-semibold text-[var(--primary-text)] leading-relaxed">
+                    প্রতিটি ইউনিটের ব্যাচ প্র্যাকটিস শেষ করলেই সেই ব্যাচের গল্পগুলো আনলক হয়ে যাবে।
+                  </p>
+                </div>
+              );
+            }
+            return null;
+          })()}
+
           {/* ─── Search Input ─── */}
           <div className="relative">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-[var(--text-muted)]" />

@@ -61,7 +61,7 @@
   },
   {
     "word": "Earth",
-    "meaning_bn": "পৃথিবী / মাটি",
+    "meaning_bn": "পৃথিবী (গ্রহ) / মাটি",
     "example_en": "The earth is our big home.",
     "example_bn": "পৃথিবী আমাদের বড় ঘর।",
     "syllables": [
@@ -225,7 +225,7 @@
     "word": "Wind",
     "meaning_bn": "বাতাস / বায়ু",
     "example_en": "The cool wind feels nice.",
-    "example_bn": "ঠান্ডা বাতাস খুব ভালো লাগে।",
+    "example_bn": "ঠান্ডা বাতাস ভালো লাগে।",
     "syllables": [
       "wind"
     ],
@@ -9471,12 +9471,12 @@
   },
   {
     "word": "Self-doubt",
-    "meaning_bn": "আত্ম-সন্দে হ",
+    "meaning_bn": "আত্ম-সন্দেহ",
     "example_en": "He was suffering from self-doubt.",
     "example_bn": "সে self-doubt এ ভুগছিল।",
     "syllables": [
-      "sel",
-      "fdoubt"
+      "self",
+      "doubt"
     ],
     "level": "A1",
     "category": "Fashion & Style",
@@ -34476,16 +34476,15 @@
     "id": "w2594"
   },
   {
-    "word": "Horse-archer tactic",
-    "meaning_bn": "ঘোড়সওয়ার তীরন্দাজ কৌশল",
-    "example_en": "His horse-archer tactic had failed.",
-    "example_bn": "তার horse-archer tactic ভেঙে গিয়েছিল।",
+    "word": "Transparency",
+    "meaning_bn": "স্বচ্ছতা",
+    "example_en": "Transparency builds strong trust in a team.",
+    "example_bn": "স্বচ্ছতা একটি দলে দৃঢ় বিশ্বাস গড়ে তোলে।",
     "syllables": [
-      "hor",
-      "sear",
-      "cher",
-      "tac",
-      "tic"
+      "trans",
+      "pa",
+      "ren",
+      "cy"
     ],
     "level": "B1",
     "category": "Ethics & Morality",
@@ -37902,7 +37901,7 @@
   },
   {
     "word": "Guild",
-    "meaning_bn": "গেমিংং টিম",
+    "meaning_bn": "গেমিং টিম",
     "example_en": "He was playing his guild’s special mission.",
     "example_bn": "সে guild এর special mission খেলছিল।",
     "syllables": [
@@ -43107,15 +43106,13 @@
     "id": "w3219"
   },
   {
-    "word": "Horse archer",
-    "meaning_bn": "ঘোড়ায় চড়া ধনুর্ধর",
-    "example_en": "Their horse archers were skilled.",
-    "example_bn": "তাদের horse archers ছিল খুব পারদর্শী।",
+    "word": "Setback",
+    "meaning_bn": "বাধা / ধাক্কা",
+    "example_en": "Every setback teaches us a useful lesson.",
+    "example_bn": "প্রতিটি বাধা আমাদের একটি দরকারি শিক্ষা দেয়।",
     "syllables": [
-      "hor",
-      "se",
-      "ar",
-      "cher"
+      "set",
+      "back"
     ],
     "level": "B1",
     "category": "Survival & Resilience",
@@ -52590,17 +52587,15 @@
     "id": "w3892"
   },
   {
-    "word": "Surveillancezone",
+    "word": "Surveillance zone",
     "meaning_bn": "নজরদারির এলাকা",
     "example_en": "They crossed surveillance zones.",
     "example_bn": "তারা surveillance zones ডিঙিয়ে যায়।",
     "syllables": [
       "sur",
       "veil",
-      "lan",
-      "ce",
-      "zo",
-      "ne"
+      "lance",
+      "zone"
     ],
     "level": "C1",
     "category": "Ethics & Morality",
@@ -53602,14 +53597,14 @@
     "id": "w3962"
   },
   {
-    "word": "Crimsonmark",
-    "meaning_bn": "লাল গোলাপের চিহ্ন",
-    "example_en": "He always left behind a crimson mark.",
-    "example_bn": "প্রতিবার সে রেখে যেত এক crimson mark।",
+    "word": "Counterpart",
+    "meaning_bn": "সমকক্ষ / প্রতিরূপ",
+    "example_en": "She spoke with her counterpart in the other office.",
+    "example_bn": "তিনি অন্য অফিসের তার সমকক্ষের সাথে কথা বললেন।",
     "syllables": [
-      "crim",
-      "son",
-      "mark"
+      "coun",
+      "ter",
+      "part"
     ],
     "level": "C1",
     "category": "Power & Strategy",

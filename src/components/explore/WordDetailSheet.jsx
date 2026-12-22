@@ -3,6 +3,7 @@ import { Bookmark, BookmarkCheck, Sparkles } from 'lucide-react';
 import { BottomSheet } from '../common/BottomSheet';
 import { CEFRBadge } from '../common/CEFRBadge';
 import { SpeakButton } from '../common/SpeakButton';
+import { isTrueMultiSyllableWord } from '../../utils/gameUtils';
 import { storageService } from '../../services/storageService';
 import { sfxService } from '../../services/sfxService';
 
@@ -23,10 +24,9 @@ export function WordDetailSheet({ word, isOpen, onClose }) {
     setIsBookmarked(nextState);
   };
 
-  const syllablesDisplay =
-    Array.isArray(word.syllables) && word.syllables.length > 0
-      ? word.syllables.join(' • ')
-      : word.word;
+  const syllablesDisplay = isTrueMultiSyllableWord(word)
+    ? word.syllables.join(' • ')
+    : '';
 
   return (
     <BottomSheet isOpen={isOpen} onClose={onClose} title="Word Details">
@@ -38,7 +38,7 @@ export function WordDetailSheet({ word, isOpen, onClose }) {
               {word.word}
             </h2>
             <p className="text-sm font-mono text-[var(--text-muted)] tracking-wider">
-              {syllablesDisplay}
+              {syllablesDisplay || word.word}
             </p>
             <div className="flex items-center gap-2 pt-1">
               <CEFRBadge level={word.level} fullLabel />
@@ -67,7 +67,7 @@ export function WordDetailSheet({ word, isOpen, onClose }) {
                 <Bookmark className="w-5 h-5" />
               )}
             </button>
-            <SpeakButton text={word.word} size="lg" />
+            <SpeakButton text={word.word} audioId={`detail_word_${word.id}`} size="lg" showErrorInline={true} />
           </div>
         </div>
 

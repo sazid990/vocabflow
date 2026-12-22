@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Link, Outlet, useLocation } from 'react-router-dom';
 import {
   Home,
   BookOpen,
@@ -94,6 +94,14 @@ export function AppShell() {
     { to: '/profile', label: 'Profile', icon: User },
   ];
 
+  const isNavItemActive = (to) => {
+    const p = location.pathname;
+    if (to === '/profile') {
+      return p === '/profile' || p.startsWith('/profile/') || p === '/settings' || p.startsWith('/settings/');
+    }
+    return p === to || p.startsWith(`${to}/`);
+  };
+
   return (
     <div className="min-h-screen bg-[var(--bg)] flex transition-colors">
       {/* ─── Desktop Left Sidebar (Visible on lg: screens >= 1024px) ─── */}
@@ -120,22 +128,22 @@ export function AppShell() {
           <nav className="space-y-1.5">
             {navItems.map((item) => {
               const Icon = item.icon;
+              const isActive = isNavItemActive(item.to);
               return (
-                <NavLink
+                <Link
                   key={item.to}
                   to={item.to}
                   onClick={() => sfxService.playTap()}
-                  className={({ isActive }) =>
-                    `flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold transition-all ${
-                      isActive
-                        ? 'bg-[var(--primary)] text-white shadow-xs'
-                        : 'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-hover)]'
-                    }`
-                  }
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold ${
+                    isActive
+                      ? 'bg-[var(--primary)] text-white shadow-xs'
+                      : 'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-hover)] transition-colors duration-150'
+                  }`}
                 >
                   <Icon className="w-5 h-5 shrink-0" />
                   <span>{item.label}</span>
-                </NavLink>
+                </Link>
               );
             })}
           </nav>
@@ -280,37 +288,33 @@ export function AppShell() {
           <div className="max-w-md mx-auto flex items-center justify-around px-1.5 py-1.5 pb-safe">
             {navItems.map((item) => {
               const Icon = item.icon;
+              const isActive = isNavItemActive(item.to);
               return (
-                <NavLink
+                <Link
                   key={item.to}
                   to={item.to}
                   onClick={() => sfxService.playTap()}
-                  className={({ isActive }) =>
-                    `flex-1 min-w-0 flex flex-col items-center justify-center py-1 px-0.5 rounded-2xl transition-all duration-200 touch-target relative select-none ${
-                      isActive
-                        ? 'text-[var(--primary-text)] font-bold scale-105'
-                        : 'text-[var(--text-muted)] font-medium hover:text-[var(--text)]'
-                    }`
-                  }
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`flex-1 min-w-0 flex flex-col items-center justify-center py-1 px-0.5 rounded-2xl touch-target relative select-none ${
+                    isActive
+                      ? 'text-[var(--primary-text)] font-bold'
+                      : 'text-[var(--text-muted)] font-medium hover:text-[var(--text)]'
+                  }`}
                 >
-                  {({ isActive }) => (
-                    <>
-                      <div
-                        className={`p-1 rounded-xl shrink-0 transition-colors ${
-                          isActive ? 'bg-[var(--primary-subtle)]' : ''
-                        }`}
-                      >
-                        <Icon className="w-4.5 h-4.5 sm:w-5 sm:h-5 shrink-0" />
-                      </div>
-                      <span className="text-[10px] sm:text-[11px] tracking-tight mt-0.5 truncate max-w-full">
-                        {item.label}
-                      </span>
-                      {isActive && (
-                        <div className="absolute -bottom-1 w-1.5 h-1.5 shrink-0 aspect-square rounded-full bg-[var(--primary)]" />
-                      )}
-                    </>
+                  <div
+                    className={`p-1 rounded-xl shrink-0 ${
+                      isActive ? 'bg-[var(--primary-subtle)]' : ''
+                    }`}
+                  >
+                    <Icon className="w-4.5 h-4.5 sm:w-5 sm:h-5 shrink-0" />
+                  </div>
+                  <span className="text-[10px] sm:text-[11px] tracking-tight mt-0.5 truncate max-w-full">
+                    {item.label}
+                  </span>
+                  {isActive && (
+                    <div className="absolute -bottom-1 w-1.5 h-1.5 shrink-0 aspect-square rounded-full bg-[var(--primary)]" />
                   )}
-                </NavLink>
+                </Link>
               );
             })}
           </div>

@@ -13,41 +13,40 @@
     ],
     "story_lines": [
       {
-        "en": "A white bird and a black crow.",
-        "bn": "একটি সাদা পাখি এবং একটি কালো কাক।",
+        "en": "Look! It is a white bird.",
+        "bn": "দেখো! এটি একটি সাদা পাখি।",
         "used_words": [
-          "Bird",
-          "Crow"
+          "Bird"
         ]
       },
       {
-        "en": "A big white cloud.",
-        "bn": "একটি বড় সাদা মেঘ।",
+        "en": "It is a big white cloud.",
+        "bn": "এটি একটি বড় সাদা মেঘ।",
         "used_words": [
           "Cloud"
         ]
       },
       {
-        "en": "The small duck and the big cow.",
-        "bn": "ছোট হাঁসটি এবং বড় গরু।",
+        "en": "I see a black crow and an old duck.",
+        "bn": "আমি একটি কালো কাক ও একটি বয়স্ক হাঁস দেখি।",
         "used_words": [
-          "Duck",
-          "Cow"
-        ]
-      },
-      {
-        "en": "A black bird and a white duck.",
-        "bn": "একটি কালো পাখি এবং একটি সাদা হাঁস।",
-        "used_words": [
-          "Bird",
+          "Crow",
           "Duck"
         ]
       },
       {
-        "en": "The cow, the crow, and the cloud.",
-        "bn": "গরুটি, কাকটি এবং মেঘটি।",
+        "en": "The cow is big, and the duck is small.",
+        "bn": "গরুটি বড়, ও হাঁসটি ছোট।",
         "used_words": [
           "Cow",
+          "Duck"
+        ]
+      },
+      {
+        "en": "The bird, the crow, and the cloud are nice.",
+        "bn": "পাখিটি, কাকটি ও মেঘটি সুন্দর।",
+        "used_words": [
+          "Bird",
           "Crow",
           "Cloud"
         ]
@@ -55,82 +54,86 @@
     ],
     "conversions": [
       {
-        "prompt_bn": "একটি সাদা পাখি এবং একটি কালো কাক।",
-        "expected_en": "A white bird and a black crow.",
+        "prompt_bn": "এটি একটি সাদা পাখি।",
+        "expected_en": "It is a white bird.",
         "accepted_variants": [
-          "A black crow and a white bird."
+          "It's a white bird."
         ],
         "required_keywords": [
-          "bird",
-          "crow"
+          "white",
+          "bird"
         ],
         "word_tiles": [
-          "A",
+          "It",
+          "is",
+          "a",
           "white",
           "bird",
-          "and",
+          "cow",
+          "duck"
+        ]
+      },
+      {
+        "prompt_bn": "আমি একটি কালো কাক ও একটি বয়স্ক হাঁস দেখি।",
+        "expected_en": "I see a black crow and an old duck.",
+        "accepted_variants": [
+          "I see an old duck and a black crow."
+        ],
+        "required_keywords": [
+          "crow",
+          "duck"
+        ],
+        "word_tiles": [
+          "I",
+          "see",
           "a",
           "black",
           "crow",
+          "and",
+          "an",
+          "old",
           "duck",
           "cloud"
         ]
       },
       {
-        "prompt_bn": "একটি বড় সাদা মেঘ।",
-        "expected_en": "A big white cloud.",
+        "prompt_bn": "গরুটি বড় ও হাঁসটি ছোট।",
+        "expected_en": "The cow is big and the duck is small.",
         "accepted_variants": [
-          "The big white cloud."
+          "The duck is small and the cow is big."
         ],
         "required_keywords": [
-          "cloud"
-        ],
-        "word_tiles": [
-          "A",
-          "big",
-          "white",
-          "cloud",
           "cow",
-          "bird"
-        ]
-      },
-      {
-        "prompt_bn": "ছোট হাঁসটি এবং বড় গরুটি।",
-        "expected_en": "The small duck and the big cow.",
-        "accepted_variants": [
-          "A small duck and a big cow."
-        ],
-        "required_keywords": [
-          "duck",
-          "cow"
+          "duck"
         ],
         "word_tiles": [
           "The",
-          "small",
-          "duck",
+          "cow",
+          "is",
+          "big",
           "and",
           "the",
-          "big",
-          "cow",
-          "crow",
-          "white"
+          "duck",
+          "is",
+          "small",
+          "bird"
         ]
       }
     ],
     "grammarNote": {
       "rule_title_bn": "a / an / the এবং and",
-      "explanation_bn": "একটি কিছু বলতে আগে \"a\" (বা স্বরধ্বনির আগে \"an\") এবং নির্দিষ্ট কিছু দেখাতে \"the\" বসে। দুটি শব্দ জোড়া দিতে মাঝখানে \"and\" (এবং) বসাই।",
+      "explanation_bn": "একটি বোঝাতে আগে \"a\" বসে (a white bird), স্বরধ্বনির আগে \"an\" বসে (an old duck), আর নির্দিষ্ট কিছু বোঝাতে \"the\" বসে (the cow = গরুটি)। দুটি শব্দ জোড়া দিতে \"and\" (ও/এবং) বসাই।",
       "examples": [
         {
-          "en": "A white bird and a black crow.",
-          "bn": "একটি সাদা পাখি ও একটি কালো কাক।"
+          "en": "I see a black crow and an old duck.",
+          "bn": "আমি একটি কালো কাক ও একটি বয়স্ক হাঁস দেখি।"
         },
         {
-          "en": "The small duck and the big cow.",
-          "bn": "ছোট হাঁসটি ও বড় গরুটি।"
+          "en": "The cow is big and the duck is small.",
+          "bn": "গরুটি বড় ও হাঁসটি ছোট।"
         }
       ],
-      "easy_tip_bn": "একটি = a / an, নির্দিষ্ট = the, আর জোড়া দিতে = and!"
+      "easy_tip_bn": "একটি = a / an (স্বরধ্বনির আগে an), নির্দিষ্ট (-টি) = the, জোড়া দিতে = and!"
     }
   },
   {
@@ -147,23 +150,22 @@
     ],
     "story_lines": [
       {
-        "en": "I see a small flower and the earth.",
-        "bn": "আমি একটি ছোট ফুল এবং মাটি দেখি।",
+        "en": "The earth is our big home.",
+        "bn": "পৃথিবী আমাদের বড় ঘর।",
         "used_words": [
-          "Flower",
           "Earth"
         ]
       },
       {
-        "en": "We see green grass.",
-        "bn": "আমরা সবুজ ঘাস দেখি।",
+        "en": "We see soft green grass.",
+        "bn": "আমরা নরম সবুজ ঘাস দেখি।",
         "used_words": [
           "Grass"
         ]
       },
       {
-        "en": "The goat and the horse eat the grass.",
-        "bn": "ছাগলটি এবং ঘোড়াটি ঘাস খায়।",
+        "en": "The goat and the horse eat green grass.",
+        "bn": "ছাগলটি ও ঘোড়াটি সবুজ ঘাস খায়।",
         "used_words": [
           "Goat",
           "Horse",
@@ -171,68 +173,68 @@
         ]
       },
       {
-        "en": "He sees the small flower.",
-        "bn": "সে ছোট ফুলটি দেখে।",
+        "en": "He sees a small red flower.",
+        "bn": "সে একটি ছোট লাল ফুল দেখে।",
         "used_words": [
           "Flower"
         ]
       },
       {
-        "en": "They like the earth and the horse.",
-        "bn": "তারা মাটি ও ঘোড়া পছন্দ করে।",
+        "en": "They like the horse and the flower.",
+        "bn": "তারা ঘোড়াটি ও ফুলটি পছন্দ করে।",
         "used_words": [
-          "Earth",
-          "Horse"
+          "Horse",
+          "Flower"
         ]
       }
     ],
     "conversions": [
       {
-        "prompt_bn": "আমি একটি ছোট ফুল এবং মাটি দেখি।",
-        "expected_en": "I see a small flower and the earth.",
+        "prompt_bn": "পৃথিবী আমাদের বড় ঘর।",
+        "expected_en": "The earth is our big home.",
         "accepted_variants": [
-          "I see the small flower and the earth."
+          "Earth is our big home."
         ],
         "required_keywords": [
-          "flower",
-          "earth"
+          "earth",
+          "home"
         ],
         "word_tiles": [
-          "I",
-          "see",
-          "a",
-          "small",
-          "flower",
-          "and",
-          "the",
+          "The",
           "earth",
+          "is",
+          "our",
+          "big",
+          "home",
           "grass",
           "goat"
         ]
       },
       {
-        "prompt_bn": "আমরা সবুজ ঘাস দেখি।",
-        "expected_en": "We see green grass.",
+        "prompt_bn": "আমরা নরম সবুজ ঘাস দেখি।",
+        "expected_en": "We see soft green grass.",
         "accepted_variants": [
-          "We see the green grass."
+          "We see soft and green grass."
         ],
         "required_keywords": [
+          "we",
           "grass"
         ],
         "word_tiles": [
           "We",
           "see",
+          "soft",
           "green",
           "grass",
-          "horse",
-          "flower"
+          "flower",
+          "horse"
         ]
       },
       {
-        "prompt_bn": "ছাগলটি এবং ঘোড়াটি ঘাস খায়।",
-        "expected_en": "The goat and the horse eat the grass.",
+        "prompt_bn": "ছাগলটি ও ঘোড়াটি সবুজ ঘাস খায়।",
+        "expected_en": "The goat and the horse eat green grass.",
         "accepted_variants": [
-          "A goat and a horse eat grass."
+          "The horse and the goat eat green grass."
         ],
         "required_keywords": [
           "goat",
@@ -246,27 +248,26 @@
           "the",
           "horse",
           "eat",
-          "the",
+          "green",
           "grass",
-          "earth",
-          "bird"
+          "earth"
         ]
       }
     ],
     "grammarNote": {
-      "rule_title_bn": "আমি, তুমি, আমরা ও সহজ কাজ (I / we / he / they + Verb)",
-      "explanation_bn": "আমি = I, তুমি = you, আমরা = we, সে = he / she, এটি = it, তারা = they। এরপর কাজ বসালে সহজ বাক্য তৈরি হয় (I see, we see)।",
+      "rule_title_bn": "I / we / they + verb এবং he / she / it + verb-s",
+      "explanation_bn": "I, we, you, they থাকলে মূল ক্রিয়া বসে (I see, we see, they like)। কিন্তু he, she বা it থাকলে ক্রিয়ার শেষে \"-s\" যোগ হয় (He sees = সে দেখে)।",
       "examples": [
         {
-          "en": "I see a small flower.",
-          "bn": "আমি একটি ছোট ফুল দেখি।"
+          "en": "We see soft green grass.",
+          "bn": "আমরা নরম সবুজ ঘাস দেখি।"
         },
         {
-          "en": "They like the horse.",
-          "bn": "তারা ঘোড়াটি পছন্দ করে।"
+          "en": "He sees a small red flower.",
+          "bn": "সে একটি ছোট লাল ফুল দেখে।"
         }
       ],
-      "easy_tip_bn": "কে (I / we / they) + কী কাজ করে (see / eat / like)!"
+      "easy_tip_bn": "I / we / they → see, কিন্তু he / she / it → sees!"
     }
   },
   {
@@ -284,36 +285,36 @@
     "story_lines": [
       {
         "en": "The lake is big and blue.",
-        "bn": "হ্রদটি বড় এবং নীল।",
+        "bn": "হ্রদটি বড় ও নীল।",
         "used_words": [
           "Lake"
         ]
       },
       {
         "en": "The mountain and the river are big.",
-        "bn": "পাহাড়টি এবং নদীটি বড়।",
+        "bn": "পাহাড়টি ও নদীটি বড়।",
         "used_words": [
           "Mountain",
           "River"
         ]
       },
       {
-        "en": "A red rose is good.",
+        "en": "A red rose is nice.",
         "bn": "একটি লাল গোলাপ সুন্দর।",
         "used_words": [
           "Rose"
         ]
       },
       {
-        "en": "I am glad, and rain is cool.",
-        "bn": "আমি খুশি, এবং বৃষ্টি ঠান্ডা।",
+        "en": "The rain is cool, so I am happy.",
+        "bn": "বৃষ্টিটি ঠান্ডা, তাই আমি খুশি।",
         "used_words": [
           "Rain"
         ]
       },
       {
-        "en": "We see a white rose and a clean lake.",
-        "bn": "আমরা একটি সাদা গোলাপ ও একটি পরিষ্কার হ্রদ দেখি।",
+        "en": "We see a red rose near the blue lake.",
+        "bn": "আমরা নীল হ্রদের কাছে একটি লাল গোলাপ দেখি।",
         "used_words": [
           "Rose",
           "Lake"
@@ -322,13 +323,14 @@
     ],
     "conversions": [
       {
-        "prompt_bn": "হ্রদটি বড় এবং নীল।",
+        "prompt_bn": "হ্রদটি বড় ও নীল।",
         "expected_en": "The lake is big and blue.",
         "accepted_variants": [
-          "A lake is big and blue."
+          "The lake is blue and big."
         ],
         "required_keywords": [
-          "lake"
+          "lake",
+          "blue"
         ],
         "word_tiles": [
           "The",
@@ -342,7 +344,7 @@
         ]
       },
       {
-        "prompt_bn": "পাহাড়টি এবং নদীটি বড়।",
+        "prompt_bn": "পাহাড়টি ও নদীটি বড়।",
         "expected_en": "The mountain and the river are big.",
         "accepted_variants": [
           "The river and the mountain are big."
@@ -365,19 +367,21 @@
       },
       {
         "prompt_bn": "একটি লাল গোলাপ সুন্দর।",
-        "expected_en": "A red rose is good.",
+        "expected_en": "A red rose is nice.",
         "accepted_variants": [
-          "The red rose is good."
+          "One red rose is nice."
         ],
         "required_keywords": [
-          "rose"
+          "red",
+          "rose",
+          "nice"
         ],
         "word_tiles": [
           "A",
           "red",
           "rose",
           "is",
-          "good",
+          "nice",
           "rain",
           "big"
         ]
@@ -385,18 +389,18 @@
     ],
     "grammarNote": {
       "rule_title_bn": "am / is / are (আছে / হয়)",
-      "explanation_bn": "আমি হলে \"am\" (I am glad), একটি জিনিস হলে \"is\" (The lake is big), আর দুটো বা বেশি হলে \"are\" (are big) বসে।",
+      "explanation_bn": "আমি হলে \"am\" (I am happy), একটি জিনিস হলে \"is\" (The lake is big), আর দুটি বা বেশি হলে \"are\" (The mountain and the river are big) বসে।",
       "examples": [
         {
-          "en": "The lake is big.",
-          "bn": "হ্রদটি বড়।"
+          "en": "The rain is cool, so I am happy.",
+          "bn": "বৃষ্টিটি ঠান্ডা, তাই আমি খুশি।"
         },
         {
           "en": "The mountain and the river are big.",
           "bn": "পাহাড়টি ও নদীটি বড়।"
         }
       ],
-      "easy_tip_bn": "I → am, একটি → is, অনেক/দুটো → are!"
+      "easy_tip_bn": "I → am, একটি → is, দুটি/অনেক → are!"
     }
   },
   {
@@ -413,48 +417,49 @@
     ],
     "story_lines": [
       {
-        "en": "This tree is big and green.",
-        "bn": "এই গাছটি বড় এবং সবুজ।",
+        "en": "This tree is tall and green.",
+        "bn": "এই গাছটি লম্বা ও সবুজ।",
         "used_words": [
           "Tree"
         ]
       },
       {
-        "en": "That sea is wide and blue.",
-        "bn": "ওই সমুদ্রটি প্রশস্ত এবং নীল।",
+        "en": "That sea is big and blue.",
+        "bn": "ওই সমুদ্রটি বড় ও নীল।",
         "used_words": [
           "Sea"
         ]
       },
       {
-        "en": "Here is a white sheep.",
-        "bn": "এখানে একটি সাদা ভেড়া আছে।",
+        "en": "There is a white sheep near the sea.",
+        "bn": "সমুদ্রের কাছে একটি সাদা ভেড়া আছে।",
         "used_words": [
-          "Sheep"
+          "Sheep",
+          "Sea"
         ]
       },
       {
-        "en": "There is cool wind.",
-        "bn": "ওখানে ঠান্ডা বাতাস আছে।",
+        "en": "The cool wind feels nice.",
+        "bn": "ঠান্ডা বাতাস ভালো লাগে।",
         "used_words": [
           "Wind"
         ]
       },
       {
-        "en": "This is an arm, and that is a big tree.",
-        "bn": "এটি একটি বাহু, এবং ওটি একটি বড় গাছ।",
+        "en": "Here is a big tree, and this is my arm.",
+        "bn": "এখানে একটি বড় গাছ আছে, ও এটি আমার বাহু।",
         "used_words": [
-          "Arm",
-          "Tree"
+          "Tree",
+          "Arm"
         ]
       }
     ],
     "conversions": [
       {
-        "prompt_bn": "এই গাছটি বড় এবং সবুজ।",
-        "expected_en": "This tree is big and green.",
+        "prompt_bn": "এই গাছটি লম্বা ও সবুজ।",
+        "expected_en": "This tree is tall and green.",
         "accepted_variants": [
-          "This tree is green and big."
+          "This tree is green and tall."
         ],
         "required_keywords": [
           "this",
@@ -464,7 +469,7 @@
           "This",
           "tree",
           "is",
-          "big",
+          "tall",
           "and",
           "green",
           "sea",
@@ -472,36 +477,35 @@
         ]
       },
       {
-        "prompt_bn": "ওখানে ঠান্ডা বাতাস আছে।",
-        "expected_en": "There is cool wind.",
+        "prompt_bn": "ঠান্ডা বাতাস ভালো লাগে।",
+        "expected_en": "The cool wind feels nice.",
         "accepted_variants": [
-          "Here is cool wind."
+          "Cool wind feels nice."
         ],
         "required_keywords": [
-          "there",
+          "cool",
           "wind"
         ],
         "word_tiles": [
-          "There",
-          "is",
+          "The",
           "cool",
           "wind",
+          "feels",
+          "nice",
           "sheep",
           "arm"
         ]
       },
       {
-        "prompt_bn": "এখানে একটি সাদা ভেড়া আছে।",
-        "expected_en": "Here is a white sheep.",
-        "accepted_variants": [
-          "There is a white sheep."
-        ],
+        "prompt_bn": "ওখানে একটি সাদা ভেড়া আছে।",
+        "expected_en": "There is a white sheep.",
+        "accepted_variants": [],
         "required_keywords": [
-          "here",
+          "there",
           "sheep"
         ],
         "word_tiles": [
-          "Here",
+          "There",
           "is",
           "a",
           "white",
@@ -513,15 +517,15 @@
     ],
     "grammarNote": {
       "rule_title_bn": "this / that / here / there",
-      "explanation_bn": "কাছের জিনিস দেখাতে \"this\" (এই), দূরের জিনিস \"that\" (ওই), এখানে = \"here\", এবং ওখানে = \"there\" বসাই।",
+      "explanation_bn": "কাছের জিনিস দেখাতে \"this\" (এই), দূরের জিনিস \"that\" (ওই), এখানে = \"here\", এবং ওখানে = \"there\" বসাই। গণনা করা যায় এমন একটি জিনিসের ক্ষেত্রে \"There is a...\" (যেমন: There is a white sheep) ব্যবহার করি।",
       "examples": [
         {
-          "en": "This tree is big.",
-          "bn": "এই গাছটি বড়।"
+          "en": "This tree is tall and green.",
+          "bn": "এই গাছটি লম্বা ও সবুজ।"
         },
         {
-          "en": "There is cool wind.",
-          "bn": "ওখানে ঠান্ডা বাতাস আছে।"
+          "en": "There is a white sheep near the sea.",
+          "bn": "সমুদ্রের কাছে একটি সাদা ভেড়া আছে।"
         }
       ],
       "easy_tip_bn": "কাছে = this / here, দূরে = that / there!"
@@ -715,9 +719,7 @@
       {
         "prompt_bn": "একটি আঙুল হাতের কাছে আছে।",
         "expected_en": "A finger is near the hand.",
-        "accepted_variants": [
-          "The finger is near the hand."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "finger",
           "hand",
@@ -737,9 +739,7 @@
       {
         "prompt_bn": "পায়ের পাতাটি পায়ের পাশে আছে।",
         "expected_en": "The foot is by the leg.",
-        "accepted_variants": [
-          "A foot is by a leg."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "foot",
           "leg",
@@ -895,9 +895,7 @@
       {
         "prompt_bn": "ছাগলটির একটি ভরা পেট আছে।",
         "expected_en": "The goat has a full stomach.",
-        "accepted_variants": [
-          "A goat has a full stomach."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "has",
           "stomach"
@@ -1030,9 +1028,7 @@
       {
         "prompt_bn": "জিভটি মুখের ভেতরে আছে।",
         "expected_en": "The tongue is in the mouth.",
-        "accepted_variants": [
-          "A tongue is in the mouth."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "tongue",
           "in"
@@ -1168,9 +1164,7 @@
       {
         "prompt_bn": "একটি পাখি একটি জীবন্ত জিনিস।",
         "expected_en": "A bird is a living thing.",
-        "accepted_variants": [
-          "The bird is a living thing."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "bird",
           "living"
@@ -1402,9 +1396,7 @@
       {
         "prompt_bn": "জ্যাকেটটিতে একটি ছোট পকেট আছে।",
         "expected_en": "The jacket has a small pocket.",
-        "accepted_variants": [
-          "A jacket has a small pocket."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "jacket",
           "pocket"
@@ -1587,9 +1579,7 @@
       {
         "prompt_bn": "মেঘটি ধূসর ও কালো।",
         "expected_en": "The cloud is gray and black.",
-        "accepted_variants": [
-          "A cloud is gray and black."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "gray",
           "black"
@@ -1679,9 +1669,7 @@
       {
         "prompt_bn": "একটি বাদামি ঘোড়া ও একটি সবুজ গাছ আছে।",
         "expected_en": "There is a brown horse and a green tree.",
-        "accepted_variants": [
-          "A brown horse and a green tree are here."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "brown",
           "green"
@@ -1703,9 +1691,7 @@
       {
         "prompt_bn": "সোনালি মুদ্রাটি গোল।",
         "expected_en": "The gold coin is round.",
-        "accepted_variants": [
-          "A gold coin is round."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "gold",
           "round"
@@ -1723,9 +1709,7 @@
       {
         "prompt_bn": "কমলা ফুলটি ও গোলাপি গোলাপটি ঘাসে আছে।",
         "expected_en": "The orange flower and the pink rose are in the grass.",
-        "accepted_variants": [
-          "An orange flower and a pink rose are in the grass."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "orange",
           "pink"
@@ -2275,9 +2259,7 @@
       {
         "prompt_bn": "একটি নোংরা জুতো মাদুরের ওপর আছে।",
         "expected_en": "A dirty shoe is on the mat.",
-        "accepted_variants": [
-          "The dirty shoe is on the mat."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "dirty",
           "mat"
@@ -2369,9 +2351,7 @@
       {
         "prompt_bn": "একটি দ্রুত ঘোড়া নদীর পাশে দৌড়ায়।",
         "expected_en": "A fast horse runs by the river.",
-        "accepted_variants": [
-          "The fast horse runs by the river."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "fast",
           "horse"
@@ -2391,9 +2371,7 @@
       {
         "prompt_bn": "কাপটি গরম চায়ে ভরা।",
         "expected_en": "The cup is full of hot tea.",
-        "accepted_variants": [
-          "A cup is full of hot tea."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "full",
           "hot"
@@ -2543,9 +2521,7 @@
       {
         "prompt_bn": "ছেলেটির মন খারাপ।",
         "expected_en": "The boy is sad.",
-        "accepted_variants": [
-          "A boy is sad."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "boy",
           "sad"
@@ -2634,9 +2610,7 @@
       {
         "prompt_bn": "লম্বা গাছটি পার্কে আছে।",
         "expected_en": "The tall tree is in the park.",
-        "accepted_variants": [
-          "A tall tree is in the park."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "tall",
           "tree"
@@ -2815,9 +2789,7 @@
       {
         "prompt_bn": "মেয়েটি একটি স্পষ্ট নাম বলে।",
         "expected_en": "The girl tells a clear name.",
-        "accepted_variants": [
-          "A girl tells a clear name."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "name"
         ],
@@ -4375,9 +4347,7 @@
       {
         "prompt_bn": "সেপ্টেম্বরে একটি উজ্জ্বল হাতঘড়ি আছে।",
         "expected_en": "There is a bright watch in September.",
-        "accepted_variants": [
-          "A bright watch is here in September."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "bright",
           "watch",
@@ -4550,9 +4520,7 @@
       {
         "prompt_bn": "একটি মোটা বিড়াল মাদুরে বসে।",
         "expected_en": "A fat cat sits on a mat.",
-        "accepted_variants": [
-          "The fat cat sits on the mat."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "fat",
           "cat"
@@ -4644,9 +4612,7 @@
       {
         "prompt_bn": "একটি উঁচু পাহাড় ও একটি নিচু টিলা আছে।",
         "expected_en": "There is a high mountain and a low hill.",
-        "accepted_variants": [
-          "A high mountain and a low hill are here."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "high",
           "low"
@@ -4690,9 +4656,7 @@
       {
         "prompt_bn": "একজন দয়ালু মেয়ে দুধ দেয়।",
         "expected_en": "A kind girl gives milk.",
-        "accepted_variants": [
-          "The kind girl gives warm milk."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "kind",
           "girl"
@@ -4783,9 +4747,7 @@
       {
         "prompt_bn": "মোটা দড়িটি শক্তিশালী।",
         "expected_en": "The thick rope is strong.",
-        "accepted_variants": [
-          "A thick rope is strong."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "thick",
           "strong"
@@ -4803,9 +4765,7 @@
       {
         "prompt_bn": "পাতলা পাতাটি এখানে আছে।",
         "expected_en": "The thin page is here.",
-        "accepted_variants": [
-          "A thin page is here."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "thin",
           "page"
@@ -4823,9 +4783,7 @@
       {
         "prompt_bn": "একটি নরম বিছানা ভালো।",
         "expected_en": "A soft bed is good.",
-        "accepted_variants": [
-          "The soft bed is good."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "soft",
           "bed"
@@ -4915,9 +4873,7 @@
       {
         "prompt_bn": "একজন তরুণ ভাইপো উষ্ণ আলোতে বসে।",
         "expected_en": "A young nephew sits in warm light.",
-        "accepted_variants": [
-          "The young nephew sits in warm light."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "young",
           "nephew",
@@ -4938,9 +4894,7 @@
       {
         "prompt_bn": "একটি কুৎসিত টুপি এখানে আছে।",
         "expected_en": "An ugly hat is here.",
-        "accepted_variants": [
-          "There is an ugly hat here."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "ugly",
           "hat"
@@ -5050,9 +5004,7 @@
       {
         "prompt_bn": "একজন শিক্ষার্থী সদয় সমর্থন দেয়।",
         "expected_en": "A student gives kind support.",
-        "accepted_variants": [
-          "The student gives kind support."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "student",
           "support"
@@ -5182,9 +5134,7 @@
       {
         "prompt_bn": "ছেলেটির একটি হারিয়ে যাওয়া ক্যাপ আছে।",
         "expected_en": "The boy has a lost cap.",
-        "accepted_variants": [
-          "A boy has a lost cap."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "boy",
           "lost",
@@ -5224,9 +5174,7 @@
       {
         "prompt_bn": "খালা শিশুটিকে সাহায্য করেন।",
         "expected_en": "The aunt helps the baby.",
-        "accepted_variants": [
-          "An aunt helps the baby."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "aunt",
           "baby"
@@ -5317,9 +5265,7 @@
       {
         "prompt_bn": "একটি দয়ালু পরিবার একটি উষ্ণ বাড়িতে থাকে।",
         "expected_en": "A kind family lives in a warm house.",
-        "accepted_variants": [
-          "The kind family lives in a warm house."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "family",
           "house"
@@ -5361,9 +5307,7 @@
       {
         "prompt_bn": "একজন ভাই ও একজন মেয়ে খেলে।",
         "expected_en": "A brother and a daughter play.",
-        "accepted_variants": [
-          "The brother and the daughter play."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "brother",
           "daughter"
@@ -5453,9 +5397,7 @@
       {
         "prompt_bn": "একজন দাদু ও একজন দাদি উঠোনে বসেন।",
         "expected_en": "A grandfather and a grandmother sit in the yard.",
-        "accepted_variants": [
-          "The grandfather and grandmother sit in the yard."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "grandfather",
           "grandmother"
@@ -5477,9 +5419,7 @@
       {
         "prompt_bn": "একজন বাবা একজন খুশি মেয়ের দিকে হাসেন।",
         "expected_en": "A father smiles at a happy girl.",
-        "accepted_variants": [
-          "The father smiles at a happy girl."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "father",
           "girl"
@@ -5499,9 +5439,7 @@
       {
         "prompt_bn": "স্বামী তাজা ফল আনেন।",
         "expected_en": "The husband brings fresh fruit.",
-        "accepted_variants": [
-          "A husband brings fresh fruit."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "husband",
           "fruit"
@@ -5765,9 +5703,7 @@
       {
         "prompt_bn": "একজন স্ত্রী গরম চা আনেন।",
         "expected_en": "A wife brings warm tea.",
-        "accepted_variants": [
-          "The wife brings warm tea."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "wife",
           "tea"
@@ -5882,9 +5818,7 @@
       {
         "prompt_bn": "একজন নারী একটি পিঁপড়া দেখেন।",
         "expected_en": "A woman sees an ant.",
-        "accepted_variants": [
-          "The woman sees an ant."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "woman",
           "ant"
@@ -5902,9 +5836,7 @@
       {
         "prompt_bn": "সবুজ ব্যাঙটি পুকুরের কাছে বসে।",
         "expected_en": "The green frog sits near the pond.",
-        "accepted_variants": [
-          "A green frog sits near the pond."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "frog",
           "pond"
@@ -6037,9 +5969,7 @@
       {
         "prompt_bn": "রাঁধুনি মুরগি ও গরুর মাংস তৈরি করেন।",
         "expected_en": "The cook makes chicken and beef.",
-        "accepted_variants": [
-          "A cook makes beef and chicken."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "chicken",
           "beef"
@@ -6316,9 +6246,7 @@
       {
         "prompt_bn": "একটি মিষ্টি আম বাটিতে আছে।",
         "expected_en": "A sweet mango is in the bowl.",
-        "accepted_variants": [
-          "The sweet mango is in a bowl."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "mango",
           "bowl"
@@ -6870,9 +6798,7 @@
       {
         "prompt_bn": "একটি কড়াই একটি সাদা থালার পাশে আছে।",
         "expected_en": "A pan is by a white plate.",
-        "accepted_variants": [
-          "The pan is by the white plate."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "pan",
           "plate"
@@ -6985,9 +6911,7 @@
       {
         "prompt_bn": "একটি খুশি দল একটি গরম পদ রান্না করে।",
         "expected_en": "A happy group cooks a warm dish.",
-        "accepted_variants": [
-          "The happy group cooks a warm dish."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "group",
           "dish"
@@ -7860,9 +7784,7 @@
       {
         "prompt_bn": "একটি নরম বিছানা শোবার ঘরে আছে।",
         "expected_en": "A soft bed is in the bedroom.",
-        "accepted_variants": [
-          "The soft bed is in the bedroom."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "bed",
           "bedroom"
@@ -7882,9 +7804,7 @@
       {
         "prompt_bn": "দরজাটি খোলা এবং ঘরটি পরিষ্কার।",
         "expected_en": "The door is open and the room is clean.",
-        "accepted_variants": [
-          "A door is open and the room is clean."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "door",
           "room"
@@ -8129,9 +8049,7 @@
       {
         "prompt_bn": "একটি নরম তোয়ালে বিছানার ওপর আছে।",
         "expected_en": "A soft towel is on the bed.",
-        "accepted_variants": [
-          "The soft towel is on the bed."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "towel",
           "bed"
@@ -8173,9 +8091,7 @@
       {
         "prompt_bn": "একটি নীল বাস গেটে থামে।",
         "expected_en": "A blue bus stops at the gate.",
-        "accepted_variants": [
-          "The blue bus stops at the gate."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "bus",
           "gate"
@@ -8312,9 +8228,7 @@
       {
         "prompt_bn": "কুকুরটি গাড়ির পাশে অপেক্ষা করে।",
         "expected_en": "The dog waits by the car.",
-        "accepted_variants": [
-          "A dog waits by the car."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "dog",
           "car"
@@ -8697,9 +8611,7 @@
       {
         "prompt_bn": "একটি ছেলে বলে, \"দুঃখিত।\"",
         "expected_en": "A boy says, \"Sorry.\"",
-        "accepted_variants": [
-          "The boy says sorry."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "sorry",
           "boy"
@@ -8938,9 +8850,7 @@
       {
         "prompt_bn": "একটি খুশি মেয়ে একটি গল্পের বই ধরে।",
         "expected_en": "A happy girl holds a story book.",
-        "accepted_variants": [
-          "The happy girl holds a story book."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "happy",
           "story"
@@ -9112,9 +9022,7 @@
       {
         "prompt_bn": "একটি উজ্জ্বল ভবিষ্যৎ এখানে আছে।",
         "expected_en": "A bright future is here.",
-        "accepted_variants": [
-          "The bright future is here."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "bright",
           "future"
@@ -9354,9 +9262,7 @@
       {
         "prompt_bn": "সূর্য ভোরে উঠতে পারে।",
         "expected_en": "The sun can rise early.",
-        "accepted_variants": [
-          "A sun can rise early."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "rise",
           "early"
@@ -9488,9 +9394,7 @@
       {
         "prompt_bn": "দোকানটিতে পঞ্চাশটি কাপ আছে।",
         "expected_en": "The shop has fifty cups.",
-        "accepted_variants": [
-          "A shop has fifty cups."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "fifty",
           "cups"
@@ -9760,9 +9664,7 @@
       {
         "prompt_bn": "শহরে দশ লাখ আলো আছে।",
         "expected_en": "The city has a million lights.",
-        "accepted_variants": [
-          "A city has a million lights."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "million",
           "city"
@@ -9875,9 +9777,7 @@
       {
         "prompt_bn": "একটি মেয়ে দ্বিতীয়।",
         "expected_en": "A girl is second.",
-        "accepted_variants": [
-          "The girl is second."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "girl",
           "second"
@@ -10028,9 +9928,7 @@
       {
         "prompt_bn": "তৃতীয় চেয়ারটি নীল।",
         "expected_en": "The third chair is blue.",
-        "accepted_variants": [
-          "A third chair is blue."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "third",
           "chair"
@@ -10162,9 +10060,7 @@
       {
         "prompt_bn": "হলঘরে এক হাজার আসন আছে।",
         "expected_en": "The hall has a thousand seats.",
-        "accepted_variants": [
-          "A hall has a thousand seats."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "thousand",
           "seats"
@@ -10714,9 +10610,7 @@
       {
         "prompt_bn": "দোকানটি বাম পাশে আছে।",
         "expected_en": "The shop is on the left side.",
-        "accepted_variants": [
-          "A shop is on the left side."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "left",
           "shop"
@@ -12265,9 +12159,7 @@
       {
         "prompt_bn": "এখানে একটি শান্ত জায়গা আছে।",
         "expected_en": "Here is a calm spot.",
-        "accepted_variants": [
-          "There is a calm spot here."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "here",
           "calm"
@@ -12285,9 +12177,7 @@
       {
         "prompt_bn": "বিড়ালটি এখনো মাদুরের ওপর আছে।",
         "expected_en": "The cat is still on the mat.",
-        "accepted_variants": [
-          "A cat is still on the mat."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "still",
           "mat"
@@ -12670,9 +12560,7 @@
       {
         "prompt_bn": "একটি পুরনো ব্ল্যাকবোর্ড ঘরে আছে।",
         "expected_en": "An old blackboard is in the room.",
-        "accepted_variants": [
-          "The old blackboard is in the room."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "old",
           "blackboard"
@@ -12713,9 +12601,7 @@
       {
         "prompt_bn": "একটি ক্লান্ত শরীরের শান্ত বিশ্রাম দরকার।",
         "expected_en": "A tired body needs calm rest.",
-        "accepted_variants": [
-          "The body needs calm rest."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "body",
           "rest"
@@ -13236,9 +13122,7 @@
       {
         "prompt_bn": "পরবর্তী দিনটি উজ্জ্বল।",
         "expected_en": "The following day is bright.",
-        "accepted_variants": [
-          "A following day is bright."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "following",
           "day"
@@ -13256,9 +13140,7 @@
       {
         "prompt_bn": "অপেক্ষাটা অনেক বেশি দীর্ঘ।",
         "expected_en": "The wait is too long.",
-        "accepted_variants": [
-          "A wait is too long."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "too long",
           "wait"
@@ -13365,9 +13247,7 @@
       {
         "prompt_bn": "বাসটি দেরি করেছে।",
         "expected_en": "The bus is late.",
-        "accepted_variants": [
-          "A bus is late."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "bus",
           "late"
@@ -14024,9 +13904,7 @@
       {
         "prompt_bn": "ব্যাংকটি ইতিমধ্যেই খোলা।",
         "expected_en": "The bank is already open.",
-        "accepted_variants": [
-          "A bank is already open."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "bank",
           "already"
@@ -14044,9 +13922,7 @@
       {
         "prompt_bn": "পাশের দোকানটি শান্ত কিন্তু উজ্জ্বল।",
         "expected_en": "The shop is calm yet bright.",
-        "accepted_variants": [
-          "A shop is calm yet bright."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "yet",
           "shop"

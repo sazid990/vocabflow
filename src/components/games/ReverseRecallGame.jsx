@@ -111,7 +111,15 @@ export function ReverseRecallGame({ targetWord, batchWords = [], streak = 0, onC
       </div>
 
       {/* Bottom Continue Action */}
-      <div className="pt-4 border-t border-[var(--border-light)]">
+      <div className="pt-4 border-t border-[var(--border-light)] space-y-2.5">
+        {hasAnswered && selectedId !== targetWord.id && (
+          <div
+            role="alert"
+            className="p-3 rounded-xl bg-[#FAF0F0] dark:bg-[#2E1B1B] border border-[#E3BCBC] dark:border-[#5C3131] text-xs font-bengali font-bold text-[#8C2D2D] dark:text-[#F0A8A8] text-center"
+          >
+            ভুল উত্তর — সঠিক উত্তর: <span className="font-black">{targetWord.word}</span> ({targetWord.meaning_bn})
+          </div>
+        )}
         {hasAnswered ? (
           <button
             type="button"

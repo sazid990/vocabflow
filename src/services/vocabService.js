@@ -157,12 +157,13 @@ export const vocabService = {
 
   getWordsForBatch(unitId, batchIndex) {
     const unit = this.getUnitById(unitId);
-    if (!unit || !unit.batches) return [];
+    const idx = Number.parseInt(batchIndex, 10);
+    if (!unit || !Array.isArray(unit.batches) || !Number.isInteger(idx) || idx < 0) return [];
     let batchWordIds = [];
-    if (Array.isArray(unit.batches[batchIndex])) {
-      batchWordIds = unit.batches[batchIndex];
-    } else if (Array.isArray(unit.batches)) {
-      const batchObj = unit.batches.find((b) => b && (b.batch_index === batchIndex || b.batchIndex === batchIndex));
+    if (Array.isArray(unit.batches[idx])) {
+      batchWordIds = unit.batches[idx];
+    } else {
+      const batchObj = unit.batches.find((b) => b && (b.batch_index === idx || b.batchIndex === idx));
       batchWordIds = batchObj ? (batchObj.word_ids || batchObj.wordIds || []) : [];
     }
     return this.getWordsByIds(batchWordIds);

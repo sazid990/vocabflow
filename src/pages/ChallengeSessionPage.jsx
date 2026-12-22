@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Heart, Trophy, Timer, Volume2, RotateCcw } from 'lucide-react';
+import { X, Heart, Trophy, Timer, Volume2, Square, RotateCcw, AlertCircle } from 'lucide-react';
 import { vocabService } from '../services/vocabService';
 import { storageService } from '../services/storageService';
 import { ttsService } from '../services/ttsService';
+import { useTTS } from '../hooks/useTTS';
 import { sfxService } from '../services/sfxService';
 import { generateFourOptions } from '../utils/gameUtils';
 import { SyllableBuilderGame } from '../components/games/SyllableBuilderGame';
@@ -12,6 +13,7 @@ import { SyllableBuilderGame } from '../components/games/SyllableBuilderGame';
 export function ChallengeSessionPage() {
   const { challengeId } = useParams();
   const navigate = useNavigate();
+  const { isPlaying: isTTSPlaying, activeAudioId: activeTTSId, audioError: ttsError, errorAudioId: ttsErrorId, toggleSpeak } = useTTS();
 
   const [score, setScore] = useState(0);
   const [streak, setStreak] = useState(0);
@@ -298,14 +300,35 @@ export function ChallengeSessionPage() {
                       <div className="py-6 space-y-3">
                         <button
                           type="button"
-                          onClick={() => ttsService.speak(currentWord.word)}
-                          className="w-20 h-20 rounded-full bg-[var(--primary)] text-white flex items-center justify-center mx-auto shadow-lg hover:scale-105 active:scale-95 transition-all touch-target cursor-pointer dark:ring-4 dark:ring-[#255BB5]/25"
+                          onClick={() => toggleSpeak(currentWord.word, `challenge_${currentWord.id}`, { userInitiated: true })}
+                          aria-label={isTTSPlaying && activeTTSId === `challenge_${currentWord.id}` ? 'Stop audio' : 'Replay audio'}
+                          aria-pressed={isTTSPlaying && activeTTSId === `challenge_${currentWord.id}`}
+                          className={`w-20 h-20 rounded-full text-white flex items-center justify-center mx-auto shadow-lg hover:scale-105 active:scale-95 transition-all touch-target cursor-pointer ${
+                            isTTSPlaying && activeTTSId === `challenge_${currentWord.id}`
+                              ? 'bg-[var(--secondary)] ring-4 ring-[var(--secondary-subtle)]'
+                              : 'bg-[var(--primary)] dark:ring-4 dark:ring-[#255BB5]/25'
+                          }`}
                         >
-                          <Volume2 className="w-10 h-10 text-white animate-pulse" />
+                          {isTTSPlaying && activeTTSId === `challenge_${currentWord.id}` ? (
+                            <Square className="w-8 h-8 fill-current text-white" />
+                          ) : (
+                            <Volume2 className="w-10 h-10 text-white" />
+                          )}
                         </button>
                         <p className="text-xs font-semibold text-[var(--primary-text)]">
-                          Tap to replay spoken audio (No text given)
+                          {isTTSPlaying && activeTTSId === `challenge_${currentWord.id}`
+                            ? 'Playing… Tap to stop'
+                            : 'Tap to replay spoken audio (No text given)'}
                         </p>
+                        {ttsError && ttsErrorId === `challenge_${currentWord.id}` && (
+                          <p
+                            role="alert"
+                            className="inline-flex items-center gap-1.5 text-[11px] font-bengali font-semibold text-[#8C2D2D] dark:text-[#F0A8A8] bg-[#FAF0F0] dark:bg-[#2E1B1B] border border-[#E3BCBC] dark:border-[#5C3131] px-3 py-1.5 rounded-xl"
+                          >
+                            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                            <span>{ttsError}</span>
+                          </p>
+                        )}
                       </div>
                     ) : (
                       <div className="py-4">

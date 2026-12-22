@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { Volume2, Check, X, ArrowRight, RotateCcw } from 'lucide-react';
+import { Volume2, Square, Check, X, ArrowRight, RotateCcw, AlertCircle } from 'lucide-react';
 import { generateFourOptions } from '../../utils/gameUtils';
 import { ttsService } from '../../services/ttsService';
+import { useTTS } from '../../hooks/useTTS';
 import { sfxService } from '../../services/sfxService';
 import { storageService } from '../../services/storageService';
 
@@ -10,8 +11,12 @@ export function ListeningChoiceGame({ targetWord, batchWords = [], streak = 0, o
   const [selectedId, setSelectedId] = useState(null);
   const [hasAnswered, setHasAnswered] = useState(false);
   const showBengaliAssist = storageService.getPreferencesSync().bengaliAssist !== false;
+  const { isPlaying, activeAudioId, audioError, errorAudioId, toggleSpeak } = useTTS();
+  const audioId = `listening_${targetWord?.id || 'word'}`;
+  const isThisPlaying = isPlaying && activeAudioId === audioId;
+  const hasThisError = Boolean(audioError) && errorAudioId === audioId;
 
-  // 4 Options: English words + Bengali meanings
+  // 4 Options: English words (Bangla meaning hidden until after answering)
   const options = useMemo(() => {
     return generateFourOptions(targetWord, batchWords, 'word');
   }, [targetWord, batchWords]);
@@ -20,14 +25,14 @@ export function ListeningChoiceGame({ targetWord, batchWords = [], streak = 0, o
   useEffect(() => {
     if (targetWord?.word && storageService.getPreferencesSync().autoPlayAudio !== false) {
       const timer = setTimeout(() => {
-        ttsService.speak(targetWord.word);
+        ttsService.speak(targetWord.word, { audioId });
       }, 300);
       return () => clearTimeout(timer);
     }
-  }, [targetWord?.id, targetWord?.word]);
+  }, [targetWord?.id, targetWord?.word, audioId]);
 
   const handleReplay = () => {
-    ttsService.speak(targetWord.word);
+    toggleSpeak(targetWord.word, audioId, { userInitiated: true });
   };
 
   const handleSelect = (opt) => {
@@ -73,15 +78,35 @@ export function ListeningChoiceGame({ targetWord, batchWords = [], streak = 0, o
           <button
             type="button"
             onClick={handleReplay}
-            className="w-16 h-16 rounded-full bg-[var(--primary)] text-white flex items-center justify-center mx-auto shadow-md hover:scale-105 active:scale-95 transition-all touch-target cursor-pointer dark:ring-4 dark:ring-[#255BB5]/25"
-            title="Tap to listen again"
+            aria-label={isThisPlaying ? 'Stop audio' : 'Replay audio'}
+            aria-pressed={isThisPlaying}
+            data-playing={isThisPlaying ? 'true' : 'false'}
+            className={`w-16 h-16 rounded-full flex items-center justify-center mx-auto shadow-md hover:scale-105 active:scale-95 transition-all touch-target cursor-pointer ${
+              isThisPlaying
+                ? 'bg-[var(--secondary)] text-white ring-4 ring-[var(--secondary-subtle)]'
+                : 'bg-[var(--primary)] text-white dark:ring-4 dark:ring-[#255BB5]/25'
+            }`}
+            title={isThisPlaying ? 'Tap to stop audio' : 'Tap to replay audio'}
           >
-            <Volume2 className="w-8 h-8 text-white animate-pulse" />
+            {isThisPlaying ? (
+              <Square className="w-7 h-7 fill-current text-white" />
+            ) : (
+              <Volume2 className="w-8 h-8 text-white" />
+            )}
           </button>
           <div className="flex items-center justify-center gap-1.5 text-xs font-semibold text-[var(--primary-text)]">
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>Tap to replay audio</span>
+            <span>{isThisPlaying ? 'Playing… Tap to stop' : 'Tap to replay audio'}</span>
           </div>
+          {hasThisError && (
+            <p
+              role="alert"
+              className="inline-flex items-center gap-1.5 text-[11px] font-bengali font-semibold text-[#8C2D2D] dark:text-[#F0A8A8] bg-[#FAF0F0] dark:bg-[#2E1B1B] border border-[#E3BCBC] dark:border-[#5C3131] px-3 py-1.5 rounded-xl"
+            >
+              <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+              <span>{audioError}</span>
+            </p>
+          )}
 
           {hasAnswered && (
             <motion.div
@@ -124,7 +149,7 @@ export function ListeningChoiceGame({ targetWord, batchWords = [], streak = 0, o
               className={`p-3.5 lg:p-4 rounded-2xl border text-center flex flex-col items-center justify-center gap-1 transition-all touch-target cursor-pointer min-h-[76px] ${stateStyle}`}
             >
               <span className="font-bold text-sm lg:text-base">{opt.word.word}</span>
-              {showBengaliAssist && (
+              {hasAnswered && showBengaliAssist && (
                 <span className="text-xs font-bengali text-[var(--text-muted)] truncate max-w-full">
                   {opt.word.meaning_bn}
                 </span>
@@ -141,7 +166,15 @@ export function ListeningChoiceGame({ targetWord, batchWords = [], streak = 0, o
       </div>
 
       {/* Bottom Continue Action */}
-      <div className="pt-4 border-t border-[var(--border-light)]">
+      <div className="pt-4 border-t border-[var(--border-light)] space-y-2.5">
+        {hasAnswered && selectedId !== targetWord.id && (
+          <div
+            role="alert"
+            className="p-3 rounded-xl bg-[#FAF0F0] dark:bg-[#2E1B1B] border border-[#E3BCBC] dark:border-[#5C3131] text-xs font-bengali font-bold text-[#8C2D2D] dark:text-[#F0A8A8] text-center"
+          >
+            ভুল উত্তর — সঠিক উত্তর: <span className="font-black">{targetWord.word}</span> ({targetWord.meaning_bn})
+          </div>
+        )}
         {hasAnswered ? (
           <button
             type="button"

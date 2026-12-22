@@ -34,10 +34,12 @@ import {
   Trophy,
   Eye,
   Lock,
+  AlertCircle,
 } from 'lucide-react';
 import { vocabService } from '../services/vocabService';
 import { storageService } from '../services/storageService';
 import { ttsService } from '../services/ttsService';
+import { useTTS } from '../hooks/useTTS';
 import { sfxService } from '../services/sfxService';
 import {
   CapstoneParagraphReader,
@@ -125,7 +127,7 @@ function WordTooltip({ word, wordData, onClose }) {
             type="button"
             onClick={() => {
               sfxService.playTap();
-              ttsService.speak(wordData?.word || word);
+              ttsService.toggleSpeak(wordData?.word || word, `tooltip_${word}`, { userInitiated: true });
             }}
             className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white text-sm font-bold touch-target transition-all cursor-pointer"
           >
@@ -153,6 +155,9 @@ function WordTooltip({ word, wordData, onClose }) {
 function StoryLine({ line, targetWords, wordMap, lineIndex, activeLineIndex, isNarrating, showBengaliAssist, onWordTap }) {
   const isCurrentLine = isNarrating && activeLineIndex === lineIndex;
   const isDimmed = isNarrating && activeLineIndex !== null && activeLineIndex !== lineIndex;
+  const { isPlaying, activeAudioId, toggleSpeak } = useTTS();
+  const lineAudioId = `story_line_${lineIndex}`;
+  const isThisLinePlaying = isCurrentLine || (isPlaying && activeAudioId === lineAudioId);
 
   return (
     <motion.div
@@ -170,13 +175,18 @@ function StoryLine({ line, targetWords, wordMap, lineIndex, activeLineIndex, isN
           type="button"
           onClick={() => {
             sfxService.playTap();
-            ttsService.speak(line.en);
+            toggleSpeak(line.en, lineAudioId, { userInitiated: true });
           }}
-          className="shrink-0 w-10 h-10 touch-target rounded-xl bg-[var(--surface)] md:bg-[var(--bg)] border border-[var(--border)] flex items-center justify-center text-[var(--primary-text)] hover:bg-[var(--primary)] hover:text-white hover:border-[var(--primary)] transition-all cursor-pointer"
-          title="Play this line"
-          aria-label={`Listen to story line ${lineIndex + 1}`}
+          aria-pressed={isThisLinePlaying}
+          className={`shrink-0 w-10 h-10 touch-target rounded-xl border flex items-center justify-center transition-all cursor-pointer ${
+            isThisLinePlaying
+              ? 'bg-[var(--primary)] text-white border-[var(--primary)]'
+              : 'bg-[var(--surface)] md:bg-[var(--bg)] border-[var(--border)] text-[var(--primary-text)] hover:bg-[var(--primary)] hover:text-white hover:border-[var(--primary)]'
+          }`}
+          title={isThisLinePlaying ? 'Stop line audio' : 'Play this line'}
+          aria-label={isThisLinePlaying ? `Stop story line ${lineIndex + 1}` : `Listen to story line ${lineIndex + 1}`}
         >
-          <Volume2 className="w-4 h-4" />
+          {isThisLinePlaying ? <Pause className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
         </button>
 
         <div className="min-w-0 flex-1 space-y-1.5 pt-0.5 md:pt-0">
@@ -233,6 +243,7 @@ function StoryReaderStage({ story, unit, unitWords, isCapstone, capstoneIndex, s
     setTooltipWordData(wordData || null);
   }, []);
 
+  const { audioError, errorAudioId, clearError } = useTTS();
   const handlePlayFullStory = useCallback(async () => {
     if (isPlayingFull) {
       cancelNarrationRef.current = true;
@@ -242,6 +253,7 @@ function StoryReaderStage({ story, unit, unitWords, isCapstone, capstoneIndex, s
       return;
     }
 
+    clearError();
     cancelNarrationRef.current = false;
     setIsPlayingFull(true);
     sfxService.playTap();
@@ -250,14 +262,15 @@ function StoryReaderStage({ story, unit, unitWords, isCapstone, capstoneIndex, s
     for (let i = 0; i < lines.length; i++) {
       if (cancelNarrationRef.current) break;
       setActiveLineIndex(i);
-      await ttsService.speakAsync(lines[i].en);
+      await ttsService.speakAsync(lines[i].en, { audioId: 'full_story', userInitiated: true });
       if (cancelNarrationRef.current) break;
+      if (ttsService.getState().audioError) break;
       await new Promise((r) => setTimeout(r, 320));
     }
 
     setIsPlayingFull(false);
     setActiveLineIndex(null);
-  }, [isPlayingFull, story]);
+  }, [isPlayingFull, story, clearError]);
 
   useEffect(() => {
     return () => {
@@ -402,6 +415,15 @@ function StoryReaderStage({ story, unit, unitWords, isCapstone, capstoneIndex, s
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>
+      {audioError && errorAudioId === 'full_story' && (
+        <p
+          role="alert"
+          className="flex items-center justify-center gap-1.5 text-xs font-bengali font-semibold text-[#8C2D2D] dark:text-[#F0A8A8] bg-[#FAF0F0] dark:bg-[#2E1B1B] border border-[#E3BCBC] dark:border-[#5C3131] px-3 py-2 rounded-xl"
+        >
+          <AlertCircle className="w-4 h-4 shrink-0" />
+          <span>{audioError}</span>
+        </p>
+      )}
 
       {/* Word tooltip modal */}
       <AnimatePresence>
@@ -534,7 +556,8 @@ function ConversionExercise({
 
   const handleShowAnswer = () => {
     sfxService.playTap();
-    const revealedVal = { passed: true, matchType: 'revealed', missingKeywords: [], revealed: true };
+    // Revealing the answer MUST keep Next Sentence locked until the learner hides it and submits a valid answer
+    const revealedVal = { passed: false, matchType: 'revealed', missingKeywords: [], revealed: true };
     setValidation(revealedVal);
     onSaveAttempt(index, {
       validation: revealedVal,
@@ -542,10 +565,10 @@ function ConversionExercise({
       tiles,
       assembled,
       typedText,
-      completed: true,
+      completed: false,
       passedAnswer: false,
     });
-    ttsService.speak(conversion.expected_en);
+    ttsService.speak(conversion.expected_en, { audioId: `bridge_reveal_${index}` });
   };
 
   const handleVoiceMic = () => {
@@ -583,7 +606,7 @@ function ConversionExercise({
   };
 
   const canGoPrev = index > 0 && !isSubmitting;
-  const canGoNext = (isCompleted || Boolean(validation?.passed)) && !isSubmitting;
+  const canGoNext = (isCompleted || (Boolean(validation?.passed) && !validation?.revealed)) && !isSubmitting;
 
   return (
     <div className="space-y-4">
@@ -637,26 +660,49 @@ function ConversionExercise({
         <p className="text-base sm:text-lg font-black font-bengali text-[var(--text)] leading-relaxed break-words">
           {conversion.prompt_bn}
         </p>
+        {!validation && (
+          <p
+            data-testid="speaking-cue-prompt"
+            className="text-xs font-bengali font-semibold text-[var(--primary-text)] pt-1 flex items-center gap-1.5"
+          >
+            <Volume2 className="w-3.5 h-3.5 shrink-0" />
+            <span>বাক্যটি সাজাও ও জোরে উচ্চারণ করো</span>
+          </p>
+        )}
       </div>
 
       {/* Input Mode A: Offline Word Tiles */}
       {inputMode === 'tiles' && (
         <>
-          <div className="min-h-[60px] p-3 rounded-2xl bg-[var(--bg)] border-2 border-dashed border-[var(--border)] flex flex-wrap gap-1.5 items-center content-start">
-            {assembled.length === 0 ? (
-              <span className="text-xs text-[var(--text-muted)] w-full text-center">
-                Tap tiles below in order to build the English sentence
-              </span>
-            ) : (
-              assembled.map((tileObj) => (
-                <Tile
-                  key={tileObj.id}
-                  word={tileObj.word}
-                  variant="placed"
-                  disabled={!!validation}
-                  onClick={() => removeTile(tileObj)}
-                />
-              ))
+          <div className="space-y-1.5">
+            <div className="min-h-[60px] p-3 rounded-2xl bg-[var(--bg)] border-2 border-dashed border-[var(--border)] flex flex-wrap gap-1.5 items-center content-start">
+              {assembled.length === 0 ? (
+                <span className="text-xs text-[var(--text-muted)] w-full text-center">
+                  Tap tiles below in order to build the English sentence
+                </span>
+              ) : (
+                assembled.map((tileObj) => (
+                  <Tile
+                    key={tileObj.id}
+                    word={tileObj.word}
+                    variant="placed"
+                    disabled={!!validation}
+                    onClick={() => removeTile(tileObj)}
+                  />
+                ))
+              )}
+            </div>
+            {!validation && assembled.length > 0 && (
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={handleRetry}
+                  className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  <span>Reset Tiles</span>
+                </button>
+              </div>
             )}
           </div>
 
@@ -712,45 +758,70 @@ function ConversionExercise({
         </div>
       )}
 
-      {/* Hint Banner */}
-      {!validation && showHint && (
-        <div className="p-3 rounded-2xl bg-[var(--primary-subtle)] border border-[var(--border)] text-xs text-[var(--text)] flex items-start gap-2">
-          <Lightbulb className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-          <span>
-            Key words to include:{' '}
-            <span className="font-bold text-[var(--primary-text)]">
-              {(conversion.required_keywords || []).join(', ')}
+      {/* Hint Banner (supports explicit hint_bn/hint, required_keywords, or safe first-word fallback) */}
+      {!validation && showHint && (() => {
+        const explicitHint = conversion.hint_bn || conversion.hint || '';
+        const keywords = (conversion.required_keywords || []).filter(Boolean);
+        const firstWord = String(conversion.expected_en || '').trim().split(/\s+/)[0] || '';
+        return (
+          <div
+            data-testid="bridge-hint-banner"
+            className="p-3 rounded-2xl bg-[var(--primary-subtle)] border border-[var(--border)] text-xs text-[var(--text)] flex items-start gap-2"
+          >
+            <Lightbulb className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+            <span className="font-bengali">
+              {explicitHint ? (
+                explicitHint
+              ) : keywords.length > 0 ? (
+                <>
+                  গুরুত্বপূর্ণ শব্দ (Key words):{' '}
+                  <span className="font-bold font-sans text-[var(--primary-text)]">
+                    {keywords.join(', ')}
+                  </span>
+                </>
+              ) : (
+                <>
+                  শুরু করো এই শব্দ দিয়ে:{' '}
+                  <span className="font-bold font-sans text-[var(--primary-text)]">
+                    {firstWord}…
+                  </span>
+                </>
+              )}
             </span>
-          </span>
-        </div>
-      )}
+          </div>
+        );
+      })()}
 
       {/* Result Feedback Panel */}
       <AnimatePresence mode="wait">
         {validation && (
           <motion.div
-            key={validation.passed ? 'passed' : 'failed'}
+            key={validation.revealed ? 'revealed' : validation.passed ? 'passed' : 'failed'}
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             className={`p-4 rounded-2xl border space-y-3 ${
-              validation.passed
+              validation.revealed
+                ? 'bg-[var(--surface-hover)] border-[var(--border)] text-[var(--text)]'
+                : validation.passed
                 ? 'bg-[#EDF1F7] dark:bg-[#1E2B3D] border-[#C4D2E4] dark:border-[#384F6E] text-[#1B365D] dark:text-[#D6E4F5]'
                 : 'bg-[#FAF0F0] dark:bg-[#2E1B1B] border-[#E3BCBC] dark:border-[#5C3131] text-[#8C2D2D] dark:text-[#F0A8A8]'
             }`}
           >
             <div className="flex items-start gap-2.5">
-              {validation.passed ? (
+              {validation.revealed ? (
+                <Eye className="w-5 h-5 shrink-0 mt-0.5 text-[var(--primary-text)]" />
+              ) : validation.passed ? (
                 <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
               ) : (
                 <XCircle className="w-5 h-5 shrink-0 mt-0.5" />
               )}
               <div className="space-y-1.5 flex-1 min-w-0 text-left">
-                {validation.passed ? (
+                {validation.passed || validation.revealed ? (
                   <>
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
                       <p className="text-sm font-black">
                         {validation.revealed
-                          ? 'Answer Shown'
+                          ? 'Answer Shown • উত্তর দেখানো হয়েছে'
                           : validation.matchType === 'fuzzy'
                           ? 'Natural! Close enough ✓'
                           : 'Excellent! ✓'}
@@ -759,7 +830,7 @@ function ConversionExercise({
                         type="button"
                         onClick={() => {
                           sfxService.playTap();
-                          ttsService.speak(conversion.expected_en);
+                          ttsService.toggleSpeak(conversion.expected_en, `bridge_model_${index}`, { userInitiated: true });
                         }}
                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/75 dark:bg-black/25 hover:opacity-85 text-xs font-bold cursor-pointer"
                         title="Listen to model answer"
@@ -771,6 +842,14 @@ function ConversionExercise({
                     <p className="text-xs sm:text-sm font-semibold text-[var(--text)] break-words">
                       {conversion.expected_en}
                     </p>
+                    {validation.passed && !validation.revealed && (
+                      <p
+                        data-testid="speaking-cue-passed"
+                        className="text-xs font-bengali font-semibold text-[var(--primary-text)] pt-0.5"
+                      >
+                        চমৎকার! এবার বাক্যটি জোরে একবার বলো এবং অডিও মিলিয়ে নাও
+                      </p>
+                    )}
                     {(conversion.accepted_variants || []).length > 0 && (
                       <p className="text-[11px] text-[var(--text-muted)] break-words">
                         Also natural: {conversion.accepted_variants.join(' • ')}
@@ -837,28 +916,17 @@ function ConversionExercise({
             </button>
 
             <div className="grid grid-cols-2 gap-2">
-              {assembled.length > 0 && inputMode === 'tiles' ? (
-                <button
-                  type="button"
-                  onClick={handleRetry}
-                  className="py-2.5 px-3 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] text-[var(--text)] text-xs font-bold flex items-center justify-center gap-1.5 touch-target cursor-pointer"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  <span>Reset Tiles</span>
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => {
-                    sfxService.playTap();
-                    setShowHint((prev) => !prev);
-                  }}
-                  className="py-2.5 px-3 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)] text-xs font-bold flex items-center justify-center gap-1.5 touch-target cursor-pointer"
-                >
-                  <Lightbulb className="w-3.5 h-3.5" />
-                  <span>{showHint ? 'Hide Hint' : 'Hint'}</span>
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={() => {
+                  sfxService.playTap();
+                  setShowHint((prev) => !prev);
+                }}
+                className="py-2.5 px-3 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)] text-xs font-bold flex items-center justify-center gap-1.5 touch-target cursor-pointer"
+              >
+                <Lightbulb className="w-3.5 h-3.5" />
+                <span>{showHint ? 'Hide Hint' : 'Hint'}</span>
+              </button>
 
               <button
                 type="button"
@@ -873,15 +941,20 @@ function ConversionExercise({
         ) : (
           <div className="space-y-2">
             {validation.revealed ? (
-              <button
-                type="button"
-                onClick={handleRetry}
-                disabled={isSubmitting}
-                className="w-full py-3 px-5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--text)] font-bold text-sm flex items-center justify-center gap-2 touch-target cursor-pointer transition-all"
-              >
-                <RotateCcw className="w-4 h-4" />
-                <span>Hide Answer &amp; Try Again</span>
-              </button>
+              <div className="space-y-1.5">
+                <button
+                  type="button"
+                  onClick={handleRetry}
+                  disabled={isSubmitting}
+                  className="w-full py-3 px-5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--text)] font-bold text-sm flex items-center justify-center gap-2 touch-target cursor-pointer transition-all"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                  <span>Hide Answer &amp; Try Again</span>
+                </button>
+                <p className="text-[11px] font-bengali text-[var(--text-muted)] text-center">
+                  উত্তর দেখেছেন — পরের বাক্যে যেতে আগে উত্তর লুকিয়ে নিজে সমাধান করুন।
+                </p>
+              </div>
             ) : (
               <button
                 type="button"
@@ -969,17 +1042,22 @@ function ConversionBridgeStage({ story, onFinish, isSubmitting }) {
 
   const handleSaveAttempt = (idx, payload) => {
     setAttemptsByIndex((prev) => ({ ...prev, [idx]: payload }));
-    if (payload.completed) {
+    if (payload.passedAnswer) {
+      setPassedIndices((prev) => {
+        const next = new Set(prev);
+        next.add(idx);
+        return next;
+      });
       setCompletedIndices((prev) => {
         const next = new Set(prev);
         next.add(idx);
         return next;
       });
-    }
-    if (payload.passedAnswer) {
-      setPassedIndices((prev) => {
+    } else if (payload.validation?.revealed && !passedIndices.has(idx)) {
+      // Ensure revealing an answer never marks the sentence completed/unlocked
+      setCompletedIndices((prev) => {
         const next = new Set(prev);
-        next.add(idx);
+        next.delete(idx);
         return next;
       });
     }
@@ -1021,6 +1099,11 @@ function ConversionBridgeStage({ story, onFinish, isSubmitting }) {
         <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--secondary)] block">
           BN → EN Speaking Bridge
         </span>
+        {story?.episode_title_en && (
+          <p className="text-xs font-semibold text-[var(--primary-text)] leading-snug">
+            {story.episode_title_en}
+          </p>
+        )}
         <h2 className="text-lg sm:text-xl font-black text-[var(--text)]">
           Speak &amp; Build Natural English
         </h2>

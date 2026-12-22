@@ -1,6 +1,8 @@
 /**
  * ttsService.js — Offline Web Speech API text-to-speech pronunciation service
- * With strictly prioritized US (Female) vs UK (Male) voices and dynamic rate control.
+ * With strictly prioritized US (Female) vs UK (Male) voices, dynamic rate control,
+ * reactive playback state ({ isPlaying, activeAudioId, audioError }), toggle-to-stop,
+ * and clear error surfacing when browser TTS fails or has no English voice.
  */
 import { storageService } from './storageService';
 
@@ -20,13 +22,25 @@ class TTSService {
     this.synth = typeof window !== 'undefined' ? window.speechSynthesis : null;
     this.voices = [];
     this.isSpeaking = false;
+    this.activeAudioId = null;
+    this.audioError = null;
+    this.errorAudioId = null;
+    this._errorTimer = null;
     this.listeners = new Set();
+    this.stateListeners = new Set();
+    this._snapshot = {
+      isPlaying: false,
+      activeAudioId: null,
+      audioError: null,
+      errorAudioId: null,
+    };
     this._ttsUnlocked = false;
     this._unlockAttached = false;
     this.cachedSettings = {
       rate: 0.85,
       pitch: 1.0,
       accent: 'en-US',
+      voiceGender: 'female',
     };
 
     if (this.synth) {
@@ -70,10 +84,6 @@ class TTSService {
     window.addEventListener('click', handleGesture, opts);
   }
 
-  /**
-   * Unlocks Web Speech API inside the first user gesture on iOS Safari.
-   * Does not interrupt active speech.
-   */
   unlockTTS() {
     if (this._ttsUnlocked || !this.synth) return;
     this.loadVoices();
@@ -114,131 +124,159 @@ class TTSService {
     return this.cachedSettings;
   }
 
-  /**
-   * Find the best voice for US (Female) or UK (Male)
-   * @param {'en-US'|'en-GB'} preferredAccent
-   * @returns {{ voice: SpeechSynthesisVoice|null, isPreferredGender: boolean }}
-   */
-  getBestVoice(preferredAccent = 'en-US') {
+  getState() {
+    return this._snapshot;
+  }
+
+  getBestVoice(preferredAccent = 'en-US', preferredGender = null) {
     this.loadVoices();
     const voices = this.voices;
     if (!voices || voices.length === 0) {
       return { voice: null, isPreferredGender: false };
     }
 
-    if (preferredAccent === 'en-GB') {
-      // ─── UK MALE VOICES ───
-      // Priority: Google UK English Male, Microsoft Ryan, Microsoft George, Daniel, Arthur, Oliver, or name includes 'Male'
-      const ukMaleKeywords = ['uk english male', 'ryan', 'george', 'daniel', 'arthur', 'oliver', 'male'];
+    const accent = normalizeLangTag(preferredAccent);
+    const gender = preferredGender || this.cachedSettings.voiceGender || (accent === 'en-GB' ? 'male' : 'female');
+    const isUk = accent === 'en-GB';
+    const maleKeywords = ['male', 'ryan', 'george', 'daniel', 'arthur', 'oliver', 'guy', 'davis', 'david', 'mark', 'andrew', 'brian', 'eric'];
+    const femaleKeywords = ['female', 'google us english', 'aria', 'jenny', 'zira', 'samantha', 'ava', 'sonia', 'libby', 'serena', 'martha', 'emma', 'michelle'];
+    const genderKeywords = gender === 'male' ? maleKeywords : femaleKeywords;
 
-      // 1. UK voice that matches male keywords
-      const ukMaleVoice = voices.find((v) => {
-        const isUkLang = v.lang === 'en-GB' || v.lang === 'en_GB' || v.lang.toLowerCase() === 'en-gb';
-        const nameLower = v.name.toLowerCase();
-        return isUkLang && ukMaleKeywords.some((k) => nameLower.includes(k));
-      });
-      if (ukMaleVoice) return { voice: ukMaleVoice, isPreferredGender: true };
+    const matchesLocale = (v) => {
+      const lang = String(v?.lang || '').toLowerCase().replace('_', '-');
+      return isUk ? lang === 'en-gb' : lang === 'en-us';
+    };
 
-      // 2. Any English voice with UK/British and Male in name
-      const anyUkMale = voices.find((v) => {
-        const nameLower = v.name.toLowerCase();
-        const hasUk = nameLower.includes('uk') || nameLower.includes('british') || nameLower.includes('united kingdom');
-        return hasUk && ukMaleKeywords.some((k) => nameLower.includes(k));
-      });
-      if (anyUkMale) return { voice: anyUkMale, isPreferredGender: true };
+    const exactMatch = voices.find((v) => matchesLocale(v) && genderKeywords.some((k) => v.name.toLowerCase().includes(k)));
+    if (exactMatch) return { voice: exactMatch, isPreferredGender: true };
 
-      // 3. Fallback to any en-GB voice
-      const anyUk = voices.find((v) => v.lang === 'en-GB' || v.lang === 'en_GB' || v.lang.toLowerCase() === 'en-gb');
-      if (anyUk) return { voice: anyUk, isPreferredGender: false };
+    const regionKeywords = isUk ? ['uk', 'british', 'united kingdom'] : ['us', 'american', 'united states'];
+    const regionGenderMatch = voices.find((v) => {
+      const n = v.name.toLowerCase();
+      return regionKeywords.some((r) => n.includes(r)) && genderKeywords.some((k) => n.includes(k));
+    });
+    if (regionGenderMatch) return { voice: regionGenderMatch, isPreferredGender: true };
 
-      // 4. Any English voice with UK in name
-      const anyUkName = voices.find((v) => {
-        const n = v.name.toLowerCase();
-        return n.includes('uk') || n.includes('british');
-      });
-      if (anyUkName) return { voice: anyUkName, isPreferredGender: false };
-    } else {
-      // ─── US FEMALE VOICES ───
-      // Priority: Google US English, Microsoft Aria, Microsoft Jenny, Microsoft Zira, Samantha, Ava
-      const usFemaleKeywords = [
-        'google us english',
-        'aria',
-        'jenny',
-        'zira',
-        'samantha',
-        'ava',
-        'female',
-      ];
+    const localeFallback = voices.find(matchesLocale);
+    if (localeFallback) return { voice: localeFallback, isPreferredGender: false };
 
-      // 1. US voice that matches female keywords
-      const usFemaleVoice = voices.find((v) => {
-        const isUsLang = v.lang === 'en-US' || v.lang === 'en_US' || v.lang.toLowerCase() === 'en-us';
-        const nameLower = v.name.toLowerCase();
-        return isUsLang && usFemaleKeywords.some((k) => nameLower.includes(k));
-      });
-      if (usFemaleVoice) return { voice: usFemaleVoice, isPreferredGender: true };
-
-      // 2. Fallback to any en-US voice
-      const anyUs = voices.find((v) => v.lang === 'en-US' || v.lang === 'en_US' || v.lang.toLowerCase() === 'en-us');
-      if (anyUs) return { voice: anyUs, isPreferredGender: false };
-    }
-
-    // ─── General Fallback (English voices only — never assign non-English voice) ───
     const fallbackEn = voices.find((v) => v && typeof v.lang === 'string' && /^en([-_]|$)/i.test(v.lang)) || null;
     return { voice: fallbackEn, isPreferredGender: false };
   }
 
-  /**
-   * Get active voice details for UI display in Profile
-   */
-  getActiveVoiceDetails(preferredAccent) {
-    const accent = preferredAccent || this.cachedSettings.accent || 'en-US';
-    const { voice, isPreferredGender } = this.getBestVoice(accent);
+  getActiveVoiceDetails(preferredAccent, preferredGender = null) {
+    const accent = normalizeLangTag(preferredAccent || this.cachedSettings.accent || 'en-US');
+    const gender = preferredGender || this.cachedSettings.voiceGender || (accent === 'en-GB' ? 'male' : 'female');
+    const { voice, isPreferredGender } = this.getBestVoice(accent, gender);
     if (!voice) {
       return {
         name: 'Default Browser Voice',
         accent,
+        gender,
         isPreferredGender: false,
-        note: 'Browser voice synthesis ready',
+        note: 'No native English browser voice detected yet',
       };
     }
 
-    const isMaleTarget = accent === 'en-GB';
-    let note = '';
-    if (isMaleTarget) {
-      note = isPreferredGender
-        ? 'UK Male voice active'
-        : 'Default UK voice active (no native male voice detected on device)';
-    } else {
-      note = isPreferredGender
-        ? 'US Female voice active'
-        : 'Default US voice active';
-    }
+    const regionLabel = accent === 'en-GB' ? 'UK' : 'US';
+    const genderLabel = gender === 'male' ? 'Male' : 'Female';
+    const note = isPreferredGender
+      ? `${regionLabel} ${genderLabel} voice active`
+      : `Fallback ${regionLabel} voice active (${voice.name})`;
 
     return {
       name: voice.name,
       lang: voice.lang,
       accent,
+      gender,
       isPreferredGender,
       note,
     };
   }
 
+  /**
+   * Legacy boolean listener kept for backwards compatibility.
+   * Calls callback(isPlaying, fullState).
+   */
   addListener(callback) {
     this.listeners.add(callback);
     return () => this.listeners.delete(callback);
   }
 
-  notifyListeners(speakingState) {
-    this.isSpeaking = speakingState;
+  /**
+   * Reactive state subscription returning unsubscribe function.
+   * Immediately emits current state snapshot? No, callers read getState() for initial state.
+   */
+  subscribe(callback) {
+    this.stateListeners.add(callback);
+    return () => this.stateListeners.delete(callback);
+  }
+
+  _emitState() {
+    this._snapshot = {
+      isPlaying: this.isSpeaking,
+      activeAudioId: this.activeAudioId,
+      audioError: this.audioError,
+      errorAudioId: this.errorAudioId,
+    };
+    const snapshot = this._snapshot;
     this.listeners.forEach((fn) => {
       try {
-        fn(speakingState);
-      } catch {}
+        fn(snapshot.isPlaying, snapshot);
+      } catch {
+        // ignore listener errors
+      }
+    });
+    this.stateListeners.forEach((fn) => {
+      try {
+        fn(snapshot);
+      } catch {
+        // ignore listener errors
+      }
     });
   }
 
+  notifyListeners(speakingState, activeAudioId = null) {
+    this.isSpeaking = Boolean(speakingState);
+    this.activeAudioId = this.isSpeaking ? activeAudioId : null;
+    this._emitState();
+  }
+
+  setError(message, audioId = null) {
+    if (this._errorTimer) {
+      clearTimeout(this._errorTimer);
+      this._errorTimer = null;
+    }
+    this.audioError = message || null;
+    this.errorAudioId = message ? audioId : null;
+    this._emitState();
+    if (message) {
+      this._errorTimer = setTimeout(() => {
+        this.audioError = null;
+        this.errorAudioId = null;
+        this._errorTimer = null;
+        this._emitState();
+      }, 5000);
+    }
+  }
+
+  clearError() {
+    if (this._errorTimer) {
+      clearTimeout(this._errorTimer);
+      this._errorTimer = null;
+    }
+    if (this.audioError || this.errorAudioId) {
+      this.audioError = null;
+      this.errorAudioId = null;
+      this._emitState();
+    }
+  }
+
   stop() {
+    if (this._speakStartTimer) {
+      clearTimeout(this._speakStartTimer);
+      this._speakStartTimer = null;
+    }
     if (this._activeResolve) {
       const resolve = this._activeResolve;
       this._activeResolve = null;
@@ -249,8 +287,8 @@ class TTSService {
         this.synth.cancel();
       }
       activeUtterance = null;
-      this.notifyListeners(false);
     }
+    this.notifyListeners(false, null);
   }
 
   /** Alias for stop() — used by StoryBridgePage narrator mode. */
@@ -259,16 +297,38 @@ class TTSService {
   }
 
   /**
+   * Toggle playback for a specific audio trigger button:
+   * - If the same audioId is currently playing, stop playback cleanly.
+   * - Otherwise speak the text associated with audioId.
+   */
+  toggleSpeak(text, audioId = null, options = {}) {
+    const resolvedId = audioId || text || null;
+    if (this.isSpeaking && this.activeAudioId === resolvedId) {
+      this.stop();
+      return false;
+    }
+    this.speak(text, { ...options, audioId: resolvedId });
+    return true;
+  }
+
+  /**
    * Speak text and return a Promise that resolves when utterance ends or is cancelled.
    * Used for sequential "Play Full Story" narrator mode.
-   * @param {string} text
-   * @param {object} options
    */
   speakAsync(text, options = {}) {
     return new Promise((resolve) => {
-      if (!this.synth || !text) { resolve(); return; }
+      if (!text) {
+        resolve();
+        return;
+      }
+      if (!this.synth) {
+        this.setError('এই ব্রাউজারে অডিও (TTS) চালু নেই।', options.audioId || 'full_story');
+        resolve();
+        return;
+      }
 
-      // Settle any previous pending speakAsync promise cleanly
+      this.clearError();
+
       if (this._activeResolve) {
         const prevResolve = this._activeResolve;
         this._activeResolve = null;
@@ -278,8 +338,9 @@ class TTSService {
       if (this.synth.speaking || this.synth.pending) {
         this.synth.cancel();
       }
-      this.notifyListeners(false);
+      this.notifyListeners(false, null);
 
+      const audioId = options.audioId || 'full_story';
       let settled = false;
       let fallbackTimer = null;
       const finish = () => {
@@ -289,7 +350,7 @@ class TTSService {
         if (this._activeResolve === finish) {
           this._activeResolve = null;
         }
-        this.notifyListeners(false);
+        this.notifyListeners(false, null);
         resolve();
       };
 
@@ -308,18 +369,22 @@ class TTSService {
       utterance.pitch = activePitch;
       utterance.lang = activeAccent;
 
-      const { voice } = this.getBestVoice(activeAccent);
+      const activeGender = options.voiceGender || this.cachedSettings.voiceGender;
+      const { voice } = this.getBestVoice(activeAccent, activeGender);
       if (voice && voice.lang && /^en([-_]|$)/i.test(voice.lang)) {
         utterance.voice = voice;
       }
 
       activeUtterance = utterance;
+      // Show active immediately for snappy visual feedback
+      this.notifyListeners(true, audioId);
+
       utterance.onstart = () => {
         if (fallbackTimer) {
           clearTimeout(fallbackTimer);
           fallbackTimer = null;
         }
-        this.notifyListeners(true);
+        this.notifyListeners(true, audioId);
       };
       utterance.onend = () => {
         if (activeUtterance === utterance) activeUtterance = null;
@@ -328,7 +393,7 @@ class TTSService {
       utterance.onerror = (e) => {
         if (activeUtterance === utterance) activeUtterance = null;
         if (e.error !== 'canceled' && e.error !== 'interrupted') {
-          console.warn('TTS speakAsync error:', e);
+          this.setError('অডিও চালাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।', audioId);
         }
         finish();
       };
@@ -339,11 +404,15 @@ class TTSService {
         fallbackTimer = setTimeout(() => {
           if (!this.synth.speaking && !this.synth.pending) {
             if (activeUtterance === utterance) activeUtterance = null;
+            if (this.loadVoices().length === 0) {
+              this.setError('এই ডিভাইসে ইংরেজি ভয়েস পাওয়া যায়নি।', audioId);
+            }
             finish();
           }
-        }, 600);
+        }, 700);
       } catch {
         if (activeUtterance === utterance) activeUtterance = null;
+        this.setError('অডিও চালাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।', audioId);
         finish();
       }
     });
@@ -352,18 +421,29 @@ class TTSService {
   /**
    * Speak an English word or sentence cleanly and SYNCHRONOUSLY inside user gesture
    * @param {string} text - text to pronounce
-   * @param {object} options - optional { rate, pitch, accent }
+   * @param {object} options - optional { rate, pitch, accent, audioId, userInitiated }
    */
   speak(text, options = {}) {
-    if (!this.synth || !text) return;
+    if (!text) return false;
+    const audioId = options.audioId || text;
 
-    // Only cancel when actually speaking or queued (avoids iOS Safari trap)
+    if (!this.synth) {
+      if (options.userInitiated !== false) {
+        this.setError('এই ব্রাউজারে অডিও (TTS) চালু নেই।', audioId);
+      }
+      return false;
+    }
+
+    this.clearError();
+
+    if (this._speakStartTimer) {
+      clearTimeout(this._speakStartTimer);
+      this._speakStartTimer = null;
+    }
     if (this.synth.speaking || this.synth.pending) {
       this.synth.cancel();
     }
-    this.notifyListeners(false);
 
-    // Dynamic resolution of settings
     const activeAccent = normalizeLangTag(options.accent || this.cachedSettings.accent);
     const activeRate = options.rate !== undefined && options.rate !== null
       ? options.rate
@@ -377,36 +457,69 @@ class TTSService {
     utterance.pitch = activePitch;
     utterance.lang = activeAccent;
 
-    const { voice } = this.getBestVoice(activeAccent);
+    const activeGender = options.voiceGender || this.cachedSettings.voiceGender;
+    const { voice } = this.getBestVoice(activeAccent, activeGender);
     if (voice && voice.lang && /^en([-_]|$)/i.test(voice.lang)) {
       utterance.voice = voice;
     }
 
     activeUtterance = utterance;
+    let started = false;
+
+    // Reflect playing immediately for responsive button toggle
+    this.notifyListeners(true, audioId);
 
     utterance.onstart = () => {
-      this.notifyListeners(true);
+      started = true;
+      if (this._speakStartTimer) {
+        clearTimeout(this._speakStartTimer);
+        this._speakStartTimer = null;
+      }
+      this.notifyListeners(true, audioId);
     };
 
     utterance.onend = () => {
+      if (this._speakStartTimer) {
+        clearTimeout(this._speakStartTimer);
+        this._speakStartTimer = null;
+      }
       if (activeUtterance === utterance) activeUtterance = null;
-      this.notifyListeners(false);
+      this.notifyListeners(false, null);
     };
 
     utterance.onerror = (e) => {
+      if (this._speakStartTimer) {
+        clearTimeout(this._speakStartTimer);
+        this._speakStartTimer = null;
+      }
       if (activeUtterance === utterance) activeUtterance = null;
       if (e.error !== 'canceled' && e.error !== 'interrupted') {
-        console.warn('TTS pronunciation error:', e);
+        this.setError('অডিও চালাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।', audioId);
       }
-      this.notifyListeners(false);
+      this.notifyListeners(false, null);
     };
 
     try {
       this.synth.speak(utterance);
       this._ttsUnlocked = true;
+      // Detect silent failure when browser has no TTS engine/voice available
+      this._speakStartTimer = setTimeout(() => {
+        if (!started && activeUtterance === utterance && !this.synth.speaking && !this.synth.pending) {
+          activeUtterance = null;
+          this.notifyListeners(false, null);
+          if (options.userInitiated && this.loadVoices().length === 0) {
+            this.setError('এই ডিভাইসে ইংরেজি ভয়েস পাওয়া যায়নি।', audioId);
+          }
+        }
+      }, 900);
+      return true;
     } catch {
       if (activeUtterance === utterance) activeUtterance = null;
-      this.notifyListeners(false);
+      this.notifyListeners(false, null);
+      if (options.userInitiated !== false) {
+        this.setError('অডিও চালাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।', audioId);
+      }
+      return false;
     }
   }
 }

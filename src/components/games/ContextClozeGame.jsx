@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { Check, X, ArrowRight } from 'lucide-react';
+import { Check, X, ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { generateFourOptions } from '../../utils/gameUtils';
 import { ttsService } from '../../services/ttsService';
 import { sfxService } from '../../services/sfxService';
@@ -10,6 +10,7 @@ export function ContextClozeGame({ targetWord, batchWords = [], streak = 0, onCo
   const showBengaliAssist = storageService.getPreferencesSync().bengaliAssist !== false;
   const [selectedId, setSelectedId] = useState(null);
   const [hasAnswered, setHasAnswered] = useState(false);
+  const [showHint, setShowHint] = useState(false);
 
   const options = useMemo(() => {
     return generateFourOptions(targetWord, batchWords, 'word');
@@ -124,9 +125,47 @@ export function ContextClozeGame({ targetWord, batchWords = [], streak = 0, onCo
           </p>
 
           {showBengaliAssist && targetWord.example_bn && (
-            <p className="text-xs font-bengali text-[var(--text-muted)] border-t border-[var(--border-light)] pt-2.5">
-              অনুবাদ: {targetWord.example_bn}
-            </p>
+            <div className="border-t border-[var(--border-light)] pt-2.5">
+              {hasAnswered ? (
+                <p
+                  data-testid="cloze-bn-translation"
+                  className="text-xs font-bengali text-[var(--text-muted)]"
+                >
+                  অনুবাদ: {targetWord.example_bn}
+                </p>
+              ) : (
+                <div className="space-y-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sfxService.playTap();
+                      setShowHint((prev) => !prev);
+                    }}
+                    className="inline-flex items-center gap-1.5 text-xs font-bengali font-semibold text-[var(--primary-text)] hover:underline cursor-pointer"
+                  >
+                    {showHint ? (
+                      <>
+                        <EyeOff className="w-3.5 h-3.5" />
+                        <span>বাংলা ইঙ্গিত লুকাও</span>
+                      </>
+                    ) : (
+                      <>
+                        <Eye className="w-3.5 h-3.5" />
+                        <span>বাংলা ইঙ্গিত দেখো</span>
+                      </>
+                    )}
+                  </button>
+                  {showHint && (
+                    <p
+                      data-testid="cloze-bn-translation"
+                      className="text-xs font-bengali text-[var(--text-muted)]"
+                    >
+                      অনুবাদ: {targetWord.example_bn}
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
           )}
         </div>
       </div>
@@ -167,7 +206,15 @@ export function ContextClozeGame({ targetWord, batchWords = [], streak = 0, onCo
       </div>
 
       {/* Bottom Continue Action */}
-      <div className="pt-4 border-t border-[var(--border-light)]">
+      <div className="pt-4 border-t border-[var(--border-light)] space-y-2.5">
+        {hasAnswered && selectedId !== targetWord.id && (
+          <div
+            role="alert"
+            className="p-3 rounded-xl bg-[#FAF0F0] dark:bg-[#2E1B1B] border border-[#E3BCBC] dark:border-[#5C3131] text-xs font-bengali font-bold text-[#8C2D2D] dark:text-[#F0A8A8] text-center"
+          >
+            ভুল উত্তর — সঠিক উত্তর: <span className="font-black">{targetWord.word}</span> ({targetWord.meaning_bn})
+          </div>
+        )}
         {hasAnswered ? (
           <button
             type="button"

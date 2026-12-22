@@ -1,7 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { Check, X, Volume2, ArrowRight } from 'lucide-react';
+import { Check, X, ArrowRight } from 'lucide-react';
 import { generateFourOptions } from '../../utils/gameUtils';
+import { SpeakButton } from '../common/SpeakButton';
 import { ttsService } from '../../services/ttsService';
 import { sfxService } from '../../services/sfxService';
 import { storageService } from '../../services/storageService';
@@ -63,14 +64,11 @@ export function MeaningMatchGame({ targetWord, batchWords = [], streak = 0, onCo
           <h2 className="text-2xl lg:text-3xl font-black text-[var(--text)] tracking-tight">
             {targetWord.word}
           </h2>
-          <button
-            type="button"
-            onClick={() => ttsService.speak(targetWord.word)}
-            className="p-2 rounded-xl bg-[var(--primary-subtle)] text-[var(--primary-text)] hover:scale-105 transition-all touch-target dark:ring-1 dark:ring-[#255BB5]/30"
-            title="Listen to pronunciation"
-          >
-            <Volume2 className="w-5 h-5" />
-          </button>
+          <SpeakButton
+            text={targetWord.word}
+            audioId={`mm_${targetWord.id}`}
+            size="sm"
+          />
         </div>
       </div>
 
@@ -110,7 +108,15 @@ export function MeaningMatchGame({ targetWord, batchWords = [], streak = 0, onCo
       </div>
 
       {/* Bottom Continue Action */}
-      <div className="pt-4 border-t border-[var(--border-light)]">
+      <div className="pt-4 border-t border-[var(--border-light)] space-y-2.5">
+        {hasAnswered && selectedId !== targetWord.id && (
+          <div
+            role="alert"
+            className="p-3 rounded-xl bg-[#FAF0F0] dark:bg-[#2E1B1B] border border-[#E3BCBC] dark:border-[#5C3131] text-xs font-bengali font-bold text-[#8C2D2D] dark:text-[#F0A8A8] text-center"
+          >
+            ভুল উত্তর — সঠিক উত্তর: <span className="font-black">{targetWord.meaning_bn}</span> ({targetWord.word})
+          </div>
+        )}
         {hasAnswered ? (
           <button
             type="button"

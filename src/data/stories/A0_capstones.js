@@ -110,9 +110,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "একটি সাদা পাখি ও একটি কালো কাক আছে।",
         "expected_en": "There is a white bird and a black crow.",
-        "accepted_variants": [
-          "A white bird and a black crow are here."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "bird",
           "crow"
@@ -179,9 +177,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "এখানে একটি ঘোড়া ও একটি ভেড়া আছে।",
         "expected_en": "Here is a horse and a sheep.",
-        "accepted_variants": [
-          "There is a horse and a sheep here."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "horse",
           "sheep"
@@ -267,8 +263,8 @@ export const A0_CAPSTONES = [
         ]
       },
       {
-        "en": "This lake, that river, the big mountain, and the blue sea are calm, and cool wind cools an arm.",
-        "bn": "এই হ্রদ, ওই নদী, বড় পাহাড় ও নীল সমুদ্র শান্ত, এবং ঠান্ডা বাতাস একটি বাহুকে জুড়িয়ে দেয়।",
+        "en": "This lake, that river, the big mountain, and the blue sea are calm. The cool wind feels nice on my arm.",
+        "bn": "এই হ্রদটি, ওই নদীটি, বড় পাহাড়টি ও নীল সমুদ্রটি শান্ত। ঠান্ডা বাতাস আমার বাহুতে ভালো লাগে।",
         "used_words": [
           "Lake",
           "River",
@@ -310,9 +306,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "এখানে একটি ছোট লাল গোলাপ আছে।",
         "expected_en": "Here is a small red rose.",
-        "accepted_variants": [
-          "There is a small red rose here."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "here",
           "rose"
@@ -509,9 +503,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "একটি মাথায় চোখ, কান ও নাক আছে।",
         "expected_en": "A head has an eye, an ear, and a nose.",
-        "accepted_variants": [
-          "The head has an eye, an ear, and a nose."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "head",
           "eye",
@@ -536,9 +528,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "আঙুলটি হাতের ওপর আছে।",
         "expected_en": "The finger is on the hand.",
-        "accepted_variants": [
-          "A finger is on the hand."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "finger",
           "on",
@@ -558,9 +548,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "জিভটি দাঁতের কাছে আছে।",
         "expected_en": "The tongue is near the teeth.",
-        "accepted_variants": [
-          "A tongue is near the teeth."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "tongue",
           "near",
@@ -754,9 +742,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "একটি ঘাড় ও একটি কাঁধ ভালো আছে।",
         "expected_en": "A neck and a shoulder are good.",
-        "accepted_variants": [
-          "The neck and the shoulder are good."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "neck",
           "shoulder"
@@ -954,9 +940,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "গোল টুপিটি ও কালো ক্যাপটি ঠিক আছে।",
         "expected_en": "The round hat and the black cap are right.",
-        "accepted_variants": [
-          "A round hat and a black cap are right."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "round",
           "hat",
@@ -1113,9 +1097,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "জ্যাকেটটিতে একটি ছোট পকেট আছে।",
         "expected_en": "The jacket has a small pocket.",
-        "accepted_variants": [
-          "A jacket has a small pocket."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "jacket",
           "pocket"
@@ -1156,9 +1138,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "ধূসর ক্যাপটি গোল।",
         "expected_en": "The gray cap is round.",
-        "accepted_variants": [
-          "A gray cap is round."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "gray",
           "cap",
@@ -1509,9 +1489,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "বড় ঘরটি সুন্দর।",
         "expected_en": "The big room is beautiful.",
-        "accepted_variants": [
-          "A big room is beautiful."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "big",
           "beautiful"
@@ -1529,9 +1507,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "একটি সোনালি চাবি বাদামি বাক্সে আছে।",
         "expected_en": "A gold key is on a brown box.",
-        "accepted_variants": [
-          "The gold key is on the brown box."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "gold",
           "brown"
@@ -1726,9 +1702,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "কাপটি ঠান্ডা পানিতে ভরা।",
         "expected_en": "The cup is full of cold water.",
-        "accepted_variants": [
-          "A cup is full of cold water."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "full",
           "cold"
@@ -1902,9 +1876,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "লম্বা কাপটিতে গরম চা আছে।",
         "expected_en": "The tall cup has hot tea.",
-        "accepted_variants": [
-          "A tall cup has hot tea."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "tall",
           "hot"
@@ -2355,9 +2327,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "একটি শিশু রাতে কাঁদতে পারে।",
         "expected_en": "A baby can cry at night.",
-        "accepted_variants": [
-          "The baby can cry at night."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "cry",
           "night"
@@ -3255,9 +3225,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "একটি দয়ালু মানুষ একটি সস্তা হাতঘড়ি পরেন।",
         "expected_en": "A kind man wears a cheap watch.",
-        "accepted_variants": [
-          "The kind man wears a cheap watch."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "kind",
           "cheap",
@@ -3302,9 +3270,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "মোটা দড়িটি শক্তিশালী।",
         "expected_en": "The thick rope is strong.",
-        "accepted_variants": [
-          "A thick rope is strong."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "thick",
           "strong"
@@ -3322,9 +3288,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "সত্য কথাটি ভালো।",
         "expected_en": "The true word is good.",
-        "accepted_variants": [
-          "A true word is good."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "true",
           "good"
@@ -3451,9 +3415,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "একটি মোটা কুকুর নরম মাদুরে বসে।",
         "expected_en": "A fat dog sits on a soft mat.",
-        "accepted_variants": [
-          "The fat dog sits on the soft mat."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "fat",
           "soft"
@@ -3495,9 +3457,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "শক্ত বাক্সটিতে একটি পাতলা কাপ থাকে।",
         "expected_en": "The strong box holds a thin cup.",
-        "accepted_variants": [
-          "A strong box holds a thin cup."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "strong",
           "thin"
@@ -3648,9 +3608,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "একজন খালা একটি ছোট শিশুকে সাহায্য করেন।",
         "expected_en": "An aunt helps a small child.",
-        "accepted_variants": [
-          "The aunt helps a small child."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "aunt",
           "child"
@@ -3715,9 +3673,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "একজন ভাই ও একজন মেয়ে পরিবারকে সাহায্য করে।",
         "expected_en": "A brother and a daughter help the family.",
-        "accepted_variants": [
-          "The brother and daughter help the family."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "brother",
           "daughter",
@@ -3848,9 +3804,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "একজন তরুণ শিক্ষার্থী একটি উষ্ণ বাড়িতে যায়।",
         "expected_en": "A young student visits a warm home.",
-        "accepted_variants": [
-          "The young student visits a warm home."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "young",
           "student",
@@ -3871,9 +3825,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "পরিবারটি একটি হারানো খেলনা খুঁজে পায়।",
         "expected_en": "The family finds a lost toy.",
-        "accepted_variants": [
-          "A family finds a lost toy."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "family",
           "lost"
@@ -3892,9 +3844,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "একজন খালা সদয় সমর্থন দেন।",
         "expected_en": "An aunt gives kind support.",
-        "accepted_variants": [
-          "The aunt gives kind support."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "aunt",
           "support"
@@ -4086,9 +4036,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "একজন স্বামী ও স্ত্রী সাথে বসেন।",
         "expected_en": "A husband and a wife sit together.",
-        "accepted_variants": [
-          "The husband and wife sit together."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "husband",
           "wife"
@@ -4262,9 +4210,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "একজন নারী ও একজন মানুষ একটি প্রতিবেশীর কাছে যান।",
         "expected_en": "A woman and a man visit a neighbor.",
-        "accepted_variants": [
-          "The woman and man visit a neighbor."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "woman",
           "man",
@@ -4658,9 +4604,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "রাঁধুনি তেল দিয়ে একটি টমেটো ভাজেন।",
         "expected_en": "The cook fries a tomato with oil.",
-        "accepted_variants": [
-          "A cook fries a tomato with oil."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "tomato",
           "oil"
@@ -5103,9 +5047,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "দলটি একটি সুন্দর পদ ফোটায়।",
         "expected_en": "The group boils a nice dish.",
-        "accepted_variants": [
-          "A group boils a nice dish."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "group",
           "dish"
@@ -5825,9 +5767,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "একজন গৃহকর্তা বলেন, \"স্বাগতম।\"",
         "expected_en": "A host says, \"Welcome.\"",
-        "accepted_variants": [
-          "The host says welcome."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "welcome"
         ],
@@ -5864,9 +5804,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "ভ্রমণটি শেষ।",
         "expected_en": "The trip is over.",
-        "accepted_variants": [
-          "A long trip is over."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "over",
           "trip"
@@ -6241,9 +6179,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "একটি ফোন কল ভালো খবর আনে।",
         "expected_en": "A phone call brings good news.",
-        "accepted_variants": [
-          "The phone call brings good news."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "phone",
           "call"
@@ -6287,9 +6223,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "একটি চেয়ার ছাদের নিচে আছে।",
         "expected_en": "A chair is under the roof.",
-        "accepted_variants": [
-          "The chair is under the roof."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "chair",
           "roof"
@@ -6609,9 +6543,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "একটি সুখী দল একটি শান্ত গল্প পড়ে।",
         "expected_en": "A happy team reads a calm story.",
-        "accepted_variants": [
-          "The happy team reads a calm story."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "happy",
           "team",
@@ -6671,9 +6603,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "উজ্জ্বল ভবিষ্যৎ এখানে আছে।",
         "expected_en": "The bright future is here.",
-        "accepted_variants": [
-          "A bright future is here."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "future",
           "bright"
@@ -7222,9 +7152,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "তৃতীয় চেয়ারটি দ্বিতীয় টেবিলের কাছে আছে।",
         "expected_en": "The third chair is near the second table.",
-        "accepted_variants": [
-          "A third chair is near a second table."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "third",
           "second"
@@ -7649,9 +7577,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "দোকানটি দুটি পার্কের মাঝে বাম পাশে আছে।",
         "expected_en": "The shop is between two parks on the left.",
-        "accepted_variants": [
-          "A shop is between two parks on the left."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "between",
           "left"
@@ -7873,9 +7799,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "বাড়িটি দূরে বাম পাশে আছে।",
         "expected_en": "The house is far on the left.",
-        "accepted_variants": [
-          "A house is far on the left."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "far",
           "left"
@@ -9639,9 +9563,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "পরবর্তী দিনটি উজ্জ্বল।",
         "expected_en": "The following day is bright.",
-        "accepted_variants": [
-          "A following day is bright."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "following",
           "day"
@@ -9811,9 +9733,7 @@ export const A0_CAPSTONES = [
       {
         "prompt_bn": "অপেক্ষাটা অনেক বেশি দীর্ঘ।",
         "expected_en": "The wait is too long.",
-        "accepted_variants": [
-          "A wait is too long."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "too long",
           "wait"

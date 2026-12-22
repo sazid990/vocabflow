@@ -13,11 +13,14 @@ import {
   Upload,
   RotateCcw,
   Play,
+  Square,
+  AlertCircle,
 } from 'lucide-react';
 import { Card } from '../components/common/Card';
 import { CloudAccountCard } from '../components/account/CloudAccountCard';
 import { useTheme } from '../context/useTheme';
 import { useAuth } from '../context/useAuth';
+import { useTTS } from '../hooks/useTTS';
 import { storageService } from '../services/storageService';
 import { ttsService } from '../services/ttsService';
 import { sfxService } from '../services/sfxService';
@@ -26,20 +29,24 @@ export function SettingsPage() {
   const navigate = useNavigate();
   const { theme, setTheme } = useTheme();
   const { dataVersion, user, resetAllLearningProgress } = useAuth();
+  const { isPlaying: isTTSPlaying, activeAudioId: activeTTSId, audioError: ttsError, errorAudioId: ttsErrorId, toggleSpeak } = useTTS();
   const fileInputRef = useRef(null);
+  const testVoiceAudioId = 'settings_test_voice';
+  const isTestingVoice = isTTSPlaying && activeTTSId === testVoiceAudioId;
+  const hasTestVoiceError = Boolean(ttsError) && ttsErrorId === testVoiceAudioId;
 
   // States
   const [profile, setProfile] = useState({ displayName: '' });
   const [preferences, setPreferences] = useState({
     startingLevel: 'A0',
-    dailyGoal: 20,
+    dailyGoal: 10,
     listeningExercises: true,
     autoPlayAudio: true,
     soundEffects: true,
     bengaliAssist: true,
     motivationalCheers: true,
   });
-  const [speech, setSpeech] = useState({ rate: 0.85, accent: 'en-US' });
+  const [speech, setSpeech] = useState({ rate: 0.85, accent: 'en-US', voiceGender: 'female' });
   const [saveStatus, setSaveStatus] = useState('');
   const [showResetModal, setShowResetModal] = useState(false);
   const [resetting, setResetting] = useState(false);
@@ -124,9 +131,11 @@ export function SettingsPage() {
   };
 
   const handleTestSpeech = () => {
-    ttsService.speak('Hello! Welcome to VocabFlow. Great to practice with you!', {
+    toggleSpeak('Hello! Welcome to VocabFlow. Great to practice with you!', testVoiceAudioId, {
       rate: speech.rate,
       accent: speech.accent,
+      voiceGender: speech.voiceGender,
+      userInitiated: true,
     });
   };
 
@@ -318,14 +327,20 @@ export function SettingsPage() {
 
         {/* Daily Study Goal */}
         <div className="space-y-2">
-          <label className="text-xs font-bold text-[var(--text)] block">
-            Daily Study Goal
-          </label>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="flex items-center justify-between gap-2">
+            <label className="text-xs font-bold text-[var(--text)] block">
+              Daily Study Goal
+            </label>
+            <span className="text-[11px] font-bengali text-[var(--text-muted)]">
+              নতুন শব্দ + রিভিউ + স্টোরি গণনা হয়
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {[
-              { count: 10, label: '10 words', pace: 'Relaxed' },
-              { count: 20, label: '20 words', pace: 'Standard' },
-              { count: 30, label: '30 words', pace: 'Intense' },
+              { count: 5, pace: 'Easy Start' },
+              { count: 10, pace: 'Beginner' },
+              { count: 15, pace: 'Steady' },
+              { count: 20, pace: 'Dedicated' },
             ].map((item) => (
               <button
                 key={item.count}
@@ -589,63 +604,68 @@ export function SettingsPage() {
           </div>
         </div>
 
-        {/* Voice Accent: US Female vs UK Male */}
+        {/* Voice Accent & Gender (Stable 4 options across sessions) */}
         <div className="space-y-2">
           <label className="text-xs font-bold text-[var(--text)] block">
-            Voice Accent & Gender
+            Voice Accent &amp; Gender
           </label>
           <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => handleSpeechChange({ accent: 'en-US' })}
-              className={`p-3 rounded-2xl border text-left transition-all touch-target select-none cursor-pointer ${
-                speech.accent === 'en-US'
-                  ? 'bg-[var(--primary-subtle)] border-[var(--primary)] text-[var(--primary-text)] font-bold ring-1 ring-[var(--primary)]'
-                  : 'bg-[var(--surface-hover)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'
-              }`}
-            >
-              <span className="block text-xs font-bold">🇺🇸 US English</span>
-              <span className="block text-[10px] text-[var(--text-muted)] mt-0.5">Female / Natural</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => handleSpeechChange({ accent: 'en-GB' })}
-              className={`p-3 rounded-2xl border text-left transition-all touch-target select-none cursor-pointer ${
-                speech.accent === 'en-GB'
-                  ? 'bg-[var(--primary-subtle)] border-[var(--primary)] text-[var(--primary-text)] font-bold ring-1 ring-[var(--primary)]'
-                  : 'bg-[var(--surface-hover)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'
-              }`}
-            >
-              <span className="block text-xs font-bold">🇬🇧 UK English</span>
-              <span className="block text-[10px] text-[var(--text-muted)] mt-0.5">Male / Oxford</span>
-            </button>
+            {[
+              { accent: 'en-US', voiceGender: 'female', flag: '🇺🇸', title: 'US Female', sub: 'Natural American' },
+              { accent: 'en-GB', voiceGender: 'male', flag: '🇬🇧', title: 'UK Male', sub: 'British / Oxford' },
+              { accent: 'en-US', voiceGender: 'male', flag: '🇺🇸', title: 'US Male', sub: 'Clear American' },
+              { accent: 'en-GB', voiceGender: 'female', flag: '🇬🇧', title: 'UK Female', sub: 'Clear British' },
+            ].map((opt) => {
+              const effectiveGender = speech.voiceGender || (speech.accent === 'en-GB' ? 'male' : 'female');
+              const isSelected = speech.accent === opt.accent && effectiveGender === opt.voiceGender;
+              return (
+                <button
+                  key={`${opt.accent}_${opt.voiceGender}`}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => handleSpeechChange({ accent: opt.accent, voiceGender: opt.voiceGender })}
+                  className={`p-3 rounded-2xl border text-left transition-all touch-target select-none cursor-pointer ${
+                    isSelected
+                      ? 'bg-[var(--primary-subtle)] border-[var(--primary)] text-[var(--primary-text)] font-bold ring-1 ring-[var(--primary)]'
+                      : 'bg-[var(--surface-hover)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'
+                  }`}
+                >
+                  <span className="block text-xs font-bold">{opt.flag} {opt.title}</span>
+                  <span className="block text-[10px] text-[var(--text-muted)] mt-0.5">{opt.sub}</span>
+                </button>
+              );
+            })}
           </div>
+          <p className="text-[11px] text-[var(--text-muted)]">
+            {ttsService.getActiveVoiceDetails(speech.accent, speech.voiceGender).note}
+          </p>
         </div>
 
-        {/* Speech Speed & Test Button */}
+        {/* Speech Speed & Test Button (Stable 4 speed pills) */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <label className="text-xs font-bold text-[var(--text)]">
               Pronunciation Speed
             </label>
             <span className="text-xs font-bold text-[var(--primary-text)] font-mono">
-              {speech.rate}x
+              {Number(speech.rate || 0.85).toFixed(2)}x
             </span>
           </div>
 
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {[
-              { rate: 0.6, label: '0.6x Slow' },
-              { rate: 0.85, label: '0.85x Ideal' },
-              { rate: 1.0, label: '1.0x Normal' },
+              { rate: 0.7, label: '0.70x' },
+              { rate: 0.85, label: '0.85x' },
+              { rate: 1.0, label: '1.00x' },
+              { rate: 1.15, label: '1.15x' },
             ].map((item) => (
               <button
                 key={item.rate}
                 type="button"
+                aria-pressed={Math.abs((speech.rate || 0.85) - item.rate) < 0.02}
                 onClick={() => handleSpeechChange({ rate: item.rate })}
-                className={`py-2 px-3 rounded-xl border text-xs font-bold transition-all touch-target cursor-pointer ${
-                  speech.rate === item.rate
+                className={`py-2 px-3 rounded-xl border text-xs font-mono font-bold transition-all touch-target cursor-pointer ${
+                  Math.abs((speech.rate || 0.85) - item.rate) < 0.02
                     ? 'bg-[var(--primary)] text-white shadow-xs'
                     : 'bg-[var(--surface-hover)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'
                 }`}
@@ -658,11 +678,34 @@ export function SettingsPage() {
           <button
             type="button"
             onClick={handleTestSpeech}
-            className="w-full mt-2 py-2.5 px-4 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] text-xs font-bold text-[var(--text)] hover:border-[var(--primary)] flex items-center justify-center gap-2 transition-all cursor-pointer"
+            aria-pressed={isTestingVoice}
+            className={`w-full mt-2 py-2.5 px-4 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+              isTestingVoice
+                ? 'bg-[var(--primary-subtle)] border-[var(--primary)] text-[var(--primary-text)]'
+                : 'bg-[var(--surface-hover)] border-[var(--border)] text-[var(--text)] hover:border-[var(--primary)]'
+            }`}
           >
-            <Play className="w-3.5 h-3.5 text-[var(--primary-text)]" />
-            <span>Test Voice Pronunciation</span>
+            {isTestingVoice ? (
+              <>
+                <Square className="w-3.5 h-3.5 fill-current text-[var(--primary-text)]" />
+                <span>Stop Voice Test</span>
+              </>
+            ) : (
+              <>
+                <Play className="w-3.5 h-3.5 text-[var(--primary-text)]" />
+                <span>Test Voice Pronunciation</span>
+              </>
+            )}
           </button>
+          {hasTestVoiceError && (
+            <p
+              role="alert"
+              className="flex items-center justify-center gap-1.5 text-[11px] font-bengali font-semibold text-[#8C2D2D] dark:text-[#F0A8A8] bg-[#FAF0F0] dark:bg-[#2E1B1B] border border-[#E3BCBC] dark:border-[#5C3131] px-3 py-1.5 rounded-xl"
+            >
+              <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+              <span>{ttsError}</span>
+            </p>
+          )}
         </div>
       </Card>
 

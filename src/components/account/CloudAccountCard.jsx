@@ -177,6 +177,9 @@ export function CloudAccountCard({ onDisplayNameUpdated, showNameEditor = true }
           <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
             Progress is stored locally on your device using IndexedDB. Cloud sync credentials are not configured in this build.
           </p>
+          <p className="text-[11px] font-bengali text-[var(--text-muted)] leading-relaxed pt-1">
+            গেস্ট মোডে আপনার অগ্রগতি শুধুমাত্র এই ব্রাউজারে সংরক্ষিত থাকে। Google দিয়ে সাইন-ইন করলে যেকোনো ব্রাউজার বা ডিভাইসে সিঙ্ক থাকবে।
+          </p>
         </div>
       </div>
     );
@@ -202,6 +205,12 @@ export function CloudAccountCard({ onDisplayNameUpdated, showNameEditor = true }
             <h3 className="text-sm font-bold text-[var(--text)]">Cloud Sync &amp; Backup</h3>
             <p className="text-xs text-[var(--text-muted)] leading-relaxed">
               Sign in with Google to back up your XP, streak, SRS cards, and story progress—even if you clear browser cache or switch devices. Offline Guest Mode remains active anytime.
+            </p>
+            <p
+              data-testid="guest-sync-note-bn"
+              className="text-[11px] font-bengali text-[var(--primary-text)] bg-[var(--primary-subtle)] border border-[var(--border)] rounded-xl px-3 py-2 leading-relaxed mt-2"
+            >
+              গেস্ট মোডে আপনার অগ্রগতি শুধুমাত্র এই ব্রাউজারে সংরক্ষিত থাকে। Google দিয়ে সাইন-ইন করলে যেকোনো ব্রাউজার বা ডিভাইসে সিঙ্ক থাকবে।
             </p>
           </div>
         </div>

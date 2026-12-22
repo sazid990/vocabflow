@@ -1,16 +1,18 @@
 import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { RotateCcw, Volume2, Check, X, ArrowRight } from 'lucide-react';
+import { RotateCcw, Check, X, ArrowRight } from 'lucide-react';
 import { getSyllableTiles } from '../../utils/gameUtils';
+import { SpeakButton } from '../common/SpeakButton';
 import { ttsService } from '../../services/ttsService';
 import { sfxService } from '../../services/sfxService';
 import { storageService } from '../../services/storageService';
 
 export function SyllableBuilderGame({ targetWord, streak = 0, onComplete }) {
   const showBengaliAssist = storageService.getPreferencesSync().bengaliAssist !== false;
-  const { scrambled } = useMemo(() => {
+  const { mode, scrambled } = useMemo(() => {
     return getSyllableTiles(targetWord);
   }, [targetWord]);
+  const isSpellingMode = mode === 'spelling';
 
   // Selected tiles array
   const [selectedTiles, setSelectedTiles] = useState([]);
@@ -82,22 +84,26 @@ export function SyllableBuilderGame({ targetWord, streak = 0, onComplete }) {
     >
       {/* Header & Clue */}
       <div>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <span className="text-[11px] font-bold uppercase tracking-wider text-[#4B617A] dark:text-[#9CB3CC]">
-            {showBengaliAssist ? 'Syllable Builder • সিলেবল জোড়া' : 'Syllable Builder'}
+            {isSpellingMode
+              ? 'Spelling Builder • অক্ষর সাজিয়ে বানান তৈরি করো'
+              : showBengaliAssist
+              ? 'Syllable Builder • সিলেবল জোড়া'
+              : 'Syllable Builder'}
           </span>
-          <button
-            type="button"
-            onClick={() => ttsService.speak(targetWord.word)}
-            className="p-1.5 rounded-xl bg-[var(--primary-subtle)] text-[var(--primary-text)] hover:scale-105 transition-all touch-target dark:ring-1 dark:ring-[#255BB5]/30"
-            title="Listen to pronunciation"
-          >
-            <Volume2 className="w-4 h-4" />
-          </button>
+          <SpeakButton
+            text={targetWord.word}
+            audioId={`syl_${targetWord.id}`}
+            size="sm"
+            showErrorInline={false}
+          />
         </div>
 
-        <p className="text-xs text-[var(--text-muted)] mt-0.5">
-          Tap the syllable chunks in correct phonetic order
+        <p className="text-xs text-[var(--text-muted)] mt-0.5 font-bengali">
+          {isSpellingMode
+            ? 'অক্ষরগুলো সঠিক ক্রমে সাজিয়ে শব্দটির বানান তৈরি করো'
+            : 'Tap the syllable chunks in correct phonetic order'}
         </p>
 
         {/* Bengali Meaning Clue */}
@@ -183,7 +189,15 @@ export function SyllableBuilderGame({ targetWord, streak = 0, onComplete }) {
       </div>
 
       {/* Bottom Button Action */}
-      <div className="pt-4 border-t border-[var(--border-light)]">
+      <div className="pt-4 border-t border-[var(--border-light)] space-y-2.5">
+        {hasChecked && !isCorrect && (
+          <div
+            role="alert"
+            className="p-3 rounded-xl bg-[#FAF0F0] dark:bg-[#2E1B1B] border border-[#E3BCBC] dark:border-[#5C3131] text-xs font-bengali font-bold text-[#8C2D2D] dark:text-[#F0A8A8] text-center"
+          >
+            ভুল উত্তর — সঠিক উত্তর: <span className="font-mono font-black">{targetWord.word}</span> ({targetWord.meaning_bn})
+          </div>
+        )}
         {hasChecked ? (
           <button
             type="button"

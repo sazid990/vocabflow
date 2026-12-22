@@ -28,7 +28,13 @@ export function HomePage() {
   const [startingLevel, setStartingLevel] = useState(
     () => storageService.getPreferencesSync()?.startingLevel || 'A0'
   );
-  const [userStats, setUserStats] = useState({ todayWordsCount: 0, dailyGoal: 20, streak: 0 });
+  const [userStats, setUserStats] = useState({
+    todayWordsCount: 0,
+    reviewsTodayCount: 0,
+    storiesTodayCount: 0,
+    dailyGoal: 10,
+    streak: 0,
+  });
   const [completedBatches, setCompletedBatches] = useState(
     () => storageService.getCompletedBatchesSync()
   );
@@ -118,33 +124,57 @@ export function HomePage() {
     <div className="lg:grid lg:grid-cols-12 lg:gap-6 xl:gap-8 items-start">
       {/* ─── Desktop Left Column / Mobile Top Stack (col-span-4) ─── */}
       <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-8 mb-6 lg:mb-0">
-        {/* 1. Daily Goal Card */}
-        <Card className="bg-gradient-to-br from-[var(--surface)] to-[var(--surface-hover)] lg:p-6">
-          <div className="flex items-center justify-between mb-2 gap-3">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="p-2 lg:p-2.5 rounded-xl bg-[var(--primary-subtle)] text-[var(--primary-text)] shrink-0">
-                <Sparkles className="w-4 h-4 lg:w-5 lg:h-5" />
+        {/* 1. Daily Goal Card (Activity-Aware: New Words + Reviews + Stories) */}
+        {(() => {
+          const newWordsToday = userStats.todayWordsCount || 0;
+          const reviewsToday = userStats.reviewsTodayCount || 0;
+          const storiesToday = userStats.storiesTodayCount || 0;
+          const storiesCredit = storiesToday * 5;
+          const dailyActivityTotal = newWordsToday + reviewsToday + storiesCredit;
+          const goalTarget = userStats.dailyGoal || 10;
+          const goalReached = dailyActivityTotal >= goalTarget;
+          return (
+            <Card className="bg-gradient-to-br from-[var(--surface)] to-[var(--surface-hover)] lg:p-6 space-y-2.5">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="p-2 lg:p-2.5 rounded-xl bg-[var(--primary-subtle)] text-[var(--primary-text)] shrink-0">
+                    <Sparkles className="w-4 h-4 lg:w-5 lg:h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <h2 className="text-sm lg:text-base font-bold text-[var(--text)] truncate">Daily Learning Goal</h2>
+                    <p className="text-xs lg:text-sm text-[var(--text-muted)]">
+                      {goalReached
+                        ? '🎉 Daily goal reached! Keep it up!'
+                        : 'Daily activity target'}
+                    </p>
+                  </div>
+                </div>
+                <span
+                  data-testid="daily-goal-counter"
+                  className="text-sm lg:text-base font-bold text-[var(--primary-text)] shrink-0 font-mono"
+                >
+                  {dailyActivityTotal} / {goalTarget}
+                </span>
               </div>
-              <div className="min-w-0">
-                <h2 className="text-sm lg:text-base font-bold text-[var(--text)] truncate">Daily Learning Goal</h2>
-                <p className="text-xs lg:text-sm text-[var(--text-muted)]">
-                  {userStats.todayWordsCount >= userStats.dailyGoal
-                    ? '🎉 Daily goal reached! Keep it up!'
-                    : 'Daily word target'}
-                </p>
-              </div>
-            </div>
-            <span className="text-sm lg:text-base font-bold text-[var(--primary-text)] shrink-0">
-              {userStats.todayWordsCount} / {userStats.dailyGoal}
-            </span>
-          </div>
-          <ProgressBar
-            value={userStats.todayWordsCount}
-            max={userStats.dailyGoal}
-            color={userStats.todayWordsCount >= userStats.dailyGoal ? 'success' : 'primary'}
-            height="h-2.5 lg:h-3"
-          />
-        </Card>
+              <ProgressBar
+                value={dailyActivityTotal}
+                max={goalTarget}
+                color={goalReached ? 'success' : 'primary'}
+                height="h-2.5 lg:h-3"
+              />
+              <p
+                data-testid="daily-goal-breakdown"
+                className="text-[11px] font-bengali text-[var(--text-muted)] flex flex-wrap items-center gap-x-2 gap-y-0.5"
+              >
+                <span>নতুন শব্দ: <strong className="text-[var(--text)]">{newWordsToday}</strong></span>
+                <span>•</span>
+                <span>রিভিউ: <strong className="text-[var(--text)]">{reviewsToday}</strong></span>
+                <span>•</span>
+                <span>স্টোরি: <strong className="text-[var(--text)]">{storiesToday}</strong>{storiesCredit > 0 ? ` (+${storiesCredit})` : ''}</span>
+              </p>
+            </Card>
+          );
+        })()}
 
         {/* 2. "Continue Learning" Hero CTA Card */}
         <Card

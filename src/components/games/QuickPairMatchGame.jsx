@@ -31,6 +31,7 @@ export function QuickPairMatchGame({ batchWords = [], onComplete }) {
   const [selectedTile, setSelectedTile] = useState(null);
   const [matchedWordIds, setMatchedWordIds] = useState([]);
   const [wrongPair, setWrongPair] = useState(null); // [id1, id2]
+  const [wrongPairMsg, setWrongPairMsg] = useState('');
   const [pairStreak, setPairStreak] = useState(0);
 
   const totalPairs = batchWords.length;
@@ -90,10 +91,14 @@ export function QuickPairMatchGame({ batchWords = [], onComplete }) {
       setPairStreak(0);
       sfxService.playWrong();
       setWrongPair([selectedTile.id, tile.id]);
+      const enTile = selectedTile.type === 'en' ? selectedTile : tile;
+      const bnTile = selectedTile.type === 'bn' ? selectedTile : tile;
+      setWrongPairMsg(`ভুল জোড়া — "${enTile.text}" এর অর্থ "${bnTile.text}" নয়। আবার চেষ্টা করো।`);
       setTimeout(() => {
         setWrongPair(null);
         setSelectedTile(null);
-      }, 600);
+        setWrongPairMsg('');
+      }, 900);
     }
   };
 
@@ -199,7 +204,15 @@ export function QuickPairMatchGame({ batchWords = [], onComplete }) {
       </div>
 
       {/* Bottom Continue Action */}
-      <div className="pt-4 border-t border-[var(--border-light)]">
+      <div className="pt-4 border-t border-[var(--border-light)] space-y-2">
+        {wrongPairMsg && (
+          <div
+            role="alert"
+            className="p-2.5 rounded-xl bg-[#FAF0F0] dark:bg-[#2E1B1B] border border-[#E3BCBC] dark:border-[#5C3131] text-xs font-bengali font-bold text-[#8C2D2D] dark:text-[#F0A8A8] text-center"
+          >
+            {wrongPairMsg}
+          </div>
+        )}
         {isAllMatched ? (
           <button
             type="button"

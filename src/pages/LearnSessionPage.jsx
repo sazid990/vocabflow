@@ -22,10 +22,37 @@ import { SyllableBuilderGame } from '../components/games/SyllableBuilderGame';
 import { ContextClozeGame } from '../components/games/ContextClozeGame';
 import { QuickPairMatchGame } from '../components/games/QuickPairMatchGame';
 
+function buildPracticeQueue(batchWords) {
+  if (!batchWords || batchWords.length < 5) return [];
+  const prefs = storageService.getPreferencesSync();
+  const listeningAllowed = prefs.listeningExercises !== false;
+
+  const items = [{ type: 'meaning_match', word: batchWords[0], isReattempt: false }];
+  if (listeningAllowed) {
+    items.push({ type: 'listening_choice', word: batchWords[1], isReattempt: false });
+  } else {
+    items.push({ type: 'meaning_match', word: batchWords[1], isReattempt: false });
+  }
+  items.push(
+    { type: 'reverse_recall', word: batchWords[2], isReattempt: false },
+    { type: 'syllable_builder', word: batchWords[3], isReattempt: false },
+    { type: 'context_cloze', word: batchWords[4], isReattempt: false },
+    { type: 'quick_pair', word: null, isReattempt: false }
+  );
+  return items;
+}
+
 export function LearnSessionPage() {
   const { unitId, batchIndex: rawBatchIndex } = useParams();
-  const navigate = useNavigate();
   const batchIndex = parseInt(rawBatchIndex || '0', 10);
+  const sessionKey = `${unitId}_${batchIndex}`;
+  // Keying the inner session guarantees a 100% clean state reset on every batch change
+  // so preview words, exercises, Pair Match, results, and SRS always use the exact same 5 words.
+  return <LearnSessionContent key={sessionKey} unitId={unitId} batchIndex={batchIndex} sessionKey={sessionKey} />;
+}
+
+function LearnSessionContent({ unitId, batchIndex, sessionKey }) {
+  const navigate = useNavigate();
 
   const unit = vocabService.getUnitById(unitId);
   const words = useMemo(() => {
@@ -39,35 +66,15 @@ export function LearnSessionPage() {
   const [earnedXP, setEarnedXP] = useState(0);
 
   // Practice Queue State
-  const [queue, setQueue] = useState(() => {
-    if (words && words.length >= 5) {
-      const prefs = storageService.getPreferencesSync();
-      const listeningAllowed = prefs.listeningExercises !== false;
-
-      const items = [
-        { type: 'meaning_match', word: words[0] },
-      ];
-      if (listeningAllowed) {
-        items.push({ type: 'listening_choice', word: words[1] });
-      } else {
-        items.push({ type: 'meaning_match', word: words[1] });
-      }
-      items.push(
-        { type: 'reverse_recall', word: words[2] },
-        { type: 'syllable_builder', word: words[3] },
-        { type: 'context_cloze', word: words[4] },
-        { type: 'quick_pair', word: null }
-      );
-      return items;
-    }
-    return [];
-  });
+  const [initialQueue] = useState(() => buildPracticeQueue(words));
+  const [queue, setQueue] = useState(initialQueue);
+  const initialGradableCount = initialQueue.length;
   const [queueIndex, setQueueIndex] = useState(0);
   const [correctFirstTryCount, setCorrectFirstTryCount] = useState(0);
-  const [totalAttempts, setTotalAttempts] = useState(0);
+  const [reattemptCount, setReattemptCount] = useState(0);
   const [streakCount, setStreakCount] = useState(0);
   const [unlockedMilestone, setUnlockedMilestone] = useState(null);
-  const [failedWordIds, setFailedWordIds] = useState(new Set());
+  const [failedWordIds, setFailedWordIds] = useState(() => new Set());
   const [showExitModal, setShowExitModal] = useState(false);
   const [batchStory, setBatchStory] = useState(null);
   const [isStoryCompleted, setIsStoryCompleted] = useState(false);
@@ -124,19 +131,25 @@ export function LearnSessionPage() {
   // Handle outcome of a practice question
   const handlePracticeOutcome = async (isCorrect) => {
     const currentItem = queue[queueIndex];
-    setTotalAttempts((prev) => prev + 1);
+    const isFirstAttempt = !currentItem?.isReattempt;
+    let nextCorrectFirstTry = correctFirstTryCount;
     setStreakCount((prev) => (isCorrect ? prev + 1 : 0));
+
+    if (!isFirstAttempt) {
+      setReattemptCount((prev) => prev + 1);
+    }
 
     if (currentItem?.word) {
       // Record in SM-2 SRS engine
       await srsService.recordWordOutcome(currentItem.word.id, isCorrect);
 
       if (isCorrect) {
-        if (!failedWordIds.has(currentItem.word.id)) {
-          setCorrectFirstTryCount((prev) => prev + 1);
+        if (isFirstAttempt && !failedWordIds.has(currentItem.word.id)) {
+          nextCorrectFirstTry = correctFirstTryCount + 1;
+          setCorrectFirstTryCount(nextCorrectFirstTry);
         }
       } else {
-        // Re-queue word for reinforcement
+        // Re-queue word for reinforcement (excluded from first-attempt accuracy denominator)
         setFailedWordIds((prev) => new Set([...prev, currentItem.word.id]));
         setQueue((prev) => [
           ...prev,
@@ -147,23 +160,22 @@ export function LearnSessionPage() {
           },
         ]);
       }
-    } else {
+    } else if (isCorrect && isFirstAttempt) {
       // QuickPair match game
-      if (isCorrect) {
-        setCorrectFirstTryCount((prev) => prev + 1);
-      }
+      nextCorrectFirstTry = correctFirstTryCount + 1;
+      setCorrectFirstTryCount(nextCorrectFirstTry);
     }
 
     // Advance queue or finish
     if (queueIndex + 1 < queue.length) {
       setQueueIndex((prev) => prev + 1);
     } else {
-      // Finish session
-      await finalizeSession();
+      // Finish session with exact final first-try count (avoids stale closure)
+      await finalizeSession(nextCorrectFirstTry);
     }
   };
 
-  const finalizeSession = async () => {
+  const finalizeSession = async (finalCorrectFirstTry = correctFirstTryCount) => {
     const [wasAlreadyCompleted, beforeCount] = await Promise.all([
       storageService.isBatchCompleted(unitId, batchIndex),
       storageService.getLearnedWordsCount(),
@@ -176,7 +188,7 @@ export function LearnSessionPage() {
       setUnlockedMilestone(null);
       await storageService.recordStudiedWordCount(0);
     } else {
-      const xp = 50 + correctFirstTryCount * 10;
+      const xp = 50 + finalCorrectFirstTry * 10;
       setIsReplay(false);
       setEarnedXP(xp);
       await Promise.all([
@@ -269,7 +281,6 @@ export function LearnSessionPage() {
                 onClick={() => {
                   sfxService.playTap();
                   navigate(`/learn/${targetPlayable.unitId}/${targetPlayable.batchIndex}`);
-                  window.location.reload();
                 }}
                 className="w-full py-3 px-4 rounded-2xl bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white text-sm font-bold flex items-center justify-center gap-2 transition-all touch-target cursor-pointer"
               >
@@ -298,7 +309,11 @@ export function LearnSessionPage() {
 
   const currentItem = queue[queueIndex];
   const progressPercent = queue.length > 0 ? (queueIndex / queue.length) * 100 : 0;
-  const accuracy = totalAttempts > 0 ? Math.round((correctFirstTryCount / totalAttempts) * 100) : 100;
+  const totalGradableQuestions = initialGradableCount || queue.filter((q) => !q.isReattempt).length;
+  const accuracy =
+    totalGradableQuestions > 0
+      ? Math.round((correctFirstTryCount / totalGradableQuestions) * 100)
+      : 100;
   const sessionPrefs = storageService.getPreferencesSync();
   const showBengaliAssist = sessionPrefs.bengaliAssist !== false;
   const showCheers = sessionPrefs.motivationalCheers !== false;
@@ -351,7 +366,7 @@ export function LearnSessionPage() {
         <AnimatePresence mode="wait">
           {stage === 'preview' && (
             <WordPreviewCard
-              key={`preview_${previewIndex}`}
+              key={`${sessionKey}_preview_${previewIndex}`}
               word={words[previewIndex]}
               index={previewIndex}
               total={words.length}
@@ -361,7 +376,7 @@ export function LearnSessionPage() {
           )}
 
           {stage === 'practice' && currentItem && (
-            <div key={`practice_${queueIndex}`} className="w-full">
+            <div key={`${sessionKey}_practice_${queueIndex}`} className="w-full">
               {currentItem.type === 'meaning_match' && (
                 <MeaningMatchGame
                   targetWord={currentItem.word}
@@ -457,11 +472,22 @@ export function LearnSessionPage() {
                     {isReplay ? 'XP (Replay)' : 'XP Earned'}
                   </span>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border-light)] text-center">
+                <div className="p-3.5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border-light)] text-center space-y-0.5">
                   <span className="block text-2xl font-black text-[var(--primary-text)] font-mono">
                     {accuracy}%
                   </span>
-                  <span className="text-[11px] font-semibold text-[var(--text-muted)]">Accuracy</span>
+                  <span className="block text-[11px] font-semibold text-[var(--text-muted)]">Accuracy</span>
+                  <span
+                    data-testid="accuracy-breakdown"
+                    className="block text-[11px] font-bengali font-semibold text-[var(--text-muted)] pt-0.5"
+                  >
+                    প্রথম চেষ্টায় সঠিক: {correctFirstTryCount} / {totalGradableQuestions}
+                  </span>
+                  {reattemptCount > 0 && (
+                    <span className="block text-[10px] font-bengali text-[var(--text-muted)]">
+                      পুনঃচেষ্টা: {reattemptCount}
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -600,10 +626,7 @@ export function LearnSessionPage() {
                     type="button"
                     onClick={() => {
                       sfxService.playTap();
-                      setTimeout(() => {
-                        navigate(`/learn/${nextTarget.unitId}/${nextTarget.batchIndex}`);
-                        window.location.reload();
-                      }, 70);
+                      navigate(`/learn/${nextTarget.unitId}/${nextTarget.batchIndex}`);
                     }}
                     className={`w-full py-3.5 px-5 rounded-2xl font-bold text-sm lg:text-base flex items-center justify-center gap-2 transition-all touch-target cursor-pointer ${
                       !batchStory || isStoryCompleted
