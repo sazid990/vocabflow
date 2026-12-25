@@ -2,14 +2,14 @@
  * storyService.js — Offline-first Story & Conversion Bridge utilities for Phase 3.
  *
  * Helpers for:
- *   - Lazy-loading Full-Unit 20-word Capstone Stories (A0_capstones.js, A1_capstones.js, A2_capstones.js).
+ *   - Lazy-loading Full-Unit 20-word Capstone Stories (A0_capstones.js, A1_capstones.js, A2_capstones.js, B1_capstones.js).
  *   - Normalizing text & computing normalized Levenshtein / fuzzy string similarity.
  *   - Validating BN→EN Conversion Bridge answers (Word Tiles, Typing, or Voice) offline.
  *   - Highlighting target words inline in story sentences safely with word boundaries.
  *   - Shuffling word-tile arrays with unique IDs.
  */
 
-export const STORY_ENABLED_LEVELS = ['A0', 'A1', 'A2'];
+export const STORY_ENABLED_LEVELS = ['A0', 'A1', 'A2', 'B1'];
 
 export function isStoryLevelAvailable(level) {
   return STORY_ENABLED_LEVELS.includes(level);
@@ -19,6 +19,7 @@ const CAPSTONE_LOADERS = {
   A0: () => import('../data/stories/A0_capstones.js').then((m) => m?.A0_CAPSTONES || m?.default || []),
   A1: () => import('../data/stories/A1_capstones.js').then((m) => m?.A1_CAPSTONES || m?.default || []),
   A2: () => import('../data/stories/A2_capstones.js').then((m) => m?.A2_CAPSTONES || m?.default || []),
+  B1: () => import('../data/stories/B1_capstones.js').then((m) => m?.B1_CAPSTONES || m?.default || []),
 };
 
 const _capstonesArrayCache = new Map();
@@ -30,6 +31,7 @@ function inferLevelFromUnitId(unitId) {
   if (num >= 1 && num <= 27) return 'A0';
   if (num >= 28 && num <= 65) return 'A1';
   if (num >= 66 && num <= 120) return 'A2';
+  if (num >= 121 && num <= 167) return 'B1';
   return null;
 }
 
@@ -73,7 +75,7 @@ async function loadCapstonesForLevelInternal(level) {
 }
 
 /**
- * Lazy-load all Full-Unit Capstone Stories for a CEFR level (e.g. "A0", "A1", "A2").
+ * Lazy-load all Full-Unit Capstone Stories for a CEFR level (e.g. "A0", "A1", "A2", "B1").
  * Returns [] cleanly for levels without capstones yet.
  */
 export async function getCapstonesForLevel(level) {
@@ -82,7 +84,7 @@ export async function getCapstonesForLevel(level) {
 }
 
 /**
- * Lazy-load all Full-Unit Capstone Stories for a given unitId (e.g. "u001", "u028", "u066").
+ * Lazy-load all Full-Unit Capstone Stories for a given unitId (e.g. "u001", "u028", "u066", "u121").
  * Returns [] cleanly for levels/units without capstones yet.
  */
 export async function getUnitCapstoneStories(unitId, level = null) {
@@ -258,9 +260,18 @@ export function highlightTargetWords(sentence = '', targetWords = []) {
     return [{ text: sentence, isHighlight: false }];
   }
 
-  const cleanedTargets = targetWords
-    .map((w) => String(w || '').replace(/\s*\(.*?\)/g, '').trim())
-    .filter(Boolean);
+  const cleanedTargets = Array.from(
+    new Set(
+      targetWords
+        .flatMap((w) =>
+          String(w || '')
+            .replace(/\s*\(.*?\)/g, '')
+            .split('/')
+            .map((part) => part.trim())
+        )
+        .filter(Boolean)
+    )
+  );
 
   if (cleanedTargets.length === 0) {
     return [{ text: sentence, isHighlight: false }];
