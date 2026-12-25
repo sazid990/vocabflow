@@ -137,7 +137,7 @@ export function MilestonesModal({ isOpen, onClose, wordsCount = 0 }) {
               {next ? (
                 <>
                   <span>
-                    Progress to M{next.number}: {termsCollected} / {next.target.toLocaleString()} words
+                    Progress to M{next.number}: {termsCollected} / {next.target.toLocaleString()} {next.target === 1 ? 'word' : 'words'}
                   </span>
                   <span className="font-mono font-semibold text-[var(--primary-text)]">
                     {progress.wordsRemaining} {progress.wordsRemaining === 1 ? 'word' : 'words'} remaining

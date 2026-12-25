@@ -1,5 +1,5 @@
-import React, { useState, useMemo, useEffect } from 'react';
-import { Search, X, BookOpen, Bookmark, AlertTriangle } from 'lucide-react';
+import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import { Search, X, BookOpen, Bookmark, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { Card } from '../components/common/Card';
 import { CEFRBadge } from '../components/common/CEFRBadge';
 import { SpeakButton } from '../components/common/SpeakButton';
@@ -7,8 +7,25 @@ import { WordDetailSheet } from '../components/explore/WordDetailSheet';
 import { vocabService } from '../services/vocabService';
 import { storageService } from '../services/storageService';
 import { sfxService } from '../services/sfxService';
+import { getDisplaySyllables } from '../utils/gameUtils';
+import { useAuth } from '../context/useAuth';
+
+function buildLearnedIds(srsItems, completedBatches) {
+  const learned = new Set(srsItems && typeof srsItems === 'object' ? Object.keys(srsItems) : []);
+  if (Array.isArray(completedBatches)) {
+    completedBatches.forEach((key) => {
+      const [unitId, batchPart] = String(key || '').split('_b');
+      const bIdx = Number.parseInt(batchPart, 10);
+      if (unitId && Number.isInteger(bIdx) && bIdx >= 0) {
+        vocabService.getWordsForBatch(unitId, bIdx).forEach((w) => learned.add(w.id));
+      }
+    });
+  }
+  return Array.from(learned);
+}
 
 export function ExplorePage() {
+  const { dataVersion } = useAuth();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFilter, setSelectedFilter] = useState('All');
   const [page, setPage] = useState(1);
@@ -16,9 +33,14 @@ export function ExplorePage() {
   const [isDetailOpen, setIsDetailOpen] = useState(false);
   const [bookmarkIds, setBookmarkIds] = useState([]);
   const [weakIds, setWeakIds] = useState([]);
+  const [learnedIds, setLearnedIds] = useState([]);
+
+  const weakIdsSet = useMemo(() => new Set(weakIds), [weakIds]);
+  const learnedIdsSet = useMemo(() => new Set(learnedIds), [learnedIds]);
 
   const filterTabs = [
     { id: 'All', label: 'All (4,000)' },
+    { id: 'Learned', label: `Learned (${learnedIds.length})`, icon: CheckCircle2 },
     { id: 'Bookmarked', label: `Saved (${bookmarkIds.length})`, icon: Bookmark },
     { id: 'Weak Words', label: `Weak (${weakIds.length})`, icon: AlertTriangle },
     { id: 'A0', label: 'A0' },
@@ -29,34 +51,44 @@ export function ExplorePage() {
     { id: 'C1', label: 'C1' },
   ];
 
+  const loadProgressLists = useCallback(async () => {
+    const [bList, wList, srsItems, batches] = await Promise.all([
+      storageService.getBookmarks(),
+      storageService.getWeakWordIds(),
+      storageService.getSRSItems(),
+      storageService.getCompletedBatches(),
+    ]);
+    return {
+      bookmarks: Array.isArray(bList) ? bList : [],
+      weak: Array.isArray(wList) ? wList : [],
+      learned: buildLearnedIds(srsItems, batches),
+    };
+  }, []);
+
   const refreshSpecialLists = async () => {
     try {
-      const [bList, wList] = await Promise.all([
-        storageService.getBookmarks(),
-        storageService.getWeakWordIds(),
-      ]);
-      setBookmarkIds(bList);
-      setWeakIds(wList);
+      const next = await loadProgressLists();
+      setBookmarkIds(next.bookmarks);
+      setWeakIds(next.weak);
+      setLearnedIds(next.learned);
     } catch {}
   };
 
   useEffect(() => {
     let active = true;
-    Promise.all([
-      storageService.getBookmarks(),
-      storageService.getWeakWordIds(),
-    ])
-      .then(([bList, wList]) => {
+    loadProgressLists()
+      .then((next) => {
         if (active) {
-          setBookmarkIds(bList);
-          setWeakIds(wList);
+          setBookmarkIds(next.bookmarks);
+          setWeakIds(next.weak);
+          setLearnedIds(next.learned);
         }
       })
       .catch(() => {});
     return () => {
       active = false;
     };
-  }, []);
+  }, [dataVersion, loadProgressLists]);
 
   const handleSearchChange = (val) => {
     setSearchQuery(val);
@@ -69,12 +101,14 @@ export function ExplorePage() {
     setPage(1);
   };
 
-  // Execute fast search query
+  // Execute fast search query (with Bangla synonym/variant expansion & exact-match ranking)
   const searchResult = useMemo(() => {
     let level = 'All';
     let filterIds = null;
 
-    if (selectedFilter === 'Bookmarked') {
+    if (selectedFilter === 'Learned') {
+      filterIds = learnedIds;
+    } else if (selectedFilter === 'Bookmarked') {
       filterIds = bookmarkIds;
     } else if (selectedFilter === 'Weak Words') {
       filterIds = weakIds;
@@ -86,10 +120,10 @@ export function ExplorePage() {
       query: searchQuery,
       level,
       filterIds,
-      page,
-      pageSize: 30 * page, // dynamic page window
+      page: 1,
+      pageSize: 30 * page,
     });
-  }, [searchQuery, selectedFilter, bookmarkIds, weakIds, page]);
+  }, [searchQuery, selectedFilter, learnedIds, bookmarkIds, weakIds, page]);
 
   const handleWordClick = (word) => {
     sfxService.playTap();
@@ -133,7 +167,7 @@ export function ExplorePage() {
         )}
       </div>
 
-      {/* ─── Filter Pills (CEFR + Bookmarked + Weak Words) ─── */}
+      {/* ─── Filter Pills (CEFR + Learned + Bookmarked + Weak Words) ─── */}
       <div className="flex flex-wrap items-center gap-2 pb-1">
         {filterTabs.map((tab) => {
           const Icon = tab.icon;
@@ -160,7 +194,7 @@ export function ExplorePage() {
       {/* ─── Results Counter ─── */}
       <div className="flex items-center justify-between text-xs text-[var(--text-muted)] px-1">
         <span>
-          Showing {searchResult.words.length} of {searchResult.total} words
+          Showing {searchResult.words.length} of {searchResult.total} {searchResult.total === 1 ? 'word' : 'words'}
         </span>
         {selectedFilter !== 'All' && <span>Filter: {selectedFilter}</span>}
       </div>
@@ -172,7 +206,9 @@ export function ExplorePage() {
             <BookOpen className="w-10 h-10 text-[var(--text-muted)] mx-auto opacity-50" />
             <p className="text-sm font-semibold text-[var(--text)]">No words found</p>
             <p className="text-xs text-[var(--text-muted)]">
-              {selectedFilter === 'Bookmarked'
+              {selectedFilter === 'Learned'
+                ? 'Complete a micro-batch to see your learned words here.'
+                : selectedFilter === 'Bookmarked'
                 ? 'You have not saved any words yet. Tap the bookmark icon on any word to save it.'
                 : selectedFilter === 'Weak Words'
                 ? 'No weak words recorded! You are doing great.'
@@ -181,22 +217,37 @@ export function ExplorePage() {
           </div>
         ) : (
           searchResult.words.map((w) => {
-            const syllablesText =
-              Array.isArray(w.syllables) && w.syllables.length > 0
-                ? w.syllables.join(' • ')
-                : '';
+            const syllablesText = getDisplaySyllables(w);
+            const isWeak = weakIdsSet.has(w.id);
+            const isLearned = learnedIdsSet.has(w.id);
 
             return (
               <Card
                 key={w.id}
+                data-testid={`explore-card-${w.id}`}
                 onClick={() => handleWordClick(w)}
                 hoverable
                 className="py-3 px-4 flex items-center justify-between gap-3"
               >
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     <h4 className="text-base font-bold text-[var(--text)] truncate">{w.word}</h4>
                     <CEFRBadge level={w.level} size="xs" />
+                    {isWeak ? (
+                      <span
+                        data-testid={`badge-weak-${w.id}`}
+                        className="text-[10px] font-bengali font-bold px-2 py-0.5 rounded-full bg-[#FAF0F0] dark:bg-[#2E1B1B] border border-[#E3BCBC] dark:border-[#5C3131] text-[#8C2D2D] dark:text-[#F0A8A8]"
+                      >
+                        দুর্বল
+                      </span>
+                    ) : isLearned ? (
+                      <span
+                        data-testid={`badge-learned-${w.id}`}
+                        className="text-[10px] font-bengali font-bold px-2 py-0.5 rounded-full bg-[#EDF1F7] dark:bg-[#1E2B3D] border border-[#C4D2E4] dark:border-[#384F6E] text-[#1B365D] dark:text-[#D6E4F5]"
+                      >
+                        শেখা
+                      </span>
+                    ) : null}
                   </div>
                   {syllablesText && (
                     <p className="text-[11px] font-mono text-[var(--text-muted)] truncate">

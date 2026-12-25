@@ -3,7 +3,7 @@ import { Bookmark, BookmarkCheck, Sparkles } from 'lucide-react';
 import { BottomSheet } from '../common/BottomSheet';
 import { CEFRBadge } from '../common/CEFRBadge';
 import { SpeakButton } from '../common/SpeakButton';
-import { isTrueMultiSyllableWord } from '../../utils/gameUtils';
+import { getDisplaySyllables } from '../../utils/gameUtils';
 import { storageService } from '../../services/storageService';
 import { sfxService } from '../../services/sfxService';
 
@@ -24,9 +24,7 @@ export function WordDetailSheet({ word, isOpen, onClose }) {
     setIsBookmarked(nextState);
   };
 
-  const syllablesDisplay = isTrueMultiSyllableWord(word)
-    ? word.syllables.join(' • ')
-    : '';
+  const syllablesDisplay = getDisplaySyllables(word);
 
   return (
     <BottomSheet isOpen={isOpen} onClose={onClose} title="Word Details">

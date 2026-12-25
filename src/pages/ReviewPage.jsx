@@ -170,6 +170,12 @@ export function ReviewPage() {
                   ? 'Zero reviews pending! Great job keeping your memory fresh.'
                   : 'Words ready for active recall practice today.'}
               </p>
+              <p
+                data-testid="srs-schedule-note-bn"
+                className="text-[11px] font-bengali font-semibold text-[var(--primary-text)] mt-2"
+              >
+                শেখা শব্দগুলো পরের দিন থেকে রিভিউয়ের জন্য তৈরি হয়।
+              </p>
             </div>
 
             <Button
@@ -183,7 +189,7 @@ export function ReviewPage() {
               }}
               icon={RotateCcw}
             >
-              {dueItems.length === 0 ? 'No Reviews Due' : `Review ${dueItems.length} Words`}
+              {dueItems.length === 0 ? 'No Reviews Due' : `Review ${dueItems.length} ${dueItems.length === 1 ? 'Word' : 'Words'}`}
             </Button>
           </Card>
 

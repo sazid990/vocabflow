@@ -315,7 +315,7 @@ export function ProfilePage() {
               </h3>
               <p className="text-xs text-[var(--text-muted)]">
                 {srsSummary.weakCount > 0
-                  ? `You have ${srsSummary.weakCount} words that need reinforcement to strengthen your recall.`
+                  ? `You have ${srsSummary.weakCount} ${srsSummary.weakCount === 1 ? 'word that needs' : 'words that need'} reinforcement to strengthen your recall.`
                   : 'Zero weak words recorded! Your memory retention across all batches is in top shape.'}
               </p>
             </div>
@@ -371,7 +371,7 @@ export function ProfilePage() {
                         {item.name}
                       </h4>
                       <p className="text-[11px] text-[var(--text-muted)] font-bengali">
-                        {item.nameBn} • {item.unitCount} Units
+                        {item.nameBn} • {item.unitCount} {item.unitCount === 1 ? 'Unit' : 'Units'}
                       </p>
                     </div>
                   </div>

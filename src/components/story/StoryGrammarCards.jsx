@@ -256,7 +256,7 @@ export function CapstoneParagraphReader({
               English Story
             </span>
             <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[var(--primary-subtle)] text-[var(--primary-text)]">
-              {targetWords.length} Words
+              {targetWords.length} {targetWords.length === 1 ? 'Word' : 'Words'}
             </span>
           </div>
           <button

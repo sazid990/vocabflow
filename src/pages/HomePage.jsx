@@ -237,7 +237,7 @@ export function HomePage() {
             <h3 className="text-sm lg:text-base font-bold text-[var(--text)] uppercase tracking-wider">
               Learning Roadmap
             </h3>
-            <span className="text-xs lg:text-sm text-[var(--text-muted)]">{units.length} Units</span>
+            <span className="text-xs lg:text-sm text-[var(--text-muted)]">{units.length} {units.length === 1 ? 'Unit' : 'Units'}</span>
           </div>
 
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
@@ -372,7 +372,7 @@ export function HomePage() {
                         <p className="text-xs lg:text-sm font-semibold text-[var(--text-muted)]">
                           {isBatchFiltered ? (
                             <span>
-                              Showing <strong className="text-[var(--primary-text)]">Batch {selectedBatch + 1}</strong> ({displayedWords.length} words):
+                              Showing <strong className="text-[var(--primary-text)]">Batch {selectedBatch + 1}</strong> ({displayedWords.length} {displayedWords.length === 1 ? 'word' : 'words'}):
                             </span>
                           ) : (
                             <span>Unit Vocabulary (20 words):</span>

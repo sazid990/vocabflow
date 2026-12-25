@@ -64,6 +64,7 @@ function LearnSessionContent({ unitId, batchIndex, sessionKey }) {
   const [previewIndex, setPreviewIndex] = useState(0);
   const [isReplay, setIsReplay] = useState(false);
   const [earnedXP, setEarnedXP] = useState(0);
+  const [xpBreakdown, setXpBreakdown] = useState({ base: 0, bonus: 0, correctCount: 0 });
 
   // Practice Queue State
   const [initialQueue] = useState(() => buildPracticeQueue(words));
@@ -140,8 +141,10 @@ function LearnSessionContent({ unitId, batchIndex, sessionKey }) {
     }
 
     if (currentItem?.word) {
-      // Record in SM-2 SRS engine
-      await srsService.recordWordOutcome(currentItem.word.id, isCorrect);
+      // Record in SM-2 SRS engine (do not clear weak status via same-session reattempt)
+      await srsService.recordWordOutcome(currentItem.word.id, isCorrect, {
+        clearWeakOnCorrect: isFirstAttempt && !failedWordIds.has(currentItem.word.id),
+      });
 
       if (isCorrect) {
         if (isFirstAttempt && !failedWordIds.has(currentItem.word.id)) {
@@ -185,12 +188,16 @@ function LearnSessionContent({ unitId, batchIndex, sessionKey }) {
     if (wasAlreadyCompleted) {
       setIsReplay(true);
       setEarnedXP(0);
+      setXpBreakdown({ base: 0, bonus: 0, correctCount: 0 });
       setUnlockedMilestone(null);
       await storageService.recordStudiedWordCount(0);
     } else {
-      const xp = 50 + finalCorrectFirstTry * 10;
+      const baseXP = 50;
+      const bonusXP = finalCorrectFirstTry * 10;
+      const xp = baseXP + bonusXP;
       setIsReplay(false);
       setEarnedXP(xp);
+      setXpBreakdown({ base: baseXP, bonus: bonusXP, correctCount: finalCorrectFirstTry });
       await Promise.all([
         storageService.markBatchCompleted(unitId, batchIndex),
         storageService.recordStudiedWordCount(words.length),
@@ -464,13 +471,23 @@ function LearnSessionContent({ unitId, batchIndex, sessionKey }) {
 
               {/* Stats Grid */}
               <div className="grid grid-cols-2 gap-3">
-                <div className="p-3.5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border-light)] text-center">
+                <div className="p-3.5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border-light)] text-center space-y-0.5">
                   <span className="block text-2xl font-black text-[var(--primary-text)] font-mono">
                     +{earnedXP}
                   </span>
-                  <span className="text-[11px] font-semibold text-[var(--text-muted)]">
+                  <span className="block text-[11px] font-semibold text-[var(--text-muted)]">
                     {isReplay ? 'XP (Replay)' : 'XP Earned'}
                   </span>
+                  {!isReplay && xpBreakdown.base > 0 && (
+                    <span
+                      data-testid="xp-breakdown"
+                      className="block text-[11px] font-bengali font-semibold text-[var(--text-muted)] pt-0.5 leading-snug"
+                    >
+                      {xpBreakdown.bonus > 0
+                        ? `বেস +${xpBreakdown.base} XP • সঠিক উত্তর বোনাস +${xpBreakdown.bonus} XP (${xpBreakdown.correctCount}×10)`
+                        : `বেস ব্যাচ সম্পন্ন +${xpBreakdown.base} XP`}
+                    </span>
+                  )}
                 </div>
                 <div className="p-3.5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border-light)] text-center space-y-0.5">
                   <span className="block text-2xl font-black text-[var(--primary-text)] font-mono">
@@ -499,7 +516,7 @@ function LearnSessionContent({ unitId, batchIndex, sessionKey }) {
                       New Milestone Unlocked!
                     </span>
                     <span className="text-sm font-black text-[var(--text)]">
-                      {unlockedMilestone.title} • {unlockedMilestone.target} Words
+                      {unlockedMilestone.title} • {unlockedMilestone.target} {unlockedMilestone.target === 1 ? 'Word' : 'Words'}
                     </span>
                   </div>
                 </div>

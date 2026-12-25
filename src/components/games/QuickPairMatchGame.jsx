@@ -109,7 +109,7 @@ export function QuickPairMatchGame({ batchWords = [], onComplete }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 15 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -15 }}
       className="w-full max-w-lg mx-auto flex flex-col justify-between min-h-[460px] p-6 lg:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-md"
@@ -122,7 +122,7 @@ export function QuickPairMatchGame({ batchWords = [], onComplete }) {
             {showBengaliAssist ? 'Quick Pair Match • দ্রুত শব্দ জোড়া' : 'Quick Pair Match'}
           </span>
           <span className="text-xs font-bold text-[var(--primary-text)] font-mono">
-            {matchedWordIds.length} / {totalPairs} Pairs
+            {matchedWordIds.length} / {totalPairs} {totalPairs === 1 ? 'Pair' : 'Pairs'}
           </span>
         </div>
         <p className="text-xs text-[var(--text-muted)] mt-0.5">

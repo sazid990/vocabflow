@@ -169,6 +169,12 @@ async function safeSet(key, value, notifyOptions = null) {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {}
 
+  if (typeof window !== 'undefined' && key === STORAGE_KEYS.USER_STATS) {
+    try {
+      window.dispatchEvent(new CustomEvent('vocabflow:stats-updated', { detail: value }));
+    } catch {}
+  }
+
   // Async save to IndexedDB
   try {
     await set(key, value);
@@ -593,14 +599,14 @@ export const storageService = {
       .filter((data) => data.d > 0 && data.d <= now);
   },
 
-  async updateSRSItem(wordId, srsData) {
+  async updateSRSItem(wordId, srsData, notifyOptions = null) {
     const items = await this.getSRSItems();
     const compact = normalizeCompactSRS({
       ...(items[wordId] || {}),
       ...srsData,
     });
     items[wordId] = compact;
-    await safeSet(STORAGE_KEYS.SRS_ITEMS, items);
+    await safeSet(STORAGE_KEYS.SRS_ITEMS, items, notifyOptions);
     return compact;
   },
 
@@ -648,32 +654,45 @@ export const storageService = {
     const explicitWeak = await safeGet(STORAGE_KEYS.WEAK_WORDS, []);
     const srsItems = await this.getSRSItems();
     const srsWeak = Object.entries(srsItems)
-      .filter(([, data]) => (data.m && data.m > 0) || (data.e && data.e < 2.0))
+      .filter(([, data]) => Boolean(data && data.m && data.m > 0))
       .map(([wordId]) => wordId);
 
-    // Merge and deduplicate
-    return Array.from(new Set([...explicitWeak, ...srsWeak]));
+    // Merge and deduplicate (never trap cleared words via historical easeFactor < 2.0)
+    return Array.from(new Set([...(Array.isArray(explicitWeak) ? explicitWeak : []), ...srsWeak]));
   },
 
   async addWeakWord(wordId) {
     const list = await safeGet(STORAGE_KEYS.WEAK_WORDS, []);
-    if (!list.includes(wordId)) {
-      list.push(wordId);
-      await safeSet(STORAGE_KEYS.WEAK_WORDS, list);
+    const safeList = Array.isArray(list) ? list : [];
+    if (!safeList.includes(wordId)) {
+      safeList.push(wordId);
+      await safeSet(STORAGE_KEYS.WEAK_WORDS, safeList, { immediate: true });
     }
-    return list;
+    return safeList;
+  },
+
+  /** Removes wordId from WEAK_WORDS without writing SRS_ITEMS (avoids overwrite race in srsService). */
+  async removeWeakWordOnly(wordId) {
+    const list = await safeGet(STORAGE_KEYS.WEAK_WORDS, []);
+    const safeList = Array.isArray(list) ? list : [];
+    const updated = safeList.filter((id) => id !== wordId);
+    if (updated.length !== safeList.length) {
+      await safeSet(STORAGE_KEYS.WEAK_WORDS, updated, { immediate: true });
+    }
+    return updated;
   },
 
   async removeWeakWord(wordId) {
-    const list = await safeGet(STORAGE_KEYS.WEAK_WORDS, []);
-    const updated = list.filter((id) => id !== wordId);
-    await safeSet(STORAGE_KEYS.WEAK_WORDS, updated);
+    const updated = await this.removeWeakWordOnly(wordId);
 
-    // Also reset mistakes count in SRS if present
+    // Also reset mistakes count (and heal ease factor floor) in SRS if present
     const srs = await this.getSRSItems();
     if (srs[wordId]) {
       srs[wordId].m = 0;
-      await safeSet(STORAGE_KEYS.SRS_ITEMS, srs);
+      if (srs[wordId].e < 2.0) {
+        srs[wordId].e = 2.1;
+      }
+      await safeSet(STORAGE_KEYS.SRS_ITEMS, srs, { immediate: true });
     }
     return updated;
   },

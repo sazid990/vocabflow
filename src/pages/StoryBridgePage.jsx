@@ -47,6 +47,7 @@ import {
   MicroGrammarCard,
 } from '../components/story/StoryGrammarCards';
 import { CEFRBadge } from '../components/common/CEFRBadge';
+import { getDisplaySyllables } from '../utils/gameUtils';
 import {
   validateConversionAnswer,
   buildTileSet,
@@ -72,10 +73,7 @@ function formatUnitLabel(unit) {
 function WordTooltip({ word, wordData, onClose }) {
   if (!word) return null;
 
-  const syllablesText =
-    Array.isArray(wordData?.syllables) && wordData.syllables.length > 0
-      ? wordData.syllables.join(' • ')
-      : '';
+  const syllablesText = getDisplaySyllables(wordData);
 
   return (
     <motion.div
@@ -161,9 +159,9 @@ function StoryLine({ line, targetWords, wordMap, lineIndex, activeLineIndex, isN
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
+      initial={false}
       animate={{ opacity: isDimmed ? 0.48 : 1, y: 0 }}
-      transition={{ delay: lineIndex * 0.04, duration: 0.25 }}
+      transition={{ duration: 0.12 }}
       className={`p-3.5 md:p-4 lg:px-5 rounded-2xl border transition-all ${
         isCurrentLine
           ? 'bg-[var(--primary-subtle)]/65 border-[var(--primary)]/40 shadow-xs'
@@ -470,6 +468,7 @@ function ConversionExercise({
   total,
   savedAttempt,
   isCompleted,
+  completedIndices,
   onSaveAttempt,
   onClearRevealed,
   onPrev,
@@ -611,12 +610,21 @@ function ConversionExercise({
   return (
     <div className="space-y-4">
       {/* Progress & Input Mode Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--secondary)]">
-          Sentence {index + 1} of {total}
-        </span>
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--secondary)]">
+              Sentence {index + 1} of {total}
+            </span>
+            <span
+              data-testid="bridge-completed-count"
+              className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-full bg-[var(--primary-subtle)] text-[var(--primary-text)]"
+            >
+              {completedIndices ? completedIndices.size : 0}/{total}
+            </span>
+          </div>
 
-        {!validation && (
+          {!validation && (
           <div className="flex items-center gap-1 p-1 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)]">
             <button
               type="button"
@@ -650,6 +658,33 @@ function ConversionExercise({
             </button>
           </div>
         )}
+        </div>
+
+        {/* Segmented Speaking Bridge Sentence Progress Bar */}
+        <div
+          data-testid="bridge-progress-segments"
+          className="flex items-center gap-1.5"
+          aria-label={`Speaking bridge progress: ${completedIndices ? completedIndices.size : 0} of ${total} completed`}
+        >
+          {Array.from({ length: total }).map((_, segIdx) => {
+            const isFilled = Boolean(completedIndices?.has(segIdx));
+            const isCurrent = segIdx === index;
+            return (
+              <div
+                key={segIdx}
+                data-segment-index={segIdx}
+                data-filled={isFilled ? 'true' : 'false'}
+                className={`h-2 flex-1 rounded-full ${
+                  isFilled
+                    ? 'bg-[var(--primary)]'
+                    : isCurrent
+                    ? 'bg-[var(--primary)]/35'
+                    : 'bg-[var(--border)]'
+                }`}
+              />
+            );
+          })}
+        </div>
       </div>
 
       {/* Bengali Prompt Card */}
@@ -797,7 +832,7 @@ function ConversionExercise({
         {validation && (
           <motion.div
             key={validation.revealed ? 'revealed' : validation.passed ? 'passed' : 'failed'}
-            initial={{ opacity: 0, y: 6 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             className={`p-4 rounded-2xl border space-y-3 ${
               validation.revealed
@@ -850,11 +885,16 @@ function ConversionExercise({
                         চমৎকার! এবার বাক্যটি জোরে একবার বলো এবং অডিও মিলিয়ে নাও
                       </p>
                     )}
-                    {(conversion.accepted_variants || []).length > 0 && (
-                      <p className="text-[11px] text-[var(--text-muted)] break-words">
-                        Also natural: {conversion.accepted_variants.join(' • ')}
-                      </p>
-                    )}
+                    {(() => {
+                      const validVariants = (conversion.accepted_variants || []).filter(
+                        (v) => typeof v === 'string' && v.trim().length > 0
+                      );
+                      return validVariants.length > 0 ? (
+                        <p className="text-[11px] text-[var(--text-muted)] break-words">
+                          Also natural: {validVariants.join(' • ')}
+                        </p>
+                      ) : null;
+                    })()}
                   </>
                 ) : (
                   <>
@@ -887,11 +927,16 @@ function ConversionExercise({
                       <p className="text-xs sm:text-sm font-bold text-[var(--text)] break-words">
                         {conversion.expected_en}
                       </p>
-                      {(conversion.accepted_variants || []).length > 0 && (
-                        <p className="text-[11px] text-[var(--text-muted)] break-words">
-                          Also natural: {conversion.accepted_variants.join(' • ')}
-                        </p>
-                      )}
+                      {(() => {
+                        const validVariants = (conversion.accepted_variants || []).filter(
+                          (v) => typeof v === 'string' && v.trim().length > 0
+                        );
+                        return validVariants.length > 0 ? (
+                          <p className="text-[11px] text-[var(--text-muted)] break-words">
+                            Also natural: {validVariants.join(' • ')}
+                          </p>
+                        ) : null;
+                      })()}
                     </div>
                   </>
                 )}
@@ -1012,7 +1057,7 @@ function ConversionExercise({
   );
 }
 
-function ConversionBridgeStage({ story, onFinish, isSubmitting }) {
+function ConversionBridgeStage({ story, onFinish, isSubmitting, onAllPassedChange }) {
   const [conversionIndex, setConversionIndex] = useState(0);
   const [completedIndices, setCompletedIndices] = useState(() => new Set());
   const [passedIndices, setPassedIndices] = useState(() => new Set());
@@ -1043,16 +1088,17 @@ function ConversionBridgeStage({ story, onFinish, isSubmitting }) {
   const handleSaveAttempt = (idx, payload) => {
     setAttemptsByIndex((prev) => ({ ...prev, [idx]: payload }));
     if (payload.passedAnswer) {
-      setPassedIndices((prev) => {
-        const next = new Set(prev);
-        next.add(idx);
-        return next;
-      });
+      const nextPassed = new Set(passedIndices);
+      nextPassed.add(idx);
+      setPassedIndices(nextPassed);
       setCompletedIndices((prev) => {
         const next = new Set(prev);
         next.add(idx);
         return next;
       });
+      if (onAllPassedChange) {
+        onAllPassedChange(conversions.length > 0 && nextPassed.size >= conversions.length);
+      }
     } else if (payload.validation?.revealed && !passedIndices.has(idx)) {
       // Ensure revealing an answer never marks the sentence completed/unlocked
       setCompletedIndices((prev) => {
@@ -1060,6 +1106,7 @@ function ConversionBridgeStage({ story, onFinish, isSubmitting }) {
         next.delete(idx);
         return next;
       });
+      if (onAllPassedChange) onAllPassedChange(false);
     }
   };
 
@@ -1115,9 +1162,10 @@ function ConversionBridgeStage({ story, onFinish, isSubmitting }) {
       <AnimatePresence mode="wait">
         <motion.div
           key={conversionIndex}
-          initial={{ opacity: 0, x: 16 }}
+          initial={false}
           animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -16 }}
+          exit={{ opacity: 0, x: -12 }}
+          transition={{ duration: 0.12 }}
         >
           <ConversionExercise
             conversion={conversions[conversionIndex]}
@@ -1125,6 +1173,7 @@ function ConversionBridgeStage({ story, onFinish, isSubmitting }) {
             total={conversions.length}
             savedAttempt={attemptsByIndex[conversionIndex]}
             isCompleted={completedIndices.has(conversionIndex)}
+            completedIndices={completedIndices}
             onSaveAttempt={handleSaveAttempt}
             onClearRevealed={handleClearRevealed}
             onPrev={handlePrev}
@@ -1157,7 +1206,7 @@ function CompletionScreen({
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.96 }}
+      initial={false}
       animate={{ opacity: 1, scale: 1 }}
       className="p-6 md:p-10 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-md text-center space-y-6"
     >
@@ -1280,7 +1329,7 @@ function LockedStoryGuard({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       data-testid="locked-story-guard"
       className="w-full max-w-2xl mx-auto p-6 sm:p-8 lg:p-10 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-md text-center space-y-5"
@@ -1346,6 +1395,7 @@ function StoryBridgeContent({ unitId, batchIndex, isCapstone, capstoneIndex }) {
   const [earnedXP, setEarnedXP] = useState(0);
   const [isReplay, setIsReplay] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [allBridgePassed, setAllBridgePassed] = useState(false);
   const finalizingRef = useRef(false);
 
   useEffect(() => {
@@ -1493,15 +1543,23 @@ function StoryBridgeContent({ unitId, batchIndex, isCapstone, capstoneIndex }) {
         </button>
 
         {/* Stage progress bars */}
-        <div className="flex-1 flex items-center gap-1.5 md:gap-2.5">
-          {stageNames.map((s, i) => (
-            <div
-              key={s}
-              className={`h-2 flex-1 rounded-full transition-all ${
-                !isLocked && i <= currentIdx ? 'bg-[var(--primary)]' : 'bg-[var(--border)]'
-              }`}
-            />
-          ))}
+        <div
+          data-testid="story-stage-bars"
+          className="flex-1 flex items-center gap-1.5 md:gap-2.5"
+        >
+          {stageNames.map((s, i) => {
+            const isStageFilled =
+              !isLocked && (i <= currentIdx || (pageStage === 'bridge' && allBridgePassed));
+            return (
+              <div
+                key={s}
+                data-filled={isStageFilled ? 'true' : 'false'}
+                className={`h-2 flex-1 rounded-full ${
+                  isStageFilled ? 'bg-[var(--primary)]' : 'bg-[var(--border)]'
+                }`}
+              />
+            );
+          })}
         </div>
 
         <CEFRBadge level={unit.level} size="xs" />
@@ -1533,9 +1591,10 @@ function StoryBridgeContent({ unitId, batchIndex, isCapstone, capstoneIndex }) {
           {pageStage === 'story' && (
             <motion.div
               key="story"
-              initial={{ opacity: 0 }}
+              initial={false}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: 0.1 }}
             >
               <StoryReaderStage
                 story={story}
@@ -1558,14 +1617,16 @@ function StoryBridgeContent({ unitId, batchIndex, isCapstone, capstoneIndex }) {
           {pageStage === 'bridge' && (
             <motion.div
               key="bridge"
-              initial={{ opacity: 0, x: 16 }}
+              initial={false}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -16 }}
+              exit={{ opacity: 0, x: -12 }}
+              transition={{ duration: 0.1 }}
             >
               <ConversionBridgeStage
                 story={story}
                 onFinish={finalizeStory}
                 isSubmitting={isSubmitting}
+                onAllPassedChange={setAllBridgePassed}
               />
             </motion.div>
           )}
@@ -1573,7 +1634,7 @@ function StoryBridgeContent({ unitId, batchIndex, isCapstone, capstoneIndex }) {
           {pageStage === 'done' && (
             <motion.div
               key="done"
-              initial={{ opacity: 0 }}
+              initial={false}
               animate={{ opacity: 1 }}
             >
               <CompletionScreen

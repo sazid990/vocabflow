@@ -7,7 +7,7 @@ import { ttsService } from '../../services/ttsService';
 import { sfxService } from '../../services/sfxService';
 import { storageService } from '../../services/storageService';
 
-export function SyllableBuilderGame({ targetWord, streak = 0, onComplete }) {
+export function SyllableBuilderGame({ targetWord, streak = 0, onComplete, onResultChecked }) {
   const showBengaliAssist = storageService.getPreferencesSync().bengaliAssist !== false;
   const { mode, scrambled } = useMemo(() => {
     return getSyllableTiles(targetWord);
@@ -54,6 +54,9 @@ export function SyllableBuilderGame({ targetWord, streak = 0, onComplete }) {
 
     setIsCorrect(correct);
     setHasChecked(true);
+    if (typeof onResultChecked === 'function') {
+      onResultChecked(correct);
+    }
 
     sfxService.playTap();
     if (correct) {
@@ -77,7 +80,7 @@ export function SyllableBuilderGame({ targetWord, streak = 0, onComplete }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 15 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -15 }}
       className="w-full max-w-lg mx-auto flex flex-col justify-between min-h-[460px] p-6 lg:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-md"

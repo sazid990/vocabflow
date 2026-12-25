@@ -54,14 +54,87 @@ function isFunctionWord(wordObj) {
   return FUNCTION_WORDS.has(clean);
 }
 
+// Categories that act as interchangeable adjective/color/body/noun slots in Cloze blanks
+const SEMANTIC_CLOZE_GROUPS = [
+  new Set(['Colors & Visuals', 'Core Adjectives', 'Descriptive Adjectives']),
+  new Set(['Animals & Nature']),
+  new Set(['Body & Health']),
+  new Set(['Clothes & Style', 'Fashion & Style']),
+  new Set(['Food & Drinks', 'Food & Kitchen']),
+  new Set(['Family & People']),
+  new Set(['Numbers & Quantities']),
+  new Set(['Time & Calendar']),
+  new Set(['Pronouns & Grammar', 'Question Words', 'Prepositions & Directions']),
+];
+
+// Known misplaced non-body/non-theme outliers inside A0 units (avoid showing 'Free' next to 'Blood')
+const CATEGORY_OUTLIER_IDS = new Set(['w0039', 'w0040']); // Community, Free inside u002 Body & Health
+
+function getSemanticGroupIndex(category = '') {
+  if (!category) return -1;
+  return SEMANTIC_CLOZE_GROUPS.findIndex((g) => g.has(category));
+}
+
+function getLearnedIdSetSync() {
+  const learned = new Set();
+  if (typeof window === 'undefined') return learned;
+  try {
+    const rawSrs = localStorage.getItem('vocabflow_srs_items');
+    if (rawSrs) {
+      const parsed = JSON.parse(rawSrs);
+      if (parsed && typeof parsed === 'object') {
+        Object.keys(parsed).forEach((id) => learned.add(id));
+      }
+    }
+    const rawBatches = localStorage.getItem('vocabflow_completed_batches');
+    if (rawBatches) {
+      const batches = JSON.parse(rawBatches);
+      if (Array.isArray(batches)) {
+        batches.forEach((key) => {
+          const [unitId, batchPart] = String(key || '').split('_b');
+          const bIdx = Number.parseInt(batchPart, 10);
+          if (unitId && Number.isInteger(bIdx) && bIdx >= 0) {
+            vocabService.getWordsForBatch(unitId, bIdx).forEach((w) => learned.add(w.id));
+          }
+        });
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return learned;
+}
+
 /**
- * Returns 3 logical, category/unit-aware distractor words matching the target word's CEFR level.
+ * Ensures consistent capitalization for English quiz option labels
+ * (e.g. "free" -> "Free", "neck" -> "Neck", while preserving acronyms/internal caps like "Wi-Fi" / "OK").
+ */
+export function formatOptionLabel(text = '', key = 'meaning_bn') {
+  const raw = String(text || '').trim();
+  if (!raw || key !== 'word') return raw;
+  if (/^[a-z]/.test(raw)) {
+    return raw.charAt(0).toUpperCase() + raw.slice(1);
+  }
+  return raw;
+}
+
+/**
+ * Returns 3 logical distractor words matching the target word's CEFR level.
+ *  - mode = 'standard' (MeaningMatch / ListeningChoice / ReverseRecall / Review):
+ *      Prefers learned words and same-category/unit peers, avoiding outliers like "Free" for body parts.
+ *  - mode = 'cloze' (ContextClozeGame):
+ *      Deliberately excludes same unit, same category, and same narrow semantic group so multiple
+ *      options cannot plausibly fill the exact same blank (e.g., no 4 body parts in "Look at my ___.").
  * Guarantees 0 duplicates by ID, normalized word text, or Bengali meaning.
  * @param {Object} targetWord
  * @param {Array<Object>} [excludePool=[]] Words already in current session
+ * @param {Object} [options={}]
+ * @param {'standard'|'cloze'} [options.mode='standard']
+ * @param {Set<string>|Array<string>|null} [options.learnedIds=null]
  * @returns {Array<Object>} 3 distractor words
  */
-export function getDistractors(targetWord, excludePool = []) {
+export function getDistractors(targetWord, excludePool = [], options = {}) {
+  const { mode = 'standard', learnedIds = null } = options || {};
   const level = targetWord?.level || 'A0';
   const levelWords = vocabService.getWordsByLevel(level);
   const metaIndex = getWordMetaIndex();
@@ -70,9 +143,17 @@ export function getDistractors(targetWord, excludePool = []) {
   const targetTextNorm = targetText.toLowerCase();
   const targetMeaningNorm = String(targetWord?.meaning_bn || '').trim();
   const targetCategory = targetWord?.category || targetMeta?.category || '';
+  const targetGroupIdx = getSemanticGroupIndex(targetCategory);
   const targetLen = targetText.length;
   const targetIsPhrase = isPhrase(targetText);
   const targetIsFn = isFunctionWord(targetWord);
+
+  const learnedSet =
+    learnedIds instanceof Set
+      ? learnedIds
+      : Array.isArray(learnedIds)
+      ? new Set(learnedIds)
+      : getLearnedIdSetSync();
 
   const excludeIds = new Set([targetWord?.id, ...excludePool.map((w) => w?.id)].filter(Boolean));
   const usedTexts = new Set([targetTextNorm]);
@@ -88,38 +169,66 @@ export function getDistractors(targetWord, excludePool = []) {
     return true;
   });
 
-  // Prioritize same-level distractors in 5 strict quality tiers:
-  //   Tier 1: Same unit or same category + matching word/phrase shape + similar length + non-stopword for content words
-  //   Tier 2: Nearby units (<= 2 away) + matching shape + similar length + non-stopword
-  //   Tier 3: Same category OR nearby units (<= 5 away) + non-stopword
-  //   Tier 4: Same level + matching word/phrase shape + non-stopword + similar length
-  //   Tier 5: Any remaining eligible same-level word
-  const tiers = [[], [], [], [], []];
+  const tiers = [[], [], [], [], [], []];
 
-  for (const w of eligible) {
-    const wMeta = metaIndex.get(w.id);
-    const wCategory = w.category || wMeta?.category || '';
-    const wText = String(w.word || '').trim();
-    const wIsPhrase = isPhrase(wText);
-    const wIsFn = isFunctionWord(w);
-    const sameShape = wIsPhrase === targetIsPhrase;
-    const fnCompatible = targetIsFn ? true : !wIsFn;
-    const lenDiff = Math.abs(wText.length - targetLen);
-    const similarLen = lenDiff <= (targetLen <= 5 ? 3 : 5);
-    const unitDist =
-      targetMeta && wMeta ? Math.abs(wMeta.unitIndex - targetMeta.unitIndex) : Number.POSITIVE_INFINITY;
-    const sameCategory = Boolean(targetCategory && wCategory && targetCategory === wCategory);
+  if (mode === 'cloze') {
+    // Cloze mode: pick words from DIFFERENT units/categories/semantic groups so only 1 option fits the blank!
+    for (const w of eligible) {
+      const wMeta = metaIndex.get(w.id);
+      const wCategory = w.category || wMeta?.category || '';
+      const wGroupIdx = getSemanticGroupIndex(wCategory);
+      const wText = String(w.word || '').trim();
+      const sameShape = isPhrase(wText) === targetIsPhrase;
+      const fnCompatible = targetIsFn ? true : !isFunctionWord(w);
+      const sameUnit = Boolean(targetMeta?.unitId && wMeta?.unitId && targetMeta.unitId === wMeta.unitId);
+      const sameCategory = Boolean(targetCategory && wCategory && targetCategory === wCategory);
+      const sameSemanticGroup = targetGroupIdx >= 0 && wGroupIdx === targetGroupIdx;
+      const isLearned = learnedSet.has(w.id);
+      const isOutlier = CATEGORY_OUTLIER_IDS.has(w.id);
 
-    if (fnCompatible && sameShape && (sameCategory || unitDist === 0) && similarLen) {
-      tiers[0].push(w);
-    } else if (fnCompatible && sameShape && unitDist <= 2 && similarLen) {
-      tiers[1].push(w);
-    } else if (fnCompatible && sameShape && (sameCategory || unitDist <= 5)) {
-      tiers[2].push(w);
-    } else if (fnCompatible && sameShape && similarLen) {
-      tiers[3].push(w);
-    } else {
-      tiers[4].push(w);
+      if (fnCompatible && sameShape && !sameUnit && !sameCategory && !sameSemanticGroup && !isOutlier && isLearned) {
+        tiers[0].push(w);
+      } else if (fnCompatible && sameShape && !sameUnit && !sameCategory && !sameSemanticGroup && !isOutlier) {
+        tiers[1].push(w);
+      } else if (fnCompatible && sameShape && !sameUnit && !sameCategory && !isOutlier) {
+        tiers[2].push(w);
+      } else if (fnCompatible && sameShape && !sameUnit) {
+        tiers[3].push(w);
+      } else if (sameShape && !sameUnit) {
+        tiers[4].push(w);
+      } else {
+        tiers[5].push(w);
+      }
+    }
+  } else {
+    // Standard mode: learned-first + same-category/unit peers, deprioritizing misplaced outliers
+    for (const w of eligible) {
+      const wMeta = metaIndex.get(w.id);
+      const wCategory = w.category || wMeta?.category || '';
+      const wText = String(w.word || '').trim();
+      const sameShape = isPhrase(wText) === targetIsPhrase;
+      const fnCompatible = targetIsFn ? true : !isFunctionWord(w);
+      const lenDiff = Math.abs(wText.length - targetLen);
+      const similarLen = lenDiff <= (targetLen <= 5 ? 3 : 5);
+      const unitDist =
+        targetMeta && wMeta ? Math.abs(wMeta.unitIndex - targetMeta.unitIndex) : Number.POSITIVE_INFINITY;
+      const sameCategory = Boolean(targetCategory && wCategory && targetCategory === wCategory);
+      const isLearned = learnedSet.has(w.id);
+      const isOutlier = CATEGORY_OUTLIER_IDS.has(w.id) && !CATEGORY_OUTLIER_IDS.has(targetWord?.id);
+
+      if (fnCompatible && sameShape && !isOutlier && isLearned && (sameCategory || unitDist === 0)) {
+        tiers[0].push(w);
+      } else if (fnCompatible && sameShape && !isOutlier && (sameCategory || unitDist === 0) && similarLen) {
+        tiers[1].push(w);
+      } else if (fnCompatible && sameShape && !isOutlier && (sameCategory || (isLearned && unitDist <= 5))) {
+        tiers[2].push(w);
+      } else if (fnCompatible && sameShape && !isOutlier && unitDist <= 3 && similarLen) {
+        tiers[3].push(w);
+      } else if (fnCompatible && sameShape && !isOutlier) {
+        tiers[4].push(w);
+      } else {
+        tiers[5].push(w);
+      }
     }
   }
 
@@ -156,18 +265,22 @@ export function getDistractors(targetWord, excludePool = []) {
  * @param {Object} targetWord
  * @param {Array<Object>} [batchWords=[]]
  * @param {'meaning_bn' | 'word'} [key='meaning_bn']
+ * @param {Object} [options={}]
  * @returns {Array<{ id: string, text: string, isCorrect: boolean, word: Object }>}
  */
-export function generateFourOptions(targetWord, batchWords = [], key = 'meaning_bn') {
-  const distractors = getDistractors(targetWord, batchWords);
+export function generateFourOptions(targetWord, batchWords = [], key = 'meaning_bn', options = {}) {
+  const distractors = getDistractors(targetWord, batchWords, options);
   const pool = [targetWord, ...distractors];
   const shuffled = shuffleArray(pool);
 
   return shuffled.map((w) => ({
     id: w.id,
-    text: w[key],
+    text: formatOptionLabel(w[key], key),
     isCorrect: w.id === targetWord.id,
-    word: w,
+    word: {
+      ...w,
+      word: formatOptionLabel(w.word, 'word'),
+    },
   }));
 }
 
@@ -299,6 +412,15 @@ export function isTrueMultiSyllableWord(wordObj) {
   if (estimateRealSyllableCount(raw) < 2) return false;
   if (hasFakeSilentESplit(cleaned, raw)) return false;
   return true;
+}
+
+/**
+ * Shared UI helper for displaying syllable dots (`Flow • er`).
+ * Single-syllable words (or invalid metadata) NEVER display fake `•` dots anywhere in the app.
+ */
+export function getDisplaySyllables(wordObj) {
+  if (!isTrueMultiSyllableWord(wordObj)) return '';
+  return wordObj.syllables.map((s) => String(s || '').trim()).filter(Boolean).join(' • ');
 }
 
 /**

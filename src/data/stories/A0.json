@@ -192,9 +192,7 @@
       {
         "prompt_bn": "পৃথিবী আমাদের বড় ঘর।",
         "expected_en": "The earth is our big home.",
-        "accepted_variants": [
-          "Earth is our big home."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "earth",
           "home"
@@ -213,9 +211,7 @@
       {
         "prompt_bn": "আমরা নরম সবুজ ঘাস দেখি।",
         "expected_en": "We see soft green grass.",
-        "accepted_variants": [
-          "We see soft and green grass."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "we",
           "grass"
@@ -325,9 +321,7 @@
       {
         "prompt_bn": "হ্রদটি বড় ও নীল।",
         "expected_en": "The lake is big and blue.",
-        "accepted_variants": [
-          "The lake is blue and big."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "lake",
           "blue"
@@ -368,9 +362,7 @@
       {
         "prompt_bn": "একটি লাল গোলাপ সুন্দর।",
         "expected_en": "A red rose is nice.",
-        "accepted_variants": [
-          "One red rose is nice."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "red",
           "rose",
@@ -458,9 +450,7 @@
       {
         "prompt_bn": "এই গাছটি লম্বা ও সবুজ।",
         "expected_en": "This tree is tall and green.",
-        "accepted_variants": [
-          "This tree is green and tall."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "this",
           "tree"
@@ -479,9 +469,7 @@
       {
         "prompt_bn": "ঠান্ডা বাতাস ভালো লাগে।",
         "expected_en": "The cool wind feels nice.",
-        "accepted_variants": [
-          "Cool wind feels nice."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "cool",
           "wind"
@@ -609,9 +597,7 @@
       {
         "prompt_bn": "রক্ত শরীরের ভেতরে আছে।",
         "expected_en": "Blood is in the body.",
-        "accepted_variants": [
-          "The blood is in the body."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "blood",
           "in"
@@ -629,9 +615,7 @@
       {
         "prompt_bn": "পা পরিষ্কার ঘাসের ওপর আছে।",
         "expected_en": "Feet are on the clean grass.",
-        "accepted_variants": [
-          "The feet are on the clean grass."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "feet",
           "on"
@@ -694,8 +678,8 @@
         ]
       },
       {
-        "en": "I hold a red rose with a hand.",
-        "bn": "আমি হাত দিয়ে একটি লাল গোলাপ ধরি।",
+        "en": "I hold a red rose in my hand.",
+        "bn": "আমি আমার হাতে একটি লাল গোলাপ ধরি।",
         "used_words": [
           "Hand"
         ]
@@ -757,14 +741,14 @@
         ]
       },
       {
-        "prompt_bn": "আমি হাত দিয়ে একটি লাল গোলাপ ধরি।",
-        "expected_en": "I hold a red rose with a hand.",
-        "accepted_variants": [
-          "I hold a rose with a hand."
-        ],
+        "prompt_bn": "আমি আমার হাতে একটি লাল গোলাপ ধরি।",
+        "expected_en": "I hold a red rose in my hand.",
+        "accepted_variants": [],
         "required_keywords": [
-          "hand",
-          "with"
+          "hold",
+          "red",
+          "rose",
+          "hand"
         ],
         "word_tiles": [
           "I",
@@ -772,10 +756,10 @@
           "a",
           "red",
           "rose",
-          "with",
-          "a",
+          "in",
+          "my",
           "hand",
-          "finger",
+          "head",
           "leg"
         ]
       }
@@ -800,7 +784,7 @@
     "unit_id": "u002",
     "batch_index": 2,
     "episode_title_en": "Episode 3: Nose, Mouth, and Neck",
-    "episode_title_bn": "পর্ব ৩: নাক, মুখ ও কাঁধ",
+    "episode_title_bn": "পর্ব ৩: নাক, মুখ ও ঘাড়",
     "target_words": [
       "Mouth",
       "Neck",
@@ -825,8 +809,8 @@
         ]
       },
       {
-        "en": "He has a big shoulder and a strong back.",
-        "bn": "তার একটি বড় কাঁধ এবং শক্ত পিঠ আছে।",
+        "en": "His right shoulder is strong, and his back feels good.",
+        "bn": "তার ডান কাঁধ শক্তিশালী, এবং তার পিঠ ভালো আছে।",
         "used_words": [
           "Shoulder"
         ]
@@ -873,23 +857,21 @@
         ]
       },
       {
-        "prompt_bn": "তার একটি বড় কাঁধ আছে।",
-        "expected_en": "He has a big shoulder.",
-        "accepted_variants": [
-          "She has a big shoulder."
-        ],
+        "prompt_bn": "তার ডান কাঁধ শক্তিশালী।",
+        "expected_en": "His right shoulder is strong.",
+        "accepted_variants": [],
         "required_keywords": [
-          "has",
-          "shoulder"
+          "shoulder",
+          "strong"
         ],
         "word_tiles": [
-          "He",
-          "has",
-          "a",
-          "big",
+          "His",
+          "right",
           "shoulder",
-          "mouth",
-          "neck"
+          "is",
+          "strong",
+          "neck",
+          "nose"
         ]
       },
       {
@@ -984,9 +966,7 @@
       {
         "prompt_bn": "আমার সাদা দাঁত এবং একটি ভালো দাঁত আছে।",
         "expected_en": "I have white teeth and one good tooth.",
-        "accepted_variants": [
-          "I have white teeth and a good tooth."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "teeth",
           "tooth"
@@ -1118,9 +1098,7 @@
       {
         "prompt_bn": "আমি নীল জিন্সগুলো মনে রাখতে পারি।",
         "expected_en": "I can remember the blue jeans.",
-        "accepted_variants": [
-          "I can remember blue jeans."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "can",
           "remember",
@@ -1140,9 +1118,7 @@
       {
         "prompt_bn": "সে শান্ত মুখ নিয়ে ভালো অভিনয় করতে পারে।",
         "expected_en": "She can act well with a calm face.",
-        "accepted_variants": [
-          "He can act well with a calm face."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "can",
           "act",
@@ -1256,9 +1232,7 @@
       {
         "prompt_bn": "আমি মনে করি এই ক্যাপটি ঠিক আছে।",
         "expected_en": "I think this cap is right.",
-        "accepted_variants": [
-          "I think that cap is right."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "think",
           "cap",
@@ -1278,9 +1252,7 @@
       {
         "prompt_bn": "তার একটি কালো ক্যাপ ও একটি কোট আছে।",
         "expected_en": "He has a black cap and a coat.",
-        "accepted_variants": [
-          "She has a black cap and a coat."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "cap",
           "coat"
@@ -1301,9 +1273,7 @@
       {
         "prompt_bn": "টুপিটি সাদা এবং কোটটি উষ্ণ।",
         "expected_en": "The hat is white and the coat is warm.",
-        "accepted_variants": [
-          "The hat is white, and the coat is warm."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "hat",
           "coat"
@@ -1415,9 +1385,7 @@
       {
         "prompt_bn": "আমার একটি সাদা শার্ট ও কালো প্যান্ট আছে।",
         "expected_en": "I have a white shirt and black pants.",
-        "accepted_variants": [
-          "I have a white shirt and long pants."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "shirt",
           "pants"
@@ -1438,9 +1406,7 @@
       {
         "prompt_bn": "দুটি কালো জুতো পায়ের ওপর আছে।",
         "expected_en": "Two black shoes are on the feet.",
-        "accepted_variants": [
-          "The black shoes are on the feet."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "shoes",
           "feet"
@@ -1533,9 +1499,7 @@
       {
         "prompt_bn": "আমার দুটি ধূসর মোজা ও কালো জুতো আছে।",
         "expected_en": "I have two gray socks and black shoes.",
-        "accepted_variants": [
-          "I have gray socks and two black shoes."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "gray",
           "socks",
@@ -1557,9 +1521,7 @@
       {
         "prompt_bn": "ওই নীল শার্টটিতে একটি গোল পকেট আছে।",
         "expected_en": "That blue shirt has a round pocket.",
-        "accepted_variants": [
-          "This blue shirt has a round pocket."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "blue",
           "round"
@@ -1805,9 +1767,7 @@
       {
         "prompt_bn": "এই লাল ব্যাগটি পরিষ্কার।",
         "expected_en": "This red bag is clean.",
-        "accepted_variants": [
-          "That red bag is clean."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "this",
           "red"
@@ -1825,9 +1785,7 @@
       {
         "prompt_bn": "সাদা জুতোটিতে একটি ছোট সমস্যা আছে।",
         "expected_en": "There is a small problem with the white shoe.",
-        "accepted_variants": [
-          "A small problem is with the white shoe."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "problem",
           "white"
@@ -1943,9 +1901,7 @@
       {
         "prompt_bn": "আমরা উষ্ণ আলোর ভেতরে দাঁড়াতে পারি।",
         "expected_en": "We can stand in the warm light.",
-        "accepted_variants": [
-          "We stand in the warm light."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "can",
           "stand",
@@ -1966,9 +1922,7 @@
       {
         "prompt_bn": "তার ভালো নিয়ন্ত্রণ আছে।",
         "expected_en": "He has good control.",
-        "accepted_variants": [
-          "She has good control."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "has",
           "control"
@@ -1985,9 +1939,7 @@
       {
         "prompt_bn": "ভালো রঙ, উদাহরণস্বরূপ নীল ও সবুজ।",
         "expected_en": "Good colors, for example, blue and green.",
-        "accepted_variants": [
-          "Nice colors, for example, blue and green."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "for example",
           "blue",
@@ -2102,9 +2054,7 @@
       {
         "prompt_bn": "এখানে কোনো সমস্যা নেই।",
         "expected_en": "There is no problem here.",
-        "accepted_variants": [
-          "No problem here."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "no problem",
           "here"
@@ -2122,9 +2072,7 @@
       {
         "prompt_bn": "ওই খারাপ ব্যাগটি মেঝের ওপর আছে।",
         "expected_en": "That bad bag is on the floor.",
-        "accepted_variants": [
-          "This bad bag is on the floor."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "bad",
           "floor"
@@ -2216,9 +2164,7 @@
       {
         "prompt_bn": "কাপটি পরিষ্কার এবং পানি ঠান্ডা।",
         "expected_en": "The cup is clean and the water is cold.",
-        "accepted_variants": [
-          "The cup is clean, and the water is cold."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "clean",
           "cold"
@@ -2240,9 +2186,7 @@
       {
         "prompt_bn": "এই পথটি সহজ।",
         "expected_en": "This path is easy.",
-        "accepted_variants": [
-          "That path is easy."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "this",
           "easy"
@@ -2391,9 +2335,7 @@
       {
         "prompt_bn": "এই পাথরটি শক্ত।",
         "expected_en": "This rock is hard.",
-        "accepted_variants": [
-          "That rock is hard."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "rock",
           "hard"
@@ -2481,9 +2423,7 @@
       {
         "prompt_bn": "এটি একটি নতুন দিন।",
         "expected_en": "It is a new day.",
-        "accepted_variants": [
-          "This is a new day."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "it",
           "new",
@@ -2502,9 +2442,7 @@
       {
         "prompt_bn": "ঘরটি নিরাপদ।",
         "expected_en": "The room is safe.",
-        "accepted_variants": [
-          "This room is safe."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "room",
           "safe"
@@ -2630,9 +2568,7 @@
       {
         "prompt_bn": "দুই মেয়ে একই নীল টুপি পরে।",
         "expected_en": "Two girls wear the same blue hat.",
-        "accepted_variants": [
-          "Two girls have the same blue hat."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "same",
           "hat"
@@ -2747,9 +2683,7 @@
       {
         "prompt_bn": "আমি ভোরে উঠি এবং হ্যালো বলি।",
         "expected_en": "I wake early and say hello.",
-        "accepted_variants": [
-          "I wake up early and say hello."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "early",
           "hello"
@@ -2875,9 +2809,7 @@
       {
         "prompt_bn": "আমি দাঁত মাজি এবং একটি ভালো দিন শুরু করি।",
         "expected_en": "I brush teeth and begin a good day.",
-        "accepted_variants": [
-          "I brush teeth and begin the day."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "brush",
           "begin"
@@ -2898,9 +2830,7 @@
       {
         "prompt_bn": "সে একটি ব্যাগ আনতে পারে।",
         "expected_en": "She can bring a bag.",
-        "accepted_variants": [
-          "He can bring a bag."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "can",
           "bring"
@@ -2918,9 +2848,7 @@
       {
         "prompt_bn": "সে রাস্তায় একটি নীল গাড়ি চালাতে পারে।",
         "expected_en": "He can drive a blue car on the road.",
-        "accepted_variants": [
-          "He can drive a car on the road."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "can",
           "drive"
@@ -3011,9 +2939,7 @@
       {
         "prompt_bn": "আমি একটি পরিষ্কার চাবি খুঁজে পাই।",
         "expected_en": "I find a clean key.",
-        "accepted_variants": [
-          "I find the clean key."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "find",
           "key"
@@ -3031,9 +2957,7 @@
       {
         "prompt_bn": "সবুজ গাছগুলো উষ্ণ রোদে বেড়ে ওঠে।",
         "expected_en": "Green plants grow in the warm sun.",
-        "accepted_variants": [
-          "The green plants grow in the warm sun."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "grow",
           "sun"
@@ -3053,9 +2977,7 @@
       {
         "prompt_bn": "তারা একটি কাপ ধরে।",
         "expected_en": "They hold a cup.",
-        "accepted_variants": [
-          "We hold a cup."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "hold",
           "cup"
@@ -3140,9 +3062,7 @@
       {
         "prompt_bn": "আমরা পার্কে বন্ধুদের সাথে দেখা করি।",
         "expected_en": "We meet friends at the park.",
-        "accepted_variants": [
-          "We meet friends in the park."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "meet",
           "park"
@@ -3161,9 +3081,7 @@
       {
         "prompt_bn": "আমি ব্যাগের ভেতরে একটি পরিষ্কার কলম রাখি।",
         "expected_en": "I put a clean pen in the bag.",
-        "accepted_variants": [
-          "I put a pen in the bag."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "put",
           "in",
@@ -3185,9 +3103,7 @@
       {
         "prompt_bn": "তারা ছোট দোকানে একটি মুদ্রা দেয়।",
         "expected_en": "They pay a coin at the small shop.",
-        "accepted_variants": [
-          "They pay a coin at the shop."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "pay",
           "coin"
@@ -3278,9 +3194,7 @@
       {
         "prompt_bn": "আমি একটি শান্ত ঘরে পড়ি।",
         "expected_en": "I study in a quiet room.",
-        "accepted_variants": [
-          "I study in the quiet room."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "study",
           "room"
@@ -3299,9 +3213,7 @@
       {
         "prompt_bn": "আমরা বন্ধুদের সাথে একটি গান গাই।",
         "expected_en": "We sing a song with friends.",
-        "accepted_variants": [
-          "We sing a sweet song with friends."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "sing",
           "friends"
@@ -3320,9 +3232,7 @@
       {
         "prompt_bn": "সে একটি মজার গল্প বলতে পারে।",
         "expected_en": "He can tell a fun story.",
-        "accepted_variants": [
-          "She can tell a fun story."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "can",
           "tell",
@@ -3412,9 +3322,7 @@
       {
         "prompt_bn": "আমি ভোরে উঠি এবং ডেস্কে আসি।",
         "expected_en": "I wake early and come to the desk.",
-        "accepted_variants": [
-          "I wake early and come to a desk."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "wake",
           "come"
@@ -3435,9 +3343,7 @@
       {
         "prompt_bn": "সে সহজ শব্দটি বুঝতে পারে।",
         "expected_en": "She can understand the easy word.",
-        "accepted_variants": [
-          "He can understand the easy word."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "can",
           "understand"
@@ -3456,9 +3362,7 @@
       {
         "prompt_bn": "তারা পার্কে একটি বড় খেলা জেতে।",
         "expected_en": "They win a big game at the park.",
-        "accepted_variants": [
-          "They win a game at the park."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "win",
           "park"
@@ -3549,9 +3453,7 @@
       {
         "prompt_bn": "আমরা ভাত খাই এবং পানি পান করি।",
         "expected_en": "We eat rice and drink water.",
-        "accepted_variants": [
-          "We eat warm rice and drink cold water."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "eat",
           "drink"
@@ -3570,9 +3472,7 @@
       {
         "prompt_bn": "আমি একটি লাল আপেল দিই।",
         "expected_en": "I give a red apple.",
-        "accepted_variants": [
-          "I give the red apple."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "give",
           "apple"
@@ -3590,9 +3490,7 @@
       {
         "prompt_bn": "তুমি গাছে একটি পাখি শুনতে পারো।",
         "expected_en": "You can hear a bird in the tree.",
-        "accepted_variants": [
-          "You can hear a bird in a tree."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "can",
           "hear",
@@ -3684,9 +3582,7 @@
       {
         "prompt_bn": "আমি মিষ্টি ফল পছন্দ করি।",
         "expected_en": "I like sweet fruit.",
-        "accepted_variants": [
-          "I like the sweet fruit."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "like",
           "fruit"
@@ -3703,9 +3599,7 @@
       {
         "prompt_bn": "আমরা একজন বন্ধুকে সাহায্য করি।",
         "expected_en": "We help a friend.",
-        "accepted_variants": [
-          "We help the friend."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "help",
           "friend"
@@ -3722,9 +3616,7 @@
       {
         "prompt_bn": "সে একটি সুন্দর কার্ড তৈরি করতে পারে।",
         "expected_en": "She can make a nice card.",
-        "accepted_variants": [
-          "He can make a nice card."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "can",
           "make",
@@ -3814,9 +3706,7 @@
       {
         "prompt_bn": "আমার একটি পরিষ্কার কাপ প্রয়োজন।",
         "expected_en": "I need a clean cup.",
-        "accepted_variants": [
-          "I need the clean cup."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "need",
           "cup"
@@ -3834,9 +3724,7 @@
       {
         "prompt_bn": "আমরা দরজা খুলি এবং বেঞ্চে বসি।",
         "expected_en": "We open the door and sit on the bench.",
-        "accepted_variants": [
-          "We open a door and sit on the bench."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "open",
           "sit"
@@ -3858,9 +3746,7 @@
       {
         "prompt_bn": "শিশুরা সবুজ ঘাসে দৌড়ায়।",
         "expected_en": "Kids run on the green grass.",
-        "accepted_variants": [
-          "Kids run on the grass."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "run",
           "grass"
@@ -3950,9 +3836,7 @@
       {
         "prompt_bn": "আমি একটি লাল কলম চাই।",
         "expected_en": "I want a red pen.",
-        "accepted_variants": [
-          "I want the red pen."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "want",
           "pen"
@@ -3993,9 +3877,7 @@
       {
         "prompt_bn": "তারা গেটে থামে।",
         "expected_en": "They stop at the gate.",
-        "accepted_variants": [
-          "We stop at the gate."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "stop",
           "gate"
@@ -4085,9 +3967,7 @@
       {
         "prompt_bn": "আমি এপ্রিল মাসে লিখি।",
         "expected_en": "I write in April.",
-        "accepted_variants": [
-          "I write a word in April."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "write",
           "april"
@@ -4104,9 +3984,7 @@
       {
         "prompt_bn": "ডিসেম্বর ঠান্ডা।",
         "expected_en": "December is cold.",
-        "accepted_variants": [
-          "In December it is cold."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "december",
           "cold"
@@ -4232,9 +4110,7 @@
       {
         "prompt_bn": "জানুয়ারি ঠান্ডা এবং মার্চ উজ্জ্বল।",
         "expected_en": "January is cold and March is bright.",
-        "accepted_variants": [
-          "January is cold, and March is bright."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "january",
           "march"
@@ -4254,9 +4130,7 @@
       {
         "prompt_bn": "জুন ও জুলাইয়ে বৃষ্টি থাকে।",
         "expected_en": "June and July have rain.",
-        "accepted_variants": [
-          "There is rain in June and July."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "june",
           "july"
@@ -4368,9 +4242,7 @@
       {
         "prompt_bn": "অক্টোবরে ঠান্ডা বাতাস থাকে।",
         "expected_en": "October has cool wind.",
-        "accepted_variants": [
-          "There is cool wind in October."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "october",
           "wind"
@@ -4479,9 +4351,7 @@
       {
         "prompt_bn": "আমরা শীতল দোকানে ব্যস্ত আছি।",
         "expected_en": "We are busy in the cool shop.",
-        "accepted_variants": [
-          "We are busy in a cool shop."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "busy",
           "cool"
@@ -4501,9 +4371,7 @@
       {
         "prompt_bn": "এই ব্যাগটি সস্তা।",
         "expected_en": "This bag is cheap.",
-        "accepted_variants": [
-          "That bag is cheap."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "bag",
           "cheap"
@@ -4912,9 +4780,7 @@
       {
         "prompt_bn": "একজন দয়ালু মানুষ সাহায্য করতে পারে।",
         "expected_en": "A kind human can help.",
-        "accepted_variants": [
-          "Every human can help."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "human",
           "can",
@@ -5022,9 +4888,7 @@
       {
         "prompt_bn": "ছোট বীজগুলো গাছে পরিণত হয়।",
         "expected_en": "Small seeds turn into trees.",
-        "accepted_variants": [
-          "The small seeds turn into trees."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "turn into",
           "trees"
@@ -5042,9 +4906,7 @@
       {
         "prompt_bn": "তারা ভারী গেটটি টানে।",
         "expected_en": "They pull the heavy gate.",
-        "accepted_variants": [
-          "We pull the heavy gate."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "pull",
           "gate"
@@ -5154,9 +5016,7 @@
       {
         "prompt_bn": "তারা একটি হালকা গাড়ি ঠেলেন।",
         "expected_en": "They push a light cart.",
-        "accepted_variants": [
-          "We push a light cart."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "push",
           "cart"
@@ -5286,9 +5146,7 @@
       {
         "prompt_bn": "খুশি বাচ্চারা ঘাসে দৌড়ায়।",
         "expected_en": "Happy children run on the grass.",
-        "accepted_variants": [
-          "The happy children run on the grass."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "children",
           "grass"
@@ -5528,9 +5386,7 @@
       {
         "prompt_bn": "একজন মা এবং একজন শান্ত মানুষ হাঁটেন।",
         "expected_en": "A mother and a calm man walk.",
-        "accepted_variants": [
-          "A kind mother and a calm man walk."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "mother",
           "man"
@@ -5550,9 +5406,7 @@
       {
         "prompt_bn": "মা-বাবা দরজায় প্রতিবেশীকে অভিবাদন জানান।",
         "expected_en": "The parents greet the neighbor at the door.",
-        "accepted_variants": [
-          "Parents greet the neighbor at the door."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "parents",
           "neighbor"
@@ -5573,9 +5427,7 @@
       {
         "prompt_bn": "একজন অভিভাবক পড়েন।",
         "expected_en": "One parent reads.",
-        "accepted_variants": [
-          "A parent reads."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "parent",
           "reads"
@@ -5662,9 +5514,7 @@
       {
         "prompt_bn": "একজন সদয় ব্যক্তি সাহায্য করেন।",
         "expected_en": "One kind person helps.",
-        "accepted_variants": [
-          "A kind person helps."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "person",
           "helps"
@@ -5681,9 +5531,7 @@
       {
         "prompt_bn": "অনেক খুশি মানুষ পার্কে বসেন।",
         "expected_en": "Many happy people sit in the park.",
-        "accepted_variants": [
-          "Happy people sit in the park."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "people",
           "park"
@@ -5951,9 +5799,7 @@
       {
         "prompt_bn": "আমরা কফি পান করি।",
         "expected_en": "We drink coffee.",
-        "accepted_variants": [
-          "I drink coffee."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "drink",
           "coffee"
@@ -6086,9 +5932,7 @@
       {
         "prompt_bn": "আমরা মিষ্টি ফলের জুস পান করি।",
         "expected_en": "We drink sweet fruit juice.",
-        "accepted_variants": [
-          "We drink fruit juice."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "fruit",
           "juice"
@@ -6106,9 +5950,7 @@
       {
         "prompt_bn": "একটি ডিম সাদা থালায় আছে।",
         "expected_en": "An egg is on a white plate.",
-        "accepted_variants": [
-          "An egg is on the white plate."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "egg",
           "plate"
@@ -6201,9 +6043,7 @@
       {
         "prompt_bn": "আমি আমের সাথে ঠান্ডা দুধ পান করি।",
         "expected_en": "I drink cold milk with a mango.",
-        "accepted_variants": [
-          "I drink milk with a mango."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "milk",
           "mango"
@@ -6339,9 +6179,7 @@
       {
         "prompt_bn": "আমরা সাদা ভাত ও একটি লাল টমেটো খাই।",
         "expected_en": "We eat white rice and a red tomato.",
-        "accepted_variants": [
-          "We eat rice and a red tomato."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "rice",
           "tomato"
@@ -6384,9 +6222,7 @@
       {
         "prompt_bn": "ভাতটি লবণের সাথে ভালো।",
         "expected_en": "The rice is good with salt.",
-        "accepted_variants": [
-          "Rice is good with salt."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "rice",
           "salt"
@@ -6477,9 +6313,7 @@
       {
         "prompt_bn": "তাজা মাখন একটি ছোট বাটিতে আছে।",
         "expected_en": "Fresh butter is in a small bowl.",
-        "accepted_variants": [
-          "Butter is in a small bowl."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "butter",
           "bowl"
@@ -6499,9 +6333,7 @@
       {
         "prompt_bn": "আমরা পানি ফোটাই এবং একটি বোতল ভরি।",
         "expected_en": "We boil water and fill a bottle.",
-        "accepted_variants": [
-          "We boil water and fill the bottle."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "boil",
           "bottle"
@@ -6521,9 +6353,7 @@
       {
         "prompt_bn": "একজন ভালো রাঁধুনি সহজ খাবার রান্না করেন।",
         "expected_en": "A good cook makes simple food.",
-        "accepted_variants": [
-          "A good cook cooks simple food."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "cook",
           "food"
@@ -6615,9 +6445,7 @@
       {
         "prompt_bn": "আমি ছুরি দিয়ে একটি পেঁয়াজ কাটি।",
         "expected_en": "I cut an onion with a knife.",
-        "accepted_variants": [
-          "I cut an onion with the knife."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "cut",
           "onion",
@@ -6638,9 +6466,7 @@
       {
         "prompt_bn": "আমরা কড়াইয়ে পেঁয়াজ ভাজি।",
         "expected_en": "We fry the onion in a pan.",
-        "accepted_variants": [
-          "We fry an onion in a pan."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "fry",
           "onion"
@@ -6754,9 +6580,7 @@
       {
         "prompt_bn": "গরম স্যুপ একটি বড় হাঁড়িতে আছে।",
         "expected_en": "Warm soup is in a big pot.",
-        "accepted_variants": [
-          "Hot soup is in a big pot."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "soup",
           "pot"
@@ -6776,9 +6600,7 @@
       {
         "prompt_bn": "আমি ছোট চামচ দিয়ে স্যুপ খাই।",
         "expected_en": "I eat soup with a small spoon.",
-        "accepted_variants": [
-          "I eat soup with a spoon."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "soup",
           "spoon"
@@ -6892,9 +6714,7 @@
       {
         "prompt_bn": "আমরা প্রতিটি থালা ধুই।",
         "expected_en": "We wash each plate.",
-        "accepted_variants": [
-          "We wash the plate."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "wash",
           "plate"
@@ -6931,9 +6751,7 @@
       {
         "prompt_bn": "আমি একটি উজ্জ্বল শহরে থাকি।",
         "expected_en": "I live in a bright city.",
-        "accepted_variants": [
-          "I live in a big city."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "live",
           "city"
@@ -7022,9 +6840,7 @@
       {
         "prompt_bn": "এই স্থানীয় ক্যাফেতে এটি প্রথমবার।",
         "expected_en": "It is a first time at this local cafe.",
-        "accepted_variants": [
-          "It is a first time in this local cafe."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "first time",
           "local"
@@ -7046,9 +6862,7 @@
       {
         "prompt_bn": "আমি জানালার পাশের আসনে বসি।",
         "expected_en": "I sit at a window seat.",
-        "accepted_variants": [
-          "I sit by a window seat."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "window",
           "sit"
@@ -7067,9 +6881,7 @@
       {
         "prompt_bn": "আমরা একটি উজ্জ্বল হাসি দেখাই।",
         "expected_en": "We show a bright smile.",
-        "accepted_variants": [
-          "We show a nice smile."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "show",
           "smile"
@@ -7154,9 +6966,7 @@
       {
         "prompt_bn": "আমি \"শুভ দুপুর\" বলি।",
         "expected_en": "I say, \"Good afternoon.\"",
-        "accepted_variants": [
-          "I say good afternoon."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "good afternoon"
         ],
@@ -7172,9 +6982,7 @@
       {
         "prompt_bn": "আমরা \"শুভ সন্ধ্যা\" বলি।",
         "expected_en": "We say, \"Good evening.\"",
-        "accepted_variants": [
-          "We say good evening."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "good evening"
         ],
@@ -7190,9 +6998,7 @@
       {
         "prompt_bn": "বন্ধুরা \"বিদায়\" বলে।",
         "expected_en": "Friends say, \"Bye.\"",
-        "accepted_variants": [
-          "The friends say bye."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "bye",
           "friends"
@@ -7277,9 +7083,7 @@
       {
         "prompt_bn": "আমি \"ওহে\" এবং \"শুভ সকাল\" বলি।",
         "expected_en": "I say, \"Hi\" and \"Good morning.\"",
-        "accepted_variants": [
-          "I say hi and good morning."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "hi",
           "good morning"
@@ -7298,9 +7102,7 @@
       {
         "prompt_bn": "আমরা বলি, \"অবশ্যই।\"",
         "expected_en": "We say, \"Of course.\"",
-        "accepted_variants": [
-          "We say of course."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "of course"
         ],
@@ -7404,9 +7206,7 @@
       {
         "prompt_bn": "সে বলে, \"নিশ্চয়ই।\"",
         "expected_en": "He says, \"Sure.\"",
-        "accepted_variants": [
-          "She says sure."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "sure"
         ],
@@ -7421,9 +7221,7 @@
       {
         "prompt_bn": "আমরা বলি, \"ঠিক আছে।\"",
         "expected_en": "We say, \"Okay.\"",
-        "accepted_variants": [
-          "We say okay."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "okay"
         ],
@@ -7527,9 +7325,7 @@
       {
         "prompt_bn": "আমি \"ধন্যবাদ\" বলি।",
         "expected_en": "I say, \"Thank you.\"",
-        "accepted_variants": [
-          "I say thank you."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "thank you"
         ],
@@ -7545,9 +7341,7 @@
       {
         "prompt_bn": "সে \"ধন্যবাদ\" বলে।",
         "expected_en": "He says, \"Thanks.\"",
-        "accepted_variants": [
-          "She says thanks."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "thanks"
         ],
@@ -7562,9 +7356,7 @@
       {
         "prompt_bn": "আমরা সত্য কথায় বিশ্বাস করি।",
         "expected_en": "We believe in true words.",
-        "accepted_variants": [
-          "We believe in kind words."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "believe",
           "true"
@@ -7651,9 +7443,7 @@
       {
         "prompt_bn": "দুই সেরা বন্ধু ডেস্কে বসে।",
         "expected_en": "Two best friends sit at the desk.",
-        "accepted_variants": [
-          "Best friends sit at the desk."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "best friends",
           "desk"
@@ -7673,9 +7463,7 @@
       {
         "prompt_bn": "আমরা গরম চা অর্ডার করি।",
         "expected_en": "We order hot tea.",
-        "accepted_variants": [
-          "We order warm tea."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "order",
           "tea"
@@ -7826,9 +7614,7 @@
       {
         "prompt_bn": "খেলাটি শেষ।",
         "expected_en": "The game is over.",
-        "accepted_variants": [
-          "This game is over."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "game",
           "over"
@@ -7915,9 +7701,7 @@
       {
         "prompt_bn": "এই বাড়িটি একটি নিরাপদ আবাস।",
         "expected_en": "This house is a safe home.",
-        "accepted_variants": [
-          "The house is a safe home."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "house",
           "home"
@@ -7936,9 +7720,7 @@
       {
         "prompt_bn": "আমি হাতে একটি চাবি ধরি।",
         "expected_en": "I hold a key in a hand.",
-        "accepted_variants": [
-          "I hold a small key in a hand."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "key",
           "hand"
@@ -7958,9 +7740,7 @@
       {
         "prompt_bn": "আমরা সাবান দিয়ে ধুই।",
         "expected_en": "We wash with soap.",
-        "accepted_variants": [
-          "I wash with soap."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "wash",
           "soap"
@@ -8069,9 +7849,7 @@
       {
         "prompt_bn": "আমি ব্যাগে একটি বই রাখি।",
         "expected_en": "I put a book in the bag.",
-        "accepted_variants": [
-          "I put a book in a bag."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "book",
           "bag"
@@ -8317,9 +8095,7 @@
       {
         "prompt_bn": "উজ্জ্বল সূর্য ছাদের ওপর ঝলমল করে।",
         "expected_en": "The bright sun shines on the roof.",
-        "accepted_variants": [
-          "The sun shines on the roof."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "sun",
           "roof"
@@ -8339,9 +8115,7 @@
       {
         "prompt_bn": "একটি ছোট ফোন ডেস্কে আছে।",
         "expected_en": "A small phone is on the desk.",
-        "accepted_variants": [
-          "A phone is on the desk."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "phone",
           "desk"
@@ -8453,9 +8227,7 @@
       {
         "prompt_bn": "একটি নীল চেয়ার পুকুরের পাশে আছে।",
         "expected_en": "A blue chair is by a pond.",
-        "accepted_variants": [
-          "A chair is by the pond."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "chair",
           "pond"
@@ -8475,9 +8247,7 @@
       {
         "prompt_bn": "আমরা এখানে বসি কারণ বাতাস ঠান্ডা।",
         "expected_en": "We sit here because the air is cool.",
-        "accepted_variants": [
-          "We sit here because air is cool."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "because",
           "cool"
@@ -8498,9 +8268,7 @@
       {
         "prompt_bn": "আমি একটি ছোট ফোন কল করি।",
         "expected_en": "I make a short phone call.",
-        "accepted_variants": [
-          "I make a short call."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "call",
           "phone"
@@ -8588,9 +8356,7 @@
       {
         "prompt_bn": "বন্ধুরা একবারে একটি করে পাতা পড়ে।",
         "expected_en": "Friends read pages one at a time.",
-        "accepted_variants": [
-          "Friends read one at a time."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "friends",
           "read",
@@ -8628,9 +8394,7 @@
       {
         "prompt_bn": "দুই বন্ধু মাদুরে বসে।",
         "expected_en": "Two friends sit on a mat.",
-        "accepted_variants": [
-          "Two friends sit on the mat."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "friends",
           "mat"
@@ -8718,9 +8482,7 @@
       {
         "prompt_bn": "আমরা একটি দল গড়ি এবং একসাথে কাজ করি।",
         "expected_en": "We form a team and work together.",
-        "accepted_variants": [
-          "We work together in a team."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "team",
           "together"
@@ -8740,9 +8502,7 @@
       {
         "prompt_bn": "আমরা একটি সহজ পাতা দিয়ে ছোট করে শুরু করি।",
         "expected_en": "We start small with one easy page.",
-        "accepted_variants": [
-          "We start small with an easy page."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "start small",
           "page"
@@ -8762,9 +8522,7 @@
       {
         "prompt_bn": "তারা আবার শুরু করতে পারে।",
         "expected_en": "They can start over.",
-        "accepted_variants": [
-          "We can start over."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "can",
           "start over"
@@ -8890,9 +8648,7 @@
       {
         "prompt_bn": "একজন শিক্ষার্থীর একটি সহজ প্রশ্ন আছে।",
         "expected_en": "A student has a simple question.",
-        "accepted_variants": [
-          "A student has one simple question."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "student",
           "question"
@@ -8980,9 +8736,7 @@
       {
         "prompt_bn": "বিমানগুলো উজ্জ্বল মাঠে উড্ডয়ন করে।",
         "expected_en": "Planes take off at the bright field.",
-        "accepted_variants": [
-          "Fast planes take off at the field."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "take off",
           "planes"
@@ -9002,9 +8756,7 @@
       {
         "prompt_bn": "আমরা একটি পরিপাটি প্রতিবেদন কিনি।",
         "expected_en": "We buy a neat report.",
-        "accepted_variants": [
-          "We buy a clean report."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "buy",
           "report"
@@ -9110,9 +8862,7 @@
       {
         "prompt_bn": "একজন বন্ধু সাদা কাগজে একটি সংখ্যা লেখে।",
         "expected_en": "A friend writes a number on white paper.",
-        "accepted_variants": [
-          "A friend writes a number on paper."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "friend",
           "number",
@@ -9134,9 +8884,7 @@
       {
         "prompt_bn": "রাতে গোল চাঁদ জ্বলে।",
         "expected_en": "The round moon shines at night.",
-        "accepted_variants": [
-          "At night the moon shines."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "moon",
           "night"
@@ -9155,9 +8903,7 @@
       {
         "prompt_bn": "আমরা বলি, \"বিদায়।\"",
         "expected_en": "We say, \"Goodbye.\"",
-        "accepted_variants": [
-          "We say goodbye."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "goodbye"
         ],
@@ -9241,9 +8987,7 @@
       {
         "prompt_bn": "আটটি থালা টেবিলের ওপর আছে।",
         "expected_en": "Eight plates are on the table.",
-        "accepted_variants": [
-          "Eight round plates are on the table."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "eight",
           "table"
@@ -9280,9 +9024,7 @@
       {
         "prompt_bn": "উষ্ণ ভালোবাসা একটি বাড়িকে সুখী করে।",
         "expected_en": "Warm love makes a home happy.",
-        "accepted_variants": [
-          "Love makes a home happy."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "love",
           "home"
@@ -9373,9 +9115,7 @@
       {
         "prompt_bn": "ডেস্কে এগারোটি কলম আছে।",
         "expected_en": "Eleven pens are on the desk.",
-        "accepted_variants": [
-          "There are eleven pens on the desk."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "eleven",
           "pens"
@@ -9412,9 +9152,7 @@
       {
         "prompt_bn": "হলঘরে আঠারোটি চেয়ার আছে।",
         "expected_en": "Eighteen chairs are in the hall.",
-        "accepted_variants": [
-          "There are eighteen chairs in the hall."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "eighteen",
           "chairs"
@@ -9505,9 +9243,7 @@
       {
         "prompt_bn": "চারটি আপেল ও পাঁচটি কলা একটি বাটিতে আছে।",
         "expected_en": "Four apples and five bananas are in a bowl.",
-        "accepted_variants": [
-          "Four red apples and five bananas are in a bowl."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "four",
           "five",
@@ -9530,9 +9266,7 @@
       {
         "prompt_bn": "আমি একটি আম অর্ধেক করে কাটি।",
         "expected_en": "I cut a mango in half.",
-        "accepted_variants": [
-          "I cut the mango in half."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "mango",
           "half"
@@ -9642,9 +9376,7 @@
       {
         "prompt_bn": "নয়টি হাঁস পুকুরে সাঁতার কাটে।",
         "expected_en": "Nine ducks swim in the pond.",
-        "accepted_variants": [
-          "Nine ducks swim in a pond."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "nine",
           "ducks",
@@ -9683,9 +9415,7 @@
       {
         "prompt_bn": "হলঘরে একশটি বই আছে।",
         "expected_en": "A hundred books are in the hall.",
-        "accepted_variants": [
-          "One hundred books are in the hall."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "hundred",
           "books"
@@ -9813,9 +9543,7 @@
       {
         "prompt_bn": "বাগানে সত্তরটি লাল গোলাপ আছে।",
         "expected_en": "Seventy red roses are in the garden.",
-        "accepted_variants": [
-          "There are seventy red roses in the garden."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "seventy",
           "roses"
@@ -9906,9 +9634,7 @@
       {
         "prompt_bn": "ছয়টি হলুদ পাখি দেয়ালে বসে।",
         "expected_en": "Six yellow birds sit on the wall.",
-        "accepted_variants": [
-          "Six yellow birds sit on a wall."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "six",
           "birds"
@@ -9946,9 +9672,7 @@
       {
         "prompt_bn": "ষোলোজন শিক্ষার্থী সারিতে অপেক্ষা করে।",
         "expected_en": "Sixteen students wait in a line.",
-        "accepted_variants": [
-          "Sixteen students wait in the line."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "sixteen",
           "students"
@@ -10039,9 +9763,7 @@
       {
         "prompt_bn": "বাক্সে তিনটি আপেল আছে।",
         "expected_en": "Three apples are in the box.",
-        "accepted_variants": [
-          "Three apples are in a box."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "three",
           "apples"
@@ -10079,9 +9801,7 @@
       {
         "prompt_bn": "আমরা মোট হিসাব দেখি।",
         "expected_en": "We check the total count.",
-        "accepted_variants": [
-          "We check the total."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "total",
           "check"
@@ -10171,9 +9891,7 @@
       {
         "prompt_bn": "দুটি পরিষ্কার কাপ এখানে আছে।",
         "expected_en": "Two clean cups are here.",
-        "accepted_variants": [
-          "Two cups are here."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "two",
           "cups"
@@ -10191,9 +9909,7 @@
       {
         "prompt_bn": "বিশজন বাচ্চা ঘাসে দাঁড়ায়।",
         "expected_en": "Twenty kids stand on the grass.",
-        "accepted_variants": [
-          "Twenty kids stand on grass."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "twenty",
           "kids"
@@ -10212,9 +9928,7 @@
       {
         "prompt_bn": "সব পাখি গাছে ওড়ে।",
         "expected_en": "All birds fly to the tree.",
-        "accepted_variants": [
-          "All birds fly to trees."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "all",
           "birds"
@@ -10302,9 +10016,7 @@
       {
         "prompt_bn": "আমরা ভোরে ঘুম থেকে উঠি।",
         "expected_en": "We get up early at dawn.",
-        "accepted_variants": [
-          "We get up early."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "get up",
           "early"
@@ -10323,9 +10035,7 @@
       {
         "prompt_bn": "উভয় বন্ধু গরম চা ধরে।",
         "expected_en": "Both friends hold warm tea.",
-        "accepted_variants": [
-          "Both friends hold hot tea."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "both",
           "friends"
@@ -10343,9 +10053,7 @@
       {
         "prompt_bn": "জগে অনেক ঠান্ডা পানি আছে।",
         "expected_en": "There is much cold water in the jug.",
-        "accepted_variants": [
-          "Much cold water is in the jug."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "much",
           "water"
@@ -10438,9 +10146,7 @@
       {
         "prompt_bn": "আমি একটি নীল কোট পরি।",
         "expected_en": "I put on a blue coat.",
-        "accepted_variants": [
-          "I put on the blue coat."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "put on",
           "coat"
@@ -10459,9 +10165,7 @@
       {
         "prompt_bn": "আমরা বাতিটি জ্বালাই।",
         "expected_en": "We turn on the lamp.",
-        "accepted_variants": [
-          "We turn on a lamp."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "turn on",
           "lamp"
@@ -10567,9 +10271,7 @@
       {
         "prompt_bn": "একটি লাল বল দুটি কাপের মাঝে আছে।",
         "expected_en": "A red ball is between two cups.",
-        "accepted_variants": [
-          "A red ball sits between two cups."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "between",
           "cups"
@@ -10589,9 +10291,7 @@
       {
         "prompt_bn": "তিনটি কলম বাক্সের ভেতরে আছে।",
         "expected_en": "Three pens are in the box.",
-        "accepted_variants": [
-          "Three pens are in a box."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "in",
           "box"
@@ -10700,9 +10400,7 @@
       {
         "prompt_bn": "আমি বাগানের কাছে শান্ত আছি।",
         "expected_en": "I am calm near the garden.",
-        "accepted_variants": [
-          "I am calm near a garden."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "am",
           "near"
@@ -10721,9 +10419,7 @@
       {
         "prompt_bn": "একটি বিড়াল টেবিলের নিচে ঘুমায়।",
         "expected_en": "A cat sleeps under the table.",
-        "accepted_variants": [
-          "A cat sleeps under a table."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "under",
           "table"
@@ -10742,9 +10438,7 @@
       {
         "prompt_bn": "পাখিগুলো আকাশের ওপরে ওড়ে।",
         "expected_en": "Birds fly up into the sky.",
-        "accepted_variants": [
-          "The birds fly up into the sky."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "up",
           "sky"
@@ -10835,9 +10529,7 @@
       {
         "prompt_bn": "আমরা শান্ত হতে পারি।",
         "expected_en": "We can be calm.",
-        "accepted_variants": [
-          "They can be calm."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "can",
           "be",
@@ -10855,9 +10547,7 @@
       {
         "prompt_bn": "বন্ধুরা এখানে খুশি।",
         "expected_en": "Friends are happy here.",
-        "accepted_variants": [
-          "The friends are happy here."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "are",
           "happy"
@@ -10874,9 +10564,7 @@
       {
         "prompt_bn": "আমি একটি স্পষ্ট লাইন পড়তে পারি।",
         "expected_en": "I can read a clear line.",
-        "accepted_variants": [
-          "I can read the clear line."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "can",
           "read"
@@ -10964,9 +10652,7 @@
       {
         "prompt_bn": "আমার একটি নীল ব্যাগ আছে।",
         "expected_en": "I have a blue bag.",
-        "accepted_variants": [
-          "I have the blue bag."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "have",
           "bag"
@@ -10984,9 +10670,7 @@
       {
         "prompt_bn": "আমরা পরিপাটি কাজ করি।",
         "expected_en": "We do neat work.",
-        "accepted_variants": [
-          "I do neat work."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "do",
           "work"
@@ -11003,9 +10687,7 @@
       {
         "prompt_bn": "সে একটি শান্ত কাজ করে।",
         "expected_en": "He does a calm job.",
-        "accepted_variants": [
-          "She does a calm job."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "does",
           "job"
@@ -11096,9 +10778,7 @@
       {
         "prompt_bn": "সে তার সবুজ বই ধরে।",
         "expected_en": "He holds his green book.",
-        "accepted_variants": [
-          "He holds his book."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "he",
           "his",
@@ -11117,9 +10797,7 @@
       {
         "prompt_bn": "বন্ধুরা তার সাথে বসে।",
         "expected_en": "Friends sit with him.",
-        "accepted_variants": [
-          "The friends sit with him."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "him",
           "with"
@@ -11136,9 +10814,7 @@
       {
         "prompt_bn": "আমি একটি সদয় ছেলেকে দেখি।",
         "expected_en": "I see a kind boy.",
-        "accepted_variants": [
-          "I see the kind boy."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "i",
           "boy"
@@ -11230,9 +10906,7 @@
       {
         "prompt_bn": "এটি একটি উষ্ণ সকাল।",
         "expected_en": "It is a warm morning.",
-        "accepted_variants": [
-          "It is a bright morning."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "it",
           "is",
@@ -11251,9 +10925,7 @@
       {
         "prompt_bn": "একজন বন্ধু আমার সাথে বসে।",
         "expected_en": "A friend sits with me.",
-        "accepted_variants": [
-          "A good friend sits with me."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "me",
           "with"
@@ -11271,9 +10943,7 @@
       {
         "prompt_bn": "আমার কাপটি ভরা।",
         "expected_en": "My cup is full.",
-        "accepted_variants": [
-          "The cup is full."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "my",
           "cup",
@@ -11363,9 +11033,7 @@
       {
         "prompt_bn": "সে আমাদের পরিষ্কার ঘরে আসে।",
         "expected_en": "She visits our clean room.",
-        "accepted_variants": [
-          "She visits our room."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "she",
           "our",
@@ -11384,9 +11052,7 @@
       {
         "prompt_bn": "বন্ধুরা তাদের জুতো দরজায় রাখে।",
         "expected_en": "Friends leave their shoes at the door.",
-        "accepted_variants": [
-          "Friends put their shoes at the door."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "their",
           "door"
@@ -11406,9 +11072,7 @@
       {
         "prompt_bn": "ওই গাছটি লম্বা।",
         "expected_en": "That tree is tall.",
-        "accepted_variants": [
-          "That green tree is tall."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "that",
           "tree"
@@ -11497,9 +11161,7 @@
       {
         "prompt_bn": "এই কাপটি নীল এবং এই থালাগুলো সাদা।",
         "expected_en": "This cup is blue and these plates are white.",
-        "accepted_variants": [
-          "This cup is blue, and these plates are white."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "this",
           "these"
@@ -11521,9 +11183,7 @@
       {
         "prompt_bn": "তারা গরম রুটি আনে।",
         "expected_en": "They bring warm bread.",
-        "accepted_variants": [
-          "They bring hot bread."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "they",
           "bread"
@@ -11540,9 +11200,7 @@
       {
         "prompt_bn": "ওই আপেলগুলো মিষ্টি।",
         "expected_en": "Those apples are sweet.",
-        "accepted_variants": [
-          "These apples are sweet."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "those",
           "apples"
@@ -11631,9 +11289,7 @@
       {
         "prompt_bn": "আমরা পার্কে বসি।",
         "expected_en": "We sit at the park.",
-        "accepted_variants": [
-          "We sit in the park."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "we",
           "park"
@@ -11651,9 +11307,7 @@
       {
         "prompt_bn": "সদয় বন্ধুরা আমাদের অভিবাদন জানায়।",
         "expected_en": "Kind friends greet us.",
-        "accepted_variants": [
-          "Friends greet us."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "us",
           "friends"
@@ -11670,9 +11324,7 @@
       {
         "prompt_bn": "আমরা এখানে বিশ্রাম নিতে পারি।",
         "expected_en": "We can rest here.",
-        "accepted_variants": [
-          "We can rest."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "we",
           "can",
@@ -11760,9 +11412,7 @@
       {
         "prompt_bn": "তুমি তোমার নীল ব্যাগ ধরো।",
         "expected_en": "You hold your blue bag.",
-        "accepted_variants": [
-          "You hold your bag."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "you",
           "your",
@@ -11781,9 +11431,7 @@
       {
         "prompt_bn": "আমি জানি পাহাড়টি কত দূরে।",
         "expected_en": "I know how far the mountain is.",
-        "accepted_variants": [
-          "We know how far the mountain is."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "how far",
           "mountain"
@@ -11803,9 +11451,7 @@
       {
         "prompt_bn": "আমি জানি হাঁটাটি কতক্ষণের।",
         "expected_en": "I know how long the walk is.",
-        "accepted_variants": [
-          "We know how long the walk is."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "how long",
           "walk"
@@ -11891,9 +11537,7 @@
       {
         "prompt_bn": "আমরা দেখি বাক্সে কয়টি আপেল আছে।",
         "expected_en": "We see how many apples are in the box.",
-        "accepted_variants": [
-          "We count how many apples are in the box."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "how many",
           "apples"
@@ -11915,9 +11559,7 @@
       {
         "prompt_bn": "আমি জানি জগে কতটুকু পানি আছে।",
         "expected_en": "I know how much water is in the jug.",
-        "accepted_variants": [
-          "We know how much water is in the jug."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "how much",
           "water"
@@ -11939,9 +11581,7 @@
       {
         "prompt_bn": "তারা দেখে কুকুরটি কোথায় ঘুমায়।",
         "expected_en": "They see where the dog sleeps.",
-        "accepted_variants": [
-          "They know where the dog sleeps."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "where",
           "dog"
@@ -12027,9 +11667,7 @@
       {
         "prompt_bn": "আমি জানি কোন কাপটি এখানে আছে।",
         "expected_en": "I know which cup is here.",
-        "accepted_variants": [
-          "I see which cup is here."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "which",
           "cup"
@@ -12048,9 +11686,7 @@
       {
         "prompt_bn": "আমরা দেখি গেটের কাছে কে বসে।",
         "expected_en": "We see who sits near the gate.",
-        "accepted_variants": [
-          "We know who sits near the gate."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "who",
           "gate"
@@ -12070,9 +11706,7 @@
       {
         "prompt_bn": "তারা জানে শিশুটি কেন খুশি।",
         "expected_en": "They know why the baby is glad.",
-        "accepted_variants": [
-          "We know why the baby is glad."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "why",
           "baby"
@@ -12197,9 +11831,7 @@
       {
         "prompt_bn": "আমরা আবার এই পার্কে আসি।",
         "expected_en": "We visit this park again.",
-        "accepted_variants": [
-          "We come to this park again."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "again",
           "park"
@@ -12288,9 +11920,7 @@
       {
         "prompt_bn": "ওখানে একটি খুব উঁচু ঘড়ি আছে।",
         "expected_en": "There is a very tall clock.",
-        "accepted_variants": [
-          "There is a tall clock."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "there",
           "very",
@@ -12310,9 +11940,7 @@
       {
         "prompt_bn": "আমরা সাধারণত একটি শান্ত বেঞ্চে বসি।",
         "expected_en": "We usually sit on a calm bench.",
-        "accepted_variants": [
-          "We usually sit on a bench."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "usually",
           "bench"
@@ -12332,9 +11960,7 @@
       {
         "prompt_bn": "সে একটি দুর্বল অজুহাত দেয়।",
         "expected_en": "He gives a weak excuse.",
-        "accepted_variants": [
-          "A boy gives a weak excuse."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "excuse",
           "weak"
@@ -12423,9 +12049,7 @@
       {
         "prompt_bn": "একটি শান্ত জীবন বাস্তব আনন্দ আনে।",
         "expected_en": "A calm life brings real joy.",
-        "accepted_variants": [
-          "Calm life brings real joy."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "life",
           "real"
@@ -12444,9 +12068,7 @@
       {
         "prompt_bn": "আমরা বিশ্ববিদ্যালয়ে একটি সবুজ মাঠ দেখি।",
         "expected_en": "We see a green field at the university.",
-        "accepted_variants": [
-          "We see a field at the university."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "see",
           "university"
@@ -12467,9 +12089,7 @@
       {
         "prompt_bn": "দুই বন্ধু একটি উষ্ণ আলাপ করে।",
         "expected_en": "Two friends have a warm talk.",
-        "accepted_variants": [
-          "Friends have a warm talk."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "talk",
           "friends"
@@ -12580,9 +12200,7 @@
       {
         "prompt_bn": "আমরা খারাপ চাপ ছেড়ে দিই।",
         "expected_en": "We let go of bad stress.",
-        "accepted_variants": [
-          "We let go of stress."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "let go",
           "stress"
@@ -12690,9 +12308,7 @@
       {
         "prompt_bn": "ভালো বন্ধুরা সময়মতো উপস্থিত হয়।",
         "expected_en": "Good friends show up on time.",
-        "accepted_variants": [
-          "Friends show up on time."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "show up",
           "friends"
@@ -12711,9 +12327,7 @@
       {
         "prompt_bn": "আমরা একটি সবুজ গেটের মধ্য দিয়ে হাঁটি।",
         "expected_en": "We walk through a green gate.",
-        "accepted_variants": [
-          "We walk through the gate."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "through",
           "gate"
@@ -12732,9 +12346,7 @@
       {
         "prompt_bn": "একটি ফোয়ারা উঠোনের মাঝখানে আছে।",
         "expected_en": "A fountain is in the middle of the yard.",
-        "accepted_variants": [
-          "A fountain sits in the middle of the yard."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "middle",
           "yard"
@@ -12850,9 +12462,7 @@
       {
         "prompt_bn": "আমরা বাসায় একটি শান্ত সিনেমা দেখি।",
         "expected_en": "We watch a calm movie at home.",
-        "accepted_variants": [
-          "We watch a movie at home."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "movie",
           "home"
@@ -12872,9 +12482,7 @@
       {
         "prompt_bn": "বন্ধুরা ভালো গানে খুশি বোধ করে।",
         "expected_en": "Friends feel glad with good music.",
-        "accepted_variants": [
-          "Friends feel glad with music."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "feel",
           "music"
@@ -12964,9 +12572,7 @@
       {
         "prompt_bn": "একটি সাহসী হৃদয় ও দৃঢ় ইচ্ছাশক্তি ভালো ফল আনে।",
         "expected_en": "A brave heart and a strong will bring good results.",
-        "accepted_variants": [
-          "A warm heart and a strong will bring good results."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "heart",
           "will"
@@ -12989,9 +12595,7 @@
       {
         "prompt_bn": "আমরা অতীত থেকে শিখি।",
         "expected_en": "We learn from the past.",
-        "accepted_variants": [
-          "We learn from past lessons."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "past",
           "learn"
@@ -13009,9 +12613,7 @@
       {
         "prompt_bn": "আমরা প্রথম পদক্ষেপ নিই।",
         "expected_en": "We take the first step.",
-        "accepted_variants": [
-          "We take a first step."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "first",
           "step"
@@ -13227,9 +12829,7 @@
       {
         "prompt_bn": "আমরা এক ঘণ্টা পড়ি।",
         "expected_en": "We study for an hour.",
-        "accepted_variants": [
-          "We study an hour."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "hour",
           "study"
@@ -13396,9 +12996,7 @@
       {
         "prompt_bn": "এই মাসটি শীতল বাতাসে ভরা।",
         "expected_en": "This month is full of cool breeze.",
-        "accepted_variants": [
-          "This month is cool and bright."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "month",
           "cool"
@@ -13530,9 +13128,7 @@
       {
         "prompt_bn": "এই ঋতু উষ্ণ বাতাস আনে।",
         "expected_en": "This season brings warm air.",
-        "accepted_variants": [
-          "A season brings warm air."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "season",
           "warm"
@@ -13640,9 +13236,7 @@
       {
         "prompt_bn": "আগামীকাল একটি শান্ত দিন।",
         "expected_en": "Tomorrow is a calm day.",
-        "accepted_variants": [
-          "Tomorrow is calm."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "tomorrow",
           "calm"
@@ -13771,9 +13365,7 @@
       {
         "prompt_bn": "এক সপ্তাহে সাতটি দিন থাকে।",
         "expected_en": "One week has seven days.",
-        "accepted_variants": [
-          "A week has seven days."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "week",
           "seven"
@@ -14011,9 +13603,7 @@
       {
         "prompt_bn": "একটি ছোট নৌকা সেতুর নিচে ভাসে।",
         "expected_en": "A small boat floats under the bridge.",
-        "accepted_variants": [
-          "A boat floats under the bridge."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "boat",
           "bridge"
@@ -14033,9 +13623,7 @@
       {
         "prompt_bn": "আমরা বাজারে তাজা ফল কিনি।",
         "expected_en": "We buy fresh fruit at the market.",
-        "accepted_variants": [
-          "We buy fruit at the market."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "buy",
           "market"
@@ -14055,9 +13643,7 @@
       {
         "prompt_bn": "বাচ্চারা পার্কে খেলে।",
         "expected_en": "Kids play in the park.",
-        "accepted_variants": [
-          "The kids play in the park."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "kids",
           "park"
@@ -14147,9 +13733,7 @@
       {
         "prompt_bn": "একটি সাদা বিমান রাস্তার ওপরে ওড়ে।",
         "expected_en": "A white plane flies above the road.",
-        "accepted_variants": [
-          "A plane flies above the road."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "plane",
           "road"
@@ -14169,9 +13753,7 @@
       {
         "prompt_bn": "একটি বড় জাহাজ সমুদ্র পার হয়।",
         "expected_en": "A big ship crosses the sea.",
-        "accepted_variants": [
-          "A ship crosses the blue sea."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "ship",
           "sea"
@@ -14190,9 +13772,7 @@
       {
         "prompt_bn": "শিক্ষার্থীরা স্কুলে হাঁটে।",
         "expected_en": "Students walk to school.",
-        "accepted_variants": [
-          "The students walk to school."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "students",
           "school"
@@ -14282,9 +13862,7 @@
       {
         "prompt_bn": "আমরা স্টেশনে হাঁটি।",
         "expected_en": "We walk to the station.",
-        "accepted_variants": [
-          "We walk down the street to the station."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "walk",
           "station"
@@ -14302,9 +13880,7 @@
       {
         "prompt_bn": "আমি ট্রেনের জন্য একটি নীল টিকিট ধরি।",
         "expected_en": "I hold a blue ticket for the train.",
-        "accepted_variants": [
-          "I hold a ticket for the train."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "ticket",
           "train"
@@ -14325,9 +13901,7 @@
       {
         "prompt_bn": "একটি লম্বা ট্রেন শহরের স্টেশনে আসে।",
         "expected_en": "A long train arrives at the town station.",
-        "accepted_variants": [
-          "A train arrives at the town station."
-        ],
+        "accepted_variants": [],
         "required_keywords": [
           "train",
           "town",

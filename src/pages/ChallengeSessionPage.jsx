@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Heart, Trophy, Timer, Volume2, Square, RotateCcw, AlertCircle } from 'lucide-react';
@@ -7,13 +7,68 @@ import { storageService } from '../services/storageService';
 import { ttsService } from '../services/ttsService';
 import { useTTS } from '../hooks/useTTS';
 import { sfxService } from '../services/sfxService';
-import { generateFourOptions } from '../utils/gameUtils';
+import { generateFourOptions, isTrueMultiSyllableWord } from '../utils/gameUtils';
 import { SyllableBuilderGame } from '../components/games/SyllableBuilderGame';
+
+function buildChallengePool(challengeId) {
+  const prefs = storageService.getPreferencesSync();
+  const completedBatches = storageService.getCompletedBatchesSync();
+  let srsIds = [];
+  try {
+    const rawSrs = localStorage.getItem('vocabflow_srs_items');
+    if (rawSrs) {
+      const parsed = JSON.parse(rawSrs);
+      if (parsed && typeof parsed === 'object') srsIds = Object.keys(parsed);
+    }
+  } catch {
+    srsIds = [];
+  }
+
+  const { words, allowedLevels } = vocabService.getScopedChallengePool({
+    completedBatches,
+    srsIds,
+    startingLevel: prefs?.startingLevel || 'A0',
+  });
+
+  if (challengeId === 'syllable-master') {
+    const multi = words.filter((w) => isTrueMultiSyllableWord(w));
+    return { pool: multi.length >= 4 ? multi : words, allowedLevels };
+  }
+  return { pool: words, allowedLevels };
+}
+
+function pickNextRound(pool, prevWordId = null) {
+  if (!pool || pool.length === 0) return { word: null, options: [], roundKey: `empty_${Date.now()}` };
+  const candidates =
+    pool.length > 1 && prevWordId ? pool.filter((w) => w.id !== prevWordId) : pool;
+  const word = candidates[Math.floor(Math.random() * candidates.length)] || pool[0];
+  const options = word ? generateFourOptions(word, [word], 'meaning_bn') : [];
+  return {
+    word,
+    options,
+    roundKey: `${word?.id || 'w'}_${Math.random().toString(36).slice(2, 8)}`,
+  };
+}
 
 export function ChallengeSessionPage() {
   const { challengeId } = useParams();
   const navigate = useNavigate();
-  const { isPlaying: isTTSPlaying, activeAudioId: activeTTSId, audioError: ttsError, errorAudioId: ttsErrorId, toggleSpeak } = useTTS();
+  const {
+    isPlaying: isTTSPlaying,
+    activeAudioId: activeTTSId,
+    audioError: ttsError,
+    errorAudioId: ttsErrorId,
+    toggleSpeak,
+  } = useTTS();
+
+  const { pool: initialPool, allowedLevels } = useMemo(
+    () => buildChallengePool(challengeId),
+    [challengeId]
+  );
+  const poolRef = useRef(initialPool);
+  useEffect(() => {
+    poolRef.current = initialPool;
+  }, [initialPool]);
 
   const [score, setScore] = useState(0);
   const [streak, setStreak] = useState(0);
@@ -21,19 +76,15 @@ export function ChallengeSessionPage() {
   const [isNewHigh, setIsNewHigh] = useState(false);
   const [isGameOver, setIsGameOver] = useState(false);
   const [showExitModal, setShowExitModal] = useState(false);
+  const [isQuitting, setIsQuitting] = useState(false);
 
   // Mode-specific state
   const [timeLeft, setTimeLeft] = useState(60); // for speed-blitz
   const [lives, setLives] = useState(3); // for audio-survival
   const [dailyIndex, setDailyIndex] = useState(0); // for daily-20-mix
 
-  // Current question word initialized directly
-  const [round, setRound] = useState(() => {
-    const allWords = vocabService.getAllWords();
-    const word = allWords[Math.floor(Math.random() * allWords.length)] || null;
-    const opts = word ? generateFourOptions(word, [], 'meaning_bn') : [];
-    return { word, options: opts };
-  });
+  // Current question word initialized strictly from scoped pool (defaults to A0)
+  const [round, setRound] = useState(() => pickNextRound(initialPool));
 
   const [hasAnswered, setHasAnswered] = useState(false);
   const [selectedOptId, setSelectedOptId] = useState(null);
@@ -42,6 +93,8 @@ export function ChallengeSessionPage() {
   const timeoutsRef = useRef([]);
   const scoreRef = useRef(0);
   const endedRef = useRef(false);
+  const persistedRef = useRef(false);
+  const scoredCurrentRoundRef = useRef(false);
 
   const clearScheduledTimeouts = useCallback(() => {
     timeoutsRef.current.forEach((id) => clearTimeout(id));
@@ -58,10 +111,6 @@ export function ChallengeSessionPage() {
   }, []);
 
   useEffect(() => {
-    scoreRef.current = score;
-  }, [score]);
-
-  useEffect(() => {
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
       clearScheduledTimeouts();
@@ -71,9 +120,12 @@ export function ChallengeSessionPage() {
   // Load existing high score
   useEffect(() => {
     let active = true;
-    storageService.getChallengeHighScore(challengeId).then((hs) => {
-      if (active) setHighScore(hs);
-    }).catch(() => {});
+    storageService
+      .getChallengeHighScore(challengeId)
+      .then((hs) => {
+        if (active) setHighScore(hs);
+      })
+      .catch(() => {});
     return () => {
       active = false;
     };
@@ -87,23 +139,58 @@ export function ChallengeSessionPage() {
       }, 300);
       return () => clearTimeout(timer);
     }
-  }, [challengeId, round.word]);
+  }, [challengeId, round.roundKey, round.word]);
 
-  const endGame = useCallback(async (finalScore) => {
-    if (endedRef.current) return;
-    endedRef.current = true;
-    setIsGameOver(true);
+  const persistChallengeResult = useCallback(
+    async (finalScore, { isQuit = false } = {}) => {
+      if (persistedRef.current) return { isNewHigh: false, highScore };
+      persistedRef.current = true;
+      const safeScore = Math.max(0, Number(finalScore) || 0);
+      if (isQuit && safeScore <= 0) {
+        return { isNewHigh: false, highScore };
+      }
+      const res = await storageService.saveChallengeScore(challengeId, safeScore);
+      const earnedXP = isQuit ? safeScore * 5 : Math.max(20, safeScore * 5);
+      if (earnedXP > 0) {
+        await storageService.addXP(earnedXP);
+      }
+      return res;
+    },
+    [challengeId, highScore]
+  );
+
+  const endGame = useCallback(
+    async (finalScore) => {
+      if (endedRef.current) return;
+      endedRef.current = true;
+      setIsGameOver(true);
+      if (timerRef.current) clearInterval(timerRef.current);
+      clearScheduledTimeouts();
+      sfxService.playComplete();
+
+      const res = await persistChallengeResult(finalScore, { isQuit: false });
+      if (res?.isNewHigh) {
+        setIsNewHigh(true);
+        setHighScore(Math.max(0, Number(finalScore) || 0));
+      }
+    },
+    [clearScheduledTimeouts, persistChallengeResult]
+  );
+
+  const handleQuitConfirm = async () => {
+    if (isQuitting) return;
+    setIsQuitting(true);
+    sfxService.playTap();
     if (timerRef.current) clearInterval(timerRef.current);
     clearScheduledTimeouts();
-    sfxService.playComplete();
-
-    const res = await storageService.saveChallengeScore(challengeId, finalScore);
-    if (res.isNewHigh) {
-      setIsNewHigh(true);
-      setHighScore(finalScore);
+    endedRef.current = true;
+    try {
+      // Persist High Score and earned XP before leaving when score > 0
+      await persistChallengeResult(scoreRef.current, { isQuit: true });
+    } finally {
+      navigate('/challenges');
     }
-    await storageService.addXP(Math.max(20, finalScore * 5));
-  }, [challengeId, clearScheduledTimeouts]);
+  };
 
   // Speed-blitz timer
   useEffect(() => {
@@ -123,20 +210,26 @@ export function ChallengeSessionPage() {
     }
   }, [challengeId, isGameOver, endGame]);
 
-  const pickRandomWord = () => {
+  const advanceToNextWord = useCallback((prevWordId = null) => {
     if (endedRef.current) return;
-    const allWords = vocabService.getAllWords();
-    const word = allWords[Math.floor(Math.random() * allWords.length)];
-    const opts = generateFourOptions(word, [], 'meaning_bn');
-    setRound({ word, options: opts });
+    scoredCurrentRoundRef.current = false;
+    const next = pickNextRound(poolRef.current, prevWordId);
+    setRound(next);
     setHasAnswered(false);
     setSelectedOptId(null);
 
-    if (challengeId === 'audio-survival' && word?.word) {
+    if (challengeId === 'audio-survival' && next.word?.word) {
       scheduleTimeout(() => {
-        ttsService.speak(word.word);
+        ttsService.speak(next.word.word);
       }, 200);
     }
+  }, [challengeId, scheduleTimeout]);
+
+  const incrementScoreSync = () => {
+    const nextScore = scoreRef.current + 1;
+    scoreRef.current = nextScore;
+    setScore(nextScore);
+    return nextScore;
   };
 
   const handleMultipleChoiceSelect = (opt) => {
@@ -154,26 +247,25 @@ export function ChallengeSessionPage() {
       } else {
         sfxService.playCorrect();
       }
+      incrementScoreSync();
     } else {
       setStreak(0);
       sfxService.playWrong();
     }
 
+    const currentWordId = round.word?.id || null;
+
     if (challengeId === 'speed-blitz') {
       if (isCorrect) {
-        scoreRef.current += 1;
-        setScore((prev) => prev + 1);
         ttsService.speak(round.word.word);
       }
       scheduleTimeout(() => {
-        pickRandomWord();
-      }, 400);
+        advanceToNextWord(currentWordId);
+      }, 450);
     } else if (challengeId === 'audio-survival') {
       if (isCorrect) {
-        scoreRef.current += 1;
-        setScore((prev) => prev + 1);
         scheduleTimeout(() => {
-          pickRandomWord();
+          advanceToNextWord(currentWordId);
         }, 500);
       } else {
         const remainingLives = lives - 1;
@@ -182,14 +274,12 @@ export function ChallengeSessionPage() {
           endGame(scoreRef.current);
         } else {
           scheduleTimeout(() => {
-            pickRandomWord();
+            advanceToNextWord(currentWordId);
           }, 600);
         }
       }
     } else if (challengeId === 'daily-20-mix') {
       if (isCorrect) {
-        scoreRef.current += 1;
-        setScore((prev) => prev + 1);
         ttsService.speak(round.word.word);
       }
       scheduleTimeout(() => {
@@ -197,22 +287,31 @@ export function ChallengeSessionPage() {
           endGame(scoreRef.current);
         } else {
           setDailyIndex((prev) => prev + 1);
-          pickRandomWord();
+          advanceToNextWord(currentWordId);
         }
       }, 500);
     }
   };
 
-  const handleSyllableComplete = (isCorrect) => {
+  // Fires immediately on "Check Word" so Score increments 0 -> 1 with zero lag!
+  const handleSyllableResultChecked = (isCorrect) => {
+    if (scoredCurrentRoundRef.current || endedRef.current) return;
+    scoredCurrentRoundRef.current = true;
     if (isCorrect) {
       setStreak((prev) => prev + 1);
-      scoreRef.current += 1;
-      setScore((prev) => prev + 1);
-      scheduleTimeout(() => {
-        pickRandomWord();
-      }, 400);
+      incrementScoreSync();
     } else {
       setStreak(0);
+    }
+  };
+
+  const handleSyllableComplete = (isCorrect) => {
+    if (!scoredCurrentRoundRef.current) {
+      handleSyllableResultChecked(isCorrect);
+    }
+    if (isCorrect) {
+      advanceToNextWord(round.word?.id || null);
+    } else {
       endGame(scoreRef.current);
     }
   };
@@ -226,6 +325,10 @@ export function ChallengeSessionPage() {
 
   const currentWord = round.word;
   const options = round.options;
+  const levelLabel =
+    allowedLevels.length === 1
+      ? `${allowedLevels[0]} Pool`
+      : `${allowedLevels[0]}–${allowedLevels[allowedLevels.length - 1]} Pool`;
 
   return (
     <div className="min-h-[100dvh] bg-[var(--bg)] text-[var(--text)] flex flex-col justify-between p-4 lg:p-8 pb-8 lg:pb-8 overflow-y-auto select-none">
@@ -237,17 +340,29 @@ export function ChallengeSessionPage() {
             sfxService.playTap();
             setShowExitModal(true);
           }}
+          aria-label="Quit challenge"
           className="p-2 rounded-xl text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface)] transition-all touch-target cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Challenge Stats Indicator */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 flex-wrap justify-end">
+          <span
+            data-testid="challenge-level-scope"
+            className="text-[10px] font-bold px-2 py-1 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-[var(--text-muted)]"
+          >
+            {levelLabel}
+          </span>
+
           {challengeId === 'speed-blitz' && (
-            <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border font-mono font-bold text-sm ${
-              timeLeft <= 10 ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 border-rose-300 dark:border-rose-800 animate-pulse' : 'bg-[var(--surface)] border-[var(--border)] text-[var(--primary-text)]'
-            }`}>
+            <div
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border font-mono font-bold text-sm ${
+                timeLeft <= 10
+                  ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 border-rose-300 dark:border-rose-800 animate-pulse'
+                  : 'bg-[var(--surface)] border-[var(--border)] text-[var(--primary-text)]'
+              }`}
+            >
               <Timer className="w-4 h-4" />
               <span>{timeLeft}s</span>
             </div>
@@ -259,7 +374,9 @@ export function ChallengeSessionPage() {
                 <Heart
                   key={heart}
                   className={`w-5 h-5 transition-all ${
-                    heart <= lives ? 'fill-rose-500 text-rose-500 scale-105' : 'text-[var(--border)] opacity-30'
+                    heart <= lives
+                      ? 'fill-rose-500 text-rose-500 scale-105'
+                      : 'text-[var(--border)] opacity-30'
                   }`}
                 />
               ))}
@@ -272,7 +389,10 @@ export function ChallengeSessionPage() {
             </span>
           )}
 
-          <div className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[var(--primary-subtle)] border border-[var(--primary)]/20 text-[var(--primary-text)] text-xs font-bold font-mono">
+          <div
+            data-testid="challenge-score-badge"
+            className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[var(--primary-subtle)] border border-[var(--primary)]/20 text-[var(--primary-text)] text-xs font-bold font-mono"
+          >
             <span>Score: {score}</span>
           </div>
         </div>
@@ -282,11 +402,12 @@ export function ChallengeSessionPage() {
       <div className="flex-1 flex items-center justify-center py-2">
         <AnimatePresence mode="wait">
           {!isGameOver && currentWord && (
-            <div key={currentWord.id} className="w-full max-w-lg mx-auto">
+            <div key={round.roundKey} className="w-full max-w-lg mx-auto">
               {challengeId === 'syllable-master' ? (
                 <SyllableBuilderGame
                   targetWord={currentWord}
                   streak={streak}
+                  onResultChecked={handleSyllableResultChecked}
                   onComplete={handleSyllableComplete}
                 />
               ) : (
@@ -300,9 +421,19 @@ export function ChallengeSessionPage() {
                       <div className="py-6 space-y-3">
                         <button
                           type="button"
-                          onClick={() => toggleSpeak(currentWord.word, `challenge_${currentWord.id}`, { userInitiated: true })}
-                          aria-label={isTTSPlaying && activeTTSId === `challenge_${currentWord.id}` ? 'Stop audio' : 'Replay audio'}
-                          aria-pressed={isTTSPlaying && activeTTSId === `challenge_${currentWord.id}`}
+                          onClick={() =>
+                            toggleSpeak(currentWord.word, `challenge_${currentWord.id}`, {
+                              userInitiated: true,
+                            })
+                          }
+                          aria-label={
+                            isTTSPlaying && activeTTSId === `challenge_${currentWord.id}`
+                              ? 'Stop audio'
+                              : 'Replay audio'
+                          }
+                          aria-pressed={
+                            isTTSPlaying && activeTTSId === `challenge_${currentWord.id}`
+                          }
                           className={`w-20 h-20 rounded-full text-white flex items-center justify-center mx-auto shadow-lg hover:scale-105 active:scale-95 transition-all touch-target cursor-pointer ${
                             isTTSPlaying && activeTTSId === `challenge_${currentWord.id}`
                               ? 'bg-[var(--secondary)] ring-4 ring-[var(--secondary-subtle)]'
@@ -332,10 +463,16 @@ export function ChallengeSessionPage() {
                       </div>
                     ) : (
                       <div className="py-4">
-                        <h2 className="text-3xl font-black text-[var(--text)] tracking-tight">
+                        <h2
+                          data-testid="challenge-word-heading"
+                          className="text-3xl font-black text-[var(--text)] tracking-tight"
+                        >
                           {currentWord.word}
                         </h2>
-                        <p className="text-xs font-mono text-[var(--text-muted)] mt-1">
+                        <p
+                          data-testid="challenge-word-level"
+                          className="text-xs font-mono text-[var(--text-muted)] mt-1"
+                        >
                           {currentWord.level} Level
                         </p>
                       </div>
@@ -345,15 +482,19 @@ export function ChallengeSessionPage() {
                   {/* 4 Options Grid */}
                   <div className="grid grid-cols-1 gap-2.5">
                     {options.map((opt) => {
-                      let style = 'bg-[var(--surface)] border-[var(--border)] text-[var(--text)] hover:border-[var(--primary)]';
+                      let style =
+                        'bg-[var(--surface)] border-[var(--border)] text-[var(--text)] hover:border-[var(--primary)]';
 
                       if (hasAnswered) {
                         if (opt.isCorrect) {
-                          style = 'bg-[#EDF1F7] dark:bg-[#1E2B3D] border-[#C4D2E4] dark:border-[#384F6E] text-[#1B365D] dark:text-[#D6E4F5] ring-2 ring-[#1B365D]/20';
+                          style =
+                            'bg-[#EDF1F7] dark:bg-[#1E2B3D] border-[#C4D2E4] dark:border-[#384F6E] text-[#1B365D] dark:text-[#D6E4F5] ring-2 ring-[#1B365D]/20';
                         } else if (opt.id === selectedOptId) {
-                          style = 'bg-[#FAF0F0] dark:bg-[#2E1B1B] border-[#E3BCBC] dark:border-[#5C3131] text-[#8C2D2D] dark:text-[#F0A8A8] ring-2 ring-[#8C2D2D]/20';
+                          style =
+                            'bg-[#FAF0F0] dark:bg-[#2E1B1B] border-[#E3BCBC] dark:border-[#5C3131] text-[#8C2D2D] dark:text-[#F0A8A8] ring-2 ring-[#8C2D2D]/20';
                         } else {
-                          style = 'text-[#8A857C] dark:text-[#8899A6] bg-[#FAF8F5] dark:bg-[#151D28] border-[#EAE5DC] dark:border-[#243042] opacity-75';
+                          style =
+                            'text-[#8A857C] dark:text-[#8899A6] bg-[#FAF8F5] dark:bg-[#151D28] border-[#EAE5DC] dark:border-[#243042] opacity-75';
                         }
                       }
 
@@ -422,6 +563,8 @@ export function ChallengeSessionPage() {
                     sfxService.playTap();
                     clearScheduledTimeouts();
                     endedRef.current = false;
+                    persistedRef.current = false;
+                    scoredCurrentRoundRef.current = false;
                     scoreRef.current = 0;
                     setScore(0);
                     setStreak(0);
@@ -430,7 +573,7 @@ export function ChallengeSessionPage() {
                     setDailyIndex(0);
                     setIsGameOver(false);
                     setIsNewHigh(false);
-                    pickRandomWord();
+                    advanceToNextWord(null);
                   }}
                   className="w-full py-3.5 px-5 rounded-2xl bg-[var(--primary)] hover:bg-[var(--primary-light)] text-white font-bold text-sm lg:text-base flex items-center justify-center gap-2 shadow-sm transition-all touch-target cursor-pointer"
                 >
@@ -464,7 +607,9 @@ export function ChallengeSessionPage() {
           >
             <h3 className="text-base font-bold text-[var(--text)]">Quit Challenge?</h3>
             <p className="text-xs text-[var(--text-muted)]">
-              Your current challenge progress will end.
+              {score > 0
+                ? `Your score (${score}) and +${score * 5} XP will be saved before exiting.`
+                : 'Your current challenge progress will end.'}
             </p>
             <div className="grid grid-cols-2 gap-2 pt-2">
               <button
@@ -477,19 +622,14 @@ export function ChallengeSessionPage() {
               >
                 Keep Playing
               </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    sfxService.playTap();
-                    if (timerRef.current) clearInterval(timerRef.current);
-                    clearScheduledTimeouts();
-                    endedRef.current = true;
-                    navigate('/challenges');
-                  }}
-                  className="py-2.5 px-3 rounded-xl bg-rose-600 text-white text-xs font-bold touch-target cursor-pointer"
-                >
-                  Quit
-                </button>
+              <button
+                type="button"
+                disabled={isQuitting}
+                onClick={handleQuitConfirm}
+                className="py-2.5 px-3 rounded-xl bg-rose-600 text-white text-xs font-bold touch-target cursor-pointer disabled:opacity-60"
+              >
+                {isQuitting ? 'Saving...' : 'Quit'}
+              </button>
             </div>
           </motion.div>
         </div>

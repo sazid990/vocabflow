@@ -5,17 +5,48 @@
 import { storageService, normalizeCompactSRS } from './storageService';
 import { vocabService } from './vocabService';
 
-const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+const HOUR_MS = 60 * 60 * 1000;
+const ONE_DAY_MS = 24 * HOUR_MS;
+const MIN_NEXT_DAY_MS = 20 * HOUR_MS;
+
+/**
+ * Computes the next review timestamp guaranteeing:
+ *  - Strictly at least the next local calendar day (00:00:00 local of today + intervalDays)
+ *  - AND at least +20h away for intervalDays === 1 (never due within minutes even if learned at 11:55 PM)
+ */
+export function computeNextDueTimestamp(intervalDays = 1, nowMs = Date.now()) {
+  const safeDays = Math.max(1, Math.round(intervalDays || 1));
+  const nowDate = new Date(nowMs);
+  const targetMidnight = new Date(
+    nowDate.getFullYear(),
+    nowDate.getMonth(),
+    nowDate.getDate() + safeDays,
+    0,
+    0,
+    0,
+    0
+  ).getTime();
+  const minFutureMs =
+    safeDays === 1
+      ? nowMs + MIN_NEXT_DAY_MS
+      : nowMs + (safeDays - 1) * ONE_DAY_MS + MIN_NEXT_DAY_MS;
+  return Math.max(targetMidnight, minFutureMs);
+}
 
 export const srsService = {
+  computeNextDueTimestamp,
+
   /**
    * Records a user's answer outcome for a word and computes next SM-2 interval.
    * @param {string} wordId
    * @param {boolean} isCorrect
+   * @param {object} [options]
+   * @param {boolean} [options.clearWeakOnCorrect=true] - Immediately clears weak status on a clean first-try correct answer
    * @returns {Promise<Object>} Updated compact SRS item
    */
-  async recordWordOutcome(wordId, isCorrect) {
+  async recordWordOutcome(wordId, isCorrect, options = {}) {
     if (!wordId) return null;
+    const { clearWeakOnCorrect = true } = options;
 
     const allItems = await storageService.getSRSItems();
     const current = normalizeCompactSRS(allItems[wordId]);
@@ -32,31 +63,31 @@ export const srsService = {
       } else if (reps === 2) {
         intervalDays = 6;
       } else {
-        intervalDays = Math.max(1, Math.round(current.i * easeFactor));
+        intervalDays = Math.max(1, Math.round((current.i || 1) * easeFactor));
       }
 
       // Slightly increase ease factor on consistent recall (capped at 3.0)
       easeFactor = Math.min(3.0, Number((easeFactor + 0.1).toFixed(2)));
 
-      // If user had previous mistakes but now demonstrates recall (reps >= 2), unmark weak
-      if (reps >= 2 && mistakes > 0) {
-        mistakes = Math.max(0, mistakes - 1);
-        if (mistakes === 0) {
-          await storageService.removeWeakWord(wordId);
+      if (clearWeakOnCorrect) {
+        // Clean first-try correct answer immediately clears weak status
+        mistakes = 0;
+        if (easeFactor < 2.1) {
+          easeFactor = 2.1;
         }
+        await storageService.removeWeakWordOnly(wordId);
       }
     } else {
-      // Incorrect answer resets streak
+      // Incorrect answer resets streak, keeps next SRS due for next calendar day (never same day!)
+      // while placing the word immediately into Weak Words for focused practice.
       reps = 0;
       intervalDays = 1;
       mistakes += 1;
-      // Penalize ease factor (min 1.3)
       easeFactor = Math.max(1.3, Number((easeFactor - 0.2).toFixed(2)));
-      // Automatically add to Weak Words
       await storageService.addWeakWord(wordId);
     }
 
-    const dueTimestamp = Date.now() + intervalDays * ONE_DAY_MS;
+    const dueTimestamp = computeNextDueTimestamp(intervalDays);
 
     const updated = {
       r: reps,
@@ -66,7 +97,7 @@ export const srsService = {
       m: mistakes,
     };
 
-    await storageService.updateSRSItem(wordId, updated);
+    await storageService.updateSRSItem(wordId, updated, { immediate: true });
     return updated;
   },
 
@@ -81,7 +112,7 @@ export const srsService = {
   },
 
   /**
-   * Retrieves words with recorded mistakes or low recall strength.
+   * Retrieves words currently flagged as weak.
    * @returns {Promise<Array>} Array of full word objects
    */
   async getWeakWords() {

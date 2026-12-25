@@ -4,6 +4,7 @@
  */
 import masterWords from '../data/vocab_master.json';
 import curriculumUnits from '../data/curriculum.json';
+import { expandSearchTerms, scoreWordMatch } from '../utils/banglaSearch';
 
 // Build in-memory fast index by Word ID
 const wordMap = new Map();
@@ -46,6 +47,42 @@ export const vocabService = {
     return ids.map((id) => wordMap.get(id)).filter(Boolean);
   },
 
+  /**
+   * Returns a level-scoped vocabulary pool for Challenges & Mini-Games:
+   * Strictly limited to the learner's active/starting CEFR level + learned words
+   * (defaults to A0 so beginners never receive A1/A2/B1+ words).
+   */
+  getScopedChallengePool({ completedBatches = [], srsIds = [], startingLevel = 'A0' } = {}) {
+    const allowedLevels = new Set([startingLevel || 'A0']);
+    const learnedIds = new Set(Array.isArray(srsIds) ? srsIds : []);
+
+    if (Array.isArray(completedBatches)) {
+      completedBatches.forEach((key) => {
+        const [unitId, batchPart] = String(key || '').split('_b');
+        const unit = unitMap.get(unitId);
+        if (unit?.level) {
+          allowedLevels.add(unit.level);
+        }
+        const bIdx = Number.parseInt(batchPart, 10);
+        if (unit && Number.isInteger(bIdx) && bIdx >= 0) {
+          const bWords = this.getWordsForBatch(unitId, bIdx);
+          bWords.forEach((w) => learnedIds.add(w.id));
+        }
+      });
+    }
+
+    const pool = masterWords.filter(
+      (w) => allowedLevels.has(w.level) || learnedIds.has(w.id)
+    );
+    const levelsSorted = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1'].filter((lvl) =>
+      allowedLevels.has(lvl)
+    );
+    return {
+      words: pool.length > 0 ? pool : this.getWordsByLevel('A0'),
+      allowedLevels: levelsSorted.length > 0 ? levelsSorted : ['A0'],
+    };
+  },
+
   // ─── Filter & Search ───
   /**
    * Fast search with CEFR level filter and pagination
@@ -67,12 +104,17 @@ export const vocabService = {
     }
 
     if (hasQuery) {
-      filtered = filtered.filter((w) => {
-        const matchWord = w.word.toLowerCase().includes(cleanQuery);
-        const matchMeaning = w.meaning_bn && w.meaning_bn.includes(cleanQuery);
-        const matchCategory = w.category && w.category.toLowerCase().includes(cleanQuery);
-        return matchWord || matchMeaning || matchCategory;
-      });
+      const { direct, variants } = expandSearchTerms(query);
+      filtered = filtered
+        .map((w) => ({ w, score: scoreWordMatch(w, direct, variants) }))
+        .filter((entry) => entry.score > 0)
+        .sort((a, b) => {
+          if (b.score !== a.score) return b.score - a.score;
+          const lenDiff = String(a.w.word || '').length - String(b.w.word || '').length;
+          if (lenDiff !== 0) return lenDiff;
+          return String(a.w.id || '').localeCompare(String(b.w.id || ''));
+        })
+        .map((entry) => entry.w);
     }
 
     const total = filtered.length;

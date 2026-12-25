@@ -85,6 +85,39 @@ export function AppShell() {
     };
   }, [location.pathname, dataVersion]);
 
+  useEffect(() => {
+    const handleStatsUpdated = (event) => {
+      const detail = event?.detail;
+      if (detail && typeof detail === 'object') {
+        setStats((prev) => ({
+          ...prev,
+          xp: typeof detail.xp === 'number' ? detail.xp : prev.xp,
+          streak: typeof detail.streak === 'number' ? detail.streak : prev.streak,
+          longestStreak:
+            typeof detail.longestStreak === 'number' ? detail.longestStreak : prev.longestStreak,
+          rescuesAvailable:
+            typeof detail.rescuesAvailable === 'number'
+              ? detail.rescuesAvailable
+              : prev.rescuesAvailable,
+          studyDates: Array.isArray(detail.studyDates) ? detail.studyDates : prev.studyDates,
+          rescuedDates: Array.isArray(detail.rescuedDates) ? detail.rescuedDates : prev.rescuedDates,
+        }));
+      }
+      refreshStats();
+    };
+    const handleStorage = (event) => {
+      if (!event?.key || event.key === 'vocabflow_user_stats') {
+        refreshStats();
+      }
+    };
+    window.addEventListener('vocabflow:stats-updated', handleStatsUpdated);
+    window.addEventListener('storage', handleStorage);
+    return () => {
+      window.removeEventListener('vocabflow:stats-updated', handleStatsUpdated);
+      window.removeEventListener('storage', handleStorage);
+    };
+  }, []);
+
   const navItems = [
     { to: '/home', label: 'Home', icon: Home },
     { to: '/stories', label: 'Stories', icon: BookOpen },
@@ -138,7 +171,7 @@ export function AppShell() {
                   className={`flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold ${
                     isActive
                       ? 'bg-[var(--primary)] text-white shadow-xs'
-                      : 'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-hover)] transition-colors duration-150'
+                      : 'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-hover)]'
                   }`}
                 >
                   <Icon className="w-5 h-5 shrink-0" />
@@ -179,6 +212,7 @@ export function AppShell() {
             </button>
 
             <div
+              data-testid="sidebar-xp-pill"
               className="flex items-center gap-1 px-2 py-1.5 rounded-xl bg-[var(--primary-subtle)] border border-[var(--primary)]/20 text-[var(--primary-text)] text-xs font-bold justify-center"
               title="Total XP"
             >
@@ -256,6 +290,7 @@ export function AppShell() {
 
             {/* XP Pill */}
             <div
+              data-testid="mobile-xp-pill"
               className="shrink-0 flex items-center gap-1 px-2 py-1 rounded-full bg-[var(--primary-subtle)] border border-[var(--primary)]/20 text-[var(--primary-text)] text-xs font-bold"
               title="Experience Points"
             >

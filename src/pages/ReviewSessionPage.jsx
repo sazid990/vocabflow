@@ -15,15 +15,20 @@ import { ReverseRecallGame } from '../components/games/ReverseRecallGame';
 import { ContextClozeGame } from '../components/games/ContextClozeGame';
 import { SyllableBuilderGame } from '../components/games/SyllableBuilderGame';
 
+const MAX_RETRIES_PER_WORD = 2;
+
 export function ReviewSessionPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const mode = searchParams.get('mode') || 'due'; // 'due' | 'weak' | 'bookmarks'
 
   const [words, setWords] = useState([]);
+  const [queue, setQueue] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [queueIndex, setQueueIndex] = useState(0);
-  const [correctCount, setCorrectCount] = useState(0);
+  const [correctFirstTryCount, setCorrectFirstTryCount] = useState(0);
+  const [reattemptCount, setReattemptCount] = useState(0);
+  const [failedWordIds, setFailedWordIds] = useState(() => new Set());
   const [streakCount, setStreakCount] = useState(0);
   const [isFinished, setIsFinished] = useState(false);
   const [showExitModal, setShowExitModal] = useState(false);
@@ -44,8 +49,18 @@ export function ReviewSessionPage() {
         }
 
         if (active) {
-          // Cap at 20 words per review session for optimal cognitive load
-          setWords(pool.slice(0, 20));
+          // Cap at 20 unique words per review session for optimal cognitive load
+          const capped = pool.slice(0, 20);
+          setWords(capped);
+          setQueue(
+            capped.map((w, idx) => ({
+              key: `${w.id}_0_${idx}`,
+              word: w,
+              isReattempt: false,
+              retryCount: 0,
+              slotIndex: idx,
+            }))
+          );
           setIsLoading(false);
         }
       } catch {
@@ -66,24 +81,61 @@ export function ReviewSessionPage() {
   };
 
   const handleAnswer = async (isCorrect) => {
+    const currentItem = queue[queueIndex];
+    const isFirstAttempt = !currentItem?.isReattempt;
     setStreakCount((prev) => (isCorrect ? prev + 1 : 0));
-    const currentWord = words[queueIndex];
-    if (currentWord) {
-      await srsService.recordWordOutcome(currentWord.id, isCorrect);
+
+    let nextQueue = queue;
+
+    if (!isFirstAttempt) {
+      setReattemptCount((prev) => prev + 1);
+    }
+
+    if (currentItem?.word) {
+      const wordId = currentItem.word.id;
+      const shouldClearWeak = isCorrect && isFirstAttempt && !failedWordIds.has(wordId);
+      await srsService.recordWordOutcome(wordId, isCorrect, {
+        clearWeakOnCorrect: shouldClearWeak,
+      });
+
       if (isCorrect) {
-        setCorrectCount((prev) => prev + 1);
+        if (isFirstAttempt && !failedWordIds.has(wordId)) {
+          setCorrectFirstTryCount((prev) => prev + 1);
+        }
+      } else {
+        setFailedWordIds((prev) => {
+          const next = new Set(prev);
+          next.add(wordId);
+          return next;
+        });
+
+        // Re-queue missed item at the end of the active session (capped to avoid infinite loop)
+        if ((currentItem.retryCount || 0) < MAX_RETRIES_PER_WORD) {
+          const nextRetry = (currentItem.retryCount || 0) + 1;
+          const retryEntry = {
+            key: `${wordId}_retry${nextRetry}_${queue.length}`,
+            word: currentItem.word,
+            isReattempt: true,
+            retryCount: nextRetry,
+            slotIndex: queue.length,
+            forceGameType: nextRetry >= 2 ? 'meaning_match' : null,
+          };
+          nextQueue = [...queue, retryEntry];
+          setQueue(nextQueue);
+        }
       }
     }
 
-    if (queueIndex + 1 < words.length) {
+    if (queueIndex + 1 < nextQueue.length) {
       setQueueIndex((prev) => prev + 1);
     } else {
-      // Completed session
+      // Completed session — award XP and daily review credit per unique reviewed word
       sfxService.playComplete();
-      const earnedXP = words.length * 10;
+      const uniqueCount = words.length;
+      const earnedXP = uniqueCount * 10;
       await Promise.all([
         storageService.addXP(earnedXP),
-        storageService.recordReviewsCompleted(words.length),
+        storageService.recordReviewsCompleted(uniqueCount),
       ]);
       setIsFinished(true);
     }
@@ -129,15 +181,19 @@ export function ReviewSessionPage() {
     );
   }
 
-  const currentWord = words[queueIndex];
-  const progressPercent = (queueIndex / words.length) * 100;
+  const currentItem = queue[queueIndex];
+  const currentWord = currentItem?.word;
+  const totalQueueCount = queue.length;
+  const progressPercent = totalQueueCount > 0 ? (queueIndex / totalQueueCount) * 100 : 0;
   const prefs = storageService.getPreferencesSync();
   const gameTypes = prefs.listeningExercises === false
     ? ['meaning_match', 'reverse_recall', 'context_cloze', 'syllable_builder']
     : ['meaning_match', 'listening_choice', 'reverse_recall', 'context_cloze', 'syllable_builder'];
-  const currentGameType = gameTypes[queueIndex % gameTypes.length];
-  const earnedXP = words.length * 10;
-  const accuracy = Math.round((correctCount / words.length) * 100);
+  const currentGameType =
+    currentItem?.forceGameType || gameTypes[queueIndex % gameTypes.length];
+  const uniqueTotal = words.length;
+  const earnedXP = uniqueTotal * 10;
+  const accuracy = uniqueTotal > 0 ? Math.round((correctFirstTryCount / uniqueTotal) * 100) : 100;
   const showCheers = prefs.motivationalCheers !== false;
   const showBengaliAssist = prefs.bengaliAssist !== false;
 
@@ -165,16 +221,29 @@ export function ReviewSessionPage() {
           />
         </div>
 
-        <span className="text-xs font-mono font-bold text-[var(--primary-text)]">
-          {queueIndex + 1}/{words.length}
-        </span>
+        <div className="flex items-center gap-1.5 shrink-0">
+          {!isFinished && currentItem?.isReattempt && (
+            <span
+              data-testid="review-retry-badge"
+              className="text-[10px] font-bengali font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800"
+            >
+              পুনঃচেষ্টা
+            </span>
+          )}
+          <span
+            data-testid="review-queue-counter"
+            className="text-xs font-mono font-bold text-[var(--primary-text)]"
+          >
+            {Math.min(queueIndex + 1, totalQueueCount)}/{totalQueueCount}
+          </span>
+        </div>
       </div>
 
       {/* Main Exercise View */}
       <div className="flex-1 flex items-center justify-center py-2">
         <AnimatePresence mode="wait">
           {!isFinished && currentWord && (
-            <div key={`rev_${queueIndex}`} className="w-full">
+            <div key={currentItem.key} className="w-full">
               {currentGameType === 'meaning_match' && (
                 <MeaningMatchGame
                   targetWord={currentWord}
@@ -250,11 +319,22 @@ export function ReviewSessionPage() {
                   </span>
                   <span className="text-[11px] font-semibold text-[var(--text-muted)]">XP Earned</span>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border-light)] text-center">
+                <div className="p-3.5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border-light)] text-center space-y-0.5">
                   <span className="block text-2xl font-black text-[var(--primary-text)] font-mono">
                     {accuracy}%
                   </span>
-                  <span className="text-[11px] font-semibold text-[var(--text-muted)]">Accuracy</span>
+                  <span className="block text-[11px] font-semibold text-[var(--text-muted)]">Accuracy</span>
+                  <span
+                    data-testid="review-accuracy-breakdown"
+                    className="block text-[11px] font-bengali font-semibold text-[var(--text-muted)] pt-0.5"
+                  >
+                    প্রথম চেষ্টায় সঠিক: {correctFirstTryCount} / {uniqueTotal}
+                  </span>
+                  {reattemptCount > 0 && (
+                    <span className="block text-[10px] font-bengali text-[var(--text-muted)]">
+                      পুনঃচেষ্টা: {reattemptCount}
+                    </span>
+                  )}
                 </div>
               </div>
 

@@ -6,54 +6,99 @@ import { ttsService } from '../../services/ttsService';
 import { sfxService } from '../../services/sfxService';
 import { storageService } from '../../services/storageService';
 
+const PROPER_NOUN_WORDS = new Set([
+  'i', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday',
+  'january', 'february', 'march', 'april', 'may', 'june', 'july', 'august',
+  'september', 'october', 'november', 'december', 'eid', 'ramadan', 'bangladesh',
+  'dhaka', 'english', 'bengali', 'bangla', 'ok', 'tv', 'ai', 'gps', 'wi-fi', 'wifi',
+]);
+
+function formatClozeWordCase(rawWord = '', isSentenceStart = false) {
+  const clean = String(rawWord || '').trim();
+  if (!clean) return '';
+  if (isSentenceStart) {
+    return clean.charAt(0).toUpperCase() + clean.slice(1);
+  }
+  const lower = clean.toLowerCase();
+  if (PROPER_NOUN_WORDS.has(lower)) {
+    return clean;
+  }
+  // Keep acronyms (e.g. "AI", "TV", "GPS") uppercase mid-sentence
+  if (/^[A-Z]{2,}$/.test(clean)) {
+    return clean;
+  }
+  return lower.charAt(0) + clean.slice(1);
+}
+
 export function ContextClozeGame({ targetWord, batchWords = [], streak = 0, onComplete }) {
   const showBengaliAssist = storageService.getPreferencesSync().bengaliAssist !== false;
   const [selectedId, setSelectedId] = useState(null);
   const [hasAnswered, setHasAnswered] = useState(false);
   const [showHint, setShowHint] = useState(false);
 
+  // Cloze mode explicitly picks distractors from DIFFERENT units/categories/semantic groups
+  // so multiple choices cannot plausibly fill the exact same blank.
   const options = useMemo(() => {
-    return generateFourOptions(targetWord, batchWords, 'word');
+    return generateFourOptions(targetWord, batchWords, 'word', { mode: 'cloze' });
   }, [targetWord, batchWords]);
 
-  // Replace target word in example_en with a clean blank line
+  // Replace target word in example_en with a cleanly spaced, properly capitalized blank
   const clozeParts = useMemo(() => {
     try {
       const rawWord = targetWord?.word || '';
       const cleanWord = rawWord.replace(/\s*\(.*?\)/g, '').trim();
-      const sentence = targetWord?.example_en || `The ${cleanWord || 'word'} was observed carefully.`;
+      const sentence = targetWord?.example_en || `The ${cleanWord.toLowerCase() || 'word'} was observed carefully.`;
 
       if (cleanWord) {
         const escaped = cleanWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        // First try whole word boundary match
         let regex = new RegExp(`\\b${escaped}\\b`, 'i');
         let match = sentence.match(regex);
 
-        // If not matched (e.g. inflected forms or punctuated terms), try substring match
         if (!match) {
           regex = new RegExp(escaped, 'i');
           match = sentence.match(regex);
         }
 
-        if (match) {
-          const parts = sentence.split(regex);
+        if (match && match.index !== undefined) {
+          const matchedText = match[0];
+          const rawPrefix = sentence.slice(0, match.index);
+          const rawSuffix = sentence.slice(match.index + matchedText.length);
+          const isSentenceStart = rawPrefix.trim().length === 0 || /[.!?]\s*$/.test(rawPrefix);
+          const prefixTrimmed = rawPrefix.replace(/\s+$/, '');
+          const hasLeadingSpaceBeforeBlank = prefixTrimmed.length > 0;
+          // Strip extra spaces before punctuation (".", "?", "!", ",", ";", ":")
+          const suffixClean = rawSuffix.replace(/^\s+([.,!?;:])/, '$1');
+          const startsWithPunct = /^[.,!?;:]/.test(suffixClean);
+
           return {
-            prefix: parts[0],
-            suffix: parts.slice(1).join(''),
+            prefix: prefixTrimmed,
+            suffix: suffixClean,
+            matchedText,
+            displayWord: formatClozeWordCase(matchedText, isSentenceStart),
+            hasLeadingSpaceBeforeBlank,
+            startsWithPunct,
             found: true,
           };
         }
       }
 
       return {
-        prefix: 'I know this word: ',
+        prefix: 'I know this word:',
         suffix: '.',
+        matchedText: cleanWord,
+        displayWord: formatClozeWordCase(cleanWord, false),
+        hasLeadingSpaceBeforeBlank: true,
+        startsWithPunct: true,
         found: false,
       };
     } catch {
       return {
-        prefix: 'I know this word: ',
+        prefix: 'I know this word:',
         suffix: '.',
+        matchedText: targetWord?.word || '',
+        displayWord: formatClozeWordCase(targetWord?.word || '', false),
+        hasLeadingSpaceBeforeBlank: true,
+        startsWithPunct: true,
         found: false,
       };
     }
@@ -92,34 +137,46 @@ export function ContextClozeGame({ targetWord, batchWords = [], streak = 0, onCo
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 15 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -15 }}
       className="w-full max-w-lg mx-auto flex flex-col justify-between min-h-[460px] p-6 lg:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-md"
     >
       {/* Header */}
       <div>
-        <span className="text-[11px] font-bold uppercase tracking-wider text-[#4B617A] dark:text-[#9CB3CC]">
-          {showBengaliAssist ? 'Context Cloze • শূন্যস্থান পূরণ' : 'Context Cloze'}
-        </span>
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#4B617A] dark:text-[#9CB3CC]">
+            {showBengaliAssist ? 'Context Cloze • শূন্যস্থান পূরণ' : 'Context Cloze'}
+          </span>
+          {targetWord?.category && (
+            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--surface-hover)] border border-[var(--border)] text-[var(--text-muted)]">
+              Topic: {targetWord.category}
+            </span>
+          )}
+        </div>
         <p className="text-xs text-[var(--text-muted)] mt-0.5">
           Select the correct word to complete the real-life sentence
         </p>
 
         {/* Cloze Sentence Box */}
         <div className="mt-5 mb-4 p-5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border-light)] space-y-3">
-          <p className="text-sm lg:text-base font-medium text-[var(--text)] leading-relaxed">
+          <p
+            data-testid="cloze-sentence"
+            className="text-sm lg:text-base font-medium text-[var(--text)] leading-relaxed"
+          >
             <span>{clozeParts.prefix}</span>
+            {clozeParts.hasLeadingSpaceBeforeBlank ? ' ' : ''}
             <span
-              className={`inline-block px-2.5 py-0.5 mx-1 rounded-lg font-bold border ${
+              data-testid="cloze-blank-slot"
+              className={`inline-block px-2 py-0.5 rounded-lg font-bold border align-baseline ${
                 hasAnswered
                   ? selectedId === targetWord.id
                     ? 'bg-[#E8EEF6] dark:bg-[#1E2B3D] border-[#B8C9DF] dark:border-[#384F6E] text-[#1B365D] dark:text-[#D6E4F5]'
                     : 'bg-[#FAF0F0] dark:bg-[#2E1B1B] border-[#E3BCBC] dark:border-[#5C3131] text-[#8C2D2D] dark:text-[#F0A8A8]'
-                  : 'bg-[var(--surface)] border-[var(--border)] text-[var(--primary-text)] min-w-[70px] text-center font-mono'
+                  : 'bg-[var(--surface)] border-[var(--border)] text-[var(--primary-text)] min-w-[68px] text-center font-mono'
               }`}
             >
-              {hasAnswered ? targetWord.word : '______'}
+              {hasAnswered ? clozeParts.displayWord : '______'}
             </span>
             <span>{clozeParts.suffix}</span>
           </p>

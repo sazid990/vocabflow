@@ -30,9 +30,9 @@ export function ProgressBar({
       )}
       <div className={`w-full bg-[var(--border)] rounded-full overflow-hidden ${height}`}>
         <div
-          className={`${height} rounded-full transition-all duration-500 ease-out ${
-            colorStyles[color] || colorStyles.primary
-          }`}
+          className={`${height} rounded-full ${
+            percentage >= 100 ? 'transition-none' : 'transition-[width] duration-150 ease-out'
+          } ${colorStyles[color] || colorStyles.primary}`}
           style={{ width: `${percentage}%` }}
         />
       </div>

@@ -278,7 +278,7 @@ export function StoriesPage() {
               height="h-2.5"
             />
             <p className="text-[11px] text-[var(--text-muted)]">
-              {levelUnits.length} units • Complete each vocabulary batch to unlock its story (+25 XP), and finish all 4 batches to unlock both 20-word unit stories (+40 XP).
+              {levelUnits.length} {levelUnits.length === 1 ? 'unit' : 'units'} • Complete each vocabulary batch to unlock its story (+25 XP), and finish all 4 batches to unlock both 20-word unit stories (+40 XP).
             </p>
           </Card>
 
