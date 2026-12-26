@@ -416,7 +416,7 @@ export function AppShell() {
         {/* Tab Page Content */}
         <main
           ref={mainRef}
-          className="flex-1 flex flex-col px-4 py-2.5 sm:py-4 md:py-8 md:px-6 lg:px-8 xl:px-10 max-w-md md:max-w-[1520px] w-full mx-auto pb-20 sm:pb-24 md:pb-8 overflow-y-auto"
+          className="flex-1 flex flex-col px-4 pt-3 pb-24 sm:pt-4 sm:pb-24 md:py-8 md:px-6 lg:px-8 xl:px-10 max-w-md md:max-w-[1520px] w-full mx-auto md:pb-8 overflow-y-auto"
         >
           <PullToRefresh
             onRefresh={handleAppRefresh}
