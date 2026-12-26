@@ -15,6 +15,10 @@ import {
 // does not garbage-collect the utterance mid-speech and silently abort playback.
 let activeUtterance = null;
 
+function isIntentionalCancelError(errorCode) {
+  return errorCode === 'canceled' || errorCode === 'interrupted';
+}
+
 function normalizeLangTag(accent) {
   if (!accent) return 'en-US';
   const lower = String(accent).toLowerCase();
@@ -81,6 +85,7 @@ class TTSService {
     };
     this._ttsUnlocked = false;
     this._unlockAttached = false;
+    this._utteranceSeq = 0;
     this.cachedSettings = readInitialSpeechSettingsSync();
 
     if (this.synth) {
@@ -323,6 +328,7 @@ class TTSService {
   }
 
   stop() {
+    this._utteranceSeq += 1;
     if (this._speakStartTimer) {
       clearTimeout(this._speakStartTimer);
       this._speakStartTimer = null;
@@ -333,12 +339,44 @@ class TTSService {
       resolve();
     }
     if (this.synth) {
-      if (this.synth.speaking || this.synth.pending) {
-        this.synth.cancel();
+      try {
+        if (this.synth.speaking || this.synth.pending || this.synth.paused) {
+          this.synth.cancel();
+        }
+      } catch {
+        // ignore cancel failures on restricted browsers
       }
       activeUtterance = null;
     }
     this.notifyListeners(false, null);
+  }
+
+  /** Safely pauses active speech when supported by the browser. */
+  pause() {
+    if (!this.synth || typeof this.synth.pause !== 'function') return false;
+    try {
+      if (this.synth.speaking && !this.synth.paused) {
+        this.synth.pause();
+        return true;
+      }
+    } catch {
+      // Some mobile OSes do not support pause reliably
+    }
+    return false;
+  }
+
+  /** Safely resumes paused speech when supported by the browser. */
+  resume() {
+    if (!this.synth || typeof this.synth.resume !== 'function') return false;
+    try {
+      if (this.synth.paused) {
+        this.synth.resume();
+        return true;
+      }
+    } catch {
+      // ignore resume errors and let caller restart current sentence
+    }
+    return false;
   }
 
   /** Alias for stop() — used by StoryBridgePage narrator mode. */
@@ -363,6 +401,7 @@ class TTSService {
 
   /**
    * Speak text and return a Promise that resolves when utterance ends or is cancelled.
+   * Retries once with default system voice (voice = null, lang = 'en-US') before failing.
    * Used for sequential "Play Full Story" narrator mode.
    */
   speakAsync(text, options = {}) {
@@ -371,13 +410,15 @@ class TTSService {
         resolve();
         return;
       }
+      const audioId = options.audioId || 'full_story';
       if (!this.synth) {
-        this.setError('এই ব্রাউজারে অডিও (TTS) চালু নেই।', options.audioId || 'full_story');
+        this.setError('এই ব্রাউজারে অডিও (TTS) চালু নেই।', audioId);
         resolve();
         return;
       }
 
       this.clearError();
+      const seq = ++this._utteranceSeq;
 
       if (this._activeResolve) {
         const prevResolve = this._activeResolve;
@@ -385,22 +426,30 @@ class TTSService {
         prevResolve();
       }
 
-      if (this.synth.speaking || this.synth.pending) {
-        this.synth.cancel();
+      try {
+        if (this.synth.speaking || this.synth.pending || this.synth.paused) {
+          this.synth.cancel();
+        }
+      } catch {
+        // ignore cancel failures
       }
       this.notifyListeners(false, null);
 
-      const audioId = options.audioId || 'full_story';
       let settled = false;
       let fallbackTimer = null;
       const finish = () => {
         if (settled) return;
         settled = true;
-        if (fallbackTimer) clearTimeout(fallbackTimer);
+        if (fallbackTimer) {
+          clearTimeout(fallbackTimer);
+          fallbackTimer = null;
+        }
         if (this._activeResolve === finish) {
           this._activeResolve = null;
         }
-        this.notifyListeners(false, null);
+        if (this._utteranceSeq === seq) {
+          this.notifyListeners(false, null);
+        }
         resolve();
       };
 
@@ -413,64 +462,97 @@ class TTSService {
       const activePitch = options.pitch !== undefined && options.pitch !== null
         ? options.pitch
         : this.cachedSettings.pitch || 1.0;
-
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = activeAccent;
-
       const activeGender = options.voiceGender || this.cachedSettings.voiceGender;
-      const { voice } = this.getBestVoice(activeAccent, activeGender);
-      if (voice && voice.lang && /^en([-_]|$)/i.test(voice.lang)) {
-        utterance.voice = voice;
-      }
-      // Assign rate & pitch AFTER voice and lang so OS voices cannot reset rate to 1.0
-      utterance.rate = activeRate;
-      utterance.pitch = activePitch;
 
-      activeUtterance = utterance;
-      // Show active immediately for snappy visual feedback
-      this.notifyListeners(true, audioId);
-
-      utterance.onstart = () => {
+      const runAttempt = (isFallbackRetry) => {
+        if (settled || this._utteranceSeq !== seq) {
+          finish();
+          return;
+        }
         if (fallbackTimer) {
           clearTimeout(fallbackTimer);
           fallbackTimer = null;
         }
-        this.notifyListeners(true, audioId);
-      };
-      utterance.onend = () => {
-        if (activeUtterance === utterance) activeUtterance = null;
-        finish();
-      };
-      utterance.onerror = (e) => {
-        if (activeUtterance === utterance) activeUtterance = null;
-        if (e.error !== 'canceled' && e.error !== 'interrupted') {
-          this.setError('অডিও চালাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।', audioId);
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        if (isFallbackRetry) {
+          utterance.lang = 'en-US';
+          utterance.voice = null;
+        } else {
+          utterance.lang = activeAccent;
+          const { voice } = this.getBestVoice(activeAccent, activeGender);
+          if (voice && voice.lang && /^en([-_]|$)/i.test(voice.lang)) {
+            utterance.voice = voice;
+          }
         }
-        finish();
+        // Assign rate & pitch AFTER voice and lang so OS voices cannot reset rate to 1.0
+        utterance.rate = activeRate;
+        utterance.pitch = activePitch;
+
+        activeUtterance = utterance;
+        let started = false;
+        this.notifyListeners(true, audioId);
+
+        utterance.onstart = () => {
+          if (this._utteranceSeq !== seq) return;
+          started = true;
+          if (fallbackTimer) {
+            clearTimeout(fallbackTimer);
+            fallbackTimer = null;
+          }
+          this.notifyListeners(true, audioId);
+        };
+        utterance.onend = () => {
+          if (activeUtterance === utterance) activeUtterance = null;
+          if (this._utteranceSeq !== seq) return;
+          finish();
+        };
+        utterance.onerror = (e) => {
+          if (activeUtterance === utterance) activeUtterance = null;
+          if (this._utteranceSeq !== seq || isIntentionalCancelError(e?.error)) {
+            finish();
+            return;
+          }
+          if (!isFallbackRetry) {
+            runAttempt(true);
+            return;
+          }
+          this.setError('অডিও চালাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।', audioId);
+          finish();
+        };
+
+        try {
+          this.synth.speak(utterance);
+          fallbackTimer = setTimeout(() => {
+            if (settled || this._utteranceSeq !== seq || this.synth.paused) return;
+            if (!started && !this.synth.speaking && !this.synth.pending) {
+              if (activeUtterance === utterance) activeUtterance = null;
+              if (!isFallbackRetry) {
+                runAttempt(true);
+                return;
+              }
+              this.setError('এই ডিভাইসে ইংরেজি ভয়েস পাওয়া যায়নি।', audioId);
+              finish();
+            }
+          }, 700);
+        } catch {
+          if (activeUtterance === utterance) activeUtterance = null;
+          if (!isFallbackRetry) {
+            runAttempt(true);
+            return;
+          }
+          this.setError('অডিও চালাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।', audioId);
+          finish();
+        }
       };
 
-      try {
-        this.synth.speak(utterance);
-        // Guard for environments where speechSynthesis has no engine/voices and never fires onend
-        fallbackTimer = setTimeout(() => {
-          if (!this.synth.speaking && !this.synth.pending) {
-            if (activeUtterance === utterance) activeUtterance = null;
-            if (this.loadVoices().length === 0) {
-              this.setError('এই ডিভাইসে ইংরেজি ভয়েস পাওয়া যায়নি।', audioId);
-            }
-            finish();
-          }
-        }, 700);
-      } catch {
-        if (activeUtterance === utterance) activeUtterance = null;
-        this.setError('অডিও চালাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।', audioId);
-        finish();
-      }
+      runAttempt(false);
     });
   }
 
   /**
-   * Speak an English word or sentence cleanly and SYNCHRONOUSLY inside user gesture
+   * Speak an English word or sentence cleanly and SYNCHRONOUSLY inside user gesture.
+   * Retries once with default system voice (voice = null, lang = 'en-US') before surfacing error.
    * @param {string} text - text to pronounce
    * @param {object} options - optional { rate, pitch, accent, audioId, userInitiated }
    */
@@ -486,13 +568,18 @@ class TTSService {
     }
 
     this.clearError();
+    const seq = ++this._utteranceSeq;
 
     if (this._speakStartTimer) {
       clearTimeout(this._speakStartTimer);
       this._speakStartTimer = null;
     }
-    if (this.synth.speaking || this.synth.pending) {
-      this.synth.cancel();
+    try {
+      if (this.synth.speaking || this.synth.pending || this.synth.paused) {
+        this.synth.cancel();
+      }
+    } catch {
+      // ignore cancel failures
     }
 
     const activeAccent = normalizeLangTag(options.accent || this.cachedSettings.accent);
@@ -502,77 +589,111 @@ class TTSService {
     const activePitch = options.pitch !== undefined && options.pitch !== null
       ? options.pitch
       : this.cachedSettings.pitch || 1.0;
-
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = activeAccent;
-
     const activeGender = options.voiceGender || this.cachedSettings.voiceGender;
-    const { voice } = this.getBestVoice(activeAccent, activeGender);
-    if (voice && voice.lang && /^en([-_]|$)/i.test(voice.lang)) {
-      utterance.voice = voice;
-    }
-    // Assign rate & pitch AFTER voice and lang so OS voices cannot reset rate to 1.0
-    utterance.rate = activeRate;
-    utterance.pitch = activePitch;
 
-    activeUtterance = utterance;
-    let started = false;
-
-    // Reflect playing immediately for responsive button toggle
-    this.notifyListeners(true, audioId);
-
-    utterance.onstart = () => {
-      started = true;
+    const runAttempt = (isFallbackRetry) => {
+      if (this._utteranceSeq !== seq) return false;
       if (this._speakStartTimer) {
         clearTimeout(this._speakStartTimer);
         this._speakStartTimer = null;
       }
-      this.notifyListeners(true, audioId);
-    };
 
-    utterance.onend = () => {
-      if (this._speakStartTimer) {
-        clearTimeout(this._speakStartTimer);
-        this._speakStartTimer = null;
-      }
-      if (activeUtterance === utterance) activeUtterance = null;
-      this.notifyListeners(false, null);
-    };
-
-    utterance.onerror = (e) => {
-      if (this._speakStartTimer) {
-        clearTimeout(this._speakStartTimer);
-        this._speakStartTimer = null;
-      }
-      if (activeUtterance === utterance) activeUtterance = null;
-      if (e.error !== 'canceled' && e.error !== 'interrupted') {
-        this.setError('অডিও চালাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।', audioId);
-      }
-      this.notifyListeners(false, null);
-    };
-
-    try {
-      this.synth.speak(utterance);
-      this._ttsUnlocked = true;
-      // Detect silent failure when browser has no TTS engine/voice available
-      this._speakStartTimer = setTimeout(() => {
-        if (!started && activeUtterance === utterance && !this.synth.speaking && !this.synth.pending) {
-          activeUtterance = null;
-          this.notifyListeners(false, null);
-          if (options.userInitiated && this.loadVoices().length === 0) {
-            this.setError('এই ডিভাইসে ইংরেজি ভয়েস পাওয়া যায়নি।', audioId);
-          }
+      const utterance = new SpeechSynthesisUtterance(text);
+      if (isFallbackRetry) {
+        utterance.lang = 'en-US';
+        utterance.voice = null;
+      } else {
+        utterance.lang = activeAccent;
+        const { voice } = this.getBestVoice(activeAccent, activeGender);
+        if (voice && voice.lang && /^en([-_]|$)/i.test(voice.lang)) {
+          utterance.voice = voice;
         }
-      }, 900);
-      return true;
-    } catch {
-      if (activeUtterance === utterance) activeUtterance = null;
-      this.notifyListeners(false, null);
-      if (options.userInitiated !== false) {
-        this.setError('অডিও চালাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।', audioId);
       }
-      return false;
-    }
+      // Assign rate & pitch AFTER voice and lang so OS voices cannot reset rate to 1.0
+      utterance.rate = activeRate;
+      utterance.pitch = activePitch;
+
+      activeUtterance = utterance;
+      let started = false;
+
+      // Reflect playing immediately for responsive button toggle
+      this.notifyListeners(true, audioId);
+
+      utterance.onstart = () => {
+        if (this._utteranceSeq !== seq) return;
+        started = true;
+        if (this._speakStartTimer) {
+          clearTimeout(this._speakStartTimer);
+          this._speakStartTimer = null;
+        }
+        this.notifyListeners(true, audioId);
+      };
+
+      utterance.onend = () => {
+        if (this._speakStartTimer) {
+          clearTimeout(this._speakStartTimer);
+          this._speakStartTimer = null;
+        }
+        if (activeUtterance === utterance) activeUtterance = null;
+        if (this._utteranceSeq !== seq) return;
+        this.notifyListeners(false, null);
+      };
+
+      utterance.onerror = (e) => {
+        if (this._speakStartTimer) {
+          clearTimeout(this._speakStartTimer);
+          this._speakStartTimer = null;
+        }
+        if (activeUtterance === utterance) activeUtterance = null;
+        if (this._utteranceSeq !== seq || isIntentionalCancelError(e?.error)) {
+          if (this._utteranceSeq === seq) {
+            this.notifyListeners(false, null);
+          }
+          return;
+        }
+        if (!isFallbackRetry) {
+          runAttempt(true);
+          return;
+        }
+        if (options.userInitiated !== false) {
+          this.setError('অডিও চালাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।', audioId);
+        }
+        this.notifyListeners(false, null);
+      };
+
+      try {
+        this.synth.speak(utterance);
+        this._ttsUnlocked = true;
+        // Detect silent failure when browser has no TTS engine/voice available
+        this._speakStartTimer = setTimeout(() => {
+          if (this._utteranceSeq !== seq || this.synth.paused) return;
+          if (!started && activeUtterance === utterance && !this.synth.speaking && !this.synth.pending) {
+            activeUtterance = null;
+            if (!isFallbackRetry) {
+              runAttempt(true);
+              return;
+            }
+            this.notifyListeners(false, null);
+            if (options.userInitiated !== false) {
+              this.setError('এই ডিভাইসে ইংরেজি ভয়েস পাওয়া যায়নি।', audioId);
+            }
+          }
+        }, 900);
+        return true;
+      } catch {
+        if (activeUtterance === utterance) activeUtterance = null;
+        if (!isFallbackRetry) {
+          return runAttempt(true);
+        }
+        this.notifyListeners(false, null);
+        if (options.userInitiated !== false) {
+          this.setError('অডিও চালাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।', audioId);
+        }
+        return false;
+      }
+    };
+
+    return runAttempt(false);
   }
 }
 

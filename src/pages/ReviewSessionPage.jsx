@@ -80,48 +80,51 @@ export function ReviewSessionPage() {
     bookmarks: { title: 'Saved Words Review', subtitle: 'সেভ করা শব্দসমূহ অনুশীলন' },
   };
 
-  const handleAnswer = async (isCorrect) => {
+  const handleAnswer = async (isCorrect, meta = {}) => {
+    const isSkipped = Boolean(meta?.skipped);
     const currentItem = queue[queueIndex];
     const isFirstAttempt = !currentItem?.isReattempt;
-    setStreakCount((prev) => (isCorrect ? prev + 1 : 0));
-
     let nextQueue = queue;
 
-    if (!isFirstAttempt) {
-      setReattemptCount((prev) => prev + 1);
-    }
+    if (!isSkipped) {
+      setStreakCount((prev) => (isCorrect ? prev + 1 : 0));
 
-    if (currentItem?.word) {
-      const wordId = currentItem.word.id;
-      const shouldClearWeak = isCorrect && isFirstAttempt && !failedWordIds.has(wordId);
-      await srsService.recordWordOutcome(wordId, isCorrect, {
-        clearWeakOnCorrect: shouldClearWeak,
-      });
+      if (!isFirstAttempt) {
+        setReattemptCount((prev) => prev + 1);
+      }
 
-      if (isCorrect) {
-        if (isFirstAttempt && !failedWordIds.has(wordId)) {
-          setCorrectFirstTryCount((prev) => prev + 1);
-        }
-      } else {
-        setFailedWordIds((prev) => {
-          const next = new Set(prev);
-          next.add(wordId);
-          return next;
+      if (currentItem?.word) {
+        const wordId = currentItem.word.id;
+        const shouldClearWeak = isCorrect && isFirstAttempt && !failedWordIds.has(wordId);
+        await srsService.recordWordOutcome(wordId, isCorrect, {
+          clearWeakOnCorrect: shouldClearWeak,
         });
 
-        // Re-queue missed item at the end of the active session (capped to avoid infinite loop)
-        if ((currentItem.retryCount || 0) < MAX_RETRIES_PER_WORD) {
-          const nextRetry = (currentItem.retryCount || 0) + 1;
-          const retryEntry = {
-            key: `${wordId}_retry${nextRetry}_${queue.length}`,
-            word: currentItem.word,
-            isReattempt: true,
-            retryCount: nextRetry,
-            slotIndex: queue.length,
-            forceGameType: nextRetry >= 2 ? 'meaning_match' : null,
-          };
-          nextQueue = [...queue, retryEntry];
-          setQueue(nextQueue);
+        if (isCorrect) {
+          if (isFirstAttempt && !failedWordIds.has(wordId)) {
+            setCorrectFirstTryCount((prev) => prev + 1);
+          }
+        } else {
+          setFailedWordIds((prev) => {
+            const next = new Set(prev);
+            next.add(wordId);
+            return next;
+          });
+
+          // Re-queue missed item at the end of the active session (capped to avoid infinite loop)
+          if ((currentItem.retryCount || 0) < MAX_RETRIES_PER_WORD) {
+            const nextRetry = (currentItem.retryCount || 0) + 1;
+            const retryEntry = {
+              key: `${wordId}_retry${nextRetry}_${queue.length}`,
+              word: currentItem.word,
+              isReattempt: true,
+              retryCount: nextRetry,
+              slotIndex: queue.length,
+              forceGameType: nextRetry >= 2 ? 'meaning_match' : null,
+            };
+            nextQueue = [...queue, retryEntry];
+            setQueue(nextQueue);
+          }
         }
       }
     }

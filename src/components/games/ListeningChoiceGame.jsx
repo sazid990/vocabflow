@@ -1,22 +1,44 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { Volume2, Square, Check, X, ArrowRight, RotateCcw, AlertCircle } from 'lucide-react';
+import { Volume2, Square, Check, X, ArrowRight, RotateCcw, AlertCircle, Eye, EyeOff, SkipForward } from 'lucide-react';
 import { generateFourOptions } from '../../utils/gameUtils';
 import { ttsService } from '../../services/ttsService';
 import { useTTS } from '../../hooks/useTTS';
 import { sfxService } from '../../services/sfxService';
 import { storageService } from '../../services/storageService';
 
-export function ListeningChoiceGame({ targetWord, batchWords = [], streak = 0, onComplete }) {
+export function ListeningChoiceGame(props) {
+  return <ListeningChoiceContent key={props.targetWord?.id || 'word'} {...props} />;
+}
+
+function ListeningChoiceContent({ targetWord, batchWords = [], streak = 0, onComplete }) {
   const [selectedId, setSelectedId] = useState(null);
   const [hasAnswered, setHasAnswered] = useState(false);
+  const [showFallbackHint, setShowFallbackHint] = useState(false);
+  const [latchedAudioError, setLatchedAudioError] = useState(() =>
+    typeof window !== 'undefined' && !window.speechSynthesis
+  );
   const showBengaliAssist = storageService.getPreferencesSync().bengaliAssist !== false;
   const { isPlaying, activeAudioId, audioError, errorAudioId, toggleSpeak } = useTTS();
   const audioId = `listening_${targetWord?.id || 'word'}`;
   const isThisPlaying = isPlaying && activeAudioId === audioId;
   const hasThisError = Boolean(audioError) && errorAudioId === audioId;
+  const hadAudioError = latchedAudioError || hasThisError;
 
-  // 4 Options: English words (Bangla meaning hidden until after answering)
+  // Subscribe to external TTS state changes so fallback & Skip remain accessible after toast auto-clears
+  useEffect(() => {
+    const unsubscribe = ttsService.subscribe((snap) => {
+      if (snap?.audioError && snap?.errorAudioId === audioId) {
+        setLatchedAudioError(true);
+      }
+    });
+    return () => {
+      unsubscribe();
+      ttsService.stop();
+    };
+  }, [audioId]);
+
+  // 4 Options: English words (Bangla meaning hidden until after answering or fallback revealed)
   const options = useMemo(() => {
     return generateFourOptions(targetWord, batchWords, 'word');
   }, [targetWord, batchWords]);
@@ -56,6 +78,19 @@ export function ListeningChoiceGame({ targetWord, batchWords = [], streak = 0, o
     const isCorrect = selectedId === targetWord.id;
     onComplete(isCorrect);
   };
+
+  const handleSkipQuestion = () => {
+    sfxService.playTap();
+    ttsService.stop();
+    onComplete(false, { skipped: true });
+  };
+
+  // Fair fallback prompt: options are English words, so reveal Bengali meaning without giving away the answer word
+  const fallbackTextLabel = targetWord?.meaning_bn
+    ? `বাংলা অর্থ: ${targetWord.meaning_bn}`
+    : targetWord?.example_bn
+    ? `ইঙ্গিত: ${targetWord.example_bn}`
+    : `ইঙ্গিত: ${String(targetWord?.word || '').slice(0, 2)}…`;
 
   return (
     <motion.div
@@ -101,11 +136,65 @@ export function ListeningChoiceGame({ targetWord, batchWords = [], streak = 0, o
           {hasThisError && (
             <p
               role="alert"
+              data-testid="listening-audio-error"
               className="inline-flex items-center gap-1.5 text-[11px] font-bengali font-semibold text-[#8C2D2D] dark:text-[#F0A8A8] sepia:text-[#84261E] bg-[#FAF0F0] dark:bg-[#2E1B1B] sepia:bg-[#F3DDD6] border border-[#E3BCBC] dark:border-[#5C3131] sepia:border-[#D5A79C] px-3 py-1.5 rounded-xl"
             >
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
               <span>{audioError}</span>
             </p>
+          )}
+
+          {/* Audio Fallback Helper (Unblocks users when audio fails or cannot be heard) */}
+          {!hasAnswered && (
+            <div className="pt-1 space-y-2">
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <button
+                  type="button"
+                  data-testid="listening-show-fallback-btn"
+                  onClick={() => {
+                    sfxService.playTap();
+                    setShowFallbackHint((prev) => !prev);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--primary)]/50 text-[11px] font-bengali font-semibold text-[var(--primary-text)] transition-colors cursor-pointer"
+                >
+                  {showFallbackHint ? (
+                    <>
+                      <EyeOff className="w-3.5 h-3.5 shrink-0" />
+                      <span>ইঙ্গিত লুকান</span>
+                    </>
+                  ) : (
+                    <>
+                      <Eye className="w-3.5 h-3.5 shrink-0" />
+                      <span>
+                        {hadAudioError ? 'অডিও কাজ করছে না? অর্থ দেখুন' : 'অডিও শুনতে সমস্যা? অর্থ দেখুন'}
+                      </span>
+                    </>
+                  )}
+                </button>
+
+                {(hadAudioError || showFallbackHint) && (
+                  <button
+                    type="button"
+                    data-testid="listening-skip-btn"
+                    onClick={handleSkipQuestion}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] hover:border-[var(--primary)]/50 text-[11px] font-bengali font-semibold text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
+                  >
+                    <SkipForward className="w-3.5 h-3.5 shrink-0" />
+                    <span>স্কিপ করুন</span>
+                  </button>
+                )}
+              </div>
+
+              {showFallbackHint && (
+                <div
+                  role="status"
+                  data-testid="listening-fallback-hint"
+                  className="max-w-xs mx-auto px-3.5 py-2 rounded-xl bg-[var(--primary-subtle)] border border-[var(--border)] text-xs font-bengali font-bold text-[var(--primary-text)]"
+                >
+                  {fallbackTextLabel}
+                </div>
+              )}
+            </div>
           )}
 
           {hasAnswered && (

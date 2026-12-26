@@ -130,43 +130,47 @@ function LearnSessionContent({ unitId, batchIndex, sessionKey }) {
   };
 
   // Handle outcome of a practice question
-  const handlePracticeOutcome = async (isCorrect) => {
+  const handlePracticeOutcome = async (isCorrect, meta = {}) => {
+    const isSkipped = Boolean(meta?.skipped);
     const currentItem = queue[queueIndex];
     const isFirstAttempt = !currentItem?.isReattempt;
     let nextCorrectFirstTry = correctFirstTryCount;
-    setStreakCount((prev) => (isCorrect ? prev + 1 : 0));
 
-    if (!isFirstAttempt) {
-      setReattemptCount((prev) => prev + 1);
-    }
+    if (!isSkipped) {
+      setStreakCount((prev) => (isCorrect ? prev + 1 : 0));
 
-    if (currentItem?.word) {
-      // Record in SM-2 SRS engine (do not clear weak status via same-session reattempt)
-      await srsService.recordWordOutcome(currentItem.word.id, isCorrect, {
-        clearWeakOnCorrect: isFirstAttempt && !failedWordIds.has(currentItem.word.id),
-      });
-
-      if (isCorrect) {
-        if (isFirstAttempt && !failedWordIds.has(currentItem.word.id)) {
-          nextCorrectFirstTry = correctFirstTryCount + 1;
-          setCorrectFirstTryCount(nextCorrectFirstTry);
-        }
-      } else {
-        // Re-queue word for reinforcement (excluded from first-attempt accuracy denominator)
-        setFailedWordIds((prev) => new Set([...prev, currentItem.word.id]));
-        setQueue((prev) => [
-          ...prev,
-          {
-            type: currentItem.type === 'syllable_builder' ? 'meaning_match' : currentItem.type,
-            word: currentItem.word,
-            isReattempt: true,
-          },
-        ]);
+      if (!isFirstAttempt) {
+        setReattemptCount((prev) => prev + 1);
       }
-    } else if (isCorrect && isFirstAttempt) {
-      // QuickPair match game
-      nextCorrectFirstTry = correctFirstTryCount + 1;
-      setCorrectFirstTryCount(nextCorrectFirstTry);
+
+      if (currentItem?.word) {
+        // Record in SM-2 SRS engine (do not clear weak status via same-session reattempt)
+        await srsService.recordWordOutcome(currentItem.word.id, isCorrect, {
+          clearWeakOnCorrect: isFirstAttempt && !failedWordIds.has(currentItem.word.id),
+        });
+
+        if (isCorrect) {
+          if (isFirstAttempt && !failedWordIds.has(currentItem.word.id)) {
+            nextCorrectFirstTry = correctFirstTryCount + 1;
+            setCorrectFirstTryCount(nextCorrectFirstTry);
+          }
+        } else {
+          // Re-queue word for reinforcement (excluded from first-attempt accuracy denominator)
+          setFailedWordIds((prev) => new Set([...prev, currentItem.word.id]));
+          setQueue((prev) => [
+            ...prev,
+            {
+              type: currentItem.type === 'syllable_builder' ? 'meaning_match' : currentItem.type,
+              word: currentItem.word,
+              isReattempt: true,
+            },
+          ]);
+        }
+      } else if (isCorrect && isFirstAttempt) {
+        // QuickPair match game
+        nextCorrectFirstTry = correctFirstTryCount + 1;
+        setCorrectFirstTryCount(nextCorrectFirstTry);
+      }
     }
 
     // Advance queue or finish

@@ -26,6 +26,7 @@ import {
   RotateCcw,
   Play,
   Pause,
+  Square,
   Mic,
   MicOff,
   Keyboard,
@@ -214,9 +215,13 @@ function StoryLine({ line, targetWords, wordMap, lineIndex, activeLineIndex, isN
 function StoryReaderStage({ story, unit, unitWords, isCapstone, capstoneIndex, showBengaliAssist, onContinue }) {
   const [tooltipWord, setTooltipWord] = useState(null);
   const [tooltipWordData, setTooltipWordData] = useState(null);
-  const [isPlayingFull, setIsPlayingFull] = useState(false);
+  const [playbackStatus, setPlaybackStatus] = useState('idle'); // 'idle' | 'playing' | 'paused'
   const [activeLineIndex, setActiveLineIndex] = useState(null);
-  const cancelNarrationRef = useRef(false);
+  const narrationRunIdRef = useRef(0);
+  const pausedRef = useRef(false);
+  const pausedLineIndexRef = useRef(0);
+  const isPlayingFull = playbackStatus === 'playing';
+  const isNarratingActive = playbackStatus !== 'idle';
 
   const wordMap = useMemo(() => {
     const map = {};
@@ -243,37 +248,99 @@ function StoryReaderStage({ story, unit, unitWords, isCapstone, capstoneIndex, s
   }, []);
 
   const { audioError, errorAudioId, clearError } = useTTS();
-  const handlePlayFullStory = useCallback(async () => {
-    if (isPlayingFull) {
-      cancelNarrationRef.current = true;
-      ttsService.cancel();
-      setIsPlayingFull(false);
-      setActiveLineIndex(null);
-      return;
-    }
 
-    clearError();
-    cancelNarrationRef.current = false;
-    setIsPlayingFull(true);
-    sfxService.playTap();
+  const stopStoryNarration = useCallback(() => {
+    narrationRunIdRef.current += 1;
+    pausedRef.current = false;
+    pausedLineIndexRef.current = 0;
+    ttsService.cancel();
+    setPlaybackStatus('idle');
+    setActiveLineIndex(null);
+  }, []);
 
+  const startNarrationFrom = useCallback(async (startIndex = 0) => {
     const lines = story?.story_lines || [];
-    for (let i = 0; i < lines.length; i++) {
-      if (cancelNarrationRef.current) break;
+    if (lines.length === 0) return;
+
+    const safeStart = Math.max(0, Math.min(startIndex, lines.length - 1));
+    const runId = ++narrationRunIdRef.current;
+    pausedRef.current = false;
+    pausedLineIndexRef.current = safeStart;
+    clearError();
+    setPlaybackStatus('playing');
+
+    for (let i = safeStart; i < lines.length; i += 1) {
+      if (narrationRunIdRef.current !== runId) return;
+      pausedLineIndexRef.current = i;
       setActiveLineIndex(i);
       await ttsService.speakAsync(lines[i].en, { audioId: 'full_story', userInitiated: true });
-      if (cancelNarrationRef.current) break;
-      if (ttsService.getState().audioError) break;
-      await new Promise((r) => setTimeout(r, 320));
+      if (narrationRunIdRef.current !== runId) return;
+
+      // Wait cleanly while paused so Resume continues from the exact sentence without restarting
+      while (pausedRef.current && narrationRunIdRef.current === runId) {
+        await new Promise((r) => setTimeout(r, 120));
+      }
+      if (narrationRunIdRef.current !== runId) return;
+      if (ttsService.getState().audioError) {
+        setPlaybackStatus('idle');
+        setActiveLineIndex(null);
+        pausedLineIndexRef.current = 0;
+        return;
+      }
+
+      if (i < lines.length - 1) {
+        await new Promise((r) => setTimeout(r, 320));
+        while (pausedRef.current && narrationRunIdRef.current === runId) {
+          await new Promise((r) => setTimeout(r, 120));
+        }
+      }
     }
 
-    setIsPlayingFull(false);
-    setActiveLineIndex(null);
-  }, [isPlayingFull, story, clearError]);
+    if (narrationRunIdRef.current === runId) {
+      pausedRef.current = false;
+      pausedLineIndexRef.current = 0;
+      setPlaybackStatus('idle');
+      setActiveLineIndex(null);
+    }
+  }, [story, clearError]);
+
+  const handlePlayStory = useCallback(() => {
+    sfxService.playTap();
+    startNarrationFrom(0);
+  }, [startNarrationFrom]);
+
+  const handlePauseStory = useCallback(() => {
+    if (playbackStatus !== 'playing') return;
+    sfxService.playTap();
+    pausedRef.current = true;
+    setPlaybackStatus('paused');
+    ttsService.pause();
+  }, [playbackStatus]);
+
+  const handleResumeStory = useCallback(() => {
+    if (playbackStatus !== 'paused') return;
+    sfxService.playTap();
+    pausedRef.current = false;
+    setPlaybackStatus('playing');
+    // Use native resume when available; otherwise restart from paused sentence index
+    const resumedNatively = ttsService.resume();
+    const synthActive =
+      typeof window !== 'undefined' &&
+      Boolean(window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending));
+    if (!resumedNatively && !synthActive) {
+      startNarrationFrom(pausedLineIndexRef.current);
+    }
+  }, [playbackStatus, startNarrationFrom]);
+
+  const handleStopStory = useCallback(() => {
+    sfxService.playTap();
+    stopStoryNarration();
+  }, [stopStoryNarration]);
 
   useEffect(() => {
     return () => {
-      cancelNarrationRef.current = true;
+      narrationRunIdRef.current += 1;
+      pausedRef.current = false;
       ttsService.cancel();
     };
   }, []);
@@ -353,7 +420,7 @@ function StoryReaderStage({ story, unit, unitWords, isCapstone, capstoneIndex, s
           story={story}
           wordMap={wordMap}
           activeLineIndex={activeLineIndex}
-          isNarrating={isPlayingFull}
+          isNarrating={isNarratingActive}
           showBengaliAssist={showBengaliAssist}
           onWordTap={handleWordTap}
         />
@@ -368,7 +435,7 @@ function StoryReaderStage({ story, unit, unitWords, isCapstone, capstoneIndex, s
                 targetWords={story.target_words || []}
                 wordMap={wordMap}
                 activeLineIndex={activeLineIndex}
-                isNarrating={isPlayingFull}
+                isNarrating={isNarratingActive}
                 showBengaliAssist={showBengaliAssist}
                 onWordTap={handleWordTap}
               />
@@ -378,33 +445,58 @@ function StoryReaderStage({ story, unit, unitWords, isCapstone, capstoneIndex, s
         </div>
       )}
 
-      {/* Narrator + Continue Controls */}
+      {/* Narrator (Play / Pause / Resume / Stop) + Continue Controls */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-4 pt-2 md:pt-1 border-t md:border-t-0 border-[var(--border-light)]">
-        <button
-          type="button"
-          onClick={handlePlayFullStory}
-          className={`w-full py-3 px-5 rounded-2xl border flex items-center justify-center gap-2 text-sm font-bold transition-all touch-target cursor-pointer ${
-            isPlayingFull
-              ? 'bg-[var(--primary-subtle)] text-[var(--primary-text)] border-[var(--primary)]'
-              : 'bg-[var(--surface-hover)] border-[var(--border)] text-[var(--text)] hover:border-[var(--primary)]/50'
-          }`}
-        >
-          {isPlayingFull ? (
-            <>
-              <Pause className="w-4 h-4" /> Stop Narration
-            </>
-          ) : (
-            <>
-              <Play className="w-4 h-4" /> Play Full Story
-            </>
-          )}
-        </button>
+        {playbackStatus === 'idle' ? (
+          <button
+            type="button"
+            data-testid="story-play-btn"
+            onClick={handlePlayStory}
+            className="w-full py-3 px-5 rounded-2xl border flex items-center justify-center gap-2 text-sm font-bold transition-all touch-target cursor-pointer bg-[var(--surface-hover)] border-[var(--border)] text-[var(--text)] hover:border-[var(--primary)]/50"
+          >
+            <Play className="w-4 h-4 shrink-0" />
+            <span>Play Full Story</span>
+          </button>
+        ) : (
+          <div className="grid grid-cols-2 gap-2">
+            {isPlayingFull ? (
+              <button
+                type="button"
+                data-testid="story-pause-btn"
+                onClick={handlePauseStory}
+                className="w-full py-3 px-3 rounded-2xl border flex items-center justify-center gap-1.5 text-sm font-bold transition-all touch-target cursor-pointer bg-[var(--primary-subtle)] text-[var(--primary-text)] border-[var(--primary)]"
+              >
+                <Pause className="w-4 h-4 shrink-0" />
+                <span>Pause <span className="font-bengali font-semibold text-xs">(বিরতি)</span></span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                data-testid="story-resume-btn"
+                onClick={handleResumeStory}
+                className="w-full py-3 px-3 rounded-2xl border flex items-center justify-center gap-1.5 text-sm font-bold transition-all touch-target cursor-pointer bg-[var(--primary-subtle)] text-[var(--primary-text)] border-[var(--primary)]"
+              >
+                <Play className="w-4 h-4 shrink-0" />
+                <span>Resume <span className="font-bengali font-semibold text-xs">(চালু)</span></span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              data-testid="story-stop-btn"
+              onClick={handleStopStory}
+              className="w-full py-3 px-3 rounded-2xl border flex items-center justify-center gap-1.5 text-sm font-bold transition-all touch-target cursor-pointer bg-[var(--surface-hover)] border-[var(--border)] text-[var(--text)] hover:border-[#8C2D2D] dark:hover:border-[#F0A8A8]"
+            >
+              <Square className="w-3.5 h-3.5 fill-current shrink-0" />
+              <span>Stop <span className="font-bengali font-semibold text-xs">(থামান)</span></span>
+            </button>
+          </div>
+        )}
 
         <button
           type="button"
           onClick={() => {
-            cancelNarrationRef.current = true;
-            ttsService.cancel();
+            stopStoryNarration();
             sfxService.playTap();
             onContinue();
           }}
@@ -482,23 +574,33 @@ function ConversionExercise({
   const [assembled, setAssembled] = useState(() => savedAttempt?.assembled || []);
   const [typedText, setTypedText] = useState(() => savedAttempt?.typedText || '');
   const [isListeningMic, setIsListeningMic] = useState(false);
+  const [micStatus, setMicStatus] = useState({ kind: 'idle', message: '' }); // kind: 'idle' | 'listening' | 'unsupported' | 'error'
   const [validation, setValidation] = useState(() => savedAttempt?.validation || null); // { passed, matchType, missingKeywords, tooShort, revealed }
   const [showHint, setShowHint] = useState(false);
   const recognitionRef = useRef(null);
 
-  const speechRecSupported =
-    typeof window !== 'undefined' &&
-    Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+  const stopActiveRecognition = useCallback(() => {
+    const rec = recognitionRef.current;
+    if (rec) {
+      recognitionRef.current = null;
+      try {
+        if (typeof rec.abort === 'function') {
+          rec.abort();
+        } else if (typeof rec.stop === 'function') {
+          rec.stop();
+        }
+      } catch {
+        // ignore stop/abort failures
+      }
+    }
+    setIsListeningMic(false);
+  }, []);
 
   useEffect(() => {
     return () => {
-      if (recognitionRef.current) {
-        try {
-          recognitionRef.current.stop();
-        } catch {}
-      }
+      stopActiveRecognition();
     };
-  }, []);
+  }, [index, stopActiveRecognition]);
 
   const placeTile = (tileObj) => {
     if (validation) return;
@@ -572,36 +674,90 @@ function ConversionExercise({
   };
 
   const handleVoiceMic = () => {
-    if (!speechRecSupported || validation) return;
+    if (validation) return;
     sfxService.playTap();
 
-    if (isListeningMic && recognitionRef.current) {
-      recognitionRef.current.stop();
+    const SpeechRec =
+      typeof window !== 'undefined'
+        ? window.SpeechRecognition || window.webkitSpeechRecognition
+        : null;
+
+    if (!SpeechRec) {
       setIsListeningMic(false);
+      setMicStatus({
+        kind: 'unsupported',
+        message: 'এই ব্রাউজারে মাইক্রোফোন সাপোর্ট নেই — নিজে উচ্চস্বরে বলে বা লিখে অনুশীলন করুন',
+      });
+      return;
+    }
+
+    if (isListeningMic && recognitionRef.current) {
+      stopActiveRecognition();
+      setMicStatus({ kind: 'idle', message: '' });
       return;
     }
 
     try {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       const rec = new SpeechRec();
       rec.lang = 'en-US';
       rec.interimResults = false;
       rec.maxAlternatives = 1;
       recognitionRef.current = rec;
       setIsListeningMic(true);
+      setMicStatus({
+        kind: 'listening',
+        message: 'শুনছি... এখন ইংরেজিতে বলুন',
+      });
 
       rec.onresult = (event) => {
         const transcript = event?.results?.[0]?.[0]?.transcript || '';
         if (transcript) {
           setTypedText(transcript);
         }
+        recognitionRef.current = null;
         setIsListeningMic(false);
+        setMicStatus({ kind: 'idle', message: '' });
       };
-      rec.onerror = () => setIsListeningMic(false);
-      rec.onend = () => setIsListeningMic(false);
+      rec.onerror = (event) => {
+        const errCode = String(event?.error || '').toLowerCase();
+        recognitionRef.current = null;
+        setIsListeningMic(false);
+        if (errCode === 'aborted') {
+          setMicStatus({ kind: 'idle', message: '' });
+          return;
+        }
+        if (errCode === 'not-allowed' || errCode === 'service-not-allowed') {
+          setMicStatus({
+            kind: 'error',
+            message: 'মাইক্রোফোনের অনুমতি দেওয়া হয়নি — ব্রাউজার সেটিংস থেকে মাইক অনুমতি চালু করুন',
+          });
+        } else if (errCode === 'no-speech') {
+          setMicStatus({
+            kind: 'error',
+            message: 'কোনো শব্দ শোনা যায়নি — আবার চেষ্টা করুন',
+          });
+        } else {
+          setMicStatus({
+            kind: 'error',
+            message: 'মাইক্রোফোন বা নেটওয়ার্কে সমস্যা হয়েছে — আবার চেষ্টা করুন',
+          });
+        }
+      };
+      rec.onend = () => {
+        if (recognitionRef.current === rec) {
+          recognitionRef.current = null;
+        }
+        setIsListeningMic(false);
+        setMicStatus((prev) => (prev.kind === 'listening' ? { kind: 'idle', message: '' } : prev));
+      };
       rec.start();
     } catch {
+      recognitionRef.current = null;
       setIsListeningMic(false);
+      setMicStatus({
+        kind: 'error',
+        message: 'মাইক্রোফোন বা নেটওয়ার্কে সমস্যা হয়েছে — আবার চেষ্টা করুন',
+      });
     }
   };
 
@@ -655,7 +811,7 @@ function ConversionExercise({
               }`}
             >
               <Keyboard className="w-3 h-3" />
-              <span>{speechRecSupported ? 'Type / Voice' : 'Type'}</span>
+              <span>Type / Voice</span>
             </button>
           </div>
         )}
@@ -771,24 +927,37 @@ function ConversionExercise({
               placeholder="Type your English sentence..."
               className="selectable flex-1 min-w-0 px-4 py-3 rounded-2xl bg-[var(--bg)] border border-[var(--border)] text-sm font-medium text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--primary)]"
             />
-            {speechRecSupported && (
-              <button
-                type="button"
-                onClick={handleVoiceMic}
-                className={`px-3.5 rounded-2xl border flex items-center justify-center transition-all touch-target cursor-pointer ${
-                  isListeningMic
-                    ? 'bg-[var(--primary)] border-[var(--primary)] text-white animate-pulse'
-                    : 'bg-[var(--surface-hover)] border-[var(--border)] text-[var(--primary-text)] hover:border-[var(--primary)]'
-                }`}
-                title={isListeningMic ? 'Stop recording' : 'Speak English answer'}
-              >
-                {isListeningMic ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
-              </button>
-            )}
+            <button
+              type="button"
+              data-testid="bridge-mic-btn"
+              onClick={handleVoiceMic}
+              aria-pressed={isListeningMic}
+              aria-label={isListeningMic ? 'Stop recording' : 'Speak English answer'}
+              className={`px-3.5 rounded-2xl border flex items-center justify-center transition-all touch-target cursor-pointer ${
+                isListeningMic
+                  ? 'bg-[var(--primary)] border-[var(--primary)] text-white animate-pulse'
+                  : 'bg-[var(--surface-hover)] border-[var(--border)] text-[var(--primary-text)] hover:border-[var(--primary)]'
+              }`}
+              title={isListeningMic ? 'Stop recording' : 'Speak English answer'}
+            >
+              {isListeningMic ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+            </button>
           </div>
-          {isListeningMic && (
-            <p className="text-[11px] font-semibold text-[var(--primary-text)]">
-              Listening... speak your English sentence clearly.
+          {micStatus.message && (
+            <p
+              role={micStatus.kind === 'error' ? 'alert' : 'status'}
+              data-testid="bridge-mic-status"
+              data-mic-kind={micStatus.kind}
+              className={`flex items-start gap-1.5 text-[11px] font-bengali font-semibold px-3 py-2 rounded-xl border ${
+                micStatus.kind === 'error'
+                  ? 'text-[#8C2D2D] dark:text-[#F0A8A8] sepia:text-[#84261E] bg-[#FAF0F0] dark:bg-[#2E1B1B] sepia:bg-[#F3DDD6] border-[#E3BCBC] dark:border-[#5C3131] sepia:border-[#D5A79C]'
+                  : micStatus.kind === 'unsupported'
+                  ? 'text-[#6E3F0A] dark:text-[#F9DEC0] sepia:text-[#3B2F22] bg-[#FEF3E2] dark:bg-[#3D260D]/60 sepia:bg-[#EFE0B9] border-[#F0D4A8] dark:border-[#6B4416] sepia:border-[#D4BE92]'
+                  : 'text-[var(--primary-text)] bg-[var(--primary-subtle)] border-[var(--border)] animate-pulse'
+              }`}
+            >
+              <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+              <span>{micStatus.message}</span>
             </p>
           )}
         </div>
