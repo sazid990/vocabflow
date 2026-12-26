@@ -701,9 +701,9 @@ export function HomePage() {
   return (
     <div
       data-testid="zen-home-view"
-      className="flex-1 flex flex-col justify-center w-full max-w-xl md:max-w-4xl xl:max-w-5xl mx-auto py-0.5 sm:py-4 md:py-2 lg:py-4 md:px-2 lg:px-4"
+      className="flex-1 flex flex-col justify-center w-full max-w-xl md:max-w-5xl xl:max-w-[1120px] mx-auto py-0.5 sm:py-4 md:py-2 lg:py-2 md:px-2 lg:px-4"
     >
-      <div className="space-y-2.5 sm:space-y-4 lg:space-y-5">
+      <div className="space-y-2.5 sm:space-y-4 lg:space-y-4">
         {/* In-App 24h Missed-Goal Summary Banner (Dismissible, always works on iOS PWA) */}
         {missedGoal && (
           <div
@@ -730,21 +730,21 @@ export function HomePage() {
           </div>
         )}
 
-        {/* A. Minimal Time-Aware Bilingual Greeting */}
+        {/* A. Larger, Clearer Time-Aware Bilingual Greeting */}
         <p
           data-testid="zen-greeting"
-          className="text-center text-xs sm:text-base lg:text-lg font-medium text-[var(--text-muted)] tracking-tight"
+          className="text-center text-lg sm:text-xl md:text-2xl lg:text-[1.75rem] font-semibold leading-snug text-[var(--text)]/90 tracking-tight whitespace-nowrap"
         >
           <span>{greeting.en}</span>
-          <span className="mx-2 opacity-50">•</span>
+          <span aria-hidden="true" className="mx-2 text-[var(--text-muted)] opacity-60">•</span>
           <span className="font-bengali">{greeting.bn}</span>
         </p>
 
-        {/* B. Centered Hero Focus Card (Spacious Desktop Proportions + Dual Tracks) */}
+        {/* B. Centered Hero Focus Card (Refined Desktop Proportions + Dual Tracks) */}
         <section
           aria-label="Next lesson focus"
           data-testid="zen-hero-card"
-          className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-[var(--card-shadow)] p-3.5 sm:p-6 md:p-7 lg:p-8 space-y-2.5 sm:space-y-5 lg:space-y-5 transition-colors"
+          className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-[var(--card-shadow)] p-3.5 sm:p-6 md:p-8 lg:p-8 space-y-2.5 sm:space-y-4 lg:space-y-4 transition-colors"
         >
           <div className="space-y-1 sm:space-y-2.5 text-center max-w-2xl mx-auto">
             {/* Subtle Eyebrow + Level Badge */}
@@ -759,7 +759,7 @@ export function HomePage() {
 
             {/* High-Contrast Unit Title & Bangla Subtitle */}
             <div className="space-y-0.5 sm:space-y-1.5">
-              <h2 className="text-[20px] sm:text-3xl lg:text-4xl font-black text-[var(--text)] tracking-tight leading-tight sm:leading-snug">
+              <h2 className="text-[20px] sm:text-3xl lg:text-[2.25rem] font-black text-[var(--text)] tracking-tight leading-tight sm:leading-snug">
                 {stripUnitPrefixEn(heroTarget.unit?.title)}
               </h2>
               {heroTarget.unit?.title_bn && (
@@ -785,7 +785,7 @@ export function HomePage() {
               fullWidth
               variant="primary"
               size="md"
-              className="sm:text-base sm:py-3 sm:min-h-[48px]"
+              className="sm:text-base sm:py-3 sm:min-h-[48px] lg:min-h-[52px]"
               icon={Play}
               data-testid="zen-start-learning-btn"
               onClick={() => {
@@ -798,14 +798,14 @@ export function HomePage() {
           </div>
 
           {/* Dual Progress Tracks: Vocabulary Track (Inline Editable Goal) + Story Track (Auto Read-Only) */}
-          <div className="pt-2.5 sm:pt-4 lg:pt-5 border-t border-[var(--border-light)] grid grid-cols-1 md:grid-cols-2 items-start gap-2 sm:gap-4 lg:gap-5">
+          <div className="pt-2.5 sm:pt-4 lg:pt-4 border-t border-[var(--border-light)] grid grid-cols-1 md:grid-cols-2 items-start gap-2 sm:gap-4 lg:gap-5">
             {/* A. Vocabulary Track — Inline Editable Daily Goal */}
             <div
               data-testid="vocab-track-card"
-              className="rounded-2xl bg-[var(--surface-hover)]/70 border border-[var(--border-light)] p-2.5 sm:p-4 lg:p-5 flex flex-col justify-between gap-1.5 sm:gap-2.5"
+              className="rounded-2xl bg-[var(--surface-hover)]/70 border border-[var(--border-light)] p-2.5 sm:p-4 md:p-4 lg:p-5 flex flex-col justify-between gap-1.5 sm:gap-2 lg:gap-2.5"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs sm:text-sm font-bold font-bengali text-[var(--text)]">
+                <span className="text-xs sm:text-sm lg:text-base font-bold font-bengali text-[var(--text)]">
                   ভোকেবুলারি ট্র্যাক
                 </span>
                 {!isEditingGoal ? (
@@ -933,16 +933,16 @@ export function HomePage() {
                 sfxService.playTap();
                 navigate(storyTrack.runningStory.route);
               }}
-              className="group rounded-2xl bg-[var(--surface-hover)]/70 hover:bg-[var(--surface-hover)] border border-[var(--border-light)] hover:border-[var(--primary)]/40 p-2.5 sm:p-4 lg:p-5 flex flex-col justify-between gap-1.5 sm:gap-2.5 text-left transition-all cursor-pointer"
+              className="group rounded-2xl bg-[var(--surface-hover)]/70 hover:bg-[var(--surface-hover)] border border-[var(--border-light)] hover:border-[var(--primary)]/40 p-2.5 sm:p-4 md:p-4 lg:p-5 flex flex-col justify-between gap-1.5 sm:gap-2 lg:gap-2.5 text-left transition-all cursor-pointer"
             >
               <div className="flex items-center justify-between gap-2 w-full">
-                <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold font-bengali text-[var(--text)]">
-                  <BookOpen className="w-3.5 h-3.5 text-[var(--primary-text)] shrink-0" />
+                <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm lg:text-base font-bold font-bengali text-[var(--text)]">
+                  <BookOpen className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-[var(--primary-text)] shrink-0" />
                   <span>স্টোরি ট্র্যাক</span>
                 </span>
                 <span
                   data-testid="story-track-read-link"
-                  className="text-[11px] sm:text-xs font-bold font-bengali text-[var(--primary-text)] group-hover:translate-x-0.5 transition-transform whitespace-nowrap"
+                  className="text-[11px] sm:text-xs lg:text-sm font-bold font-bengali text-[var(--primary-text)] group-hover:translate-x-0.5 transition-transform whitespace-nowrap"
                 >
                   পড়ুন →
                 </span>
@@ -1003,13 +1003,10 @@ export function HomePage() {
             type="button"
             data-testid="shortcut-roadmap-tile"
             onClick={openRoadmap}
-            className="group rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-[var(--card-shadow)] hover:border-[var(--primary)]/40 hover:shadow-[var(--card-shadow-hover)] p-2.5 sm:p-4 lg:p-5 text-left transition-all active:scale-[0.98] cursor-pointer flex items-center sm:block gap-2 sm:space-y-2.5"
+            className="group rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-[var(--card-shadow)] hover:border-[var(--primary)]/40 hover:shadow-[var(--card-shadow-hover)] p-2.5 sm:p-4 md:p-4 lg:p-5 text-left transition-all active:scale-[0.98] cursor-pointer flex items-center gap-2 sm:gap-3.5"
           >
-            <div className="flex items-center justify-between gap-2 shrink-0 sm:w-full">
-              <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-xl bg-[var(--primary-subtle)] text-[var(--primary-text)] flex items-center justify-center shrink-0">
-                <MapIcon className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
-              </div>
-              <ChevronRight className="hidden sm:block w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--primary-text)] group-hover:translate-x-0.5 transition-all shrink-0" />
+            <div className="w-7 h-7 sm:w-10 sm:h-10 lg:w-11 lg:h-11 rounded-xl bg-[var(--primary-subtle)] text-[var(--primary-text)] flex items-center justify-center shrink-0">
+              <MapIcon className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
             </div>
             <div className="space-y-0.5 min-w-0 flex-1">
               <h3 className="text-[12px] sm:text-base lg:text-lg font-bold text-[var(--text)] truncate leading-tight">
@@ -1019,6 +1016,7 @@ export function HomePage() {
                 A0–C1 · {totalUnitCount} Units
               </p>
             </div>
+            <ChevronRight className="hidden sm:block w-4 h-4 lg:w-5 lg:h-5 text-[var(--text-muted)] group-hover:text-[var(--primary-text)] group-hover:translate-x-0.5 transition-all shrink-0" />
           </button>
 
           {/* Right Tile: Daily Challenges */}
@@ -1029,13 +1027,10 @@ export function HomePage() {
               sfxService.playTap();
               navigate('/challenges');
             }}
-            className="group rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-[var(--card-shadow)] hover:border-[var(--primary)]/40 hover:shadow-[var(--card-shadow-hover)] p-2.5 sm:p-4 lg:p-5 text-left transition-all active:scale-[0.98] cursor-pointer flex items-center sm:block gap-2 sm:space-y-2.5"
+            className="group rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-[var(--card-shadow)] hover:border-[var(--primary)]/40 hover:shadow-[var(--card-shadow-hover)] p-2.5 sm:p-4 md:p-4 lg:p-5 text-left transition-all active:scale-[0.98] cursor-pointer flex items-center gap-2 sm:gap-3.5"
           >
-            <div className="flex items-center justify-between gap-2 shrink-0 sm:w-full">
-              <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-xl bg-[#FEF3E2] dark:bg-[#3D260D]/60 sepia:bg-[#EFE0B9] text-[#9A5B13] dark:text-[#F3BA6A] sepia:text-[#7A440E] flex items-center justify-center shrink-0">
-                <Trophy className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
-              </div>
-              <ChevronRight className="hidden sm:block w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--primary-text)] group-hover:translate-x-0.5 transition-all shrink-0" />
+            <div className="w-7 h-7 sm:w-10 sm:h-10 lg:w-11 lg:h-11 rounded-xl bg-[#FEF3E2] dark:bg-[#3D260D]/60 sepia:bg-[#EFE0B9] text-[#9A5B13] dark:text-[#F3BA6A] sepia:text-[#7A440E] flex items-center justify-center shrink-0">
+              <Trophy className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
             </div>
             <div className="space-y-0.5 min-w-0 flex-1">
               <h3 className="text-[12px] sm:text-base lg:text-lg font-bold text-[var(--text)] whitespace-nowrap leading-tight">
@@ -1045,6 +1040,7 @@ export function HomePage() {
                 {challengeSubtitle}
               </p>
             </div>
+            <ChevronRight className="hidden sm:block w-4 h-4 lg:w-5 lg:h-5 text-[var(--text-muted)] group-hover:text-[var(--primary-text)] group-hover:translate-x-0.5 transition-all shrink-0" />
           </button>
         </div>
       </div>
