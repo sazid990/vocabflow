@@ -17,12 +17,19 @@ import {
 import { Card } from '../components/common/Card';
 import { CloudAccountCard } from '../components/account/CloudAccountCard';
 import { ThemeSwitcher } from '../components/common/ThemeSwitcher';
+import { SpeechSpeedControl } from '../components/common/SpeechSpeedControl';
 import { useAuth } from '../context/useAuth';
 import { useTTS } from '../hooks/useTTS';
 import { storageService } from '../services/storageService';
 import { ttsService } from '../services/ttsService';
 import { sfxService } from '../services/sfxService';
 import { goalReminderService } from '../services/goalReminderService';
+import {
+  DEFAULT_SPEECH_RATE,
+  SPEECH_UPDATED_EVENT,
+  getSpeechSpeedPreset,
+  normalizeSpeechRate,
+} from '../constants/speech';
 
 export function SettingsPage() {
   const navigate = useNavigate();
@@ -48,7 +55,14 @@ export function SettingsPage() {
   const [notifPermission, setNotifPermission] = useState(() =>
     goalReminderService.getNotificationPermissionState()
   );
-  const [speech, setSpeech] = useState({ rate: 0.85, accent: 'en-US', voiceGender: 'female' });
+  const [speech, setSpeech] = useState(() => {
+    const cached = ttsService.getSettings();
+    return {
+      rate: normalizeSpeechRate(cached?.rate ?? DEFAULT_SPEECH_RATE),
+      accent: cached?.accent === 'en-GB' ? 'en-GB' : 'en-US',
+      voiceGender: cached?.accent === 'en-GB' ? 'male' : 'female',
+    };
+  });
   const [saveStatus, setSaveStatus] = useState('');
   const [showResetModal, setShowResetModal] = useState(false);
   const [resetting, setResetting] = useState(false);
@@ -78,8 +92,20 @@ export function SettingsPage() {
       }
     }
     loadSettings();
+    const handleSpeechUpdated = (event) => {
+      const detail = event?.detail;
+      if (active && detail && typeof detail === 'object') {
+        setSpeech((prev) => ({
+          ...prev,
+          ...detail,
+          rate: normalizeSpeechRate(detail.rate ?? prev.rate),
+        }));
+      }
+    };
+    window.addEventListener(SPEECH_UPDATED_EVENT, handleSpeechUpdated);
     return () => {
       active = false;
+      window.removeEventListener(SPEECH_UPDATED_EVENT, handleSpeechUpdated);
     };
   }, [dataVersion]);
 
@@ -697,39 +723,27 @@ export function SettingsPage() {
           </p>
         </div>
 
-        {/* Speech Speed & Test Button (Stable 4 speed pills) */}
+        {/* Speech Speed & Test Button (Unified 3 presets: Slow / Medium / Normal) */}
         <div className="space-y-2">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <label className="text-xs font-bold text-[var(--text)]">
               Pronunciation Speed
             </label>
-            <span className="text-xs font-bold text-[var(--primary-text)] font-mono">
-              {Number(speech.rate || 0.85).toFixed(2)}x
+            <span
+              data-testid="settings-active-speed-label"
+              className="text-xs font-bold text-[var(--primary-text)]"
+            >
+              {getSpeechSpeedPreset(speech.rate).label}{' '}
+              <span className="font-mono">({getSpeechSpeedPreset(speech.rate).tag})</span>
             </span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            {[
-              { rate: 0.7, label: '0.70x' },
-              { rate: 0.85, label: '0.85x' },
-              { rate: 1.0, label: '1.00x' },
-              { rate: 1.15, label: '1.15x' },
-            ].map((item) => (
-              <button
-                key={item.rate}
-                type="button"
-                aria-pressed={Math.abs((speech.rate || 0.85) - item.rate) < 0.02}
-                onClick={() => handleSpeechChange({ rate: item.rate })}
-                className={`py-2 px-3 rounded-xl border text-xs font-mono font-bold transition-all touch-target cursor-pointer ${
-                  Math.abs((speech.rate || 0.85) - item.rate) < 0.02
-                    ? 'bg-[var(--primary)] text-white shadow-xs'
-                    : 'bg-[var(--surface-hover)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
+          <SpeechSpeedControl
+            variant="cards"
+            rate={speech.rate}
+            onChange={(rate) => handleSpeechChange({ rate })}
+            testIdPrefix="settings-speed"
+          />
 
           <button
             type="button"

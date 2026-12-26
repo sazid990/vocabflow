@@ -3,12 +3,14 @@ import { Search, X, BookOpen, Bookmark, AlertTriangle, CheckCircle2 } from 'luci
 import { Card } from '../components/common/Card';
 import { CEFRBadge } from '../components/common/CEFRBadge';
 import { SpeakButton } from '../components/common/SpeakButton';
+import { SpeechSpeedControl } from '../components/common/SpeechSpeedControl';
 import { WordDetailSheet } from '../components/explore/WordDetailSheet';
 import { vocabService } from '../services/vocabService';
 import { storageService } from '../services/storageService';
 import { sfxService } from '../services/sfxService';
 import { getDisplaySyllables } from '../utils/gameUtils';
 import { useAuth } from '../context/useAuth';
+import { useSpeechSettings } from '../hooks/useSpeechSettings';
 
 function buildLearnedIds(srsItems, completedBatches) {
   const learned = new Set(srsItems && typeof srsItems === 'object' ? Object.keys(srsItems) : []);
@@ -26,6 +28,7 @@ function buildLearnedIds(srsItems, completedBatches) {
 
 export function ExplorePage() {
   const { dataVersion } = useAuth();
+  const { speech, setRate } = useSpeechSettings();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFilter, setSelectedFilter] = useState('All');
   const [page, setPage] = useState(1);
@@ -191,12 +194,25 @@ export function ExplorePage() {
         })}
       </div>
 
-      {/* ─── Results Counter ─── */}
-      <div className="flex items-center justify-between text-xs text-[var(--text-muted)] px-1">
-        <span>
-          Showing {searchResult.words.length} of {searchResult.total} {searchResult.total === 1 ? 'word' : 'words'}
-        </span>
-        {selectedFilter !== 'All' && <span>Filter: {selectedFilter}</span>}
+      {/* ─── Results Counter & Speech Speed Toolbar ─── */}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)] px-1">
+        <div className="flex items-center gap-2 min-w-0">
+          <span>
+            Showing {searchResult.words.length} of {searchResult.total} {searchResult.total === 1 ? 'word' : 'words'}
+          </span>
+          {selectedFilter !== 'All' && (
+            <span className="hidden sm:inline">• Filter: {selectedFilter}</span>
+          )}
+        </div>
+
+        <div className="flex items-center gap-1.5 shrink-0">
+          <span className="text-[11px] font-semibold text-[var(--text-muted)]">Speed</span>
+          <SpeechSpeedControl
+            rate={speech.rate}
+            onChange={setRate}
+            testIdPrefix="explore-toolbar-speed"
+          />
+        </div>
       </div>
 
       {/* ─── Word Cards List (with Desktop Grid support) ─── */}

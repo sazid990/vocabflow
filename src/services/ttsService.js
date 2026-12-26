@@ -5,6 +5,11 @@
  * and clear error surfacing when browser TTS fails or has no English voice.
  */
 import { storageService } from './storageService';
+import {
+  DEFAULT_SPEECH_RATE,
+  SPEECH_UPDATED_EVENT,
+  normalizeSpeechRate,
+} from '../constants/speech';
 
 // Keep a module-level active utterance reference so iOS Safari / WebKit
 // does not garbage-collect the utterance mid-speech and silently abort playback.
@@ -29,11 +34,32 @@ export function normalizeVoiceSettings(raw = {}) {
   const accentSource = raw?.accent || raw?.voiceId || raw?.voice || 'en-US';
   const accent = normalizeLangTag(accentSource);
   const voiceGender = accent === 'en-GB' ? 'male' : 'female';
+  const rate = normalizeSpeechRate(raw?.rate);
   return {
     ...raw,
     accent,
     voiceGender,
+    rate,
   };
+}
+
+function readInitialSpeechSettingsSync() {
+  const fallback = {
+    rate: DEFAULT_SPEECH_RATE,
+    pitch: 1.0,
+    accent: 'en-US',
+    voiceGender: 'female',
+  };
+  if (typeof localStorage === 'undefined') return fallback;
+  try {
+    const rawStr = localStorage.getItem('vocabflow_speech_settings');
+    if (!rawStr) return fallback;
+    const parsed = JSON.parse(rawStr);
+    if (!parsed || typeof parsed !== 'object') return fallback;
+    return normalizeVoiceSettings({ ...fallback, ...parsed });
+  } catch {
+    return fallback;
+  }
 }
 
 class TTSService {
@@ -55,12 +81,7 @@ class TTSService {
     };
     this._ttsUnlocked = false;
     this._unlockAttached = false;
-    this.cachedSettings = {
-      rate: 0.85,
-      pitch: 1.0,
-      accent: 'en-US',
-      voiceGender: 'female',
-    };
+    this.cachedSettings = readInitialSpeechSettingsSync();
 
     if (this.synth) {
       this.loadVoices();
@@ -81,10 +102,15 @@ class TTSService {
       this._attachUnlockListeners();
     }
 
-    // Load initial settings from storage (auto-migrating legacy voice pairs)
+    // Load initial settings from storage (auto-migrating legacy voice pairs & speeds)
     storageService.getSpeechSettings().then((settings) => {
       if (settings) {
         this.cachedSettings = normalizeVoiceSettings({ ...this.cachedSettings, ...settings });
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(
+            new CustomEvent(SPEECH_UPDATED_EVENT, { detail: this.cachedSettings })
+          );
+        }
       }
     }).catch(() => {});
   }
@@ -135,8 +161,13 @@ class TTSService {
     return this.voices;
   }
 
-  setSettings(newSettings) {
+  setSettings(newSettings, { emit = true } = {}) {
     this.cachedSettings = normalizeVoiceSettings({ ...this.cachedSettings, ...newSettings });
+    if (emit && typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent(SPEECH_UPDATED_EVENT, { detail: this.cachedSettings })
+      );
+    }
   }
 
   getSettings() {
@@ -377,15 +408,13 @@ class TTSService {
 
       const activeAccent = normalizeLangTag(options.accent || this.cachedSettings.accent);
       const activeRate = options.rate !== undefined && options.rate !== null
-        ? options.rate
-        : this.cachedSettings.rate || 0.85;
+        ? normalizeSpeechRate(options.rate)
+        : normalizeSpeechRate(this.cachedSettings.rate);
       const activePitch = options.pitch !== undefined && options.pitch !== null
         ? options.pitch
         : this.cachedSettings.pitch || 1.0;
 
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.rate = activeRate;
-      utterance.pitch = activePitch;
       utterance.lang = activeAccent;
 
       const activeGender = options.voiceGender || this.cachedSettings.voiceGender;
@@ -393,6 +422,9 @@ class TTSService {
       if (voice && voice.lang && /^en([-_]|$)/i.test(voice.lang)) {
         utterance.voice = voice;
       }
+      // Assign rate & pitch AFTER voice and lang so OS voices cannot reset rate to 1.0
+      utterance.rate = activeRate;
+      utterance.pitch = activePitch;
 
       activeUtterance = utterance;
       // Show active immediately for snappy visual feedback
@@ -465,15 +497,13 @@ class TTSService {
 
     const activeAccent = normalizeLangTag(options.accent || this.cachedSettings.accent);
     const activeRate = options.rate !== undefined && options.rate !== null
-      ? options.rate
-      : this.cachedSettings.rate || 0.85;
+      ? normalizeSpeechRate(options.rate)
+      : normalizeSpeechRate(this.cachedSettings.rate);
     const activePitch = options.pitch !== undefined && options.pitch !== null
       ? options.pitch
       : this.cachedSettings.pitch || 1.0;
 
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.rate = activeRate;
-    utterance.pitch = activePitch;
     utterance.lang = activeAccent;
 
     const activeGender = options.voiceGender || this.cachedSettings.voiceGender;
@@ -481,6 +511,9 @@ class TTSService {
     if (voice && voice.lang && /^en([-_]|$)/i.test(voice.lang)) {
       utterance.voice = voice;
     }
+    // Assign rate & pitch AFTER voice and lang so OS voices cannot reset rate to 1.0
+    utterance.rate = activeRate;
+    utterance.pitch = activePitch;
 
     activeUtterance = utterance;
     let started = false;

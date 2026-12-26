@@ -3,17 +3,23 @@ import { motion } from 'framer-motion';
 import { ChevronRight, ChevronLeft, Sparkles } from 'lucide-react';
 import { CEFRBadge } from '../common/CEFRBadge';
 import { SpeakButton } from '../common/SpeakButton';
+import { SpeechSpeedControl } from '../common/SpeechSpeedControl';
 import { getDisplaySyllables } from '../../utils/gameUtils';
 import { ttsService } from '../../services/ttsService';
 import { sfxService } from '../../services/sfxService';
 import { storageService } from '../../services/storageService';
+import {
+  DEFAULT_SPEECH_RATE,
+  SPEECH_UPDATED_EVENT,
+  normalizeSpeechRate,
+} from '../../constants/speech';
 
 export function WordPreviewCard({ word, index, total, onNext, onPrev }) {
   const prefs = storageService.getPreferencesSync();
   const showBengaliAssist = prefs.bengaliAssist !== false;
   const [speech, setSpeech] = useState(() => ({
     accent: ttsService.getSettings().accent || 'en-US',
-    rate: ttsService.getSettings().rate || 0.85,
+    rate: normalizeSpeechRate(ttsService.getSettings().rate ?? DEFAULT_SPEECH_RATE),
     voiceGender: ttsService.getSettings().voiceGender || 'female',
   }));
 
@@ -21,11 +27,27 @@ export function WordPreviewCard({ word, index, total, onNext, onPrev }) {
     let active = true;
     storageService.getSpeechSettings().then((saved) => {
       if (active && saved) {
-        setSpeech((prev) => ({ ...prev, ...saved }));
+        setSpeech((prev) => ({
+          ...prev,
+          ...saved,
+          rate: normalizeSpeechRate(saved.rate),
+        }));
       }
     }).catch(() => {});
+    const handleSpeechUpdated = (event) => {
+      const detail = event?.detail;
+      if (active && detail && typeof detail === 'object') {
+        setSpeech((prev) => ({
+          ...prev,
+          ...detail,
+          rate: normalizeSpeechRate(detail.rate ?? prev.rate),
+        }));
+      }
+    };
+    window.addEventListener(SPEECH_UPDATED_EVENT, handleSpeechUpdated);
     return () => {
       active = false;
+      window.removeEventListener(SPEECH_UPDATED_EVENT, handleSpeechUpdated);
     };
   }, []);
 
@@ -131,30 +153,11 @@ export function WordPreviewCard({ word, index, total, onNext, onPrev }) {
               })}
             </div>
 
-            <div className="inline-flex items-center p-0.5 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)]">
-              {[
-                { rate: 0.7, label: '0.7x' },
-                { rate: 0.85, label: '0.85x' },
-                { rate: 1.0, label: '1.0x' },
-              ].map((item) => {
-                const isActive = Math.abs((speech.rate || 0.85) - item.rate) < 0.02;
-                return (
-                  <button
-                    key={item.rate}
-                    type="button"
-                    aria-pressed={isActive}
-                    onClick={() => handleQuickSpeech({ rate: item.rate })}
-                    className={`px-2 py-1 rounded-lg text-[11px] font-mono font-bold transition-colors cursor-pointer ${
-                      isActive
-                        ? 'bg-[var(--primary)] text-white shadow-2xs'
-                        : 'text-[var(--text-muted)] hover:text-[var(--text)]'
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
-            </div>
+            <SpeechSpeedControl
+              rate={speech.rate}
+              onChange={(rate) => handleQuickSpeech({ rate })}
+              testIdPrefix="flashcard-speed"
+            />
           </div>
         </div>
 

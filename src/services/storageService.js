@@ -6,6 +6,11 @@
 import { get, set, del, clear } from 'idb-keyval';
 import { MILESTONES_26, getMilestoneProgress } from '../constants/milestones';
 import { sfxService } from './sfxService';
+import {
+  DEFAULT_SPEECH_RATE,
+  SPEECH_UPDATED_EVENT,
+  normalizeSpeechRate,
+} from '../constants/speech';
 
 export { MILESTONES_26, getMilestoneProgress };
 
@@ -108,7 +113,7 @@ const DEFAULT_USER_PREFERENCES = {
 };
 
 const DEFAULT_SPEECH_SETTINGS = {
-  rate: 0.85,
+  rate: DEFAULT_SPEECH_RATE,
   pitch: 1.0,
   voiceUri: null,
   accent: 'en-US',
@@ -755,7 +760,7 @@ export const storageService = {
     return clean;
   },
 
-  // ─── Speech Settings (Strictly US Female & UK Male, auto-migrating legacy pairs) ───
+  // ─── Speech Settings (Strictly US Female & UK Male + Slow/Medium/Normal presets) ───
   async getSpeechSettings() {
     const raw = await safeGet(STORAGE_KEYS.SPEECH_SETTINGS, DEFAULT_SPEECH_SETTINGS);
     const accentRaw = String(raw?.accent || raw?.voiceId || raw?.voice || 'en-US').toLowerCase();
@@ -767,10 +772,12 @@ export const storageService = {
       accentRaw === 'uk_female';
     const accent = isUk ? 'en-GB' : 'en-US';
     const voiceGender = isUk ? 'male' : 'female';
+    const rate = normalizeSpeechRate(raw?.rate);
     const needsMigration =
       !raw ||
       raw.accent !== accent ||
       raw.voiceGender !== voiceGender ||
+      Number(raw.rate) !== rate ||
       raw.voiceId !== undefined ||
       raw.voice !== undefined;
 
@@ -779,6 +786,7 @@ export const storageService = {
       ...(raw || {}),
       accent,
       voiceGender,
+      rate,
     };
     delete normalized.voiceId;
     delete normalized.voice;
@@ -803,10 +811,14 @@ export const storageService = {
       ...merged,
       accent: isUk ? 'en-GB' : 'en-US',
       voiceGender: isUk ? 'male' : 'female',
+      rate: normalizeSpeechRate(merged.rate),
     };
     delete updated.voiceId;
     delete updated.voice;
     await safeSet(STORAGE_KEYS.SPEECH_SETTINGS, updated);
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent(SPEECH_UPDATED_EVENT, { detail: updated }));
+    }
     return updated;
   },
 
@@ -1029,7 +1041,11 @@ export const storageService = {
       await safeSet(STORAGE_KEYS.BOOKMARKS, backupData.bookmarks);
     }
     if (backupData.speech) {
-      await safeSet(STORAGE_KEYS.SPEECH_SETTINGS, backupData.speech);
+      await safeSet(STORAGE_KEYS.SPEECH_SETTINGS, {
+        ...DEFAULT_SPEECH_SETTINGS,
+        ...backupData.speech,
+        rate: normalizeSpeechRate(backupData.speech.rate),
+      });
     }
     if (backupData.challenges) {
       await safeSet(STORAGE_KEYS.CHALLENGE_SCORES, backupData.challenges);

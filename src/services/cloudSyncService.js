@@ -23,6 +23,7 @@ import {
   getEmailPrefix,
   MAX_CUSTOM_PHOTO_DATA_URL_LEN,
 } from '../utils/profileUtils';
+import { DEFAULT_SPEECH_RATE, normalizeSpeechRate } from '../constants/speech';
 
 const DEFAULT_ANNOUNCEMENT = {
   announcementActive: false,
@@ -138,7 +139,9 @@ export async function getLocalSyncSnapshot() {
     srs: exported.srs && typeof exported.srs === 'object' ? exported.srs : {},
     weakWords: Array.isArray(exported.weakWords) ? exported.weakWords : [],
     bookmarks: Array.isArray(exported.bookmarks) ? exported.bookmarks : [],
-    speech: exported.speech || { rate: 0.85, pitch: 1.0, voiceUri: null, accent: 'en-US' },
+    speech: exported.speech
+      ? { ...exported.speech, rate: normalizeSpeechRate(exported.speech.rate) }
+      : { rate: DEFAULT_SPEECH_RATE, pitch: 1.0, voiceUri: null, accent: 'en-US' },
     challenges: exported.challenges && typeof exported.challenges === 'object' ? exported.challenges : {},
     profile: {
       ...(exported.profile || { startingLevel: 'A0' }),
@@ -306,9 +309,13 @@ export function mergeProgressStates(localState, cloudState, googleUser = null) {
     ? { ...(cloud.preferences || {}), ...(local.preferences || {}), updatedAt: now }
     : { ...(local.preferences || {}), ...(cloud.preferences || {}), updatedAt: now };
 
-  const speech = localPrefsUpdated >= cloudPrefsUpdated
+  const rawSpeech = localPrefsUpdated >= cloudPrefsUpdated
     ? { ...(cloud.speech || {}), ...(local.speech || {}) }
     : { ...(local.speech || {}), ...(cloud.speech || {}) };
+  const speech = {
+    ...rawSpeech,
+    rate: normalizeSpeechRate(rawSpeech.rate),
+  };
 
   // Merge custom display name cleanly (never treat "Learner" / "My Learner" as customized)
   const rawLocalName = (local.customName || local.profile?.displayName || '').trim();

@@ -3,11 +3,14 @@ import { Bookmark, BookmarkCheck, Sparkles } from 'lucide-react';
 import { BottomSheet } from '../common/BottomSheet';
 import { CEFRBadge } from '../common/CEFRBadge';
 import { SpeakButton } from '../common/SpeakButton';
+import { SpeechSpeedControl } from '../common/SpeechSpeedControl';
 import { getDisplaySyllables } from '../../utils/gameUtils';
 import { storageService } from '../../services/storageService';
 import { sfxService } from '../../services/sfxService';
+import { useSpeechSettings } from '../../hooks/useSpeechSettings';
 
 export function WordDetailSheet({ word, isOpen, onClose }) {
+  const { speech, setRate } = useSpeechSettings();
   const [isBookmarked, setIsBookmarked] = useState(false);
 
   useEffect(() => {
@@ -65,8 +68,27 @@ export function WordDetailSheet({ word, isOpen, onClose }) {
                 <Bookmark className="w-5 h-5" />
               )}
             </button>
-            <SpeakButton text={word.word} audioId={`detail_word_${word.id}`} size="lg" showErrorInline={true} />
+            <div data-testid="detail-word-speak">
+              <SpeakButton text={word.word} audioId={`detail_word_${word.id}`} size="lg" showErrorInline={true} />
+            </div>
           </div>
+        </div>
+
+        {/* Inline Speech Speed Control (shared globally across the app) */}
+        <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)]">
+          <div className="min-w-0">
+            <span className="text-xs font-bold text-[var(--text)] block leading-tight">
+              Audio Speed
+            </span>
+            <span className="text-[10px] font-bengali text-[var(--text-muted)] leading-tight">
+              উচ্চারণের গতি
+            </span>
+          </div>
+          <SpeechSpeedControl
+            rate={speech.rate}
+            onChange={setRate}
+            testIdPrefix="detail-speed"
+          />
         </div>
 
         {/* Bengali Meaning Banner */}
@@ -92,7 +114,9 @@ export function WordDetailSheet({ word, isOpen, onClose }) {
                 <p className="text-base font-medium text-[var(--text)] selectable leading-relaxed">
                   "{word.example_en}"
                 </p>
-                <SpeakButton text={word.example_en} size="sm" />
+                <div data-testid="detail-example-speak" className="shrink-0">
+                  <SpeakButton text={word.example_en} audioId={`detail_example_${word.id}`} size="sm" />
+                </div>
               </div>
 
               {word.example_bn && (
