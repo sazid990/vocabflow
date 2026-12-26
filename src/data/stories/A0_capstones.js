@@ -6159,7 +6159,7 @@ export const A0_CAPSTONES = [
       },
       {
         "en": "Kind helpers mean well, wait at the desk, and keep the word said on a clean note.",
-        "bn": "সদয় সহকারীরা ভালো চায়, ডেস্কে অপেক্ষা করে এবং একটি পরিষ্কার নোটে \"said\" শব্দটি রাখে।",
+        "bn": "সদয় সহকারীরা ভালো চায়, ডেস্কে অপেক্ষা করে এবং একটি পরিষ্কার নোটে \"সেড\" শব্দটি রাখে।",
         "used_words": [
           "Mean well",
           "Wait",
@@ -6336,7 +6336,7 @@ export const A0_CAPSTONES = [
       },
       {
         "en": "Friends mean well, say \"Sorry\" with care, and note the word said from a line.",
-        "bn": "বন্ধুরা ভালো চায়, যত্নের সাথে \"দুঃখিত\" বলে এবং একটি লাইন থেকে \"said\" শব্দটি লেখে।",
+        "bn": "বন্ধুরা ভালো চায়, যত্নের সাথে \"দুঃখিত\" বলে এবং একটি লাইন থেকে \"সেড\" শব্দটি লেখে।",
         "used_words": [
           "Mean well",
           "Sorry",
@@ -7712,7 +7712,7 @@ export const A0_CAPSTONES = [
       },
       {
         "en": "We do good work, he does a neat job, and a wall chart shows could, did, and had.",
-        "bn": "আমরা ভালো কাজ করি, সে পরিপাটি কাজ করে, এবং একটি দেয়াল চার্টে \"could\", \"did\" ও \"had\" দেখা যায়।",
+        "bn": "আমরা ভালো কাজ করি, সে পরিপাটি কাজ করে, এবং একটি দেয়াল চার্টে \"কুড\", \"ডিড\" ও \"হ্যাড\" দেখা যায়।",
         "used_words": [
           "Do",
           "Does",
@@ -7904,7 +7904,7 @@ export const A0_CAPSTONES = [
       },
       {
         "en": "On a wooden card near the gate sit three words: could, did, and had.",
-        "bn": "গেটের কাছে একটি কাঠের কার্ডে তিনটি শব্দ আছে: \"could\", \"did\" ও \"had\"।",
+        "bn": "গেটের কাছে একটি কাঠের কার্ডে তিনটি শব্দ আছে: \"কুড\", \"ডিড\" ও \"হ্যাড\"।",
         "used_words": [
           "Could",
           "Did",
@@ -8083,7 +8083,7 @@ export const A0_CAPSTONES = [
       },
       {
         "en": "A calm note on my desk shows five vocab words: must, should, was, were, and would.",
-        "bn": "আমার ডেস্কের একটি শান্ত নোটে পাঁচটি শব্দভাণ্ডারের শব্দ আছে: \"must\", \"should\", \"was\", \"were\" ও \"would\"।",
+        "bn": "আমার ডেস্কের একটি শান্ত নোটে পাঁচটি শব্দভাণ্ডারের শব্দ আছে: \"মাস্ট\", \"শুড\", \"ওয়াজ\", \"ওয়্যার\" ও \"উড\"।",
         "used_words": [
           "Must",
           "Should",
@@ -8273,7 +8273,7 @@ export const A0_CAPSTONES = [
       },
       {
         "en": "On a wooden board sit five words from class: must, should, was, were, and would.",
-        "bn": "একটি কাঠের বোর্ডে শ্রেণির পাঁচটি শব্দ আছে: \"must\", \"should\", \"was\", \"were\" ও \"would\"।",
+        "bn": "একটি কাঠের বোর্ডে শ্রেণির পাঁচটি শব্দ আছে: \"মাস্ট\", \"শুড\", \"ওয়াজ\", \"ওয়্যার\" ও \"উড\"।",
         "used_words": [
           "Must",
           "Should",
@@ -9985,7 +9985,7 @@ export const A0_CAPSTONES = [
       },
       {
         "en": "The gate is already open, calm yet bright, with a neat note of the word yesterday.",
-        "bn": "গেটটি ইতিমধ্যেই খোলা, শান্ত কিন্তু উজ্জ্বল, আর নোটে \"yesterday\" শব্দটি লেখা আছে।",
+        "bn": "গেটটি ইতিমধ্যেই খোলা, শান্ত কিন্তু উজ্জ্বল, আর নোটে \"ইয়েস্টারডে\" শব্দটি লেখা আছে।",
         "used_words": [
           "Already",
           "Yet",
@@ -10181,7 +10181,7 @@ export const A0_CAPSTONES = [
       },
       {
         "en": "The train is already here, calm yet fast, and a desk sign shows the word yesterday.",
-        "bn": "ট্রেনটি ইতিমধ্যেই এখানে, শান্ত কিন্তু দ্রুত, এবং ডেস্কের সাইনটিতে \"yesterday\" শব্দটি আছে।",
+        "bn": "ট্রেনটি ইতিমধ্যেই এখানে, শান্ত কিন্তু দ্রুত, এবং ডেস্কের সাইনটিতে \"ইয়েস্টারডে\" শব্দটি আছে।",
         "used_words": [
           "Already",
           "Yet",

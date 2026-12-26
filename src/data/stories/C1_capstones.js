@@ -2597,7 +2597,7 @@ export const C1_CAPSTONES = [
     "unit_id": "u200",
     "capstone_index": 1,
     "episode_title_en": "Unit 200 Story 2: Grand Finale — A0 to C1 Complete",
-    "episode_title_bn": "ইউনিট ২০০ গল্প ২: মহা সমাপনী — A0 থেকে C1 সম্পূর্ণ",
+    "episode_title_bn": "ইউনিট ২০০ গল্প ২: মহা সমাপনী — এ০ থেকে সি১ সম্পূর্ণ",
     "target_words": [
       "Encircle",
       "Glaciologist",

@@ -20872,7 +20872,7 @@ export const A2_CAPSTONES = [
     "unit_id": "u120",
     "capstone_index": 1,
     "episode_title_en": "Unit 120 Story 2: Ready for B1 With Proud Confidence!",
-    "episode_title_bn": "ইউনিট ১২০ গল্প ২: গর্বিত আত্মবিশ্বাস নিয়ে B1-এর পথে!",
+    "episode_title_bn": "ইউনিট ১২০ গল্প ২: গর্বিত আত্মবিশ্বাস নিয়ে বি১-এর পথে!",
     "target_words": [
       "Recipe",
       "Spinach",
@@ -20942,7 +20942,7 @@ export const A2_CAPSTONES = [
       },
       {
         "en": "Well done! You completed all 55 units of Level A2 and built the strongest base for B1!",
-        "bn": "শাবাশ! তুমি Level A2-এর সব ৫৫টি ইউনিট শেষ করলে এবং B1-এর জন্য সবচেয়ে মজবুত ভিত গড়ে তুললে!",
+        "bn": "শাবাশ! তুমি লেভেল এ২-এর সব ৫৫টি ইউনিট শেষ করলে এবং বি১ ধাপের জন্য সবচেয়ে মজবুত ভিত গড়ে তুললে!",
         "used_words": []
       }
     ],
@@ -20968,7 +20968,7 @@ export const A2_CAPSTONES = [
         {
           "rule_bn": "সর্বোচ্চ (the strongest)",
           "en": "You built the strongest base for B1!",
-          "bn": "তুমি B1-এর জন্য সবচেয়ে মজবুত ভিত গড়েছ!"
+          "bn": "তুমি বি১ ধাপের জন্য সবচেয়ে মজবুত ভিত গড়েছ!"
         }
       ],
       "easy_tip_bn": "তোমার A2 যাত্রা শেষ! প্রতিদিন ইংরেজি পড়ে ও বলে এই ভিত্তিটি আরও মজবুত রাখো।"

@@ -18204,7 +18204,7 @@ export const B1_CAPSTONES = [
       },
       {
         "en": "Afsan looked stunned and happy when his cohesive friends celebrated their bright B1 milestone together.",
-        "bn": "আফসান হতবাক ও খুশি দেখাল যখন তার ঐক্যবদ্ধ বন্ধুরা একসাথে তাদের উজ্জ্বল B1 মাইলফলক উদযাপন করল।",
+        "bn": "আফসান হতবাক ও খুশি দেখাল যখন তার ঐক্যবদ্ধ বন্ধুরা একসাথে তাদের উজ্জ্বল বি১ মাইলফলক উদযাপন করল।",
         "used_words": [
           "Stunned"
         ]

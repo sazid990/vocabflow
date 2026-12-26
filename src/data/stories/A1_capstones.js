@@ -11615,7 +11615,7 @@ export const A1_CAPSTONES = [
         {
           "rule_bn": "একবচন শব্দ: equipment",
           "en": "Simple equipment without -s.",
-          "bn": "সাধারণ যন্ত্রপাতি (-s ছাড়াই)।"
+          "bn": "সাধারণ যন্ত্রপাতি (বহুবচন চিহ্ন ছাড়াই)।"
         },
         {
           "rule_bn": "কারণ ও ফল: because",
@@ -13799,7 +13799,7 @@ export const A1_CAPSTONES = [
       },
       {
         "en": "With such a clear daily study cycle, we finish all of A1 smiling and proud!",
-        "bn": "এমন পরিষ্কার প্রতিদিনের পড়ার চক্র নিয়ে আমরা হাসতে হাসতে ও গর্বের সাথে পুরো A1 শেষ করি!",
+        "bn": "এমন পরিষ্কার প্রতিদিনের পড়ার চক্র নিয়ে আমরা হাসতে হাসতে ও গর্বের সাথে পুরো এ১ ধাপ শেষ করি!",
         "used_words": [
           "Clear",
           "Cycle"
@@ -13917,7 +13917,7 @@ export const A1_CAPSTONES = [
     "unit_id": "u065",
     "capstone_index": 1,
     "episode_title_en": "Unit 65 Story 2: A Clear Final Entry to Celebrate A1",
-    "episode_title_bn": "ইউনিট ৬৫ গল্প ২: A1 উদযাপনে পরিষ্কার শেষ দিনপঞ্জি",
+    "episode_title_bn": "ইউনিট ৬৫ গল্প ২: এ১ উদযাপনে পরিষ্কার শেষ দিনপঞ্জি",
     "target_words": [
       "Cauliflower",
       "Coconut",
@@ -13986,7 +13986,7 @@ export const A1_CAPSTONES = [
       },
       {
         "en": "Now I finish my final A1 journal entry with pride and look forward to A2!",
-        "bn": "এখন আমি গর্বের সাথে আমার শেষ A1 দিনপঞ্জি লিখি এবং A2-এর দিকে তাকিয়ে থাকি!",
+        "bn": "এখন আমি গর্বের সাথে আমার শেষ এ১ দিনপঞ্জি লিখি এবং এ২ ধাপের দিকে তাকিয়ে থাকি!",
         "used_words": [
           "Entry"
         ]
