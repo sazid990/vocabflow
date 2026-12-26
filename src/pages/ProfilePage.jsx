@@ -35,6 +35,7 @@ export function ProfilePage() {
   const [userProfile, setUserProfile] = useState({ displayName: '', customPhotoURL: null });
   const [isEditingName, setIsEditingName] = useState(false);
   const [editedName, setEditedName] = useState('');
+  const [nameError, setNameError] = useState('');
 
   const [stats, setStats] = useState({
     dailyGoal: 10,
@@ -48,7 +49,7 @@ export function ProfilePage() {
   });
 
   const [completedBatches, setCompletedBatches] = useState([]);
-  const [srsSummary, setSrsSummary] = useState({ totalWords: 0, dueCount: 0, weakCount: 0 });
+  const [srsSummary, setSrsSummary] = useState({ totalWords: 0, masteredCount: 0, dueCount: 0, weakCount: 0 });
   const [learnedWordsCount, setLearnedWordsCount] = useState(0);
   const [isMilestonesOpen, setIsMilestonesOpen] = useState(false);
   const [isStreakOpen, setIsStreakOpen] = useState(false);
@@ -71,6 +72,7 @@ export function ProfilePage() {
           setStats(userStats || {});
           setSrsSummary({
             totalWords: summary?.totalLearned || 0,
+            masteredCount: summary?.masteredCount || 0,
             dueCount: summary?.dueCount || 0,
             weakCount: summary?.weakCount || 0,
           });
@@ -90,6 +92,11 @@ export function ProfilePage() {
   const handleSaveName = async () => {
     sfxService.playTap();
     const trimmed = editedName.trim();
+    if (!trimmed) {
+      setNameError('অনুগ্রহ করে একটি নাম লিখুন');
+      return;
+    }
+    setNameError('');
     const nextCustom = isPlaceholderName(trimmed) ? '' : trimmed;
     const updated = await storageService.updateUserProfile({ displayName: nextCustom });
     setUserProfile(updated);
@@ -99,17 +106,18 @@ export function ProfilePage() {
 
   const handleCancelName = () => {
     sfxService.playTap();
+    setNameError('');
     setEditedName(isPlaceholderName(userProfile?.displayName) ? '' : userProfile.displayName);
     setIsEditingName(false);
   };
 
   const levelStats = vocabService.getLevelStats(completedBatches);
-  const totalMasteredWords = Math.max(
+  const totalLearnedWords = Math.max(
     learnedWordsCount,
     stats?.totalWordsStudied || 0,
     srsSummary?.totalWords || 0
   );
-  const milestoneProgress = getMilestoneProgress(totalMasteredWords);
+  const milestoneProgress = getMilestoneProgress(totalLearnedWords);
 
   const effectiveDisplayName = resolveLearnerDisplayName({
     customName: userProfile?.displayName,
@@ -137,32 +145,65 @@ export function ProfilePage() {
             <div className="space-y-1">
               {/* Display Name with inline editor */}
               {isEditingName ? (
-                <div className="flex items-center gap-2">
-                  <input
-                    type="text"
-                    value={editedName}
-                    onChange={(e) => setEditedName(e.target.value)}
-                    maxLength={24}
-                    placeholder={user?.displayName || 'Learner'}
-                    className="px-3 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--primary)] text-sm lg:text-base font-bold text-[var(--text)] focus:outline-hidden"
-                    autoFocus
-                  />
-                  <button
-                    type="button"
-                    onClick={handleSaveName}
-                    className="p-2 rounded-xl bg-[var(--primary)] text-white hover:bg-[var(--primary-light)] transition-all cursor-pointer"
-                    title="Save name"
-                  >
-                    <Check className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleCancelName}
-                    className="p-2 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)] transition-all cursor-pointer"
-                    title="Cancel"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      value={editedName}
+                      data-testid="profile-name-input"
+                      onChange={(e) => {
+                        setEditedName(e.target.value);
+                        if (nameError) setNameError('');
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          handleSaveName();
+                        } else if (e.key === 'Escape') {
+                          e.preventDefault();
+                          handleCancelName();
+                        }
+                      }}
+                      maxLength={24}
+                      placeholder={user?.displayName || 'Learner'}
+                      aria-invalid={Boolean(nameError)}
+                      className={`px-3 py-1.5 rounded-xl bg-[var(--surface)] border text-sm lg:text-base font-bold text-[var(--text)] focus:outline-hidden ${
+                        nameError
+                          ? 'border-[#8C2D2D] dark:border-[#F0A8A8] sepia:border-[#84261E]'
+                          : 'border-[var(--primary)]'
+                      }`}
+                      autoFocus
+                    />
+                    <button
+                      type="button"
+                      data-testid="profile-name-save-btn"
+                      onClick={handleSaveName}
+                      className="p-2 rounded-xl bg-[var(--primary)] text-white hover:bg-[var(--primary-light)] transition-all cursor-pointer"
+                      title="Save name"
+                      aria-label="Save name"
+                    >
+                      <Check className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      data-testid="profile-name-cancel-btn"
+                      onClick={handleCancelName}
+                      className="p-2 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)] transition-all cursor-pointer"
+                      title="Cancel"
+                      aria-label="Cancel"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                  {nameError && (
+                    <p
+                      role="alert"
+                      data-testid="profile-name-error"
+                      className="text-[11px] font-bengali font-semibold text-[#8C2D2D] dark:text-[#F0A8A8] sepia:text-[#84261E]"
+                    >
+                      {nameError}
+                    </p>
+                  )}
                 </div>
               ) : (
                 <div className="flex items-center gap-2">
@@ -171,12 +212,15 @@ export function ProfilePage() {
                   </h1>
                   <button
                     type="button"
+                    data-testid="profile-name-edit-btn"
                     onClick={() => {
                       sfxService.playTap();
+                      setNameError('');
                       setIsEditingName(true);
                     }}
                     className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-hover)] transition-all cursor-pointer"
                     title="Edit display name"
+                    aria-label="Edit display name"
                   >
                     <Edit2 className="w-3.5 h-3.5" />
                   </button>
@@ -284,23 +328,44 @@ export function ProfilePage() {
           </p>
         </Card>
 
-        {/* 4. Words Mastered Card */}
+        {/* 4. Learned Words Card */}
         <Card className="p-4 lg:p-5 bg-[var(--surface)] border-[var(--border)] space-y-1">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider">
-              Words
+              Learned
             </span>
             <div className="w-7 h-7 rounded-xl bg-[var(--secondary-subtle)] text-[var(--secondary)] flex items-center justify-center">
               <BookOpen className="w-4 h-4" />
             </div>
           </div>
           <span className="text-2xl lg:text-3xl font-black text-[var(--text)] font-mono block">
-            {totalMasteredWords}
+            {totalLearnedWords}
           </span>
           <p className="text-[11px] text-[var(--text-muted)]">
-            of 4,000 words ({Math.round((totalMasteredWords / 4000) * 100)}%)
+            of 4,000 ({Math.round((totalLearnedWords / 4000) * 100)}%) •{' '}
+            <span className="font-bengali">আয়ত্ত: {srsSummary.masteredCount}</span>
           </p>
         </Card>
+      </div>
+
+      {/* ─── Unobtrusive XP Breakdown Info Strip ─── */}
+      <div
+        data-testid="xp-breakdown-strip"
+        className="rounded-2xl bg-[var(--surface)] border border-[var(--border)] px-4 py-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] sm:text-xs text-[var(--text-muted)] font-bengali"
+      >
+        <span className="inline-flex items-center gap-1 font-bold text-[var(--primary-text)] shrink-0">
+          <Zap className="w-3.5 h-3.5 fill-current" />
+          <span>XP কীভাবে পাবেন:</span>
+        </span>
+        <span>নতুন ব্যাচ <strong className="font-mono text-[var(--text)]">+50 XP</strong> (+10 বোনাস/সঠিক)</span>
+        <span aria-hidden="true" className="opacity-40">•</span>
+        <span>ব্যাচ গল্প <strong className="font-mono text-[var(--text)]">+25 XP</strong></span>
+        <span aria-hidden="true" className="opacity-40">•</span>
+        <span>পূর্ণ ইউনিট গল্প <strong className="font-mono text-[var(--text)]">+40 XP</strong></span>
+        <span aria-hidden="true" className="opacity-40">•</span>
+        <span>রিভিউ <strong className="font-mono text-[var(--text)]">+10 XP/শব্দ</strong></span>
+        <span aria-hidden="true" className="opacity-40">•</span>
+        <span>ডেইলি চ্যালেঞ্জ <strong className="font-mono text-[var(--text)]">+30 XP</strong></span>
       </div>
 
       {/* ─── Appearance (3-Mode Reading Theme Switcher) ─── */}
@@ -353,15 +418,15 @@ export function ProfilePage() {
         </div>
       </Card>
 
-      {/* ─── CEFR Curriculum Mastery Section (A0–C1) ─── */}
+      {/* ─── CEFR Curriculum Progress Section (A0–C1) ─── */}
       <Card className="p-5 lg:p-7 space-y-5">
         <div className="flex items-center justify-between border-b border-[var(--border-light)] pb-3">
           <div>
             <h3 className="text-sm lg:text-base font-bold text-[var(--text)]">
-              Curriculum Mastery by CEFR Level
+              Curriculum Progress by CEFR Level
             </h3>
             <p className="text-xs text-[var(--text-muted)] font-bengali">
-              A0 থেকে C1 পর্যন্ত দক্ষতা অর্জন
+              A0 থেকে C1 পর্যন্ত শেখা শব্দের অগ্রগতি
             </p>
           </div>
           <span className="text-xs font-semibold text-[var(--text-muted)]">
@@ -397,7 +462,7 @@ export function ProfilePage() {
                       {item.learnedWords} / {item.totalWords}
                     </span>
                     <span className="text-[10px] text-[var(--text-muted)] block font-medium">
-                      {pct}% Mastered
+                      {pct}% Learned
                     </span>
                   </div>
                 </div>
@@ -418,7 +483,7 @@ export function ProfilePage() {
       <MilestonesModal
         isOpen={isMilestonesOpen}
         onClose={() => setIsMilestonesOpen(false)}
-        wordsCount={totalMasteredWords}
+        wordsCount={totalLearnedWords}
       />
       <StreakModal
         isOpen={isStreakOpen}

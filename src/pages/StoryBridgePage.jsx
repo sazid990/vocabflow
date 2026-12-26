@@ -329,8 +329,8 @@ function StoryReaderStage({ story, unit, unitWords, isCapstone, capstoneIndex, s
 
         {/* Target word pills */}
         <div className="space-y-2">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] block">
-            Tap any highlighted word to inspect ({(story.target_words || []).length} target words):
+          <span className="text-[10px] font-bold uppercase tracking-wider [word-spacing:0.12em] text-[var(--text-muted)] block">
+            Tap any highlighted word to inspect ({(story.target_words || []).length}{' '}target words):
           </span>
           <div data-testid="target-words-chip-list" className="flex flex-wrap gap-2">
             {(story.target_words || []).map((tw) => (
@@ -614,7 +614,7 @@ function ConversionExercise({
       <div className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--secondary)]">
+            <span className="text-[11px] font-bold uppercase tracking-wider [word-spacing:0.12em] text-[var(--secondary)]">
               Sentence {index + 1} of {total}
             </span>
             <span
@@ -1231,7 +1231,7 @@ function CompletionScreen({
           {isReplay
             ? 'Great Story Review!'
             : showCheers
-            ? 'Bridge Mastered! 🎉'
+            ? 'Bridge Completed! 🎉'
             : 'Bridge Complete'}
         </h2>
         {showBengaliAssist && (
@@ -1240,7 +1240,7 @@ function CompletionScreen({
               ? 'আপনি পুনরায় গল্প এবং বাক্য অনুশীলন সম্পন্ন করেছেন।'
               : isCapstone
               ? 'অভিনন্দন! আপনি ইউনিটের ২০টি শব্দের পূর্ণাঙ্গ গল্প অনুশীলন সম্পন্ন করেছেন।'
-              : 'আপনি বাস্তব গল্পের মাধ্যমে ৫টি নতুন শব্দের ব্যবহার আয়ত্ত করেছেন।'}
+              : 'আপনি বাস্তব গল্পের মাধ্যমে ৫টি নতুন শব্দের ব্যবহার অনুশীলন সম্পন্ন করেছেন।'}
           </p>
         )}
         {story?.episode_title_en && (

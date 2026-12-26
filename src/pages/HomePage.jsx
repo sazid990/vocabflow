@@ -455,23 +455,43 @@ export function HomePage() {
                       {[0, 1, 2, 3].map((bIdx) => {
                         const isDone = completedBatchesSet.has(`${unit.id}_b${bIdx}`);
                         const unlocked = isBatchUnlocked(unit.id, bIdx, completedBatchesSet);
-                        const isBatchSelected = selectedBatches[unit.id] === bIdx;
+                        const isBatchLockedInUnit = !unitUnlocked;
+                        const isBatchSelected = !isBatchLockedInUnit && selectedBatches[unit.id] === bIdx;
                         return (
                           <button
                             key={bIdx}
                             type="button"
+                            disabled={isBatchLockedInUnit}
                             data-batch-state={
                               isDone ? 'completed' : unlocked ? 'unlocked' : 'locked'
                             }
-                            onClick={(e) => handleBatchClick(unit.id, bIdx, e)}
-                            className={`flex items-center justify-center gap-1 py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all cursor-pointer ${
-                              isBatchSelected
-                                ? 'bg-[var(--primary)] text-white border-[var(--primary)] shadow-xs'
+                            title={
+                              isBatchLockedInUnit
+                                ? 'আগের ইউনিট সম্পন্ন করে আনলক করুন'
+                                : undefined
+                            }
+                            aria-label={
+                              isBatchLockedInUnit
+                                ? `Batch ${bIdx + 1} locked — আগের ইউনিট সম্পন্ন করে আনলক করুন`
+                                : undefined
+                            }
+                            onClick={(e) => {
+                              if (isBatchLockedInUnit) {
+                                e.stopPropagation();
+                                return;
+                              }
+                              handleBatchClick(unit.id, bIdx, e);
+                            }}
+                            className={`flex items-center justify-center gap-1 py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all ${
+                              isBatchLockedInUnit
+                                ? 'bg-[var(--surface-hover)] border-[var(--border)] text-[var(--text-muted)] opacity-65 cursor-not-allowed'
+                                : isBatchSelected
+                                ? 'bg-[var(--primary)] text-white border-[var(--primary)] shadow-xs cursor-pointer'
                                 : isDone
-                                ? 'bg-[#EDF1F7] dark:bg-[#1E2B3D] sepia:bg-[#EFE0B9] border-[#C4D2E4] dark:border-[#384F6E] sepia:border-[#D4BE92] text-[#1B365D] dark:text-[#D6E4F5] sepia:text-[#3B2F22] hover:border-[#1B365D] sepia:hover:border-[#B23F35]'
+                                ? 'bg-[#EDF1F7] dark:bg-[#1E2B3D] sepia:bg-[#EFE0B9] border-[#C4D2E4] dark:border-[#384F6E] sepia:border-[#D4BE92] text-[#1B365D] dark:text-[#D6E4F5] sepia:text-[#3B2F22] hover:border-[#1B365D] sepia:hover:border-[#B23F35] cursor-pointer'
                                 : unlocked
-                                ? 'bg-[var(--surface)] border-[var(--primary)]/40 text-[var(--primary-text)] hover:border-[var(--primary)]'
-                                : 'bg-[var(--surface-hover)] border-[var(--border)] text-[var(--text-muted)] opacity-75 hover:opacity-100'
+                                ? 'bg-[var(--surface)] border-[var(--primary)]/40 text-[var(--primary-text)] hover:border-[var(--primary)] cursor-pointer'
+                                : 'bg-[var(--surface-hover)] border-[var(--border)] text-[var(--text-muted)] opacity-75 hover:opacity-100 cursor-pointer'
                             }`}
                           >
                             {isDone ? (
@@ -590,7 +610,11 @@ export function HomePage() {
                       <div className="p-2.5 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] flex items-center justify-between gap-2 flex-wrap">
                         <p className="text-[11px] font-bengali text-[var(--text-muted)] flex items-center gap-1.5">
                           <Lock className="w-3.5 h-3.5 shrink-0" />
-                          <span>{activeBatchUnlockInfo.messageBn}</span>
+                          <span>
+                            {!unitUnlocked
+                              ? 'আগের ইউনিট সম্পন্ন করে আনলক করুন'
+                              : activeBatchUnlockInfo.messageBn}
+                          </span>
                         </p>
                         {activeBatchUnlockInfo.nextPlayable && (
                           <button
@@ -602,9 +626,9 @@ export function HomePage() {
                                 `/learn/${activeBatchUnlockInfo.nextPlayable.unitId}/${activeBatchUnlockInfo.nextPlayable.batchIndex}`
                               );
                             }}
-                            className="text-[11px] font-bold text-[var(--primary-text)] hover:underline cursor-pointer whitespace-nowrap"
+                            className="text-[11px] font-bold font-bengali text-[var(--primary-text)] hover:underline cursor-pointer whitespace-nowrap"
                           >
-                            Start Batch {activeBatchUnlockInfo.nextPlayable.batchNumber} →
+                            Unit {activeBatchUnlockInfo.nextPlayable.unit?.unitNumber || activeBatchUnlockInfo.nextPlayable.unit?.unit_num} · Batch {activeBatchUnlockInfo.nextPlayable.batchNumber} চালু করুন →
                           </button>
                         )}
                       </div>
@@ -751,7 +775,7 @@ export function HomePage() {
             <div className="inline-flex items-center justify-center gap-2">
               <span className="text-[10.5px] sm:text-xs font-bold uppercase tracking-widest text-[var(--secondary)]">
                 {heroTarget.isAllCompleted
-                  ? `ALL MASTERED • UNIT ${heroUnitNumber}`
+                  ? `ALL LEARNED • UNIT ${heroUnitNumber}`
                   : `NEXT UP • UNIT ${heroUnitNumber}`}
               </span>
               <CEFRBadge level={heroLevel} size="xs" />

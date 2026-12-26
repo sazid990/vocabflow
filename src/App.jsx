@@ -16,6 +16,7 @@ import { LearnSessionPage } from './pages/LearnSessionPage';
 import { ReviewSessionPage } from './pages/ReviewSessionPage';
 import { ChallengeSessionPage } from './pages/ChallengeSessionPage';
 import { StoryBridgePage } from './pages/StoryBridgePage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -50,6 +51,7 @@ export default function App() {
                 <Route path="/profile" element={<ProfilePage />} />
                 <Route path="/settings" element={<SettingsPage />} />
                 <Route path="/admin" element={<AdminPage />} />
+                <Route path="*" element={<NotFoundPage />} />
               </Route>
 
               {/* Dedicated Full-Screen Session Routes (Distraction-Free) */}
@@ -58,8 +60,6 @@ export default function App() {
               <Route path="/story/:unitId/:batchIndex" element={<StoryBridgePage />} />
               <Route path="/review/session" element={<ReviewSessionPage />} />
               <Route path="/challenge/:challengeId" element={<ChallengeSessionPage />} />
-
-              <Route path="*" element={<Navigate to="/home" replace />} />
             </Routes>
           </BrowserRouter>
         </AuthProvider>

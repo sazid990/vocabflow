@@ -446,7 +446,7 @@ function LearnSessionContent({ unitId, batchIndex, sessionKey }) {
               <div className="space-y-1">
                 {isReplay ? (
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--surface-hover)] border border-[var(--border)] text-xs font-semibold text-[var(--text-muted)]">
-                    <span>Practice Replay • Already Mastered (+0 XP)</span>
+                    <span>Practice Replay • Already Learned (+0 XP)</span>
                   </div>
                 ) : (
                   <span className="text-xs font-bold uppercase tracking-wider text-[#4B617A] dark:text-[#9CB3CC] sepia:text-[#6E5D4B]">
@@ -457,7 +457,7 @@ function LearnSessionContent({ unitId, batchIndex, sessionKey }) {
                   {isReplay
                     ? 'Review Finished!'
                     : showCheers
-                    ? 'Words Mastered! 🎉'
+                    ? 'Words Learned! 🎉'
                     : 'Batch Complete'}
                 </h2>
                 {showBengaliAssist && (
@@ -522,7 +522,7 @@ function LearnSessionContent({ unitId, batchIndex, sessionKey }) {
                 </div>
               )}
 
-              {/* Mastered Word Pills */}
+              {/* Learned Word Pills */}
               <div className="space-y-2 text-left">
                 <span className="text-[11px] font-bold text-[var(--text-muted)] uppercase tracking-wider">
                   Words Added to SRS:

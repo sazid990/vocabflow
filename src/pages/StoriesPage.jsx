@@ -18,6 +18,7 @@ import { storageService } from '../services/storageService';
 import { sfxService } from '../services/sfxService';
 import {
   getCapstonesForLevel,
+  getGlobalStoryTrack,
   getUnitBatchProgress,
   isBatchStoryUnlocked,
 } from '../services/storyService';
@@ -35,6 +36,7 @@ export function StoriesPage() {
   const [expandedUnitId, setExpandedUnitId] = useState('u001');
   const [isLoading, setIsLoading] = useState(true);
 
+  const allUnits = useMemo(() => vocabService.getAllUnits(), []);
   const levelUnits = useMemo(
     () => vocabService.getUnitsByLevel(selectedLevel),
     [selectedLevel]
@@ -130,7 +132,10 @@ export function StoriesPage() {
       .filter(Boolean);
   }, [levelUnits, stories, capstones, searchQuery]);
 
-  const totalStories = stories.length + capstones.length;
+  const globalStoryTrack = useMemo(
+    () => getGlobalStoryTrack(allUnits, completedStories),
+    [allUnits, completedStories]
+  );
   const completedCount = useMemo(() => {
     const doneSet = new Set(completedStories);
     let count = 0;
@@ -142,18 +147,7 @@ export function StoriesPage() {
     });
     return count;
   }, [stories, capstones, completedStories]);
-  const fallbackTotal =
-    selectedLevel === 'C1'
-      ? 42
-      : selectedLevel === 'B2'
-      ? 156
-      : selectedLevel === 'B1'
-      ? 282
-      : selectedLevel === 'A2'
-      ? 330
-      : selectedLevel === 'A1'
-      ? 228
-      : 162;
+  const totalCurriculumStories = globalStoryTrack.totalStories || allUnits.length * 6;
 
   return (
     <div className="space-y-5">
@@ -208,20 +202,27 @@ export function StoriesPage() {
             <div className="flex items-center justify-between gap-2 text-xs lg:text-sm">
               <span className="font-bold text-[var(--text)] flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4 text-[var(--primary-text)]" />
-                <span>{selectedLevel} Story Episodes Progress</span>
+                <span>All Stories Progress (A0–C1)</span>
               </span>
-              <span className="font-bold font-mono text-[var(--primary-text)]">
-                {completedCount} / {totalStories || fallbackTotal}
+              <span
+                data-testid="stories-total-progress"
+                className="font-bold font-mono text-[var(--primary-text)]"
+              >
+                {globalStoryTrack.completedCount.toLocaleString('en-US')} /{' '}
+                {totalCurriculumStories.toLocaleString('en-US')}
               </span>
             </div>
             <ProgressBar
-              value={completedCount}
-              max={totalStories || fallbackTotal}
+              value={globalStoryTrack.completedCount}
+              max={totalCurriculumStories || 1}
               color="primary"
               height="h-2.5"
             />
             <p className="text-[11px] text-[var(--text-muted)]">
-              {levelUnits.length} {levelUnits.length === 1 ? 'unit' : 'units'} • Complete each vocabulary batch to unlock its story (+25 XP), and finish all 4 batches to unlock both 20-word unit stories (+40 XP).
+              {allUnits.length} units total • Viewing {selectedLevel} ({levelUnits.length}{' '}
+              {levelUnits.length === 1 ? 'unit' : 'units'}, {completedCount} completed) •
+              Complete each batch to unlock its story (+25 XP), and finish all 4 batches for both
+              20-word unit stories (+40 XP).
             </p>
           </Card>
 
@@ -230,7 +231,7 @@ export function StoriesPage() {
             const unlockedBatchCount = stories.filter((ep) =>
               completedBatchesSet.has(`${ep.unit_id}_b${ep.batch_index}`)
             ).length;
-            const totalUnitsReady = stories.length || fallbackTotal;
+            const totalUnitsReady = stories.length || levelUnits.length * 4;
             if (unlockedBatchCount < Math.max(2, Math.floor(totalUnitsReady * 0.25))) {
               return (
                 <div
@@ -459,7 +460,7 @@ export function StoriesPage() {
                                 }`}
                               >
                                 {unitProgress.allDone
-                                  ? 'Unit Mastered • Ready'
+                                  ? 'All 4 Batches Done • Ready'
                                   : `${unitProgress.completedCount}/4 ব্যাচ সম্পন্ন`}
                               </span>
                             </div>
@@ -604,7 +605,10 @@ export function StoriesPage() {
               <span>All CEFR Levels Live (A0–C1)</span>
             </div>
             <p className="text-[11px] sm:text-xs text-[var(--text-muted)] font-bengali leading-relaxed">
-              সকল ২০০টি ইউনিট, ৪,০০০টি শব্দ এবং ১,২০০টি গল্প চালু রয়েছে — A0 (১৬২), A1 (২২৮), A2 (৩৩০), B1 (২৮২), B2 (১৫৬) ও C1 (৪২) = ১,২০০টি গল্প (৮০০টি ব্যাচ + ৪০০টি পূর্ণ ইউনিট)।
+              সকল {allUnits.length}টি ইউনিট, ৪,০০০টি শব্দ এবং{' '}
+              {totalCurriculumStories.toLocaleString('en-US')}টি গল্প চালু রয়েছে — প্রতিটি
+              ইউনিটে ৬টি করে গল্প ({allUnits.length * 4}টি ব্যাচ + {allUnits.length * 2}টি পূর্ণ
+              ইউনিট)।
             </p>
           </div>
     </div>

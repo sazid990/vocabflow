@@ -118,7 +118,7 @@ export function getBatchUnlockInfo(unitId, batchIndex, completedBatches) {
       messageEn: prevUnit
         ? `Complete Unit ${prevUnitNum} (${prevDoneCount}/4 batches) first to unlock.`
         : 'Complete the previous unit first to unlock.',
-      messageBn: 'আগের ইউনিট শেষ করলে আনলক হবে',
+      messageBn: 'আগের ইউনিট সম্পন্ন করে আনলক করুন',
       nextPlayable,
     };
   }

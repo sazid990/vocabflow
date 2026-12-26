@@ -26,6 +26,13 @@ function buildLearnedIds(srsItems, completedBatches) {
   return Array.from(learned);
 }
 
+function buildMasteredIds(srsItems) {
+  if (!srsItems || typeof srsItems !== 'object') return [];
+  return Object.entries(srsItems)
+    .filter(([, entry]) => entry && Number(entry.r ?? entry.reps ?? 0) >= 3)
+    .map(([wid]) => wid);
+}
+
 export function ExplorePage() {
   const { dataVersion } = useAuth();
   const { speech, setRate } = useSpeechSettings();
@@ -37,9 +44,11 @@ export function ExplorePage() {
   const [bookmarkIds, setBookmarkIds] = useState([]);
   const [weakIds, setWeakIds] = useState([]);
   const [learnedIds, setLearnedIds] = useState([]);
+  const [masteredIds, setMasteredIds] = useState([]);
 
   const weakIdsSet = useMemo(() => new Set(weakIds), [weakIds]);
   const learnedIdsSet = useMemo(() => new Set(learnedIds), [learnedIds]);
+  const masteredIdsSet = useMemo(() => new Set(masteredIds), [masteredIds]);
 
   const filterTabs = [
     { id: 'All', label: 'All (4,000)' },
@@ -65,6 +74,7 @@ export function ExplorePage() {
       bookmarks: Array.isArray(bList) ? bList : [],
       weak: Array.isArray(wList) ? wList : [],
       learned: buildLearnedIds(srsItems, batches),
+      mastered: buildMasteredIds(srsItems),
     };
   }, []);
 
@@ -74,6 +84,7 @@ export function ExplorePage() {
       setBookmarkIds(next.bookmarks);
       setWeakIds(next.weak);
       setLearnedIds(next.learned);
+      setMasteredIds(next.mastered);
     } catch {}
   };
 
@@ -85,6 +96,7 @@ export function ExplorePage() {
           setBookmarkIds(next.bookmarks);
           setWeakIds(next.weak);
           setLearnedIds(next.learned);
+          setMasteredIds(next.mastered);
         }
       })
       .catch(() => {});
@@ -218,23 +230,67 @@ export function ExplorePage() {
       {/* ─── Word Cards List (with Desktop Grid support) ─── */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-2.5">
         {searchResult.words.length === 0 ? (
-          <div className="col-span-full text-center py-12 space-y-2">
+          <div
+            data-testid="explore-empty-state"
+            className="col-span-full text-center py-12 space-y-2.5 px-4"
+          >
             <BookOpen className="w-10 h-10 text-[var(--text-muted)] mx-auto opacity-50" />
-            <p className="text-sm font-semibold text-[var(--text)]">No words found</p>
-            <p className="text-xs text-[var(--text-muted)]">
-              {selectedFilter === 'Learned'
-                ? 'Complete a micro-batch to see your learned words here.'
-                : selectedFilter === 'Bookmarked'
-                ? 'You have not saved any words yet. Tap the bookmark icon on any word to save it.'
-                : selectedFilter === 'Weak Words'
-                ? 'No weak words recorded! You are doing great.'
-                : 'Try searching with another spelling or switch filter to "All".'}
-            </p>
+            {selectedFilter === 'Bookmarked' ? (
+              bookmarkIds.length === 0 ? (
+                <>
+                  <p className="text-sm font-bold font-bengali text-[var(--text)]">
+                    এখনো কোনো শব্দ সেভ করোনি
+                  </p>
+                  <p className="text-xs font-bengali text-[var(--text-muted)]">
+                    যেকোনো শব্দের বুকমার্ক আইকনে ট্যাপ করে সেভ করুন।
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="text-sm font-bold font-bengali text-[var(--text)]">
+                    এই সার্চে কোনো সেভ করা শব্দ পাওয়া যায়নি
+                  </p>
+                  <p className="text-xs font-bengali text-[var(--text-muted)]">
+                    অন্য বানান দিয়ে খুঁজুন অথবা সার্চ মুছে সব সেভ করা শব্দ দেখুন।
+                  </p>
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      data-testid="clear-saved-search-btn"
+                      onClick={() => {
+                        sfxService.playTap();
+                        handleSearchChange('');
+                      }}
+                      className="mt-1 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--primary-subtle)] border border-[var(--border)] text-xs font-bold font-bengali text-[var(--primary-text)] hover:border-[var(--primary)] transition-colors cursor-pointer"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                      <span>সার্চ মুছুন</span>
+                    </button>
+                  )}
+                </>
+              )
+            ) : (
+              <>
+                <p className="text-sm font-semibold text-[var(--text)]">No words found</p>
+                <p className="text-xs text-[var(--text-muted)]">
+                  {selectedFilter === 'Learned'
+                    ? learnedIds.length === 0
+                      ? 'Complete a micro-batch to see your learned words here.'
+                      : 'No learned words matched your search. Try another spelling.'
+                    : selectedFilter === 'Weak Words'
+                    ? weakIds.length === 0
+                      ? 'No weak words recorded! You are doing great.'
+                      : 'No weak words matched your search. Try another spelling.'
+                    : 'Try searching with another spelling or switch filter to "All".'}
+                </p>
+              </>
+            )}
           </div>
         ) : (
           searchResult.words.map((w) => {
             const syllablesText = getDisplaySyllables(w);
             const isWeak = weakIdsSet.has(w.id);
+            const isMastered = masteredIdsSet.has(w.id);
             const isLearned = learnedIdsSet.has(w.id);
 
             return (
@@ -255,6 +311,13 @@ export function ExplorePage() {
                         className="text-[10px] font-bengali font-bold px-2 py-0.5 rounded-full bg-[#FAF0F0] dark:bg-[#2E1B1B] sepia:bg-[#F3DDD6] border border-[#E3BCBC] dark:border-[#5C3131] sepia:border-[#D5A79C] text-[#8C2D2D] dark:text-[#F0A8A8] sepia:text-[#84261E]"
                       >
                         দুর্বল
+                      </span>
+                    ) : isMastered ? (
+                      <span
+                        data-testid={`badge-mastered-${w.id}`}
+                        className="text-[10px] font-bengali font-bold px-2 py-0.5 rounded-full bg-[var(--primary)]/15 border border-[var(--primary)]/35 text-[var(--primary-text)]"
+                      >
+                        আয়ত্ত
                       </span>
                     ) : isLearned ? (
                       <span
