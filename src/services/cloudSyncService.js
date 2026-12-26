@@ -108,9 +108,9 @@ function isLocalStateEmpty(state) {
 function readCurrentTheme() {
   try {
     const t = localStorage.getItem('vocabflow_theme');
-    return t === 'dark' || t === 'sepia' || t === 'light' ? t : 'light';
+    return t === 'dark' || t === 'sepia' || t === 'light' ? t : 'sepia';
   } catch {
-    return 'light';
+    return 'sepia';
   }
 }
 

@@ -22,6 +22,7 @@ export const STORAGE_KEYS = {
   ACTIVE_SESSION: 'vocabflow_active_session',
   CHALLENGE_SCORES: 'vocabflow_challenge_scores',
   DAILY_CHALLENGE: 'vocabflow_daily_challenge',
+  DAILY_GOAL_HISTORY: 'vocabflow_daily_goal_history',
   LAST_SYNC: 'vocabflow_last_sync_timestamp',
   OWNER_UID: 'vocabflow_owner_uid',
   CUSTOM_PHOTO: 'vocabflow_custom_photo_url',
@@ -101,6 +102,7 @@ const DEFAULT_USER_PREFERENCES = {
   soundEffects: true,
   bengaliAssist: true,
   motivationalCheers: true,
+  goalReminderEnabled: true,
   startingLevel: 'A0',
   updatedAt: Date.now(),
 };
@@ -729,14 +731,81 @@ export const storageService = {
     return { isNewHigh, highScore: Math.max(currentHigh, score) };
   },
 
-  // ─── Speech Settings ───
+  // ─── Daily Goal History (24h Missed-Goal Tracking) ───
+  getDailyGoalHistorySync() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.DAILY_GOAL_HISTORY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+    } catch {
+      return {};
+    }
+  },
+
+  async getDailyGoalHistory() {
+    const raw = await safeGet(STORAGE_KEYS.DAILY_GOAL_HISTORY, {});
+    return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+  },
+
+  async saveDailyGoalHistory(historyMap) {
+    const clean = historyMap && typeof historyMap === 'object' && !Array.isArray(historyMap)
+      ? historyMap
+      : {};
+    await safeSet(STORAGE_KEYS.DAILY_GOAL_HISTORY, clean);
+    return clean;
+  },
+
+  // ─── Speech Settings (Strictly US Female & UK Male, auto-migrating legacy pairs) ───
   async getSpeechSettings() {
-    return safeGet(STORAGE_KEYS.SPEECH_SETTINGS, DEFAULT_SPEECH_SETTINGS);
+    const raw = await safeGet(STORAGE_KEYS.SPEECH_SETTINGS, DEFAULT_SPEECH_SETTINGS);
+    const accentRaw = String(raw?.accent || raw?.voiceId || raw?.voice || 'en-US').toLowerCase();
+    const isUk =
+      accentRaw === 'uk' ||
+      accentRaw === 'en-gb' ||
+      accentRaw === 'en_gb' ||
+      accentRaw === 'uk_male' ||
+      accentRaw === 'uk_female';
+    const accent = isUk ? 'en-GB' : 'en-US';
+    const voiceGender = isUk ? 'male' : 'female';
+    const needsMigration =
+      !raw ||
+      raw.accent !== accent ||
+      raw.voiceGender !== voiceGender ||
+      raw.voiceId !== undefined ||
+      raw.voice !== undefined;
+
+    const normalized = {
+      ...DEFAULT_SPEECH_SETTINGS,
+      ...(raw || {}),
+      accent,
+      voiceGender,
+    };
+    delete normalized.voiceId;
+    delete normalized.voice;
+
+    if (needsMigration) {
+      await safeSet(STORAGE_KEYS.SPEECH_SETTINGS, normalized);
+    }
+    return normalized;
   },
 
   async updateSpeechSettings(settings) {
     const current = await this.getSpeechSettings();
-    const updated = { ...current, ...settings };
+    const merged = { ...current, ...(settings || {}) };
+    const accentRaw = String(merged.accent || merged.voiceId || merged.voice || 'en-US').toLowerCase();
+    const isUk =
+      accentRaw === 'uk' ||
+      accentRaw === 'en-gb' ||
+      accentRaw === 'en_gb' ||
+      accentRaw === 'uk_male' ||
+      accentRaw === 'uk_female';
+    const updated = {
+      ...merged,
+      accent: isUk ? 'en-GB' : 'en-US',
+      voiceGender: isUk ? 'male' : 'female',
+    };
+    delete updated.voiceId;
+    delete updated.voice;
     await safeSet(STORAGE_KEYS.SPEECH_SETTINGS, updated);
     return updated;
   },
@@ -837,6 +906,7 @@ export const storageService = {
         soundEffects: raw?.soundEffects ?? true,
         bengaliAssist: raw?.bengaliAssist ?? raw?.bengaliAssists ?? true,
         motivationalCheers: raw?.motivationalCheers ?? true,
+        goalReminderEnabled: raw?.goalReminderEnabled ?? true,
         dailyGoal: raw?.dailyGoal ?? 20,
         startingLevel: raw?.startingLevel ?? raw?.startingSkillLevel ?? 'A0',
       };
@@ -860,6 +930,7 @@ export const storageService = {
       soundEffects: raw?.soundEffects ?? true,
       bengaliAssist: resolvedBengali,
       motivationalCheers: raw?.motivationalCheers ?? true,
+      goalReminderEnabled: raw?.goalReminderEnabled ?? true,
       startingLevel: raw?.startingLevel ?? raw?.startingSkillLevel ?? 'A0',
       updatedAt: raw?.updatedAt || Date.now(),
     };

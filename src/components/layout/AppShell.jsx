@@ -19,6 +19,7 @@ import { storageService } from '../../services/storageService';
 import { sfxService } from '../../services/sfxService';
 import { getMilestoneProgress } from '../../constants/milestones';
 import { triggerAppRefresh } from '../../utils/appRefresh';
+import { goalReminderService } from '../../services/goalReminderService';
 import { MilestoneMedal } from '../common/MilestoneMedal';
 import { ThemeSwitcher } from '../common/ThemeSwitcher';
 import { MilestonesModal } from '../modals/MilestonesModal';
@@ -142,6 +143,7 @@ export function AppShell() {
           studyDates: Array.isArray(detail.studyDates) ? detail.studyDates : prev.studyDates,
           rescuedDates: Array.isArray(detail.rescuedDates) ? detail.rescuedDates : prev.rescuedDates,
         }));
+        goalReminderService.syncTodayGoalSnapshot(detail).catch(() => {});
       }
       refreshStats();
     };

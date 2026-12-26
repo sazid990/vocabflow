@@ -11,9 +11,9 @@ export function ThemeProvider({ children }) {
     try {
       const saved = localStorage.getItem(THEME_STORAGE_KEY);
       if (VALID_THEMES.has(saved)) return saved;
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      return 'sepia';
     } catch {
-      return 'light';
+      return 'sepia';
     }
   });
 

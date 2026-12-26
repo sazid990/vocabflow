@@ -12,6 +12,7 @@ import {
   Play,
   Square,
   AlertCircle,
+  Bell,
 } from 'lucide-react';
 import { Card } from '../components/common/Card';
 import { CloudAccountCard } from '../components/account/CloudAccountCard';
@@ -21,6 +22,7 @@ import { useTTS } from '../hooks/useTTS';
 import { storageService } from '../services/storageService';
 import { ttsService } from '../services/ttsService';
 import { sfxService } from '../services/sfxService';
+import { goalReminderService } from '../services/goalReminderService';
 
 export function SettingsPage() {
   const navigate = useNavigate();
@@ -41,7 +43,11 @@ export function SettingsPage() {
     soundEffects: true,
     bengaliAssist: true,
     motivationalCheers: true,
+    goalReminderEnabled: true,
   });
+  const [notifPermission, setNotifPermission] = useState(() =>
+    goalReminderService.getNotificationPermissionState()
+  );
   const [speech, setSpeech] = useState({ rate: 0.85, accent: 'en-US', voiceGender: 'female' });
   const [saveStatus, setSaveStatus] = useState('');
   const [showResetModal, setShowResetModal] = useState(false);
@@ -100,6 +106,17 @@ export function SettingsPage() {
     }
     const updated = await storageService.updateUserPreferences({ [key]: newVal });
     setPreferences(updated);
+    if (key === 'goalReminderEnabled' && newVal) {
+      const perm = await goalReminderService.requestReminderPermission();
+      setNotifPermission(perm);
+    }
+    showSavedNotice();
+  };
+
+  const handleRequestReminderPermission = async () => {
+    sfxService.playTap();
+    const perm = await goalReminderService.requestReminderPermission();
+    setNotifPermission(perm);
     showSavedNotice();
   };
 
@@ -216,7 +233,10 @@ export function SettingsPage() {
   };
 
   return (
-    <div className="space-y-6 max-w-4xl mx-auto pb-12">
+    <div
+      data-testid="settings-page-container"
+      className="space-y-6 w-full max-w-xl md:max-w-4xl xl:max-w-5xl mx-auto md:px-2 lg:px-4 pb-12"
+    >
       {/* ─── Top Navigation Bar ─── */}
       <div className="flex items-center justify-between gap-4 border-b border-[var(--border-light)] pb-4">
         <button
@@ -242,7 +262,7 @@ export function SettingsPage() {
 
         <div className="w-20 text-right">
           {saveStatus && (
-            <span className="text-xs font-bold text-[#1B365D] dark:text-[#BFD7FF] animate-pulse">
+            <span className="text-xs font-bold text-[#1B365D] dark:text-[#BFD7FF] sepia:text-[#8F2F27] animate-pulse">
               ✓ {saveStatus}
             </span>
           )}
@@ -250,7 +270,7 @@ export function SettingsPage() {
       </div>
 
       {/* ─── Section 1: Profile & Account ─── */}
-      <Card className="p-5 lg:p-6 space-y-4">
+      <Card className="p-5 md:p-6 lg:p-7 space-y-4">
         <div className="flex items-center gap-3 border-b border-[var(--border-light)] pb-3">
           <div className="w-9 h-9 rounded-xl bg-[var(--primary-subtle)] text-[var(--primary-text)] flex items-center justify-center">
             <User className="w-4 h-4" />
@@ -261,7 +281,7 @@ export function SettingsPage() {
           </div>
         </div>
 
-        <div className="space-y-4 pt-1">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6 items-start pt-1">
           {/* Display Name Input */}
           <div className="space-y-1.5">
             <label className="text-xs font-bold text-[var(--text)] block">
@@ -527,6 +547,71 @@ export function SettingsPage() {
             </button>
           </div>
 
+          {/* Daily Goal Reminder (24h) */}
+          <div
+            data-testid="daily-goal-reminder-row"
+            className="flex flex-col gap-2.5 p-3.5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border-light)]"
+          >
+            <div className="flex items-center justify-between gap-3">
+              <div className="space-y-0.5 pr-2 min-w-0">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <Bell className="w-3.5 h-3.5 text-[var(--primary-text)] shrink-0" />
+                  <span className="text-xs font-bold text-[var(--text)]">
+                    Daily Goal Reminder (24h)
+                  </span>
+                  <span
+                    data-testid="reminder-permission-badge"
+                    className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--border)] text-[var(--text-muted)]"
+                  >
+                    {notifPermission === 'granted'
+                      ? 'Alerts On'
+                      : notifPermission === 'denied'
+                      ? 'Blocked (In-App Active)'
+                      : notifPermission === 'unsupported'
+                      ? 'In-App Only'
+                      : 'In-App Active'}
+                  </span>
+                </div>
+                <p className="text-[11px] text-[var(--text-muted)] font-bengali">
+                  দৈনিক লক্ষ্য অসম্পূর্ণ থাকলে পরের দিন সম্পন্ন ও বাকি সংখ্যাসহ রিমাইন্ডার দেখাবে
+                </p>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={preferences.goalReminderEnabled !== false}
+                aria-label="Toggle Daily Goal Reminder (24h)"
+                data-testid="daily-goal-reminder-toggle"
+                onClick={() => handlePrefToggle('goalReminderEnabled')}
+                className={`w-12 h-7 rounded-full p-1 transition-colors cursor-pointer shrink-0 ${
+                  preferences.goalReminderEnabled !== false ? 'bg-[var(--primary)]' : 'bg-gray-300 dark:bg-gray-700 sepia:bg-[#D4C5A8]'
+                }`}
+              >
+                <div
+                  className={`w-5 h-5 rounded-full bg-white sepia:bg-[#FFFDF7] shadow-xs transition-transform ${
+                    preferences.goalReminderEnabled !== false ? 'translate-x-5' : 'translate-x-0'
+                  }`}
+                />
+              </button>
+            </div>
+
+            {preferences.goalReminderEnabled !== false && notifPermission === 'default' && (
+              <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border-light)]">
+                <span className="text-[11px] text-[var(--text-muted)] font-bengali">
+                  ব্রাউজার নোটিফিকেশন চালু করুন (ঐচ্ছিক)
+                </span>
+                <button
+                  type="button"
+                  data-testid="enable-reminder-permission-btn"
+                  onClick={handleRequestReminderPermission}
+                  className="px-3 py-1 rounded-lg bg-[var(--primary-subtle)] border border-[var(--border)] text-[11px] font-bold text-[var(--primary-text)] hover:border-[var(--primary)] transition-colors cursor-pointer shrink-0"
+                >
+                  Enable Alerts
+                </button>
+              </div>
+            )}
+          </div>
+
           {/* Motivational Cheers */}
           <div className="flex items-center justify-between p-3 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border-light)]">
             <div className="space-y-0.5 pr-2">
@@ -552,8 +637,10 @@ export function SettingsPage() {
         </div>
       </Card>
 
+      {/* ─── Sections 3 & 4: Balanced 2-Column Desktop Grid ─── */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
       {/* ─── Section 3: Voice & Appearance ─── */}
-      <Card className="p-5 lg:p-6 space-y-5">
+      <Card className="p-5 md:p-6 space-y-5">
         <div className="flex items-center gap-3 border-b border-[var(--border-light)] pb-3">
           <div className="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 flex items-center justify-center">
             <Volume2 className="w-4 h-4" />
@@ -572,25 +659,26 @@ export function SettingsPage() {
           <ThemeSwitcher variant="cards" testIdPrefix="settings-theme" />
         </div>
 
-        {/* Voice Accent & Gender (Stable 4 options across sessions) */}
+        {/* Voice Accent & Gender (2 distinct verified voices: US Female & UK Male) */}
         <div className="space-y-2">
           <label className="text-xs font-bold text-[var(--text)] block">
             Voice Accent &amp; Gender
           </label>
-          <div className="grid grid-cols-2 gap-2">
+          <div
+            data-testid="voice-options-grid"
+            className="grid grid-cols-2 gap-2"
+          >
             {[
               { accent: 'en-US', voiceGender: 'female', flag: '🇺🇸', title: 'US Female', sub: 'Natural American' },
               { accent: 'en-GB', voiceGender: 'male', flag: '🇬🇧', title: 'UK Male', sub: 'British / Oxford' },
-              { accent: 'en-US', voiceGender: 'male', flag: '🇺🇸', title: 'US Male', sub: 'Clear American' },
-              { accent: 'en-GB', voiceGender: 'female', flag: '🇬🇧', title: 'UK Female', sub: 'Clear British' },
             ].map((opt) => {
-              const effectiveGender = speech.voiceGender || (speech.accent === 'en-GB' ? 'male' : 'female');
-              const isSelected = speech.accent === opt.accent && effectiveGender === opt.voiceGender;
+              const isSelected = (speech.accent === 'en-GB' ? 'en-GB' : 'en-US') === opt.accent;
               return (
                 <button
                   key={`${opt.accent}_${opt.voiceGender}`}
                   type="button"
                   aria-pressed={isSelected}
+                  data-testid={`voice-option-${opt.accent === 'en-GB' ? 'uk-male' : 'us-female'}`}
                   onClick={() => handleSpeechChange({ accent: opt.accent, voiceGender: opt.voiceGender })}
                   className={`p-3 rounded-2xl border text-left transition-all touch-target select-none cursor-pointer ${
                     isSelected
@@ -605,7 +693,7 @@ export function SettingsPage() {
             })}
           </div>
           <p className="text-[11px] text-[var(--text-muted)]">
-            {ttsService.getActiveVoiceDetails(speech.accent, speech.voiceGender).note}
+            {ttsService.getActiveVoiceDetails(speech.accent).note}
           </p>
         </div>
 
@@ -678,7 +766,7 @@ export function SettingsPage() {
       </Card>
 
       {/* ─── Section 4: Data & Storage Management ─── */}
-      <Card className="p-5 lg:p-6 space-y-4">
+      <Card className="p-5 md:p-6 space-y-4">
         <div className="flex items-center gap-3 border-b border-[var(--border-light)] pb-3">
           <div className="w-9 h-9 rounded-xl bg-[var(--primary-subtle)] text-[var(--primary-text)] flex items-center justify-center">
             <Database className="w-4 h-4" />
@@ -766,6 +854,7 @@ export function SettingsPage() {
           </button>
         </div>
       </Card>
+      </div>
 
       {/* ─── Confirm Reset Modal ─── */}
       {showResetModal && (

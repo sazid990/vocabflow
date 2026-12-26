@@ -13,8 +13,27 @@ let activeUtterance = null;
 function normalizeLangTag(accent) {
   if (!accent) return 'en-US';
   const lower = String(accent).toLowerCase();
-  if (lower === 'uk' || lower === 'en-gb' || lower === 'en_gb') return 'en-GB';
+  if (lower === 'uk' || lower === 'en-gb' || lower === 'en_gb' || lower === 'uk_male' || lower === 'uk_female') {
+    return 'en-GB';
+  }
   return 'en-US';
+}
+
+/**
+ * Enforces the 2 genuinely distinct supported voices:
+ *   • US Female (en-US / female)
+ *   • UK Male   (en-GB / male)
+ * Silently migrates legacy us_male → us_female and uk_female → uk_male.
+ */
+export function normalizeVoiceSettings(raw = {}) {
+  const accentSource = raw?.accent || raw?.voiceId || raw?.voice || 'en-US';
+  const accent = normalizeLangTag(accentSource);
+  const voiceGender = accent === 'en-GB' ? 'male' : 'female';
+  return {
+    ...raw,
+    accent,
+    voiceGender,
+  };
 }
 
 class TTSService {
@@ -62,10 +81,10 @@ class TTSService {
       this._attachUnlockListeners();
     }
 
-    // Load initial settings from storage
+    // Load initial settings from storage (auto-migrating legacy voice pairs)
     storageService.getSpeechSettings().then((settings) => {
       if (settings) {
-        this.cachedSettings = { ...this.cachedSettings, ...settings };
+        this.cachedSettings = normalizeVoiceSettings({ ...this.cachedSettings, ...settings });
       }
     }).catch(() => {});
   }
@@ -117,7 +136,7 @@ class TTSService {
   }
 
   setSettings(newSettings) {
-    this.cachedSettings = { ...this.cachedSettings, ...newSettings };
+    this.cachedSettings = normalizeVoiceSettings({ ...this.cachedSettings, ...newSettings });
   }
 
   getSettings() {
@@ -128,7 +147,7 @@ class TTSService {
     return this._snapshot;
   }
 
-  getBestVoice(preferredAccent = 'en-US', preferredGender = null) {
+  getBestVoice(preferredAccent = 'en-US') {
     this.loadVoices();
     const voices = this.voices;
     if (!voices || voices.length === 0) {
@@ -136,7 +155,7 @@ class TTSService {
     }
 
     const accent = normalizeLangTag(preferredAccent);
-    const gender = preferredGender || this.cachedSettings.voiceGender || (accent === 'en-GB' ? 'male' : 'female');
+    const gender = accent === 'en-GB' ? 'male' : 'female';
     const isUk = accent === 'en-GB';
     const maleKeywords = ['male', 'ryan', 'george', 'daniel', 'arthur', 'oliver', 'guy', 'davis', 'david', 'mark', 'andrew', 'brian', 'eric'];
     const femaleKeywords = ['female', 'google us english', 'aria', 'jenny', 'zira', 'samantha', 'ava', 'sonia', 'libby', 'serena', 'martha', 'emma', 'michelle'];
@@ -164,9 +183,9 @@ class TTSService {
     return { voice: fallbackEn, isPreferredGender: false };
   }
 
-  getActiveVoiceDetails(preferredAccent, preferredGender = null) {
+  getActiveVoiceDetails(preferredAccent) {
     const accent = normalizeLangTag(preferredAccent || this.cachedSettings.accent || 'en-US');
-    const gender = preferredGender || this.cachedSettings.voiceGender || (accent === 'en-GB' ? 'male' : 'female');
+    const gender = accent === 'en-GB' ? 'male' : 'female';
     const { voice, isPreferredGender } = this.getBestVoice(accent, gender);
     if (!voice) {
       return {

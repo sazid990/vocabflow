@@ -1,9 +1,9 @@
 import { createContext } from 'react';
 
 export const ThemeContext = createContext({
-  theme: 'light',
+  theme: 'sepia',
   isDark: false,
-  isSepia: false,
+  isSepia: true,
   toggleTheme: () => {},
   setTheme: () => {},
 });

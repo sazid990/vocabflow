@@ -12,6 +12,7 @@ import {
   Pencil,
   Check,
   X,
+  Bell,
 } from 'lucide-react';
 import { Button } from '../components/common/Button';
 import { ProgressBar } from '../components/common/ProgressBar';
@@ -21,6 +22,7 @@ import { WordDetailSheet } from '../components/explore/WordDetailSheet';
 import { vocabService } from '../services/vocabService';
 import { storageService } from '../services/storageService';
 import { sfxService } from '../services/sfxService';
+import { goalReminderService } from '../services/goalReminderService';
 import { useAuth } from '../context/useAuth';
 import {
   getUnitBatchProgress,
@@ -91,6 +93,7 @@ export function HomePage() {
   const [isEditingGoal, setIsEditingGoal] = useState(false);
   const [goalDraft, setGoalDraft] = useState('');
   const [goalError, setGoalError] = useState('');
+  const [missedGoal, setMissedGoal] = useState(null);
   const [isRoadmapOpen, setIsRoadmapOpen] = useState(false);
   const [expandedUnitId, setExpandedUnitId] = useState(null);
   const [selectedBatches, setSelectedBatches] = useState({});
@@ -110,7 +113,7 @@ export function HomePage() {
       storageService.getUserPreferences(),
       storageService.getDailyChallengeState(),
     ])
-      .then(([stats, batches, stories, prefs, dailyState]) => {
+      .then(async ([stats, batches, stories, prefs, dailyState]) => {
         if (!active) return;
         if (stats) setUserStats(stats);
         if (batches) setCompletedBatches(batches);
@@ -120,12 +123,32 @@ export function HomePage() {
           setStartingLevel(prefs.startingLevel);
           setSelectedLevel(prefs.startingLevel);
         }
+        try {
+          if (stats) await goalReminderService.syncTodayGoalSnapshot(stats);
+          const missed = await goalReminderService.evaluateMissedGoalReminder();
+          if (active) setMissedGoal(missed);
+        } catch {}
       })
       .catch(() => {});
     return () => {
       active = false;
     };
   }, [dataVersion]);
+
+  // Schedule lightweight in-session rollover check for long-open PWA tabs
+  useEffect(() => {
+    return goalReminderService.scheduleNextDayReminderCheck((missed) => {
+      setMissedGoal(missed);
+    });
+  }, []);
+
+  const handleDismissMissedGoal = async () => {
+    if (!missedGoal?.date) return;
+    sfxService.playTap();
+    const targetDate = missedGoal.date;
+    setMissedGoal(null);
+    await goalReminderService.dismissMissedGoalReminder(targetDate);
+  };
 
   const closeRoadmap = useCallback(() => {
     setIsRoadmapOpen(false);
@@ -211,10 +234,11 @@ export function HomePage() {
     setGoalError('');
     setUserStats((prev) => ({ ...prev, dailyGoal: parsed }));
     setIsEditingGoal(false);
-    await Promise.all([
+    const [updatedStats] = await Promise.all([
       storageService.updateUserStats({ dailyGoal: parsed }),
       storageService.updateUserPreferences({ dailyGoal: parsed }),
     ]);
+    await goalReminderService.syncTodayGoalSnapshot(updatedStats);
   };
 
   const challengeSubtitle = dailyChallenge.claimed
@@ -680,6 +704,32 @@ export function HomePage() {
       className="flex-1 flex flex-col justify-center w-full max-w-xl md:max-w-4xl xl:max-w-5xl mx-auto py-0.5 sm:py-4 md:py-2 lg:py-4 md:px-2 lg:px-4"
     >
       <div className="space-y-2.5 sm:space-y-4 lg:space-y-5">
+        {/* In-App 24h Missed-Goal Summary Banner (Dismissible, always works on iOS PWA) */}
+        {missedGoal && (
+          <div
+            role="status"
+            aria-live="polite"
+            data-testid="missed-goal-banner"
+            className="rounded-2xl bg-[#FEF3E2] dark:bg-[#3D260D]/60 sepia:bg-[#EFE0B9] border border-[#F0D4A8] dark:border-[#6B4416] sepia:border-[#D4BE92] px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-start sm:items-center justify-between gap-2.5 transition-colors"
+          >
+            <div className="flex items-start sm:items-center gap-2.5 min-w-0">
+              <Bell className="w-4 h-4 text-[#9A5B13] dark:text-[#F3BA6A] sepia:text-[#8F2F27] shrink-0 mt-0.5 sm:mt-0" />
+              <p className="text-xs sm:text-sm font-bengali font-semibold text-[#6E3F0A] dark:text-[#F9DEC0] sepia:text-[#3B2F22] leading-snug">
+                {missedGoal.messageBn}
+              </p>
+            </div>
+            <button
+              type="button"
+              data-testid="missed-goal-dismiss-btn"
+              onClick={handleDismissMissedGoal}
+              aria-label="Dismiss missed goal reminder"
+              className="p-1 rounded-lg text-[#9A5B13] dark:text-[#F3BA6A] sepia:text-[#6E5D4B] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+
         {/* A. Minimal Time-Aware Bilingual Greeting */}
         <p
           data-testid="zen-greeting"
