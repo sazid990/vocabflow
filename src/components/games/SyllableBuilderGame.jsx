@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { RotateCcw, Check, X, ArrowRight } from 'lucide-react';
-import { getSyllableTiles } from '../../utils/gameUtils';
+import { RotateCcw, Check, X, ArrowRight, Lightbulb } from 'lucide-react';
+import { getSyllableTiles, buildMaskedWordHint } from '../../utils/gameUtils';
 import { SpeakButton } from '../common/SpeakButton';
 import { ttsService } from '../../services/ttsService';
 import { sfxService } from '../../services/sfxService';
@@ -9,7 +9,7 @@ import { storageService } from '../../services/storageService';
 
 export function SyllableBuilderGame({ targetWord, streak = 0, onComplete, onResultChecked }) {
   const showBengaliAssist = storageService.getPreferencesSync().bengaliAssist !== false;
-  const { mode, scrambled } = useMemo(() => {
+  const { mode, chunks, scrambled } = useMemo(() => {
     return getSyllableTiles(targetWord);
   }, [targetWord]);
   const isSpellingMode = mode === 'spelling';
@@ -18,6 +18,7 @@ export function SyllableBuilderGame({ targetWord, streak = 0, onComplete, onResu
   const [selectedTiles, setSelectedTiles] = useState([]);
   const [hasChecked, setHasChecked] = useState(false);
   const [isCorrect, setIsCorrect] = useState(false);
+  const [showHint, setShowHint] = useState(false);
 
   // Available tiles in pool (those not yet selected)
   const selectedIds = new Set(selectedTiles.map((t) => t.id));
@@ -150,7 +151,7 @@ export function SyllableBuilderGame({ targetWord, streak = 0, onComplete, onResu
         </div>
 
         {/* Action Controls for Assembly */}
-        <div className="flex items-center justify-between px-1">
+        <div className="flex items-center justify-between px-1 gap-2">
           <button
             type="button"
             onClick={handleReset}
@@ -160,6 +161,21 @@ export function SyllableBuilderGame({ targetWord, streak = 0, onComplete, onResu
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Clear</span>
           </button>
+
+          {!hasChecked && (
+            <button
+              type="button"
+              data-testid="syllable-hint-btn"
+              onClick={() => {
+                sfxService.playTap();
+                setShowHint((prev) => !prev);
+              }}
+              className="flex items-center gap-1 text-xs font-bengali font-semibold text-[var(--primary-text)] hover:underline cursor-pointer"
+            >
+              <Lightbulb className="w-3.5 h-3.5" />
+              <span>{showHint ? 'ইঙ্গিত লুকাও' : 'ইঙ্গিত (Hint)'}</span>
+            </button>
+          )}
 
           {hasChecked && (
             <div className="flex items-center gap-1.5 text-xs font-bold">
@@ -175,6 +191,26 @@ export function SyllableBuilderGame({ targetWord, streak = 0, onComplete, onResu
             </div>
           )}
         </div>
+
+        {!hasChecked && showHint && (
+          <div
+            role="status"
+            data-testid="syllable-hint-clue"
+            className="px-3 py-2 rounded-xl bg-[var(--primary-subtle)] border border-[var(--border)] text-xs text-center font-bengali text-[var(--text)]"
+          >
+            {isSpellingMode ? (
+              <span className="font-mono font-bold text-[var(--primary-text)]">
+                {buildMaskedWordHint(targetWord?.word)}
+              </span>
+            ) : (
+              <span>
+                প্রথম অংশ:{' '}
+                <strong className="font-mono text-[var(--primary-text)]">{chunks[0]}…</strong> • মোট{' '}
+                {chunks.length}টি অংশ
+              </span>
+            )}
+          </div>
+        )}
 
         {/* Scrambled Tile Pool */}
         <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">

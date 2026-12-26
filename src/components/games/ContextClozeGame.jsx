@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { Check, X, ArrowRight, Eye, EyeOff } from 'lucide-react';
-import { generateFourOptions } from '../../utils/gameUtils';
+import { Check, X, ArrowRight, Lightbulb } from 'lucide-react';
+import { generateFourOptions, buildMaskedWordHint } from '../../utils/gameUtils';
 import { ttsService } from '../../services/ttsService';
 import { sfxService } from '../../services/sfxService';
 import { storageService } from '../../services/storageService';
@@ -181,49 +181,47 @@ export function ContextClozeGame({ targetWord, batchWords = [], streak = 0, onCo
             <span>{clozeParts.suffix}</span>
           </p>
 
-          {showBengaliAssist && targetWord.example_bn && (
-            <div className="border-t border-[var(--border-light)] pt-2.5">
-              {hasAnswered ? (
-                <p
-                  data-testid="cloze-bn-translation"
-                  className="text-xs font-bengali text-[var(--text-muted)]"
+          <div className="border-t border-[var(--border-light)] pt-2.5">
+            {hasAnswered && showBengaliAssist && targetWord.example_bn ? (
+              <p
+                data-testid="cloze-bn-translation"
+                className="text-xs font-bengali text-[var(--text-muted)]"
+              >
+                অনুবাদ: {targetWord.example_bn}
+              </p>
+            ) : !hasAnswered ? (
+              <div className="space-y-1.5">
+                <button
+                  type="button"
+                  data-testid="cloze-hint-btn"
+                  onClick={() => {
+                    sfxService.playTap();
+                    setShowHint((prev) => !prev);
+                  }}
+                  className="inline-flex items-center gap-1.5 text-xs font-bengali font-semibold text-[var(--primary-text)] hover:underline cursor-pointer"
                 >
-                  অনুবাদ: {targetWord.example_bn}
-                </p>
-              ) : (
-                <div className="space-y-1.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      sfxService.playTap();
-                      setShowHint((prev) => !prev);
-                    }}
-                    className="inline-flex items-center gap-1.5 text-xs font-bengali font-semibold text-[var(--primary-text)] hover:underline cursor-pointer"
+                  <Lightbulb className="w-3.5 h-3.5 shrink-0" />
+                  <span>{showHint ? 'ইঙ্গিত লুকাও' : 'ইঙ্গিত দেখো (Hint)'}</span>
+                </button>
+                {showHint && (
+                  <div
+                    role="status"
+                    data-testid="cloze-hint-clue"
+                    className="px-3 py-2 rounded-xl bg-[var(--primary-subtle)] border border-[var(--border)] text-xs text-[var(--text)] space-y-0.5"
                   >
-                    {showHint ? (
-                      <>
-                        <EyeOff className="w-3.5 h-3.5" />
-                        <span>বাংলা ইঙ্গিত লুকাও</span>
-                      </>
-                    ) : (
-                      <>
-                        <Eye className="w-3.5 h-3.5" />
-                        <span>বাংলা ইঙ্গিত দেখো</span>
-                      </>
-                    )}
-                  </button>
-                  {showHint && (
-                    <p
-                      data-testid="cloze-bn-translation"
-                      className="text-xs font-bengali text-[var(--text-muted)]"
-                    >
-                      অনুবাদ: {targetWord.example_bn}
+                    <p className="font-mono font-bold text-[var(--primary-text)] tracking-wide">
+                      {buildMaskedWordHint(targetWord?.word)}
                     </p>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
+                    {targetWord?.category && (
+                      <p className="text-[11px] font-bengali text-[var(--text-muted)]">
+                        বিভাগ: {targetWord.category}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </div>
+            ) : null}
+          </div>
         </div>
       </div>
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Bookmark, BookmarkCheck, Sparkles } from 'lucide-react';
+import { Bookmark, BookmarkCheck, Sparkles, CheckCircle2 } from 'lucide-react';
 import { BottomSheet } from '../common/BottomSheet';
 import { CEFRBadge } from '../common/CEFRBadge';
 import { SpeakButton } from '../common/SpeakButton';
@@ -9,15 +9,30 @@ import { storageService } from '../../services/storageService';
 import { sfxService } from '../../services/sfxService';
 import { useSpeechSettings } from '../../hooks/useSpeechSettings';
 
-export function WordDetailSheet({ word, isOpen, onClose }) {
+export function WordDetailSheet({ word, isOpen, onClose, isWeak: isWeakProp, onWeakCleared }) {
   const { speech, setRate } = useSpeechSettings();
   const [isBookmarked, setIsBookmarked] = useState(false);
+  const [isWeakLocal, setIsWeakLocal] = useState(false);
+  const [isClearingWeak, setIsClearingWeak] = useState(false);
 
   useEffect(() => {
+    let active = true;
     if (word && isOpen) {
-      storageService.isBookmarked(word.id).then(setIsBookmarked);
+      storageService.isBookmarked(word.id).then((res) => {
+        if (active) setIsBookmarked(res);
+      });
+      if (isWeakProp === undefined) {
+        storageService.getWeakWordIds().then((ids) => {
+          if (active) setIsWeakLocal(Array.isArray(ids) && ids.includes(word.id));
+        });
+      }
     }
-  }, [word, isOpen]);
+    return () => {
+      active = false;
+    };
+  }, [word, isOpen, isWeakProp]);
+
+  const isWeak = isWeakProp !== undefined ? Boolean(isWeakProp) : isWeakLocal;
 
   if (!word) return null;
 
@@ -25,6 +40,21 @@ export function WordDetailSheet({ word, isOpen, onClose }) {
     sfxService.playTap();
     const nextState = await storageService.toggleBookmark(word.id);
     setIsBookmarked(nextState);
+  };
+
+  const handleMarkWeakDone = async () => {
+    if (isClearingWeak) return;
+    setIsClearingWeak(true);
+    try {
+      await storageService.removeWeakWord(word.id);
+      setIsWeakLocal(false);
+      sfxService.playCorrect();
+      if (typeof onWeakCleared === 'function') {
+        onWeakCleared(word.id);
+      }
+    } finally {
+      setIsClearingWeak(false);
+    }
   };
 
   const syllablesDisplay = getDisplaySyllables(word);
@@ -73,6 +103,20 @@ export function WordDetailSheet({ word, isOpen, onClose }) {
             </div>
           </div>
         </div>
+
+        {/* Weak Word Manual Clear Action */}
+        {isWeak && (
+          <button
+            type="button"
+            disabled={isClearingWeak}
+            data-testid="detail-mark-weak-done-btn"
+            onClick={handleMarkWeakDone}
+            className="w-full py-3 px-4 rounded-2xl bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white sepia:text-[#FFFDF7] text-xs sm:text-sm font-bold font-bengali flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.99] touch-target cursor-pointer disabled:opacity-60"
+          >
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>{isClearingWeak ? 'আপডেট হচ্ছে...' : '✓ শেখা শেষ • দুর্বল থেকে সরান'}</span>
+          </button>
+        )}
 
         {/* Inline Speech Speed Control (shared globally across the app) */}
         <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)]">

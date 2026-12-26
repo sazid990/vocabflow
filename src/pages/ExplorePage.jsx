@@ -151,6 +151,16 @@ export function ExplorePage() {
     refreshSpecialLists();
   };
 
+  const handleClearWeakWord = async (wordId, { closeSheet = false } = {}) => {
+    if (!wordId) return;
+    sfxService.playCorrect();
+    setWeakIds((prev) => prev.filter((id) => id !== wordId));
+    await storageService.removeWeakWord(wordId);
+    if (closeSheet) {
+      setIsDetailOpen(false);
+    }
+  };
+
   const handleLoadMore = () => {
     sfxService.playTap();
     setPage((prev) => prev + 1);
@@ -339,6 +349,21 @@ export function ExplorePage() {
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0">
+                  {selectedFilter === 'Weak Words' && isWeak && (
+                    <button
+                      type="button"
+                      data-testid={`weak-card-done-${w.id}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleClearWeakWord(w.id);
+                      }}
+                      title="Mark as done and remove from Weak Words"
+                      aria-label={`Mark ${w.word} as done`}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[var(--primary-subtle)] border border-[var(--primary)]/30 hover:bg-[var(--primary)] hover:text-white text-[11px] font-bold font-bengali text-[var(--primary-text)] transition-colors whitespace-nowrap cursor-pointer"
+                    >
+                      <span>✓ ডান</span>
+                    </button>
+                  )}
                   <SpeakButton text={w.word} size="sm" />
                 </div>
               </Card>
@@ -365,6 +390,11 @@ export function ExplorePage() {
         word={selectedWord}
         isOpen={isDetailOpen}
         onClose={handleDetailClose}
+        isWeak={selectedWord ? weakIdsSet.has(selectedWord.id) : false}
+        onWeakCleared={(wordId) => {
+          setWeakIds((prev) => prev.filter((id) => id !== wordId));
+          setIsDetailOpen(false);
+        }}
       />
     </div>
   );

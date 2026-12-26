@@ -74,6 +74,7 @@ export function ChallengeSessionPage() {
   const [streak, setStreak] = useState(0);
   const [highScore, setHighScore] = useState(0);
   const [isNewHigh, setIsNewHigh] = useState(false);
+  const [hasStarted, setHasStarted] = useState(() => challengeId !== 'speed-blitz');
   const [isGameOver, setIsGameOver] = useState(false);
   const [showExitModal, setShowExitModal] = useState(false);
   const [isQuitting, setIsQuitting] = useState(false);
@@ -192,9 +193,9 @@ export function ChallengeSessionPage() {
     }
   };
 
-  // Speed-blitz timer
+  // Speed-blitz timer (starts ONLY after the learner taps "শুরু করুন" on the Ready gate)
   useEffect(() => {
-    if (challengeId === 'speed-blitz' && !isGameOver) {
+    if (challengeId === 'speed-blitz' && hasStarted && !isGameOver) {
       timerRef.current = setInterval(() => {
         setTimeLeft((prev) => {
           if (prev <= 1) {
@@ -208,7 +209,7 @@ export function ChallengeSessionPage() {
 
       return () => clearInterval(timerRef.current);
     }
-  }, [challengeId, isGameOver, endGame]);
+  }, [challengeId, hasStarted, isGameOver, endGame]);
 
   const advanceToNextWord = useCallback((prevWordId = null) => {
     if (endedRef.current) return;
@@ -357,8 +358,9 @@ export function ChallengeSessionPage() {
 
           {challengeId === 'speed-blitz' && (
             <div
+              data-testid="speed-blitz-timer"
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border font-mono font-bold text-sm ${
-                timeLeft <= 10
+                hasStarted && timeLeft <= 10
                   ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 border-rose-300 dark:border-rose-800 animate-pulse'
                   : 'bg-[var(--surface)] border-[var(--border)] text-[var(--primary-text)]'
               }`}
@@ -401,7 +403,56 @@ export function ChallengeSessionPage() {
       {/* Main Interactive Stage */}
       <div className="flex-1 flex items-center justify-center py-2">
         <AnimatePresence mode="wait">
-          {!isGameOver && currentWord && (
+          {challengeId === 'speed-blitz' && !hasStarted && !isGameOver && (
+            <motion.div
+              key="speed-blitz-ready"
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.97 }}
+              data-testid="speed-blitz-ready-card"
+              className="w-full max-w-lg mx-auto p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-md text-center space-y-5"
+            >
+              <div className="w-16 h-16 rounded-2xl bg-[var(--primary-subtle)] text-[var(--primary-text)] flex items-center justify-center mx-auto">
+                <Timer className="w-8 h-8" />
+              </div>
+
+              <div className="space-y-2">
+                <span className="inline-block text-[11px] font-bold uppercase tracking-widest text-[var(--secondary)]">
+                  60s Speed Blitz
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-black text-[var(--text)] tracking-tight">
+                  Speed Blitz • <span className="font-bengali">প্রস্তুত?</span>
+                </h2>
+                <p className="text-xs sm:text-sm font-bengali text-[var(--text-muted)] leading-relaxed max-w-sm mx-auto">
+                  ৬০ সেকেন্ডের মধ্যে যত বেশি সম্ভব শব্দের সঠিক অর্থ বেছে নিন। প্রতিটি সঠিক উত্তরে +5 XP। টাইমার এখনো বন্ধ আছে।
+                </p>
+              </div>
+
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] text-xs font-bold text-[var(--text)]">
+                <Timer className="w-4 h-4 text-[var(--primary-text)]" />
+                <span className="font-mono">60s</span>
+                <span aria-hidden="true" className="opacity-40">•</span>
+                <span className="font-bengali">{levelLabel}</span>
+              </div>
+
+              <div className="pt-1">
+                <button
+                  type="button"
+                  data-testid="speed-blitz-start-btn"
+                  onClick={() => {
+                    sfxService.playTap();
+                    setTimeLeft(60);
+                    setHasStarted(true);
+                  }}
+                  className="w-full py-3.5 px-6 rounded-2xl bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white sepia:text-[#FFFDF7] font-bold font-bengali text-sm sm:text-base shadow-sm transition-all active:scale-[0.99] touch-target cursor-pointer"
+                >
+                  শুরু করুন (Start Blitz)
+                </button>
+              </div>
+            </motion.div>
+          )}
+
+          {hasStarted && !isGameOver && currentWord && (
             <div key={round.roundKey} className="w-full max-w-lg mx-auto">
               {challengeId === 'syllable-master' ? (
                 <SyllableBuilderGame
@@ -571,6 +622,7 @@ export function ChallengeSessionPage() {
                     setTimeLeft(60);
                     setLives(3);
                     setDailyIndex(0);
+                    setHasStarted(true);
                     setIsGameOver(false);
                     setIsNewHigh(false);
                     advanceToNextWord(null);

@@ -261,6 +261,35 @@ export function getDistractors(targetWord, excludePool = [], options = {}) {
 }
 
 /**
+ * Builds a non-leaking masked letter clue for mini-game hints:
+ *   "Bird"    -> "B _ _ _ (4 letters)"
+ *   "Turn on" -> "T _ _ _   O _ (6 letters)"
+ * Never reveals the full target word (even for 1-letter words).
+ */
+export function buildMaskedWordHint(rawWord = '') {
+  const clean = String(rawWord || '').trim();
+  if (!clean) return '';
+  const totalLetters = clean.replace(/[^a-zA-Z0-9]/g, '').length;
+  if (totalLetters <= 1) {
+    return `${totalLetters} letter (short word)`;
+  }
+  const words = clean.split(/\s+/).filter(Boolean);
+  const masked = words
+    .map((part) => {
+      if (part.length <= 1) return '_';
+      const first = part[0].toUpperCase();
+      const rest = part
+        .slice(1)
+        .split('')
+        .map((ch) => (/[a-zA-Z0-9]/.test(ch) ? '_' : ch))
+        .join(' ');
+      return `${first} ${rest}`;
+    })
+    .join('   ');
+  return `${masked} (${totalLetters} ${totalLetters === 1 ? 'letter' : 'letters'})`;
+}
+
+/**
  * Generates 4 multiple choice options with the target word + 3 distractors.
  * @param {Object} targetWord
  * @param {Array<Object>} [batchWords=[]]
