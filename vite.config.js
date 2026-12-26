@@ -55,7 +55,14 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         globPatterns: ["**/*.{js,css,html,svg,png,json}"],
-        navigateFallbackDenylist: [/^\/__\/auth/, /^\/__\/firebase/],
+        navigateFallbackDenylist: [
+          /^\/__\/auth/,
+          /^\/__\/firebase/,
+          /^\/api(?:\/|$)/,
+          /^\/sw\.js$/,
+          /^\/registerSW\.js$/,
+          /^\/workbox-.*\.js$/,
+        ],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
