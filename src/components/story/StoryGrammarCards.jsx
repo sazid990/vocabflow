@@ -228,6 +228,7 @@ export function CapstoneParagraphReader({
   isNarrating,
   showBengaliAssist,
   onWordTap,
+  audioControls = null,
 }) {
   const [localBengaliOverride, setLocalBengaliOverride] = useState(null);
   const showBengali =
@@ -239,7 +240,7 @@ export function CapstoneParagraphReader({
   const handleSpeakSentence = (sentence) => {
     if (!sentence) return;
     sfxService.playTap();
-    ttsService.speak(sentence);
+    ttsService.speak(sentence, { userInitiated: true });
   };
 
   return (
@@ -250,7 +251,7 @@ export function CapstoneParagraphReader({
         data-testid="capstone-english-card"
         className="w-full bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 md:p-7 shadow-[var(--card-shadow)] space-y-3.5"
       >
-        <div className="flex items-center justify-between gap-2 flex-wrap">
+        <div className="flex items-center justify-between gap-2.5 flex-wrap">
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold uppercase tracking-wider text-[var(--primary-text)]">
               English Story
@@ -259,14 +260,18 @@ export function CapstoneParagraphReader({
               {targetWords.length} {targetWords.length === 1 ? 'Word' : 'Words'}
             </span>
           </div>
-          <button
-            type="button"
-            onClick={() => handleSpeakSentence(lines.map((l) => l.en).join(' '))}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--primary-text)] hover:underline cursor-pointer"
-          >
-            <Volume2 className="w-3.5 h-3.5" />
-            <span>Listen</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {audioControls}
+            <button
+              type="button"
+              data-testid="capstone-listen-btn"
+              onClick={() => handleSpeakSentence(lines.map((l) => l.en).join(' '))}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--primary-text)] hover:underline cursor-pointer"
+            >
+              <Volume2 className="w-3.5 h-3.5" />
+              <span>Listen</span>
+            </button>
+          </div>
         </div>
 
         <p

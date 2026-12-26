@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation, useSearchParams } from 'react-router-dom';
 import {
   Play,
   CheckCircle2,
@@ -63,13 +63,19 @@ function stripUnitPrefixBn(titleBn) {
 
 export function HomePage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { dataVersion } = useAuth();
-  const [selectedLevel, setSelectedLevel] = useState(
-    () => storageService.getPreferencesSync()?.startingLevel || 'A0'
-  );
   const [startingLevel, setStartingLevel] = useState(
     () => storageService.getPreferencesSync()?.startingLevel || 'A0'
   );
+  const urlView = searchParams.get('view');
+  const urlLevel = searchParams.get('level');
+  const urlUnit = searchParams.get('unit');
+  const isRoadmapOpen = urlView === 'roadmap';
+  const selectedLevel = LEVELS.includes(urlLevel) ? urlLevel : startingLevel;
+  const expandedUnitId = urlUnit || null;
+  const currentFullPath = `${location.pathname}${location.search}`;
   const [userStats, setUserStats] = useState({
     todayWordsCount: 0,
     reviewsTodayCount: 0,
@@ -94,8 +100,6 @@ export function HomePage() {
   const [goalDraft, setGoalDraft] = useState('');
   const [goalError, setGoalError] = useState('');
   const [missedGoal, setMissedGoal] = useState(null);
-  const [isRoadmapOpen, setIsRoadmapOpen] = useState(false);
-  const [expandedUnitId, setExpandedUnitId] = useState(null);
   const [selectedBatches, setSelectedBatches] = useState({});
   const [selectedWord, setSelectedWord] = useState(null);
   const [isDetailOpen, setIsDetailOpen] = useState(false);
@@ -121,7 +125,6 @@ export function HomePage() {
         if (dailyState) setDailyChallenge(dailyState);
         if (prefs?.startingLevel) {
           setStartingLevel(prefs.startingLevel);
-          setSelectedLevel(prefs.startingLevel);
         }
         try {
           if (stats) await goalReminderService.syncTodayGoalSnapshot(stats);
@@ -151,18 +154,18 @@ export function HomePage() {
   };
 
   const closeRoadmap = useCallback(() => {
-    setIsRoadmapOpen(false);
+    setSearchParams({}, { replace: false });
     window.scrollTo({ top: 0, behavior: 'instant' });
-  }, []);
+  }, [setSearchParams]);
 
   // Return cleanly to Focus view when clicking the brand logo while on Home
   useEffect(() => {
     const handleHomeReset = () => {
-      setIsRoadmapOpen(false);
+      setSearchParams({}, { replace: true });
     };
     window.addEventListener('vocabflow:home-reset', handleHomeReset);
     return () => window.removeEventListener('vocabflow:home-reset', handleHomeReset);
-  }, []);
+  }, [setSearchParams]);
 
   // Close Roadmap view with Escape key (when word detail sheet isn't open)
   useEffect(() => {
@@ -251,20 +254,28 @@ export function HomePage() {
 
   const openRoadmap = () => {
     sfxService.playTap();
-    setIsRoadmapOpen(true);
+    setSearchParams({ view: 'roadmap', level: selectedLevel || startingLevel }, { replace: false });
     window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
+  const handleSelectLevel = (lvl) => {
+    sfxService.playTap();
+    setSearchParams({ view: 'roadmap', level: lvl }, { replace: true });
   };
 
   const toggleExpand = (unitId) => {
     sfxService.playTap();
-    setExpandedUnitId((prev) => (prev === unitId ? null : unitId));
+    const nextUnit = expandedUnitId === unitId ? null : unitId;
+    const params = { view: 'roadmap', level: selectedLevel };
+    if (nextUnit) params.unit = nextUnit;
+    setSearchParams(params, { replace: true });
   };
 
   const handleBatchClick = (unitId, bIdx, e) => {
     e.stopPropagation();
     sfxService.playTap();
     if (expandedUnitId !== unitId) {
-      setExpandedUnitId(unitId);
+      setSearchParams({ view: 'roadmap', level: selectedLevel, unit: unitId }, { replace: true });
     }
     setSelectedBatches((prev) => ({
       ...prev,
@@ -327,10 +338,7 @@ export function HomePage() {
                 type="button"
                 role="tab"
                 aria-selected={selectedLevel === lvl}
-                onClick={() => {
-                  sfxService.playTap();
-                  setSelectedLevel(lvl);
-                }}
+                onClick={() => handleSelectLevel(lvl)}
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap select-none cursor-pointer ${
                   selectedLevel === lvl
                     ? 'bg-[var(--primary)] text-white shadow-xs'
@@ -559,7 +567,9 @@ export function HomePage() {
                               onClick={(e) => {
                                 e.stopPropagation();
                                 sfxService.playTap();
-                                navigate(`/story/${unit.id}/${activeBatchIdx}`);
+                                navigate(`/story/${unit.id}/${activeBatchIdx}`, {
+                                  state: { returnTo: currentFullPath },
+                                });
                               }}
                             >
                               Read Story
@@ -585,7 +595,9 @@ export function HomePage() {
                             onClick={(e) => {
                               e.stopPropagation();
                               sfxService.playTap();
-                              navigate(`/learn/${unit.id}/${activeBatchIdx}`);
+                              navigate(`/learn/${unit.id}/${activeBatchIdx}`, {
+                                state: { returnTo: currentFullPath },
+                              });
                             }}
                           >
                             {isBatchFiltered
@@ -625,7 +637,8 @@ export function HomePage() {
                               e.stopPropagation();
                               sfxService.playTap();
                               navigate(
-                                `/learn/${activeBatchUnlockInfo.nextPlayable.unitId}/${activeBatchUnlockInfo.nextPlayable.batchIndex}`
+                                `/learn/${activeBatchUnlockInfo.nextPlayable.unitId}/${activeBatchUnlockInfo.nextPlayable.batchIndex}`,
+                                { state: { returnTo: currentFullPath } }
                               );
                             }}
                             className="text-xs font-bold font-bengali text-[var(--primary-text)] hover:underline cursor-pointer whitespace-nowrap"
@@ -653,7 +666,9 @@ export function HomePage() {
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   sfxService.playTap();
-                                  navigate(`/story/${unit.id}/capstone/${capIdx}`);
+                                  navigate(`/story/${unit.id}/capstone/${capIdx}`, {
+                                    state: { returnTo: currentFullPath },
+                                  });
                                 }}
                                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--primary-subtle)] text-[var(--primary-text)] border border-[var(--border)] hover:border-[var(--primary)] transition-colors cursor-pointer"
                               >
@@ -818,7 +833,9 @@ export function HomePage() {
               data-testid="zen-start-learning-btn"
               onClick={() => {
                 sfxService.playTap();
-                navigate(`/learn/${heroTarget.unit.id}/${heroTarget.batchIndex}`);
+                navigate(`/learn/${heroTarget.unit.id}/${heroTarget.batchIndex}`, {
+                  state: { returnTo: '/home' },
+                });
               }}
             >
               Start Learning
@@ -959,7 +976,9 @@ export function HomePage() {
               onClick={() => {
                 if (!storyTrack.runningStory) return;
                 sfxService.playTap();
-                navigate(storyTrack.runningStory.route);
+                navigate(storyTrack.runningStory.route, {
+                  state: { returnTo: '/home' },
+                });
               }}
               className="group rounded-2xl bg-[var(--surface-hover)]/70 hover:bg-[var(--surface-hover)] border border-[var(--border-light)] hover:border-[var(--primary)]/40 p-4 md:p-4 lg:p-5 flex flex-col justify-between gap-2 lg:gap-2.5 text-left transition-all cursor-pointer"
             >

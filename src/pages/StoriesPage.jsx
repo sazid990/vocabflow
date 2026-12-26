@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation, useSearchParams } from 'react-router-dom';
 import {
   BookOpen,
   Search,
@@ -27,13 +27,19 @@ const CEFR_LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1'];
 
 export function StoriesPage() {
   const navigate = useNavigate();
-  const [selectedLevel, setSelectedLevel] = useState('A0');
+  const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const urlLevel = searchParams.get('level');
+  const selectedLevel = CEFR_LEVELS.includes(urlLevel) ? urlLevel : 'A0';
+  const defaultUnitId = vocabService.getUnitsByLevel(selectedLevel)[0]?.id || 'u001';
+  const urlUnit = searchParams.get('unit');
+  const expandedUnitId = urlUnit === 'none' ? null : urlUnit || defaultUnitId;
+  const currentStoriesFullPath = `${location.pathname}${location.search}`;
   const [stories, setStories] = useState([]);
   const [capstones, setCapstones] = useState([]);
   const [completedStories, setCompletedStories] = useState([]);
   const [completedBatches, setCompletedBatches] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
-  const [expandedUnitId, setExpandedUnitId] = useState('u001');
   const [isLoading, setIsLoading] = useState(true);
 
   const allUnits = useMemo(() => vocabService.getAllUnits(), []);
@@ -69,11 +75,12 @@ export function StoriesPage() {
 
   const handleSelectLevel = (lvl) => {
     sfxService.playTap();
-    setSelectedLevel(lvl);
     setSearchQuery('');
     setIsLoading(true);
     const nextUnits = vocabService.getUnitsByLevel(lvl);
-    setExpandedUnitId(nextUnits[0]?.id || null);
+    const params = { level: lvl };
+    if (nextUnits[0]?.id) params.unit = nextUnits[0].id;
+    setSearchParams(params, { replace: true });
   };
 
   const completedBatchesSet = useMemo(
@@ -304,7 +311,11 @@ export function StoriesPage() {
                       type="button"
                       onClick={() => {
                         sfxService.playTap();
-                        setExpandedUnitId((prev) => (prev === unit.id ? null : unit.id));
+                        const nextUnit = expandedUnitId === unit.id ? 'none' : unit.id;
+                        setSearchParams(
+                          { level: selectedLevel, unit: nextUnit },
+                          { replace: true }
+                        );
                       }}
                       className="w-full flex items-center justify-between gap-3 text-left cursor-pointer"
                     >
@@ -413,7 +424,9 @@ export function StoriesPage() {
                                       type="button"
                                       onClick={() => {
                                         sfxService.playTap();
-                                        navigate(`/learn/${ep.unit_id}/${ep.batch_index}`);
+                                        navigate(`/learn/${ep.unit_id}/${ep.batch_index}`, {
+                                          state: { returnTo: currentStoriesFullPath },
+                                        });
                                       }}
                                       className="w-full py-2.5 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all touch-target cursor-pointer bg-[var(--surface-hover)] border border-[var(--border)] text-[var(--primary-text)] hover:border-[var(--primary)]"
                                     >
@@ -427,7 +440,9 @@ export function StoriesPage() {
                                     type="button"
                                     onClick={() => {
                                       sfxService.playTap();
-                                      navigate(`/story/${ep.unit_id}/${ep.batch_index}`);
+                                      navigate(`/story/${ep.unit_id}/${ep.batch_index}`, {
+                                        state: { returnTo: currentStoriesFullPath },
+                                      });
                                     }}
                                     className={`w-full py-2.5 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all touch-target cursor-pointer ${
                                       isStoryDone
@@ -554,7 +569,8 @@ export function StoriesPage() {
                                           onClick={() => {
                                             sfxService.playTap();
                                             navigate(
-                                              `/learn/${cp.unit_id}/${unitProgress.nextIncompleteBatchIndex}`
+                                              `/learn/${cp.unit_id}/${unitProgress.nextIncompleteBatchIndex}`,
+                                              { state: { returnTo: currentStoriesFullPath } }
                                             );
                                           }}
                                           className="w-full py-2.5 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all touch-target cursor-pointer bg-[var(--surface-hover)] border border-[var(--border)] text-[var(--primary-text)] hover:border-[var(--primary)]"
@@ -571,7 +587,9 @@ export function StoriesPage() {
                                         type="button"
                                         onClick={() => {
                                           sfxService.playTap();
-                                          navigate(`/story/${cp.unit_id}/capstone/${cIdx}`);
+                                          navigate(`/story/${cp.unit_id}/capstone/${cIdx}`, {
+                                            state: { returnTo: currentStoriesFullPath },
+                                          });
                                         }}
                                         className={`w-full py-2.5 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all touch-target cursor-pointer ${
                                           isCapDone

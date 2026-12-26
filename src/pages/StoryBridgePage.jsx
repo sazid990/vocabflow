@@ -13,7 +13,7 @@
  */
 
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Volume2,
@@ -49,6 +49,7 @@ import {
 } from '../components/story/StoryGrammarCards';
 import { CEFRBadge } from '../components/common/CEFRBadge';
 import { ThemeSwitcher } from '../components/common/ThemeSwitcher';
+import { StoryAudioControls } from '../components/story/StoryAudioControls';
 import { getDisplaySyllables } from '../utils/gameUtils';
 import {
   validateConversionAnswer,
@@ -401,6 +402,17 @@ function StoryReaderStage({ story, unit, unitWords, isCapstone, capstoneIndex, s
     stopStoryNarration();
   }, [stopStoryNarration]);
 
+  const handleLiveSpeechChange = useCallback(() => {
+    if (playbackStatus === 'playing') {
+      const currentLine = pausedLineIndexRef.current || 0;
+      if (readAlongModeRef.current) {
+        startReadAlongFrom(currentLine);
+      } else {
+        startNarrationFrom(currentLine);
+      }
+    }
+  }, [playbackStatus, startNarrationFrom, startReadAlongFrom]);
+
   useEffect(() => {
     return () => {
       narrationRunIdRef.current += 1;
@@ -487,9 +499,31 @@ function StoryReaderStage({ story, unit, unitWords, isCapstone, capstoneIndex, s
           isNarrating={isNarratingActive}
           showBengaliAssist={showBengaliAssist}
           onWordTap={handleWordTap}
+          audioControls={
+            <StoryAudioControls
+              testIdPrefix="story-audio"
+              onSettingChange={handleLiveSpeechChange}
+            />
+          }
         />
       ) : (
         <div className="space-y-4 md:space-y-6">
+          {/* Batch Story English Story Audio Bar (US | UK + Slow | Medium | Normal) */}
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-[var(--card-shadow)]">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-[var(--primary-text)]">
+                English Story
+              </span>
+              <span className="text-xs font-bengali text-[var(--text-muted)]">
+                ভয়েস ও গতি
+              </span>
+            </div>
+            <StoryAudioControls
+              testIdPrefix="story-audio"
+              onSettingChange={handleLiveSpeechChange}
+            />
+          </div>
+
           <div className="space-y-3 md:space-y-3.5">
             {(story.story_lines || []).map((line, i) => (
               <StoryLine
@@ -854,6 +888,8 @@ function ConversionExercise({
               {completedIndices ? completedIndices.size : 0}/{total}
             </span>
           </div>
+
+          <StoryAudioControls testIdPrefix="bridge-audio" />
 
           {!validation && (
           <div className="flex items-center gap-1 p-1 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)]">
@@ -1443,6 +1479,7 @@ function CompletionScreen({
   showBengaliAssist,
   showCheers,
   nextTarget,
+  returnTo,
   onGoHome,
   onNextBatch,
 }) {
@@ -1511,7 +1548,9 @@ function CompletionScreen({
             type="button"
             onClick={() => {
               sfxService.playTap();
-              navigate(`/story/${unitId}/capstone/1`);
+              navigate(`/story/${unitId}/capstone/1`, {
+                state: returnTo ? { returnTo } : undefined,
+              });
             }}
             className="w-full py-3.5 px-5 rounded-2xl bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm touch-target cursor-pointer transition-all"
           >
@@ -1629,6 +1668,12 @@ function LockedStoryGuard({
 
 function StoryBridgeContent({ unitId, batchIndex, isCapstone, capstoneIndex }) {
   const navigate = useNavigate();
+  const location = useLocation();
+  const rawReturnTo = location.state?.returnTo;
+  const returnTo =
+    typeof rawReturnTo === 'string' && rawReturnTo.startsWith('/') && !rawReturnTo.startsWith('//')
+      ? rawReturnTo
+      : null;
   const unit = vocabService.getUnitById(unitId);
   const unitWords = useMemo(
     () => (isCapstone ? vocabService.getWordsForUnit(unitId) : vocabService.getWordsForBatch(unitId, batchIndex)),
@@ -1718,18 +1763,29 @@ function StoryBridgeContent({ unitId, batchIndex, isCapstone, capstoneIndex }) {
     }
   }, [isCapstone, unitId, batchIndex, capstoneIndex]);
 
-  const goHome = () => {
+  const goBackToOrigin = () => {
     sfxService.playTap();
-    navigate('/home');
+    ttsService.cancel();
+    if (returnTo) {
+      navigate(returnTo);
+    } else if (window.history.length > 1 && window.history.state?.idx > 0) {
+      navigate(-1);
+    } else {
+      navigate('/stories');
+    }
   };
+
+  const goHome = goBackToOrigin;
 
   const goNextBatch = () => {
     if (!nextTarget) {
-      goHome();
+      goBackToOrigin();
       return;
     }
     sfxService.playTap();
-    navigate(`/learn/${nextTarget.unitId}/${nextTarget.batchIndex}`);
+    navigate(`/learn/${nextTarget.unitId}/${nextTarget.batchIndex}`, {
+      state: returnTo ? { returnTo } : undefined,
+    });
   };
 
   if (!unit) {
@@ -1781,12 +1837,13 @@ function StoryBridgeContent({ unitId, batchIndex, isCapstone, capstoneIndex }) {
       >
         <button
           type="button"
-          onClick={goHome}
+          data-testid="story-back-btn"
+          onClick={goBackToOrigin}
           className="p-2 rounded-xl text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface)] transition-all touch-target cursor-pointer"
-          title="Return Home"
-          aria-label="Return Home"
+          title="ফিরে যান"
+          aria-label="ফিরে যান"
         >
-          <Home className="w-5 h-5" />
+          <ArrowLeft className="w-5 h-5" />
         </button>
 
         {/* Stage progress bars */}
@@ -1829,12 +1886,11 @@ function StoryBridgeContent({ unitId, batchIndex, isCapstone, capstoneIndex }) {
             unitProgress={unitProgress}
             onStartVocabulary={(targetBatchIdx) => {
               sfxService.playTap();
-              navigate(`/learn/${unit.id}/${targetBatchIdx}`);
+              navigate(`/learn/${unit.id}/${targetBatchIdx}`, {
+                state: returnTo ? { returnTo } : undefined,
+              });
             }}
-            onBackToStories={() => {
-              sfxService.playTap();
-              navigate('/stories');
-            }}
+            onBackToStories={goBackToOrigin}
           />
         ) : (
           <AnimatePresence mode="wait">
@@ -1897,6 +1953,7 @@ function StoryBridgeContent({ unitId, batchIndex, isCapstone, capstoneIndex }) {
                 showBengaliAssist={showBengaliAssist}
                 showCheers={showCheers}
                 nextTarget={nextTarget}
+                returnTo={returnTo}
                 onGoHome={goHome}
                 onNextBatch={goNextBatch}
               />

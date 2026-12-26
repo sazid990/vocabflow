@@ -1,11 +1,12 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Trophy, ArrowRight, RotateCcw, Home, BookOpen, Lock } from 'lucide-react';
+import { Trophy, ArrowLeft, ArrowRight, RotateCcw, Home, BookOpen, Lock } from 'lucide-react';
 import { vocabService } from '../services/vocabService';
 import { storageService } from '../services/storageService';
 import { srsService } from '../services/srsService';
 import { sfxService } from '../services/sfxService';
+import { ttsService } from '../services/ttsService';
 import { getUnitCapstoneStories, isStoryLevelAvailable } from '../services/storyService';
 import { getBatchUnlockInfo, getNextSequentialTarget } from '../services/progressionService';
 import { getMilestoneProgress } from '../constants/milestones';
@@ -53,6 +54,24 @@ export function LearnSessionPage() {
 
 function LearnSessionContent({ unitId, batchIndex, sessionKey }) {
   const navigate = useNavigate();
+  const location = useLocation();
+  const rawReturnTo = location.state?.returnTo;
+  const returnTo =
+    typeof rawReturnTo === 'string' && rawReturnTo.startsWith('/') && !rawReturnTo.startsWith('//')
+      ? rawReturnTo
+      : null;
+
+  const handleExitToOrigin = () => {
+    sfxService.playTap();
+    ttsService.cancel();
+    if (returnTo) {
+      navigate(returnTo);
+    } else if (window.history.length > 1 && window.history.state?.idx > 0) {
+      navigate(-1);
+    } else {
+      navigate('/home');
+    }
+  };
 
   const unit = vocabService.getUnitById(unitId);
   const words = useMemo(() => {
@@ -335,14 +354,17 @@ function LearnSessionContent({ unitId, batchIndex, sessionKey }) {
       <div className="w-full max-w-lg mx-auto flex items-center justify-between gap-4 mb-4">
         <button
           type="button"
+          data-testid="learn-back-btn"
           onClick={() => {
             sfxService.playTap();
+            ttsService.cancel();
             setShowExitModal(true);
           }}
           className="p-2 rounded-xl text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface)] transition-all touch-target cursor-pointer"
-          title="Quit session"
+          title="ফিরে যান"
+          aria-label="ফিরে যান"
         >
-          <X className="w-5 h-5" />
+          <ArrowLeft className="w-5 h-5" />
         </button>
 
         <div className="flex-1">
@@ -588,7 +610,9 @@ function LearnSessionContent({ unitId, batchIndex, sessionKey }) {
                     type="button"
                     onClick={() => {
                       sfxService.playTap();
-                      navigate(`/story/${unitId}/${batchIndex}`);
+                      navigate(`/story/${unitId}/${batchIndex}`, {
+                        state: returnTo ? { returnTo } : undefined,
+                      });
                     }}
                     className={`w-full py-3.5 px-5 rounded-2xl font-bold text-sm lg:text-base flex items-center justify-center gap-2 transition-all touch-target cursor-pointer ${
                       !isStoryCompleted
@@ -620,7 +644,9 @@ function LearnSessionContent({ unitId, batchIndex, sessionKey }) {
                             type="button"
                             onClick={() => {
                               sfxService.playTap();
-                              navigate(`/story/${unitId}/capstone/${cIdx}`);
+                              navigate(`/story/${unitId}/capstone/${cIdx}`, {
+                                state: returnTo ? { returnTo } : undefined,
+                              });
                             }}
                             className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--primary)] text-left transition-all cursor-pointer flex flex-col justify-between gap-2"
                           >
@@ -647,7 +673,9 @@ function LearnSessionContent({ unitId, batchIndex, sessionKey }) {
                     type="button"
                     onClick={() => {
                       sfxService.playTap();
-                      navigate(`/learn/${nextTarget.unitId}/${nextTarget.batchIndex}`);
+                      navigate(`/learn/${nextTarget.unitId}/${nextTarget.batchIndex}`, {
+                        state: returnTo ? { returnTo } : undefined,
+                      });
                     }}
                     className={`w-full py-3.5 px-5 rounded-2xl font-bold text-sm lg:text-base flex items-center justify-center gap-2 transition-all touch-target cursor-pointer ${
                       !batchStory || isStoryCompleted
@@ -662,14 +690,11 @@ function LearnSessionContent({ unitId, batchIndex, sessionKey }) {
 
                 <button
                   type="button"
-                  onClick={() => {
-                    sfxService.playTap();
-                    navigate('/home');
-                  }}
+                  onClick={handleExitToOrigin}
                   className="w-full py-3 px-5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] text-[var(--text)] font-bold text-xs lg:text-sm flex items-center justify-center gap-2 hover:bg-[var(--surface)] transition-all touch-target cursor-pointer"
                 >
                   <Home className="w-4 h-4" />
-                  <span>Return to Learning Roadmap</span>
+                  <span>{returnTo?.includes('view=roadmap') ? 'Return to Learning Roadmap' : returnTo === '/stories' || returnTo?.startsWith('/stories?') ? 'Return to Stories' : 'Return Home'}</span>
                 </button>
               </div>
             </motion.div>
@@ -709,10 +734,8 @@ function LearnSessionContent({ unitId, batchIndex, sessionKey }) {
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  sfxService.playTap();
-                  navigate('/home');
-                }}
+                data-testid="learn-confirm-exit-btn"
+                onClick={handleExitToOrigin}
                 className="py-2.5 px-3 rounded-xl bg-rose-600 text-white text-xs font-bold touch-target cursor-pointer"
               >
                 Exit Session
