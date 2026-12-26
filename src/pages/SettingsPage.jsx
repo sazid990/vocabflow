@@ -323,26 +323,36 @@ export function SettingsPage() {
 
         {/* Daily Study Goal */}
         <div className="space-y-2">
-          <div className="flex items-center justify-between gap-2">
-            <label className="text-xs font-bold text-[var(--text)] block">
-              Daily Study Goal
-            </label>
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <div className="flex items-center gap-2">
+              <label className="text-xs font-bold text-[var(--text)] block">
+                Daily Study Goal
+              </label>
+              <span
+                data-testid="settings-active-daily-goal"
+                className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[var(--primary-subtle)] text-[var(--primary-text)]"
+              >
+                {preferences.dailyGoal} / day
+              </span>
+            </div>
             <span className="text-[11px] font-bengali text-[var(--text-muted)]">
               নতুন শব্দ + রিভিউ + স্টোরি গণনা হয়
             </span>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
             {[
-              { count: 5, pace: 'Easy Start' },
+              { count: 5, pace: 'Easy' },
               { count: 10, pace: 'Beginner' },
               { count: 15, pace: 'Steady' },
               { count: 20, pace: 'Dedicated' },
+              { count: 30, pace: 'Intense' },
+              { count: 50, pace: 'Master' },
             ].map((item) => (
               <button
                 key={item.count}
                 type="button"
                 onClick={() => handleGoalChange(item.count)}
-                className={`p-3 rounded-2xl border text-center transition-all touch-target select-none cursor-pointer ${
+                className={`p-2.5 rounded-2xl border text-center transition-all touch-target select-none cursor-pointer ${
                   preferences.dailyGoal === item.count
                     ? 'bg-[var(--primary-subtle)] border-[var(--primary)] text-[var(--primary-text)] font-bold ring-1 ring-[var(--primary)]'
                     : 'bg-[var(--surface-hover)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'

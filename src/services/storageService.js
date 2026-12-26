@@ -542,6 +542,17 @@ export const storageService = {
   },
 
   // ─── Completed Stories (Phase 3 Story & Speaking Bridge) ───
+  getCompletedStoriesSync() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.COMPLETED_STORIES);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  },
+
   async getCompletedStories() {
     const raw = await safeGet(STORAGE_KEYS.COMPLETED_STORIES, []);
     return Array.isArray(raw) ? raw : [];

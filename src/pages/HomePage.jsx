@@ -9,6 +9,9 @@ import {
   Lock,
   Map as MapIcon,
   Trophy,
+  Pencil,
+  Check,
+  X,
 } from 'lucide-react';
 import { Button } from '../components/common/Button';
 import { ProgressBar } from '../components/common/ProgressBar';
@@ -21,6 +24,7 @@ import { sfxService } from '../services/sfxService';
 import { useAuth } from '../context/useAuth';
 import {
   getUnitBatchProgress,
+  getGlobalStoryTrack,
   isBatchStoryUnlocked,
   isStoryLevelAvailable,
 } from '../services/storyService';
@@ -33,6 +37,9 @@ import {
 } from '../services/progressionService';
 
 const LEVELS = ['All', 'A0', 'A1', 'A2', 'B1', 'B2', 'C1'];
+const GOAL_PRESETS = [10, 15, 20, 30, 50];
+const MIN_GOAL = 5;
+const MAX_GOAL = 200;
 
 function getTimeGreeting() {
   const hour = new Date().getHours();
@@ -78,6 +85,12 @@ export function HomePage() {
   const [completedBatches, setCompletedBatches] = useState(
     () => storageService.getCompletedBatchesSync()
   );
+  const [completedStories, setCompletedStories] = useState(
+    () => storageService.getCompletedStoriesSync()
+  );
+  const [isEditingGoal, setIsEditingGoal] = useState(false);
+  const [goalDraft, setGoalDraft] = useState('');
+  const [goalError, setGoalError] = useState('');
   const [isRoadmapOpen, setIsRoadmapOpen] = useState(false);
   const [expandedUnitId, setExpandedUnitId] = useState(null);
   const [selectedBatches, setSelectedBatches] = useState({});
@@ -85,20 +98,23 @@ export function HomePage() {
   const [isDetailOpen, setIsDetailOpen] = useState(false);
 
   const greeting = useMemo(() => getTimeGreeting(), []);
-  const totalUnitCount = useMemo(() => vocabService.getAllUnits().length, []);
+  const allUnits = useMemo(() => vocabService.getAllUnits(), []);
+  const totalUnitCount = allUnits.length;
 
   useEffect(() => {
     let active = true;
     Promise.all([
       storageService.getUserStats(),
       storageService.getCompletedBatches(),
+      storageService.getCompletedStories(),
       storageService.getUserPreferences(),
       storageService.getDailyChallengeState(),
     ])
-      .then(([stats, batches, prefs, dailyState]) => {
+      .then(([stats, batches, stories, prefs, dailyState]) => {
         if (!active) return;
         if (stats) setUserStats(stats);
         if (batches) setCompletedBatches(batches);
+        if (Array.isArray(stories)) setCompletedStories(stories);
         if (dailyState) setDailyChallenge(dailyState);
         if (prefs?.startingLevel) {
           setStartingLevel(prefs.startingLevel);
@@ -147,6 +163,11 @@ export function HomePage() {
     [completedBatches]
   );
 
+  const storyTrack = useMemo(
+    () => getGlobalStoryTrack(allUnits, completedStories),
+    [allUnits, completedStories]
+  );
+
   // Hero always tracks the user's primary starting level (calm single-focus target)
   const heroTarget = useMemo(
     () => getHeroTarget(startingLevel, startingLevel, completedBatchesSet),
@@ -166,6 +187,35 @@ export function HomePage() {
   const dailyActivityTotal = newWordsToday + reviewsToday + storiesToday * 5;
   const goalTarget = userStats.dailyGoal || 10;
   const goalReached = dailyActivityTotal >= goalTarget;
+
+  const openGoalEditor = () => {
+    sfxService.playTap();
+    setGoalDraft(String(goalTarget));
+    setGoalError('');
+    setIsEditingGoal(true);
+  };
+
+  const closeGoalEditor = () => {
+    sfxService.playTap();
+    setGoalError('');
+    setIsEditingGoal(false);
+  };
+
+  const saveDailyGoal = async (rawValue) => {
+    const parsed = Number.parseInt(String(rawValue), 10);
+    if (!Number.isFinite(parsed) || parsed < MIN_GOAL || parsed > MAX_GOAL) {
+      setGoalError(`${MIN_GOAL}–${MAX_GOAL} এর মধ্যে সংখ্যা দিন`);
+      return;
+    }
+    sfxService.playTap();
+    setGoalError('');
+    setUserStats((prev) => ({ ...prev, dailyGoal: parsed }));
+    setIsEditingGoal(false);
+    await Promise.all([
+      storageService.updateUserStats({ dailyGoal: parsed }),
+      storageService.updateUserPreferences({ dailyGoal: parsed }),
+    ]);
+  };
 
   const challengeSubtitle = dailyChallenge.claimed
     ? 'Claimed today ✓'
@@ -209,7 +259,7 @@ export function HomePage() {
     return (
       <div
         data-testid="roadmap-view"
-        className="w-full max-w-2xl lg:max-w-3xl mx-auto py-2 sm:py-4 space-y-5"
+        className="w-full max-w-3xl lg:max-w-4xl mx-auto py-2 sm:py-4 space-y-5"
       >
         {/* Top Back Header */}
         <div className="flex items-center justify-between gap-3">
@@ -627,29 +677,29 @@ export function HomePage() {
   return (
     <div
       data-testid="zen-home-view"
-      className="flex-1 flex flex-col justify-center w-full max-w-xl lg:max-w-2xl mx-auto py-1 sm:py-6 md:py-12"
+      className="flex-1 flex flex-col justify-center w-full max-w-xl md:max-w-4xl xl:max-w-5xl mx-auto py-0.5 sm:py-4 md:py-2 lg:py-4 md:px-2 lg:px-4"
     >
-      <div className="space-y-3.5 sm:space-y-6 md:space-y-7">
+      <div className="space-y-2.5 sm:space-y-4 lg:space-y-5">
         {/* A. Minimal Time-Aware Bilingual Greeting */}
         <p
           data-testid="zen-greeting"
-          className="text-center text-[13px] sm:text-base font-medium text-[var(--text-muted)] tracking-tight"
+          className="text-center text-xs sm:text-base lg:text-lg font-medium text-[var(--text-muted)] tracking-tight"
         >
           <span>{greeting.en}</span>
           <span className="mx-2 opacity-50">•</span>
           <span className="font-bengali">{greeting.bn}</span>
         </p>
 
-        {/* B. Single Centered Hero Focus Card */}
+        {/* B. Centered Hero Focus Card (Spacious Desktop Proportions + Dual Tracks) */}
         <section
           aria-label="Next lesson focus"
           data-testid="zen-hero-card"
-          className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-[var(--card-shadow)] p-5 sm:p-8 lg:p-10 space-y-4 sm:space-y-6 transition-colors"
+          className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-[var(--card-shadow)] p-3.5 sm:p-6 md:p-7 lg:p-8 space-y-2.5 sm:space-y-5 lg:space-y-5 transition-colors"
         >
-          <div className="space-y-2 sm:space-y-3 text-center">
+          <div className="space-y-1 sm:space-y-2.5 text-center max-w-2xl mx-auto">
             {/* Subtle Eyebrow + Level Badge */}
             <div className="inline-flex items-center justify-center gap-2">
-              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[var(--secondary)]">
+              <span className="text-[10.5px] sm:text-xs font-bold uppercase tracking-widest text-[var(--secondary)]">
                 {heroTarget.isAllCompleted
                   ? `ALL MASTERED • UNIT ${heroUnitNumber}`
                   : `NEXT UP • UNIT ${heroUnitNumber}`}
@@ -658,19 +708,19 @@ export function HomePage() {
             </div>
 
             {/* High-Contrast Unit Title & Bangla Subtitle */}
-            <div className="space-y-1 sm:space-y-1.5">
-              <h2 className="text-[22px] sm:text-3xl font-black text-[var(--text)] tracking-tight leading-snug">
+            <div className="space-y-0.5 sm:space-y-1.5">
+              <h2 className="text-[20px] sm:text-3xl lg:text-4xl font-black text-[var(--text)] tracking-tight leading-tight sm:leading-snug">
                 {stripUnitPrefixEn(heroTarget.unit?.title)}
               </h2>
               {heroTarget.unit?.title_bn && (
-                <p className="text-[13px] sm:text-base font-bengali text-[var(--text-muted)] leading-relaxed">
+                <p className="text-[12.5px] sm:text-base lg:text-lg font-bengali text-[var(--text-muted)] leading-snug sm:leading-relaxed">
                   {stripUnitPrefixBn(heroTarget.unit.title_bn)}
                 </p>
               )}
             </div>
 
             {/* Concise Batch Line */}
-            <p className="text-xs sm:text-sm font-semibold text-[var(--primary-text)] pt-0.5">
+            <p className="text-xs sm:text-sm lg:text-base font-semibold text-[var(--primary-text)]">
               {heroTarget.isAllCompleted
                 ? 'Review Batch 1 • Keep it sharp'
                 : heroUnitDoneCount > 0
@@ -679,69 +729,243 @@ export function HomePage() {
             </p>
           </div>
 
-          {/* Primary Royal-Blue CTA Button */}
-          <Button
-            fullWidth
-            variant="primary"
-            size="lg"
-            icon={Play}
-            data-testid="zen-start-learning-btn"
-            onClick={() => {
-              sfxService.playTap();
-              navigate(`/learn/${heroTarget.unit.id}/${heroTarget.batchIndex}`);
-            }}
-          >
-            Start Learning
-          </Button>
+          {/* Primary CTA Button */}
+          <div className="w-full md:max-w-md md:mx-auto">
+            <Button
+              fullWidth
+              variant="primary"
+              size="md"
+              className="sm:text-base sm:py-3 sm:min-h-[48px]"
+              icon={Play}
+              data-testid="zen-start-learning-btn"
+              onClick={() => {
+                sfxService.playTap();
+                navigate(`/learn/${heroTarget.unit.id}/${heroTarget.batchIndex}`);
+              }}
+            >
+              Start Learning
+            </Button>
+          </div>
 
-          {/* Subtle Integrated Daily Goal Indicator */}
-          <div className="pt-3.5 sm:pt-5 border-t border-[var(--border-light)] space-y-1.5 sm:space-y-2">
-            <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
-              <span
-                data-testid="daily-goal-counter"
-                className="font-medium text-[var(--text-muted)]"
-              >
-                Goal:{' '}
-                <strong className="font-mono font-bold text-[var(--text)]">
-                  {dailyActivityTotal} / {goalTarget}
-                </strong>{' '}
-                today
-              </span>
-              {goalReached && (
-                <span className="text-xs font-semibold text-[var(--primary-text)]">
-                  Reached ✓
+          {/* Dual Progress Tracks: Vocabulary Track (Inline Editable Goal) + Story Track (Auto Read-Only) */}
+          <div className="pt-2.5 sm:pt-4 lg:pt-5 border-t border-[var(--border-light)] grid grid-cols-1 md:grid-cols-2 items-start gap-2 sm:gap-4 lg:gap-5">
+            {/* A. Vocabulary Track — Inline Editable Daily Goal */}
+            <div
+              data-testid="vocab-track-card"
+              className="rounded-2xl bg-[var(--surface-hover)]/70 border border-[var(--border-light)] p-2.5 sm:p-4 lg:p-5 flex flex-col justify-between gap-1.5 sm:gap-2.5"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs sm:text-sm font-bold font-bengali text-[var(--text)]">
+                  ভোকেবুলারি ট্র্যাক
                 </span>
+                {!isEditingGoal ? (
+                  <button
+                    type="button"
+                    data-testid="vocab-goal-edit-btn"
+                    onClick={openGoalEditor}
+                    aria-label="Edit daily vocabulary goal"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg text-[11px] sm:text-xs font-bold font-bengali text-[var(--primary-text)] bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--primary)]/50 transition-colors cursor-pointer"
+                  >
+                    <Pencil className="w-3 h-3 shrink-0" />
+                    <span>লক্ষ্য বদলান</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    data-testid="vocab-goal-cancel-btn"
+                    onClick={closeGoalEditor}
+                    aria-label="Cancel editing goal"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-semibold text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                    <span>Cancel</span>
+                  </button>
+                )}
+              </div>
+
+              <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
+                <span
+                  data-testid="daily-goal-counter"
+                  className="font-medium text-[var(--text-muted)]"
+                >
+                  <strong className="font-mono font-bold text-[var(--text)]">
+                    {dailyActivityTotal} / {goalTarget}
+                  </strong>{' '}
+                  words today
+                </span>
+                {goalReached && (
+                  <span className="text-[11px] font-semibold text-[var(--primary-text)]">
+                    Reached ✓
+                  </span>
+                )}
+              </div>
+
+              <ProgressBar
+                value={dailyActivityTotal}
+                max={goalTarget}
+                color={goalReached ? 'success' : 'primary'}
+                height="h-1.5 sm:h-2"
+              />
+
+              {/* Inline Goal Editor (Presets 10/15/20/30/50 + Custom 5–200) */}
+              {isEditingGoal && (
+                <div
+                  data-testid="vocab-goal-editor"
+                  className="pt-2 border-t border-[var(--border-light)] space-y-2"
+                >
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {GOAL_PRESETS.map((preset) => (
+                      <button
+                        key={preset}
+                        type="button"
+                        data-testid={`vocab-goal-preset-${preset}`}
+                        onClick={() => saveDailyGoal(preset)}
+                        className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold border transition-all cursor-pointer ${
+                          goalTarget === preset
+                            ? 'bg-[var(--primary)] border-[var(--primary)] text-white sepia:text-[#FFFDF7]'
+                            : 'bg-[var(--surface)] border-[var(--border)] text-[var(--text)] hover:border-[var(--primary)]/50'
+                        }`}
+                      >
+                        {preset}
+                      </button>
+                    ))}
+                  </div>
+
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      saveDailyGoal(goalDraft);
+                    }}
+                    className="flex items-center gap-1.5"
+                  >
+                    <input
+                      type="number"
+                      min={MIN_GOAL}
+                      max={MAX_GOAL}
+                      value={goalDraft}
+                      onChange={(e) => {
+                        setGoalDraft(e.target.value);
+                        if (goalError) setGoalError('');
+                      }}
+                      data-testid="vocab-goal-input"
+                      aria-label="Custom daily word goal (5 to 200)"
+                      placeholder="5–200"
+                      className="w-24 px-2.5 py-1.5 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-xs font-mono font-bold text-[var(--text)] focus:outline-none focus:border-[var(--primary)]"
+                    />
+                    <button
+                      type="submit"
+                      data-testid="vocab-goal-save-btn"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white sepia:text-[#FFFDF7] text-xs font-bold transition-colors cursor-pointer"
+                    >
+                      <Check className="w-3.5 h-3.5" />
+                      <span>Save</span>
+                    </button>
+                  </form>
+
+                  {goalError && (
+                    <p
+                      role="alert"
+                      className="text-[11px] font-bengali font-semibold text-[#8C2D2D] dark:text-[#F0A8A8] sepia:text-[#84261E]"
+                    >
+                      {goalError}
+                    </p>
+                  )}
+                </div>
               )}
             </div>
-            <ProgressBar
-              value={dailyActivityTotal}
-              max={goalTarget}
-              color={goalReached ? 'success' : 'primary'}
-              height="h-1.5"
-            />
+
+            {/* B. Story Track — 100% Automatic, Read-Only */}
+            <button
+              type="button"
+              data-testid="story-track-card"
+              onClick={() => {
+                if (!storyTrack.runningStory) return;
+                sfxService.playTap();
+                navigate(storyTrack.runningStory.route);
+              }}
+              className="group rounded-2xl bg-[var(--surface-hover)]/70 hover:bg-[var(--surface-hover)] border border-[var(--border-light)] hover:border-[var(--primary)]/40 p-2.5 sm:p-4 lg:p-5 flex flex-col justify-between gap-1.5 sm:gap-2.5 text-left transition-all cursor-pointer"
+            >
+              <div className="flex items-center justify-between gap-2 w-full">
+                <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold font-bengali text-[var(--text)]">
+                  <BookOpen className="w-3.5 h-3.5 text-[var(--primary-text)] shrink-0" />
+                  <span>স্টোরি ট্র্যাক</span>
+                </span>
+                <span
+                  data-testid="story-track-read-link"
+                  className="text-[11px] sm:text-xs font-bold font-bengali text-[var(--primary-text)] group-hover:translate-x-0.5 transition-transform whitespace-nowrap"
+                >
+                  পড়ুন →
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 text-xs sm:text-sm w-full">
+                <span
+                  data-testid="story-track-count"
+                  className="font-medium text-[var(--text-muted)]"
+                >
+                  Completed:{' '}
+                  <strong className="font-mono font-bold text-[var(--text)]">
+                    {storyTrack.completedCount.toLocaleString('en-US')} /{' '}
+                    {storyTrack.totalStories.toLocaleString('en-US')}
+                  </strong>
+                </span>
+                {storiesToday > 0 && (
+                  <span className="text-[11px] font-semibold font-bengali text-[var(--primary-text)] whitespace-nowrap">
+                    আজ +{storiesToday}
+                  </span>
+                )}
+              </div>
+
+              <ProgressBar
+                value={storyTrack.completedCount}
+                max={storyTrack.totalStories || 1}
+                color="primary"
+                height="h-1.5 sm:h-2"
+              />
+
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs font-bengali text-[var(--text-muted)] w-full">
+                {storyTrack.allCompleted ? (
+                  <span className="font-semibold text-[var(--primary-text)]">
+                    সব {storyTrack.totalStories.toLocaleString('en-US')}টি স্টোরি সম্পন্ন 🎉
+                  </span>
+                ) : (
+                  <>
+                    <span data-testid="story-track-running" className="text-[var(--text)] font-semibold">
+                      চলমান: স্টোরি #{storyTrack.runningStory?.number.toLocaleString('en-US')}
+                    </span>
+                    <span aria-hidden="true" className="opacity-50">•</span>
+                    <span data-testid="story-track-next">
+                      {storyTrack.nextStory
+                        ? `পরবর্তী: স্টোরি #${storyTrack.nextStory.number.toLocaleString('en-US')}`
+                        : 'সর্বশেষ স্টোরি'}
+                    </span>
+                  </>
+                )}
+              </div>
+            </button>
           </div>
         </section>
 
         {/* C. Two Clean Side-by-Side Shortcut Tiles */}
-        <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+        <div className="grid grid-cols-2 gap-2 sm:gap-4 lg:gap-5">
           {/* Left Tile: Roadmap */}
           <button
             type="button"
             data-testid="shortcut-roadmap-tile"
             onClick={openRoadmap}
-            className="group rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-[var(--card-shadow)] hover:border-[var(--primary)]/40 hover:shadow-[var(--card-shadow-hover)] p-3.5 sm:p-5 text-left transition-all active:scale-[0.98] cursor-pointer space-y-2 sm:space-y-3"
+            className="group rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-[var(--card-shadow)] hover:border-[var(--primary)]/40 hover:shadow-[var(--card-shadow-hover)] p-2.5 sm:p-4 lg:p-5 text-left transition-all active:scale-[0.98] cursor-pointer flex items-center sm:block gap-2 sm:space-y-2.5"
           >
-            <div className="flex items-center justify-between gap-2">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[var(--primary-subtle)] text-[var(--primary-text)] flex items-center justify-center shrink-0">
-                <MapIcon className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
+            <div className="flex items-center justify-between gap-2 shrink-0 sm:w-full">
+              <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-xl bg-[var(--primary-subtle)] text-[var(--primary-text)] flex items-center justify-center shrink-0">
+                <MapIcon className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
               </div>
-              <ChevronRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--primary-text)] group-hover:translate-x-0.5 transition-all shrink-0" />
+              <ChevronRight className="hidden sm:block w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--primary-text)] group-hover:translate-x-0.5 transition-all shrink-0" />
             </div>
-            <div className="space-y-0.5 min-w-0">
-              <h3 className="text-sm sm:text-base font-bold text-[var(--text)] truncate">
+            <div className="space-y-0.5 min-w-0 flex-1">
+              <h3 className="text-[12px] sm:text-base lg:text-lg font-bold text-[var(--text)] truncate leading-tight">
                 Roadmap
               </h3>
-              <p className="text-[11px] sm:text-xs text-[var(--text-muted)] truncate">
+              <p className="text-[10.5px] sm:text-xs lg:text-sm text-[var(--text-muted)] truncate">
                 A0–C1 · {totalUnitCount} Units
               </p>
             </div>
@@ -755,19 +979,19 @@ export function HomePage() {
               sfxService.playTap();
               navigate('/challenges');
             }}
-            className="group rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-[var(--card-shadow)] hover:border-[var(--primary)]/40 hover:shadow-[var(--card-shadow-hover)] p-3.5 sm:p-5 text-left transition-all active:scale-[0.98] cursor-pointer space-y-2 sm:space-y-3"
+            className="group rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-[var(--card-shadow)] hover:border-[var(--primary)]/40 hover:shadow-[var(--card-shadow-hover)] p-2.5 sm:p-4 lg:p-5 text-left transition-all active:scale-[0.98] cursor-pointer flex items-center sm:block gap-2 sm:space-y-2.5"
           >
-            <div className="flex items-center justify-between gap-2">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FEF3E2] dark:bg-[#3D260D]/60 sepia:bg-[#EFE0B9] text-[#9A5B13] dark:text-[#F3BA6A] sepia:text-[#7A440E] flex items-center justify-center shrink-0">
-                <Trophy className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
+            <div className="flex items-center justify-between gap-2 shrink-0 sm:w-full">
+              <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-xl bg-[#FEF3E2] dark:bg-[#3D260D]/60 sepia:bg-[#EFE0B9] text-[#9A5B13] dark:text-[#F3BA6A] sepia:text-[#7A440E] flex items-center justify-center shrink-0">
+                <Trophy className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
               </div>
-              <ChevronRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--primary-text)] group-hover:translate-x-0.5 transition-all shrink-0" />
+              <ChevronRight className="hidden sm:block w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--primary-text)] group-hover:translate-x-0.5 transition-all shrink-0" />
             </div>
-            <div className="space-y-0.5 min-w-0">
-              <h3 className="text-sm sm:text-base font-bold text-[var(--text)] truncate">
+            <div className="space-y-0.5 min-w-0 flex-1">
+              <h3 className="text-[12px] sm:text-base lg:text-lg font-bold text-[var(--text)] whitespace-nowrap leading-tight">
                 Daily Challenges
               </h3>
-              <p className="text-[11px] sm:text-xs text-[var(--text-muted)] truncate">
+              <p className="text-[10.5px] sm:text-xs lg:text-sm text-[var(--text-muted)] truncate">
                 {challengeSubtitle}
               </p>
             </div>

@@ -347,3 +347,106 @@ export function isCapstoneStoryUnlocked(unitId, completedBatches = []) {
   if (!unitId) return false;
   return getUnitBatchProgress(unitId, completedBatches).allDone;
 }
+
+const STORY_SLOTS_PER_UNIT = [
+  { suffix: 'b0', kind: 'batch', index: 0 },
+  { suffix: 'b1', kind: 'batch', index: 1 },
+  { suffix: 'b2', kind: 'batch', index: 2 },
+  { suffix: 'b3', kind: 'batch', index: 3 },
+  { suffix: 'c0', kind: 'capstone', index: 0 },
+  { suffix: 'c1', kind: 'capstone', index: 1 },
+];
+
+/**
+ * Computes deterministic global sequential story progress (#1..#1,200)
+ * across canonical A0–C1 curriculum order (u001–u200 × [b0, b1, b2, b3, c0, c1]).
+ */
+export function getGlobalStoryTrack(units = [], completedStories = []) {
+  const safeUnits = Array.isArray(units) ? units : [];
+  const completedSet =
+    completedStories instanceof Set
+      ? completedStories
+      : new Set(Array.isArray(completedStories) ? completedStories : []);
+
+  const totalStories = safeUnits.length * STORY_SLOTS_PER_UNIT.length;
+  if (totalStories === 0) {
+    return {
+      totalStories: 0,
+      completedCount: 0,
+      allCompleted: false,
+      runningStory: null,
+      nextStory: null,
+    };
+  }
+
+  let completedCount = 0;
+  let runningStory = null;
+  let nextStory = null;
+
+  for (let uIdx = 0; uIdx < safeUnits.length; uIdx += 1) {
+    const unit = safeUnits[uIdx];
+    const unitId = unit?.id;
+    if (!unitId) continue;
+
+    for (let sIdx = 0; sIdx < STORY_SLOTS_PER_UNIT.length; sIdx += 1) {
+      const slot = STORY_SLOTS_PER_UNIT[sIdx];
+      const key = `${unitId}_${slot.suffix}`;
+      const number = uIdx * STORY_SLOTS_PER_UNIT.length + sIdx + 1;
+      const isDone = completedSet.has(key);
+
+      if (isDone) {
+        completedCount += 1;
+      } else if (!runningStory) {
+        runningStory = {
+          number,
+          key,
+          unitId,
+          level: unit.level,
+          kind: slot.kind,
+          slotIndex: slot.index,
+          route:
+            slot.kind === 'capstone'
+              ? `/story/${unitId}/capstone/${slot.index}`
+              : `/story/${unitId}/${slot.index}`,
+        };
+      } else if (!nextStory) {
+        nextStory = {
+          number,
+          key,
+          unitId,
+          level: unit.level,
+          kind: slot.kind,
+          slotIndex: slot.index,
+          route:
+            slot.kind === 'capstone'
+              ? `/story/${unitId}/capstone/${slot.index}`
+              : `/story/${unitId}/${slot.index}`,
+        };
+      }
+    }
+  }
+
+  const allCompleted = completedCount >= totalStories;
+  if (allCompleted) {
+    const lastUnit = safeUnits[safeUnits.length - 1];
+    const lastSlot = STORY_SLOTS_PER_UNIT[STORY_SLOTS_PER_UNIT.length - 1];
+    runningStory = {
+      number: totalStories,
+      key: `${lastUnit.id}_${lastSlot.suffix}`,
+      unitId: lastUnit.id,
+      level: lastUnit.level,
+      kind: lastSlot.kind,
+      slotIndex: lastSlot.index,
+      route: `/story/${lastUnit.id}/capstone/${lastSlot.index}`,
+    };
+    nextStory = null;
+  }
+
+  return {
+    totalStories,
+    completedCount,
+    allCompleted,
+    runningStory,
+    nextStory,
+  };
+}
