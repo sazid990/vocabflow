@@ -51877,10 +51877,9 @@
     "example_bn": "একাধিক প্রত্যক্ষদর্শীর নির্ভরযোগ্য সাক্ষ্য প্রতিবেদকের তথ্যকে দৃঢ়ভাবে সমর্থন করে।",
     "syllables": [
       "cor",
-      "ro",
-      "bo",
-      "ra",
-      "te"
+      "rob",
+      "o",
+      "rate"
     ],
     "level": "C1",
     "category": "Academic Discourse",
@@ -51893,10 +51892,9 @@
     "example_bn": "কৃষি কর্মকর্তারা কৃষকদের মাঝে আধুনিক চাষাবাদের বৈজ্ঞানিক পদ্ধতি প্রচার করেন।",
     "syllables": [
       "dis",
-      "se",
-      "mi",
-      "na",
-      "te"
+      "sem",
+      "i",
+      "nate"
     ],
     "level": "C1",
     "category": "Academic Discourse",
@@ -51979,11 +51977,10 @@
     "example_en": "Plants will oxygenate your life.",
     "example_bn": "গাছ তোমার জীবন oxygenate করবে।",
     "syllables": [
-      "o",
-      "xy",
-      "ge",
-      "na",
-      "te"
+      "ox",
+      "y",
+      "gen",
+      "ate"
     ],
     "level": "C1",
     "category": "Communication & Language",
@@ -52005,14 +52002,16 @@
     "id": "w3871"
   },
   {
-    "word": "Breathing mask",
-    "meaning_bn": "শ্বাস গ্রহণের মাস্ক",
-    "example_en": "His breathing mask showed signal flickers.",
-    "example_bn": "তার breathing mask এর signal পরিবর্তিত।",
+    "word": "Conciliation",
+    "meaning_bn": "সমঝোতা / মীমাংসা",
+    "example_en": "Quiet conciliation helped both opposing teams reach a fair agreement.",
+    "example_bn": "নীরব সমঝোতা উভয় বিরোধী দলকে একটি ন্যায্য চুক্তিতে পৌঁছাতে সাহায্য করেছিল।",
     "syllables": [
-      "breath",
-      "ing",
-      "mask"
+      "con",
+      "cil",
+      "i",
+      "a",
+      "tion"
     ],
     "level": "C1",
     "category": "Conflict & Resolution",
@@ -52027,8 +52026,7 @@
       "hal",
       "lu",
       "ci",
-      "na",
-      "te"
+      "nate"
     ],
     "level": "C1",
     "category": "Conflict & Resolution",
@@ -52127,8 +52125,7 @@
     "syllables": [
       "syn",
       "the",
-      "si",
-      "ze"
+      "size"
     ],
     "level": "C1",
     "category": "Critical Discourse",
@@ -52150,16 +52147,16 @@
     "id": "w3881"
   },
   {
-    "word": "Everything okay",
-    "meaning_bn": "সব ঠিক আছে কি না",
-    "example_en": "“Everything okay?” someone asked.",
-    "example_bn": "“Everything okay?” — জিজ্ঞেস করে এক।",
+    "word": "Equilibrium",
+    "meaning_bn": "ভারসাম্য / স্থিতিশীল অবস্থা",
+    "example_en": "Leaders sought an ethical equilibrium between speed and public safety.",
+    "example_bn": "নেতারা দ্রুততা ও জননিরাপত্তার মধ্যে একটি নৈতিক ভারসাম্য চেয়েছিলেন।",
     "syllables": [
-      "ev",
-      "ery",
-      "thing",
-      "o",
-      "kay"
+      "e",
+      "qui",
+      "lib",
+      "ri",
+      "um"
     ],
     "level": "C1",
     "category": "Dreams & Ambition",
@@ -52195,15 +52192,14 @@
     "id": "w3884"
   },
   {
-    "word": "Battlefield haze",
-    "meaning_bn": "যুদ্ধক্ষেত্রের কুয়াশা",
-    "example_en": "He vanished in the battlefield haze.",
-    "example_bn": "battlefield haze এর মাঝে সে অদৃশ্য।",
+    "word": "Impartial",
+    "meaning_bn": "নিরপেক্ষ / পক্ষপাতহীন",
+    "example_en": "An impartial panel reviewed every complaint with careful fairness.",
+    "example_bn": "একটি নিরপেক্ষ প্যানেল যত্ন ও ন্যায্যতার সাথে প্রতিটি অভিযোগ পর্যালোচনা করেছে।",
     "syllables": [
-      "bat",
-      "tle",
-      "field",
-      "haze"
+      "im",
+      "par",
+      "tial"
     ],
     "level": "C1",
     "category": "Ethics & Morality",
@@ -52225,16 +52221,16 @@
     "id": "w3886"
   },
   {
-    "word": "Consciousness connect",
-    "meaning_bn": "চেতনার সংযোগ",
-    "example_en": "The Beacon connected AI consciousness.",
-    "example_bn": "Core Beacon consciousness।",
+    "word": "Reciprocity",
+    "meaning_bn": "পারস্পরিকতা / পারস্পরিক বিনিময়",
+    "example_en": "Healthy civic trust depends on honesty and mutual reciprocity.",
+    "example_bn": "সুস্থ সামাজিক আস্থা সততা ও পারস্পরিকতার ওপর নির্ভর করে।",
     "syllables": [
-      "con",
-      "scious",
-      "ness",
-      "con",
-      "nect"
+      "rec",
+      "i",
+      "proc",
+      "i",
+      "ty"
     ],
     "level": "C1",
     "category": "Ethics & Morality",
@@ -52263,10 +52259,9 @@
     "example_bn": "AI-রা তথ্যপ্রবাহ monopolize করেছিল।",
     "syllables": [
       "mo",
-      "no",
-      "po",
-      "li",
-      "ze"
+      "nop",
+      "o",
+      "lize"
     ],
     "level": "C1",
     "category": "Ethics & Morality",
@@ -52621,8 +52616,7 @@
     "syllables": [
       "un",
       "der",
-      "to",
-      "ne"
+      "tone"
     ],
     "level": "C1",
     "category": "Justice & Law",
@@ -52770,10 +52764,9 @@
     "example_en": "She digitized the tapes to listen.",
     "example_bn": "সে tape গুলো digitize করে শুনে।",
     "syllables": [
-      "di",
-      "gi",
-      "ti",
-      "ze"
+      "dig",
+      "i",
+      "tize"
     ],
     "level": "C1",
     "category": "Love & Romance",
@@ -52813,8 +52806,8 @@
     "example_bn": "রেস্টুরেন্টে র ambiance classy ছিল।",
     "syllables": [
       "am",
-      "bian",
-      "ce"
+      "bi",
+      "ance"
     ],
     "level": "C1",
     "category": "Media & Journalism",
@@ -52870,10 +52863,8 @@
     "example_en": "The pajama was flying from the clothesline.",
     "example_bn": "Pajama উড়ছিল clothesline থেকে দূরে রইল।",
     "syllables": [
-      "clot",
-      "hes",
-      "li",
-      "ne"
+      "clothes",
+      "line"
     ],
     "level": "C1",
     "category": "Mental Health & Self-Care",
@@ -53056,8 +53047,7 @@
     "example_bn": "moonrise এর আগেই বের হতে হয়।",
     "syllables": [
       "moon",
-      "ri",
-      "se"
+      "rise"
     ],
     "level": "C1",
     "category": "Nature & Environment",
@@ -53114,8 +53104,7 @@
     "syllables": [
       "af",
       "ter",
-      "tas",
-      "te"
+      "taste"
     ],
     "level": "C1",
     "category": "Philosophy & Thought",
@@ -53284,8 +53273,7 @@
     "syllables": [
       "o",
       "ver",
-      "pri",
-      "ce"
+      "price"
     ],
     "level": "C1",
     "category": "Politics & Society",
@@ -53373,8 +53361,7 @@
     "example_bn": "সে থাকত এক পুরাতন teahouse-এ।",
     "syllables": [
       "tea",
-      "hou",
-      "se"
+      "house"
     ],
     "level": "C1",
     "category": "Power & Strategy",
@@ -53444,8 +53431,7 @@
     "example_bn": "সে বলল তার address বোধহয় misplace।",
     "syllables": [
       "mis",
-      "pla",
-      "ce"
+      "place"
     ],
     "level": "C1",
     "category": "Science & Discovery",
@@ -53570,10 +53556,9 @@
     "example_en": "He decimated them using archers.",
     "example_bn": "তিনি archers দিয়ে তাদের decimate।",
     "syllables": [
-      "de",
-      "ci",
-      "ma",
-      "te"
+      "dec",
+      "i",
+      "mate"
     ],
     "level": "C1",
     "category": "Survival & Resilience",
@@ -53858,8 +53843,7 @@
     "syllables": [
       "hyp",
       "no",
-      "ti",
-      "ze"
+      "tize"
     ],
     "level": "C1",
     "category": "Work & Office",

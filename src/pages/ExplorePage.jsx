@@ -339,7 +339,7 @@ export function ExplorePage() {
                     ) : null}
                   </div>
                   {syllablesText && (
-                    <p className="text-[11px] font-mono text-[var(--text-muted)] truncate">
+                    <p className="text-xs font-mono font-medium text-[var(--text)]/75 truncate">
                       {syllablesText}
                     </p>
                   )}
@@ -391,6 +391,15 @@ export function ExplorePage() {
         isOpen={isDetailOpen}
         onClose={handleDetailClose}
         isWeak={selectedWord ? weakIdsSet.has(selectedWord.id) : false}
+        onBookmarkToggled={(wordId, nextState) => {
+          setBookmarkIds((prev) =>
+            nextState
+              ? prev.includes(wordId)
+                ? prev
+                : [...prev, wordId]
+              : prev.filter((id) => id !== wordId)
+          );
+        }}
         onWeakCleared={(wordId) => {
           setWeakIds((prev) => prev.filter((id) => id !== wordId));
           setIsDetailOpen(false);

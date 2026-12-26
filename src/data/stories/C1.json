@@ -280,7 +280,7 @@
     "episode_title_bn": "পর্ব ৩: ঝড়ের পর আলোকিত শান্তি",
     "target_words": [
       "Transformation",
-      "Breathing mask",
+      "Conciliation",
       "Hallucinate",
       "Luminescent",
       "Respire"
@@ -294,10 +294,10 @@
         ]
       },
       {
-        "en": "What saved the technician from thick dust was a snug breathing mask.",
-        "bn": "ঘন ধুলো থেকে কারিগরকে যে জিনিসটি বাঁচিয়েছিল, তা ছিল একটি আঁটসাঁট শ্বাস নেওয়ার মাস্ক।",
+        "en": "What ended the long dispute between both teams was quiet conciliation.",
+        "bn": "উভয় দলের মধ্যকার দীর্ঘ বিরোধের অবসান ঘটিয়েছিল নীরব সমঝোতা।",
         "used_words": [
-          "Breathing mask"
+          "Conciliation"
         ]
       },
       {
@@ -347,23 +347,21 @@
         ]
       },
       {
-        "prompt_bn": "ঘন ধুলো থেকে তাকে যা বাঁচিয়েছিল, তা ছিল একটি শ্বাস নেওয়ার মাস্ক।",
-        "expected_en": "What saved him from dust was a breathing mask.",
+        "prompt_bn": "দীর্ঘ বিরোধের অবসান ঘটিয়েছিল নীরব সমঝোতা।",
+        "expected_en": "What ended the dispute was quiet conciliation.",
         "accepted_variants": [],
         "required_keywords": [
           "what",
-          "breathing mask"
+          "conciliation"
         ],
         "word_tiles": [
           "What",
-          "saved",
-          "him",
-          "from",
-          "dust",
+          "ended",
+          "the",
+          "dispute",
           "was",
-          "a",
-          "breathing",
-          "mask"
+          "quiet",
+          "conciliation"
         ]
       },
       {
@@ -398,8 +396,8 @@
           "bn": "ধৈর্যশীল সংলাপই দুই দলের মধ্যে অসাধারণ রূপান্তর ঘটিয়েছিল।"
         },
         {
-          "en": "What saved the technician from thick dust was a snug breathing mask.",
-          "bn": "ঘন ধুলো থেকে কারিগরকে যে জিনিসটি বাঁচিয়েছিল, তা ছিল একটি আঁটসাঁট শ্বাস নেওয়ার মাস্ক।"
+          "en": "What ended the long dispute between both teams was quiet conciliation.",
+          "bn": "উভয় দলের মধ্যকার দীর্ঘ বিরোধের অবসান ঘটিয়েছিল নীরব সমঝোতা।"
         }
       ],
       "easy_tip_bn": "নির্দিষ্ট একটি অংশকে আলাদা করে হাইলাইট করতে Cleft Sentence ব্যবহার করো!"
@@ -536,22 +534,22 @@
   {
     "unit_id": "u195",
     "batch_index": 0,
-    "episode_title_en": "Episode 1: Steady Grace Over an Alleviate",
-    "episode_title_bn": "পর্ব ১: আমেরিকানো কফির সাথে স্থির শালীনতা",
+    "episode_title_en": "Episode 1: Steady Grace and Ethical Equilibrium",
+    "episode_title_bn": "পর্ব ১: স্থির সৌজন্য ও নৈতিক ভারসাম্য",
     "target_words": [
       "Alleviate",
-      "Everything okay",
+      "Equilibrium",
       "Discernment",
       "Venerable",
-      "Battlefield haze"
+      "Impartial"
     ],
     "story_lines": [
       {
-        "en": "Over a warm Alleviate, Maya asked quietly whether everything okay meant true peace.",
-        "bn": "উষ্ণ আমেরিকানোর আড্ডায় মায়া শান্তভাবে জানতে চাইল সব ঠিক আছে বলাটা আসল শান্তি বোঝায় কি না।",
+        "en": "To alleviate public tension, Maya sought an ethical equilibrium before taking action.",
+        "bn": "জনসাধারণের উত্তেজনা কমাতে মায়া পদক্ষেপ নেওয়ার আগে একটি নৈতিক ভারসাম্য চেয়েছিলেন।",
         "used_words": [
           "Alleviate",
-          "Everything okay"
+          "Equilibrium"
         ]
       },
       {
@@ -569,10 +567,10 @@
         ]
       },
       {
-        "en": "Had scouts missed that path through the battlefield haze, their shelter would not stand now.",
-        "bn": "খোঁজকারীরা যদি যুদ্ধক্ষেত্রের কুয়াশায় ওই পথটি মিস করতেন, তবে আজ তাদের আশ্রয় থাকত না।",
+        "en": "Had leaders ignored an impartial review, trust in the council would have collapsed.",
+        "bn": "নেতারা যদি নিরপেক্ষ পর্যালোচনা উপেক্ষা করতেন, তবে পরিষদের প্রতি আস্থা ভেঙে পড়ত।",
         "used_words": [
-          "Battlefield haze"
+          "Impartial"
         ]
       },
       {
@@ -609,53 +607,43 @@
         ]
       },
       {
-        "prompt_bn": "আমেরিকানো খেতে খেতে সে শান্তভাবে জিজ্ঞাসা করল সব ঠিক আছে কি না।",
-        "expected_en": "Over an Alleviate, she asked if everything okay meant peace.",
-        "accepted_variants": [
-          "Over an Alleviate, she asked whether everything okay meant peace."
-        ],
+        "prompt_bn": "উত্তেজনা কমাতে মায়া একটি নৈতিক ভারসাম্য চেয়েছিলেন।",
+        "expected_en": "Maya sought an ethical equilibrium to alleviate tension.",
+        "accepted_variants": [],
         "required_keywords": [
-          "alleviate",
-          "everything okay"
+          "equilibrium",
+          "alleviate"
         ],
         "word_tiles": [
-          "Over",
+          "Maya",
+          "sought",
           "an",
-          "Alleviate",
-          "she",
-          "asked",
-          "if",
-          "everything",
-          "okay",
-          "meant",
-          "peace"
+          "ethical",
+          "equilibrium",
+          "to",
+          "alleviate",
+          "tension"
         ]
       },
       {
-        "prompt_bn": "খোঁজকারীরা কুয়াশায় পথটি মিস করলে আজ তাদের আশ্রয় থাকত না।",
-        "expected_en": "Had scouts missed the path in battlefield haze, shelter would not stand now.",
-        "accepted_variants": [
-          "Had scouts missed the path in battlefield haze, shelter wouldn't stand now."
-        ],
+        "prompt_bn": "নেতারা নিরপেক্ষ পর্যালোচনা উপেক্ষা করলে আস্থা ভেঙে পড়ত।",
+        "expected_en": "Had leaders ignored an impartial review, trust would have fallen.",
+        "accepted_variants": [],
         "required_keywords": [
-          "battlefield haze",
-          "would",
-          "now"
+          "had",
+          "impartial"
         ],
         "word_tiles": [
           "Had",
-          "scouts",
-          "missed",
-          "the",
-          "path",
-          "in",
-          "battlefield",
-          "haze",
-          "shelter",
+          "leaders",
+          "ignored",
+          "an",
+          "impartial",
+          "review",
+          "trust",
           "would",
-          "not",
-          "stand",
-          "now"
+          "have",
+          "fallen"
         ]
       }
     ],
@@ -668,8 +656,8 @@
           "bn": "ঔপন্যাসিক যদি তীরবৃষ্টির দৃশ্যটি হালকা করতেন, তবে আজ পাঠকরা কম উত্তেজনা অনুভব করত।"
         },
         {
-          "en": "Had scouts missed that path through the battlefield haze, their shelter would not stand now.",
-          "bn": "খোঁজকারীরা যদি যুদ্ধক্ষেত্রের কুয়াশায় ওই পথটি মিস করতেন, তবে আজ তাদের আশ্রয় থাকত না।"
+          "en": "Had leaders ignored an impartial review, trust in the council would have collapsed.",
+          "bn": "নেতারা যদি নিরপেক্ষ পর্যালোচনা উপেক্ষা করতেন, তবে পরিষদের প্রতি আস্থা ভেঙে পড়ত।"
         }
       ],
       "easy_tip_bn": "Had + subject + V3 = If + subject + had + V3-এর মার্জিত C1 রূপ!"
@@ -682,7 +670,7 @@
     "episode_title_bn": "পর্ব ২: পাঁচাল সৈন্যশিবিরের কাছে কঠিন সিদ্ধান্ত",
     "target_words": [
       "Exemplary",
-      "Consciousness connect",
+      "Reciprocity",
       "Miscalculation",
       "Monopolize",
       "Nuanced"
@@ -696,10 +684,10 @@
         ]
       },
       {
-        "en": "In the script, engineers debated whether consciousness connect respected human privacy.",
-        "bn": "চিত্রনাট্যে প্রকৌশলীরা তর্ক করলেন চেতনার সংযোগ মানবিক গোপনীয়তাকে সম্মান করে কি না।",
+        "en": "Rarely had elders seen such genuine reciprocity across rival civic councils.",
+        "bn": "প্রতিদ্বন্দ্বী নাগরিক পরিষদগুলোর মধ্যে প্রবীণরা কদাচিৎ এমন আন্তরিক পারস্পরিকতা দেখেছিলেন।",
         "used_words": [
-          "Consciousness connect"
+          "Reciprocity"
         ]
       },
       {

@@ -9,7 +9,7 @@ import { storageService } from '../../services/storageService';
 import { sfxService } from '../../services/sfxService';
 import { useSpeechSettings } from '../../hooks/useSpeechSettings';
 
-export function WordDetailSheet({ word, isOpen, onClose, isWeak: isWeakProp, onWeakCleared }) {
+export function WordDetailSheet({ word, isOpen, onClose, isWeak: isWeakProp, onWeakCleared, onBookmarkToggled }) {
   const { speech, setRate } = useSpeechSettings();
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [isWeakLocal, setIsWeakLocal] = useState(false);
@@ -40,6 +40,9 @@ export function WordDetailSheet({ word, isOpen, onClose, isWeak: isWeakProp, onW
     sfxService.playTap();
     const nextState = await storageService.toggleBookmark(word.id);
     setIsBookmarked(nextState);
+    if (typeof onBookmarkToggled === 'function') {
+      onBookmarkToggled(word.id, nextState);
+    }
   };
 
   const handleMarkWeakDone = async () => {
@@ -68,7 +71,7 @@ export function WordDetailSheet({ word, isOpen, onClose, isWeak: isWeakProp, onW
             <h2 className="text-3xl font-extrabold text-[var(--text)] tracking-tight">
               {word.word}
             </h2>
-            <p className="text-sm font-mono text-[var(--text-muted)] tracking-wider">
+            <p className="text-sm font-mono font-semibold text-[var(--text)]/80 tracking-wider">
               {syllablesDisplay || word.word}
             </p>
             <div className="flex items-center gap-2 pt-1">

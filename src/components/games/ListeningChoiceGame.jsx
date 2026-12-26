@@ -15,6 +15,7 @@ function ListeningChoiceContent({ targetWord, batchWords = [], streak = 0, onCom
   const [selectedId, setSelectedId] = useState(null);
   const [hasAnswered, setHasAnswered] = useState(false);
   const [showFallbackHint, setShowFallbackHint] = useState(false);
+  const [usedTextFallback, setUsedTextFallback] = useState(false);
   const [latchedAudioError, setLatchedAudioError] = useState(() =>
     typeof window !== 'undefined' && !window.speechSynthesis
   );
@@ -153,6 +154,7 @@ function ListeningChoiceContent({ targetWord, batchWords = [], streak = 0, onCom
                   data-testid="listening-show-fallback-btn"
                   onClick={() => {
                     sfxService.playTap();
+                    setUsedTextFallback(true);
                     setShowFallbackHint((prev) => !prev);
                   }}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--primary)]/50 text-[11px] font-bengali font-semibold text-[var(--primary-text)] transition-colors cursor-pointer"
@@ -272,7 +274,13 @@ function ListeningChoiceContent({ targetWord, batchWords = [], streak = 0, onCom
               selectedId === targetWord.id ? 'bg-[var(--primary)] hover:bg-[var(--primary-light)]' : 'bg-[#8C2D2D] hover:bg-[#732424]'
             }`}
           >
-            <span>{selectedId === targetWord.id ? 'Great Ear! Continue' : 'Continue'}</span>
+            <span>
+              {selectedId === targetWord.id
+                ? usedTextFallback || hadAudioError
+                  ? 'সঠিক উত্তর! • Continue'
+                  : 'Great Ear! Continue'
+                : 'Continue'}
+            </span>
             <ArrowRight className="w-4 h-4" />
           </button>
         ) : (

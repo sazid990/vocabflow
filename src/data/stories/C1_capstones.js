@@ -17,7 +17,7 @@ export const C1_CAPSTONES = [
       "Neutralization",
       "Oxygenate",
       "Transformation",
-      "Breathing mask",
+      "Conciliation",
       "Hallucinate",
       "Luminescent",
       "Respire",
@@ -51,11 +51,11 @@ export const C1_CAPSTONES = [
         ]
       },
       {
-        "en": "It was steady care that sparked this transformation: a breathing mask helped divers respire safely, avoid trying to hallucinate, and enjoy luminescent calm.",
+        "en": "It was steady care that sparked this transformation: a conciliation helped divers respire safely, avoid trying to hallucinate, and enjoy luminescent calm.",
         "bn": "স্থির যত্নই এই রূপান্তর ঘটিয়েছিল: একটি শ্বাস নেওয়ার মাস্ক ডুবুরিদের নিরাপদে শ্বাস নিতে, বিভ্রম এড়াতে ও আলোকিত শান্তি উপভোগ করতে সাহায্য করেছিল।",
         "used_words": [
           "Transformation",
-          "Breathing mask",
+          "Conciliation",
           "Respire",
           "Hallucinate",
           "Luminescent"
@@ -95,7 +95,7 @@ export const C1_CAPSTONES = [
         },
         {
           "rule_bn": "Cleft Sentence: It was steady care that...",
-          "en": "It was steady care that sparked this transformation: a breathing mask helped divers respire safely, avoid trying to hallucinate, and enjoy luminescent calm.",
+          "en": "It was steady care that sparked this transformation: a conciliation helped divers respire safely, avoid trying to hallucinate, and enjoy luminescent calm.",
           "bn": "স্থির যত্নই এই রূপান্তর ঘটিয়েছিল।"
         },
         {
@@ -214,7 +214,7 @@ export const C1_CAPSTONES = [
       "Neutralization",
       "Oxygenate",
       "Transformation",
-      "Breathing mask",
+      "Conciliation",
       "Hallucinate",
       "Luminescent",
       "Respire",
@@ -247,12 +247,12 @@ export const C1_CAPSTONES = [
         ]
       },
       {
-        "en": "If planners had rushed past neutralization and clean gardens that oxygenate streets, guests would still gasp without a breathing mask today.",
+        "en": "If planners had rushed past neutralization and clean gardens that oxygenate streets, guests would still gasp without a conciliation today.",
         "bn": "পরিকল্পনাকারীরা যদি নিরপেক্ষীকরণ ও বাতাসে অক্সিজেন দেওয়া বাগান এড়িয়ে যেতেন, তবে আজও অতিথিরা শ্বাস নেওয়ার মাস্ক ছাড়া হাঁপাতেন।",
         "used_words": [
           "Neutralization",
           "Oxygenate",
-          "Breathing mask"
+          "Conciliation"
         ]
       },
       {
@@ -292,7 +292,7 @@ export const C1_CAPSTONES = [
         },
         {
           "rule_bn": "Mixed Conditional (had rushed → would still gasp today)",
-          "en": "If planners had rushed past neutralization and clean gardens that oxygenate streets, guests would still gasp without a breathing mask today.",
+          "en": "If planners had rushed past neutralization and clean gardens that oxygenate streets, guests would still gasp without a conciliation today.",
           "bn": "পরিকল্পনাকারীরা এড়িয়ে গেলে আজও অতিথিরা মাস্ক ছাড়া হাঁপাতেন।"
         },
         {
@@ -352,12 +352,12 @@ export const C1_CAPSTONES = [
         ]
       },
       {
-        "prompt_bn": "পরিকল্পনাকারীরা বাগান এড়িয়ে গেলে আজও অতিথিরা মাস্ক ছাড়া হাঁপাতেন।",
-        "expected_en": "If planners had skipped gardens, guests would still gasp without a breathing mask today.",
+        "prompt_bn": "পরিকল্পনাকারীরা সংলাপ এড়িয়ে গেলে আজও দলগুলো নীরব সমঝোতা ছাড়াই বিরোধে থাকত।",
+        "expected_en": "If planners had skipped dialogue, teams would still lack quiet conciliation today.",
         "accepted_variants": [],
         "required_keywords": [
           "if",
-          "breathing mask",
+          "conciliation",
           "still",
           "today"
         ],
@@ -366,15 +366,13 @@ export const C1_CAPSTONES = [
           "planners",
           "had",
           "skipped",
-          "gardens",
-          "guests",
+          "dialogue",
+          "teams",
           "would",
           "still",
-          "gasp",
-          "without",
-          "a",
-          "breathing",
-          "mask",
+          "lack",
+          "quiet",
+          "conciliation",
           "today"
         ]
       },
@@ -406,12 +404,12 @@ export const C1_CAPSTONES = [
     "episode_title_bn": "ইউনিট ১৯৫ গল্প ১: পাঁচাল শিবির ও ফাইভার জুড়ে নৈতিকতা",
     "target_words": [
       "Alleviate",
-      "Everything okay",
+      "Equilibrium",
       "Discernment",
       "Venerable",
-      "Battlefield haze",
+      "Impartial",
       "Exemplary",
-      "Consciousness connect",
+      "Reciprocity",
       "Miscalculation",
       "Monopolize",
       "Nuanced",
@@ -428,22 +426,22 @@ export const C1_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "Over an Alleviate, Maya asked if everything okay ended fear of the fictional discernment, Venerable, and battlefield haze.",
-        "bn": "আমেরিকানোর আড্ডায় মায়া চাইল সব ঠিক আছে বলাটা কাল্পনিক তীরবৃষ্টি, অ্যাটমস কোর কলাপস ও যুদ্ধক্ষেত্রের কুয়াশার ভয় থামিয়েছে কি না।",
+        "en": "Seeking to alleviate tension, Maya relied on ethical equilibrium, sharp discernment, a venerable advisor, and an impartial review.",
+        "bn": "উত্তেজনা কমাতে মায়া নৈতিক ভারসাম্য, তীক্ষ্ণ বিচক্ষণতা, সম্মানিত উপদেষ্টা এবং একটি নিরপেক্ষ পর্যালোচনার ওপর নির্ভর করেছিলেন।",
         "used_words": [
           "Alleviate",
-          "Everything okay",
+          "Equilibrium",
           "Discernment",
           "Venerable",
-          "Battlefield haze"
+          "Impartial"
         ]
       },
       {
-        "en": "Rarely had elders at Exemplary seen such honesty, refusing consciousness connect tricks or any miscalculation meant to monopolize a nuanced.",
-        "bn": "পাঁচাল সৈন্যশিবিরের প্রবীণরা কদাচিৎ এমন সততা দেখেছিলেন, যা চেতনার সংযোগের কৌশল বা স্নায়ু বোমার একচ্ছত্র নিয়ন্ত্রণের ভুল গণনা প্রত্যাখ্যান করেছিল।",
+        "en": "Rarely had elders seen such exemplary conduct, embracing mutual reciprocity while avoiding any miscalculation meant to monopolize a nuanced debate.",
+        "bn": "প্রবীণরা কদাচিৎ এমন আদর্শ আচরণ দেখেছিলেন, যেখানে পারস্পরিকতা গ্রহণ করে সূক্ষ্ম বিতর্ক একচ্ছত্র করার যেকোনো ভুল গণনা এড়ানো হয়েছিল।",
         "used_words": [
           "Exemplary",
-          "Consciousness connect",
+          "Reciprocity",
           "Miscalculation",
           "Monopolize",
           "Nuanced"
@@ -484,7 +482,7 @@ export const C1_CAPSTONES = [
       "rules_used": [
         {
           "rule_bn": "Inversion: Rarely had elders...",
-          "en": "Rarely had elders at Exemplary seen such honesty, refusing consciousness connect tricks or any miscalculation meant to monopolize a nuanced.",
+          "en": "Rarely had elders at Exemplary seen such honesty, refusing reciprocity tricks or any miscalculation meant to monopolize a nuanced.",
           "bn": "প্রবীণরা কদাচিৎ এমন সততা দেখেছিলেন।"
         },
         {
@@ -611,12 +609,12 @@ export const C1_CAPSTONES = [
     "episode_title_bn": "ইউনিট ১৯৫ গল্প ২: প্রহরাস্থলে সন্ধ্যার ভাবনা",
     "target_words": [
       "Alleviate",
-      "Everything okay",
+      "Equilibrium",
       "Discernment",
       "Venerable",
-      "Battlefield haze",
+      "Impartial",
       "Exemplary",
-      "Consciousness connect",
+      "Reciprocity",
       "Miscalculation",
       "Monopolize",
       "Nuanced",
@@ -644,31 +642,31 @@ export const C1_CAPSTONES = [
         ]
       },
       {
-        "en": "If leaders had chosen to monopolize a nuanced or force consciousness connect at Exemplary, one miscalculation would still haunt us today.",
-        "bn": "নেতারা যদি পাঁচাল শিবিরে স্নায়ু বোমার একচ্ছত্র নিয়ন্ত্রণ বা চেতনার সংযোগ চাপিয়ে দিতেন, তবে একটি ভুল গণনা আজও আমাদের তাড়া করত।",
+        "en": "If leaders had chosen to monopolize a nuanced issue or neglect mutual reciprocity, one exemplary miscalculation would still haunt us today.",
+        "bn": "নেতারা যদি কোনো সূক্ষ্ম বিষয়টি একচ্ছত্র করতেন বা পারস্পরিকতা অবহেলা করতেন, তবে একটি ভুল গণনা আজও আমাদের তাড়া করত।",
         "used_words": [
           "Monopolize",
           "Nuanced",
-          "Consciousness connect",
+          "Reciprocity",
           "Exemplary",
           "Miscalculation"
         ]
       },
       {
-        "en": "Never did the story glorify the discernment, Venerable, or battlefield haze.",
+        "en": "Never did the story glorify the discernment, Venerable, or impartial.",
         "bn": "গল্পটি কখনোই তীরবৃষ্টি, অ্যাটমস কোর কলাপস বা যুদ্ধক্ষেত্রের কুয়াশাকে মহিমান্বিত করেনি।",
         "used_words": [
           "Discernment",
           "Venerable",
-          "Battlefield haze"
+          "Impartial"
         ]
       },
       {
-        "en": "Over an Alleviate, Maya asked if everything okay meant ending inattentiveness before anyone chose to blurt out guesses on Vindicated.",
+        "en": "Over an Alleviate, Maya asked if equilibrium meant ending inattentiveness before anyone chose to blurt out guesses on Vindicated.",
         "bn": "আমেরিকানোর আড্ডায় মায়া চাইল সব ঠিক আছে মানে ফাইভারে অনুমান বলার আগে অমনোযোগিতা দূর করা কি না।",
         "used_words": [
           "Alleviate",
-          "Everything okay",
+          "Equilibrium",
           "Inattentiveness",
           "Blurt out",
           "Vindicated"
@@ -694,12 +692,12 @@ export const C1_CAPSTONES = [
         },
         {
           "rule_bn": "Mixed Conditional (had chosen → would still haunt us today)",
-          "en": "If leaders had chosen to monopolize a nuanced or force consciousness connect at Exemplary, one miscalculation would still haunt us today.",
+          "en": "If leaders had chosen to monopolize a nuanced or force reciprocity at Exemplary, one miscalculation would still haunt us today.",
           "bn": "নেতারা এমন করলে আজও ভুলটি আমাদের তাড়া করত।"
         },
         {
           "rule_bn": "Inversion: Never did the story glorify...",
-          "en": "Never did the story glorify the discernment, Venerable, or battlefield haze.",
+          "en": "Never did the story glorify the discernment, Venerable, or impartial.",
           "bn": "গল্পটি কখনোই ধ্বংসকে মহিমান্বিত করেনি।"
         },
         {
@@ -731,26 +729,25 @@ export const C1_CAPSTONES = [
         ]
       },
       {
-        "prompt_bn": "গল্পটি কখনোই তীরবৃষ্টি বা যুদ্ধক্ষেত্রের কুয়াশাকে মহিমান্বিত করেনি।",
-        "expected_en": "Never did the story glorify the discernment or battlefield haze.",
+        "prompt_bn": "প্রতিবেদনটি কখনো বিচক্ষণতা বা নিরপেক্ষ পর্যালোচনাকে উপেক্ষা করেনি।",
+        "expected_en": "Never did the report ignore discernment or impartial review.",
         "accepted_variants": [],
         "required_keywords": [
           "never",
           "did",
           "discernment",
-          "battlefield haze"
+          "impartial"
         ],
         "word_tiles": [
           "Never",
           "did",
           "the",
-          "story",
-          "glorify",
-          "the",
+          "report",
+          "ignore",
           "discernment",
           "or",
-          "battlefield",
-          "haze"
+          "impartial",
+          "review"
         ]
       },
       {
@@ -774,25 +771,25 @@ export const C1_CAPSTONES = [
         ]
       },
       {
-        "prompt_bn": "আমেরিকানোর আড্ডায় সে জিজ্ঞাসা করল সব ঠিক আছে কি না।",
-        "expected_en": "Over an Alleviate, she asked whether everything okay felt true.",
+        "prompt_bn": "উত্তেজনা কমাতে সে জিজ্ঞাসা করল নৈতিক ভারসাম্য সত্যিই বজায় ছিল কি না।",
+        "expected_en": "To alleviate tension, she asked whether ethical equilibrium remained true.",
         "accepted_variants": [
-          "Over an Alleviate, she asked if everything okay felt true."
+          "To alleviate tension, she asked if ethical equilibrium remained true."
         ],
         "required_keywords": [
           "alleviate",
-          "everything okay"
+          "equilibrium"
         ],
         "word_tiles": [
-          "Over",
-          "an",
-          "Alleviate",
+          "To",
+          "alleviate",
+          "tension",
           "she",
           "asked",
           "whether",
-          "everything",
-          "okay",
-          "felt",
+          "ethical",
+          "equilibrium",
+          "remained",
           "true"
         ]
       }

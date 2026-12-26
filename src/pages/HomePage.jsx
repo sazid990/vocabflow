@@ -363,7 +363,7 @@ export function HomePage() {
               isBatchStoryUnlocked(unit.id, activeBatchIdx, completedBatchesSet);
             const unitBatchProgress = getUnitBatchProgress(unit.id, completedBatchesSet);
             const unitDoneAll = unitBatchProgress.allDone;
-            const displayedWords = isExpanded
+            const displayedWords = isExpanded && unitUnlocked
               ? isBatchFiltered
                 ? vocabService.getWordsForBatch(unit.id, selectedBatch)
                 : vocabService.getWordsForUnit(unit.id)
@@ -519,7 +519,9 @@ export function HomePage() {
                     <div className="flex items-center justify-between flex-wrap gap-2">
                       <div className="flex items-center gap-2">
                         <p className="text-xs font-semibold text-[var(--text-muted)]">
-                          {isBatchFiltered ? (
+                          {!unitUnlocked ? (
+                            <span className="font-bengali">ইউনিটটি লক করা আছে (20 শব্দ)</span>
+                          ) : isBatchFiltered ? (
                             <span>
                               Showing{' '}
                               <strong className="text-[var(--primary-text)]">
@@ -532,7 +534,7 @@ export function HomePage() {
                             <span>Unit Vocabulary (20 words):</span>
                           )}
                         </p>
-                        {isBatchFiltered && (
+                        {unitUnlocked && isBatchFiltered && (
                           <button
                             type="button"
                             onClick={(e) => {
@@ -679,31 +681,33 @@ export function HomePage() {
                       </div>
                     )}
 
-                    {/* Unit Words Grid */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {displayedWords.map((w) => (
-                        <div
-                          key={w.id}
-                          onClick={() => handleWordClick(w)}
-                          className="p-2.5 rounded-xl bg-[var(--surface-hover)] hover:bg-[var(--surface)] border border-[var(--border-light)] hover:border-[var(--primary)]/30 transition-all cursor-pointer flex items-center justify-between gap-2.5 group"
-                        >
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-1.5">
-                              <span className="font-bold text-[var(--text)] text-xs sm:text-sm group-hover:text-[var(--primary-text)] transition-colors truncate">
-                                {w.word}
-                              </span>
-                              <CEFRBadge level={w.level} size="xs" />
+                    {/* Unit Words Grid — gated behind unit unlock */}
+                    {unitUnlocked && (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {displayedWords.map((w) => (
+                          <div
+                            key={w.id}
+                            onClick={() => handleWordClick(w)}
+                            className="p-2.5 rounded-xl bg-[var(--surface-hover)] hover:bg-[var(--surface)] border border-[var(--border-light)] hover:border-[var(--primary)]/30 transition-all cursor-pointer flex items-center justify-between gap-2.5 group"
+                          >
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center gap-1.5">
+                                <span className="font-bold text-[var(--text)] text-xs sm:text-sm group-hover:text-[var(--primary-text)] transition-colors truncate">
+                                  {w.word}
+                                </span>
+                                <CEFRBadge level={w.level} size="xs" />
+                              </div>
+                              <p className="font-bengali text-[var(--text-muted)] text-xs sm:text-[13px] truncate mt-0.5">
+                                {w.meaning_bn}
+                              </p>
                             </div>
-                            <p className="font-bengali text-[var(--text-muted)] text-xs sm:text-[13px] truncate mt-0.5">
-                              {w.meaning_bn}
-                            </p>
+                            <div className="shrink-0">
+                              <SpeakButton text={w.word} size="sm" stopPropagation={true} />
+                            </div>
                           </div>
-                          <div className="shrink-0">
-                            <SpeakButton text={w.word} size="sm" stopPropagation={true} />
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
@@ -1000,7 +1004,8 @@ export function HomePage() {
               <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-[13px] font-bengali text-[var(--text-muted)] w-full">
                 {storyTrack.allCompleted ? (
                   <span className="font-semibold text-[var(--primary-text)]">
-                    সব {storyTrack.totalStories.toLocaleString('en-US')}টি স্টোরি সম্পন্ন 🎉
+                    সব{' '}
+                    {storyTrack.totalStories.toLocaleString('bn-BD')}টি স্টোরি সম্পন্ন!
                   </span>
                 ) : (
                   <>

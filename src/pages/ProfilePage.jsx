@@ -355,7 +355,7 @@ export function ProfilePage() {
       >
         <span className="inline-flex items-center gap-1 font-bold text-[var(--primary-text)] shrink-0">
           <Zap className="w-3.5 h-3.5 fill-current" />
-          <span>XP কীভাবে পাবেন:</span>
+          <span>কীভাবে XP অর্জন হয়:</span>
         </span>
         <span>নতুন ব্যাচ <strong className="font-mono text-[var(--text)]">+50 XP</strong> (+10 বোনাস/সঠিক)</span>
         <span aria-hidden="true" className="opacity-40">•</span>

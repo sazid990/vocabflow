@@ -95,7 +95,7 @@ function WordTooltip({ word, wordData, onClose }) {
         <div className="space-y-1">
           <p className="text-2xl font-black text-[var(--text)]">{wordData?.word || word}</p>
           {syllablesText && (
-            <p className="text-xs font-mono text-[var(--text-muted)] tracking-wider">
+            <p className="text-xs sm:text-[13px] font-mono font-semibold text-[var(--text)]/80 tracking-wider">
               {syllablesText}
             </p>
           )}
@@ -217,8 +217,10 @@ function StoryReaderStage({ story, unit, unitWords, isCapstone, capstoneIndex, s
   const [tooltipWordData, setTooltipWordData] = useState(null);
   const [playbackStatus, setPlaybackStatus] = useState('idle'); // 'idle' | 'playing' | 'paused'
   const [activeLineIndex, setActiveLineIndex] = useState(null);
+  const [isReadAlongMode, setIsReadAlongMode] = useState(false);
   const narrationRunIdRef = useRef(0);
   const pausedRef = useRef(false);
+  const readAlongModeRef = useRef(false);
   const pausedLineIndexRef = useRef(0);
   const isPlayingFull = playbackStatus === 'playing';
   const isNarratingActive = playbackStatus !== 'idle';
@@ -252,11 +254,60 @@ function StoryReaderStage({ story, unit, unitWords, isCapstone, capstoneIndex, s
   const stopStoryNarration = useCallback(() => {
     narrationRunIdRef.current += 1;
     pausedRef.current = false;
+    readAlongModeRef.current = false;
     pausedLineIndexRef.current = 0;
     ttsService.cancel();
+    setIsReadAlongMode(false);
     setPlaybackStatus('idle');
     setActiveLineIndex(null);
   }, []);
+
+  const waitInterruptible = useCallback(async (durationMs, runId) => {
+    let elapsed = 0;
+    const step = 100;
+    while (elapsed < durationMs) {
+      if (narrationRunIdRef.current !== runId) return false;
+      if (pausedRef.current) {
+        await new Promise((r) => setTimeout(r, step));
+        continue;
+      }
+      await new Promise((r) => setTimeout(r, step));
+      elapsed += step;
+    }
+    return narrationRunIdRef.current === runId;
+  }, []);
+
+  const startReadAlongFrom = useCallback(async (startIndex = 0, existingRunId = null) => {
+    const lines = story?.story_lines || [];
+    if (lines.length === 0) return;
+
+    const safeStart = Math.max(0, Math.min(startIndex, lines.length - 1));
+    const runId = existingRunId ?? ++narrationRunIdRef.current;
+    readAlongModeRef.current = true;
+    setIsReadAlongMode(true);
+    pausedRef.current = false;
+    pausedLineIndexRef.current = safeStart;
+    setPlaybackStatus('playing');
+
+    for (let i = safeStart; i < lines.length; i += 1) {
+      if (narrationRunIdRef.current !== runId) return;
+      pausedLineIndexRef.current = i;
+      setActiveLineIndex(i);
+      const wordCount = String(lines[i]?.en || '').trim().split(/\s+/).filter(Boolean).length;
+      const rate = ttsService.getSettings()?.rate || 0.78;
+      const baseMs = Math.max(2400, Math.min(6000, wordCount * 360 + 1200));
+      const lineMs = Math.round(baseMs / Math.max(0.55, Math.min(1.1, rate)));
+      const ok = await waitInterruptible(lineMs, runId);
+      if (!ok) return;
+    }
+
+    if (narrationRunIdRef.current === runId) {
+      pausedRef.current = false;
+      pausedLineIndexRef.current = 0;
+      setPlaybackStatus('idle');
+      setActiveLineIndex(null);
+    }
+  }, [story, waitInterruptible]);
 
   const startNarrationFrom = useCallback(async (startIndex = 0) => {
     const lines = story?.story_lines || [];
@@ -267,6 +318,16 @@ function StoryReaderStage({ story, unit, unitWords, isCapstone, capstoneIndex, s
     pausedRef.current = false;
     pausedLineIndexRef.current = safeStart;
     clearError();
+
+    const synthAvailable =
+      typeof window !== 'undefined' && Boolean(window.speechSynthesis);
+    if (!synthAvailable) {
+      await startReadAlongFrom(safeStart, runId);
+      return;
+    }
+
+    readAlongModeRef.current = false;
+    setIsReadAlongMode(false);
     setPlaybackStatus('playing');
 
     for (let i = safeStart; i < lines.length; i += 1) {
@@ -282,17 +343,15 @@ function StoryReaderStage({ story, unit, unitWords, isCapstone, capstoneIndex, s
       }
       if (narrationRunIdRef.current !== runId) return;
       if (ttsService.getState().audioError) {
-        setPlaybackStatus('idle');
-        setActiveLineIndex(null);
-        pausedLineIndexRef.current = 0;
+        // Fallback seamlessly to timed Read-Along mode instead of leaving a dead error state
+        clearError();
+        await startReadAlongFrom(i, runId);
         return;
       }
 
       if (i < lines.length - 1) {
-        await new Promise((r) => setTimeout(r, 320));
-        while (pausedRef.current && narrationRunIdRef.current === runId) {
-          await new Promise((r) => setTimeout(r, 120));
-        }
+        const ok = await waitInterruptible(320, runId);
+        if (!ok) return;
       }
     }
 
@@ -302,7 +361,7 @@ function StoryReaderStage({ story, unit, unitWords, isCapstone, capstoneIndex, s
       setPlaybackStatus('idle');
       setActiveLineIndex(null);
     }
-  }, [story, clearError]);
+  }, [story, clearError, startReadAlongFrom, waitInterruptible]);
 
   const handlePlayStory = useCallback(() => {
     sfxService.playTap();
@@ -314,7 +373,9 @@ function StoryReaderStage({ story, unit, unitWords, isCapstone, capstoneIndex, s
     sfxService.playTap();
     pausedRef.current = true;
     setPlaybackStatus('paused');
-    ttsService.pause();
+    if (!readAlongModeRef.current) {
+      ttsService.pause();
+    }
   }, [playbackStatus]);
 
   const handleResumeStory = useCallback(() => {
@@ -322,6 +383,9 @@ function StoryReaderStage({ story, unit, unitWords, isCapstone, capstoneIndex, s
     sfxService.playTap();
     pausedRef.current = false;
     setPlaybackStatus('playing');
+    if (readAlongModeRef.current) {
+      return;
+    }
     // Use native resume when available; otherwise restart from paused sentence index
     const resumedNatively = ttsService.resume();
     const synthActive =
@@ -506,7 +570,17 @@ function StoryReaderStage({ story, unit, unitWords, isCapstone, capstoneIndex, s
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>
-      {audioError && errorAudioId === 'full_story' && (
+      {isReadAlongMode && (
+        <p
+          role="status"
+          data-testid="story-read-along-notice"
+          className="flex items-center justify-center gap-1.5 text-xs sm:text-[13px] font-bengali font-semibold text-[#6E3F0A] dark:text-[#F9DEC0] sepia:text-[#3B2F22] bg-[#FEF3E2] dark:bg-[#3D260D]/60 sepia:bg-[#EFE0B9] border border-[#F0D4A8] dark:border-[#6B4416] sepia:border-[#D4BE92] px-3.5 py-2.5 rounded-xl text-center"
+        >
+          <BookOpen className="w-4 h-4 shrink-0" />
+          <span>এই ব্রাউজারে অডিও ভয়েস পাওয়া যায়নি — রিড-অ্যালাং মোডে বাক্য অনুসরণ করে পড়ুন</span>
+        </p>
+      )}
+      {!isReadAlongMode && audioError && errorAudioId === 'full_story' && (
         <p
           role="alert"
           className="flex items-center justify-center gap-1.5 text-xs font-bengali font-semibold text-[#8C2D2D] dark:text-[#F0A8A8] sepia:text-[#84261E] bg-[#FAF0F0] dark:bg-[#2E1B1B] sepia:bg-[#F3DDD6] border border-[#E3BCBC] dark:border-[#5C3131] sepia:border-[#D5A79C] px-3 py-2 rounded-xl"

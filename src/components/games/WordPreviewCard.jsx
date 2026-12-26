@@ -106,7 +106,7 @@ export function WordPreviewCard({ word, index, total, onNext, onPrev }) {
             {word.word}
           </h2>
           {syllablesText && (
-            <p className="text-xs lg:text-sm font-mono text-[var(--text-muted)] tracking-wider">
+            <p className="text-[13px] lg:text-sm font-mono font-semibold text-[var(--text)]/80 tracking-wider">
               {syllablesText}
             </p>
           )}

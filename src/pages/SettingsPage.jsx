@@ -587,9 +587,15 @@ export function SettingsPage() {
                   </span>
                   <span
                     data-testid="reminder-permission-badge"
-                    className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--border)] text-[var(--text-muted)]"
+                    className={`text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--border)] ${
+                      preferences.goalReminderEnabled === false
+                        ? 'font-bengali text-[var(--text-muted)]'
+                        : 'text-[var(--text-muted)]'
+                    }`}
                   >
-                    {notifPermission === 'granted'
+                    {preferences.goalReminderEnabled === false
+                      ? 'বন্ধ আছে'
+                      : notifPermission === 'granted'
                       ? 'Alerts On'
                       : notifPermission === 'denied'
                       ? 'Blocked (In-App Active)'

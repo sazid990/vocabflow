@@ -30,7 +30,11 @@ function formatClozeWordCase(rawWord = '', isSentenceStart = false) {
   return lower.charAt(0) + clean.slice(1);
 }
 
-export function ContextClozeGame({ targetWord, batchWords = [], streak = 0, onComplete }) {
+export function ContextClozeGame(props) {
+  return <ContextClozeContent key={props.targetWord?.id || 'word'} {...props} />;
+}
+
+function ContextClozeContent({ targetWord, batchWords = [], streak = 0, onComplete }) {
   const showBengaliAssist = storageService.getPreferencesSync().bengaliAssist !== false;
   const [selectedId, setSelectedId] = useState(null);
   const [hasAnswered, setHasAnswered] = useState(false);
