@@ -62,6 +62,7 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  overscroll-behavior-y: contain;
 }
 
 /* ─── Responsive Desktop Font Scaling (phones/tablets untouched) ─── */
@@ -79,6 +80,7 @@ body {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
+  overscroll-behavior-y: contain;
   transition: background-color 0.25s ease, color 0.25s ease;
   user-select: none;
   -webkit-user-select: none;
