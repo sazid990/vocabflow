@@ -7101,7 +7101,7 @@
     "word": "Opening day",
     "meaning_bn": "উদ্বো ধনের দিন",
     "example_en": "On opening day, a boy crossed with his father.",
-    "example_bn": "Opening day-তে এক শিশু বাবার সাথে হেঁঁটে।",
+    "example_bn": "Opening day-তে এক শিশু বাবার সাথে হেঁটে।",
     "syllables": [
       "o",
       "pe",
@@ -7220,7 +7220,7 @@
   },
   {
     "word": "Calling",
-    "meaning_bn": "জীবনের উদ্দে শ্য / সত্যিকারের পেশা",
+    "meaning_bn": "জীবনের উদ্দেশ্য / সত্যিকারের পেশা",
     "example_en": "Maybe this was her true calling.",
     "example_bn": "হয়তো এটাই ছিল তার true calling।",
     "syllables": [
@@ -8507,7 +8507,7 @@
   },
   {
     "word": "Pool",
-    "meaning_bn": "সুইমিংং পুল",
+    "meaning_bn": "সুইমিং পুল",
     "example_en": "One day he jumped into a pool.",
     "example_bn": "একদিন সে pool এ ঝাঁপ দেয়।",
     "syllables": [
@@ -8849,8 +8849,8 @@
     "example_en": "The bright classroom was equipped with a multimedia projector.",
     "example_bn": "উজ্জ্বল শ্রেণীকক্ষে একটি আধুনিক মাল্টিমিডিয়া প্রজেক্টর বসানো ছিল।",
     "syllables": [
-      "clas",
-      "sroom"
+      "class",
+      "room"
     ],
     "level": "A1",
     "category": "Education & Study",
@@ -11120,9 +11120,8 @@
     "example_en": "Practice speaking dialogues aloud with your supportive classmate.",
     "example_bn": "আপনার আন্তরিক সহপাঠীর সাথে উচ্চস্বরে ইংরেজি সংলাপ চর্চা করুন।",
     "syllables": [
-      "clas",
-      "sma",
-      "te"
+      "class",
+      "mate"
     ],
     "level": "A1",
     "category": "Human Life Stages",
@@ -13040,7 +13039,7 @@
     "word": "Smoke",
     "meaning_bn": "ধোঁয়া",
     "example_en": "Her eyes would sometimes blur like smoke.",
-    "example_bn": "তার চোখ মাঝে মাঝে smoke-এর মতো হয়ে হয়ে রইল শান্ত।",
+    "example_bn": "তার চোখ মাঝে মাঝে smoke-এর মতো হয়ে রইল শান্ত।",
     "syllables": [
       "smoke"
     ],
@@ -13528,8 +13527,8 @@
   {
     "word": "Budget",
     "meaning_bn": "বাজেট",
-    "example_en": "The list had a brinjal budget.",
-    "example_bn": "তালিকায় লেখা ছিল brinjal এর budget।",
+    "example_en": "The family planned a monthly food budget.",
+    "example_bn": "পরিবারটি মাসিক খাবারের বাজেট ঠিক করল।",
     "syllables": [
       "bud",
       "get"
@@ -13868,7 +13867,7 @@
     "example_en": "He got a glowing 5-star review.",
     "example_bn": "ক্লায়েন্ট তাকে 5-star review দিলো।",
     "syllables": [
-      "star",
+      "5-star",
       "re",
       "view"
     ],
@@ -15292,7 +15291,7 @@
   },
   {
     "word": "Process",
-    "meaning_bn": "প্রক্রি য়াজাত করা / বিশ্লেষণ করা",
+    "meaning_bn": "প্রক্রিয়াজাত করা / বিশ্লেষণ করা",
     "example_en": "He processed the image to find patterns.",
     "example_bn": "সে image process করে pattern খুঁজে খুঁজে পাওয়া গেল না কোনোদিন।",
     "syllables": [
@@ -17590,7 +17589,7 @@
   },
   {
     "word": "Stroke",
-    "meaning_bn": "স্ ট্রোক",
+    "meaning_bn": "স্ট্রোক",
     "example_en": "After his father had a stroke….",
     "example_bn": "তার বাবা stroke করার পর…।",
     "syllables": [
@@ -18284,7 +18283,7 @@
   },
   {
     "word": "Objective",
-    "meaning_bn": "উদ্দে শ্য",
+    "meaning_bn": "উদ্দেশ্য",
     "example_en": "Harlo said he was fulfilling his objective.",
     "example_bn": "Harlo বলল সে তার objective পূরণ করছে।",
     "syllables": [
@@ -18299,7 +18298,7 @@
   },
   {
     "word": "Oxygen",
-    "meaning_bn": "অক্সি জেন",
+    "meaning_bn": "অক্সিজেন",
     "example_en": "Her oxygen was running low.",
     "example_bn": "তার oxygen ফুরিয়ে আসছিল।",
     "syllables": [
@@ -18382,7 +18381,7 @@
   },
   {
     "word": "Survivors",
-    "meaning_bn": "বেঁঁচে থাকা লোকেরা",
+    "meaning_bn": "বেঁচে থাকা লোকেরা",
     "example_en": "The signal said — “Survivors still echo…”",
     "example_bn": "signal এ লেখা ছিল — “Survivors still।",
     "syllables": [
@@ -20013,7 +20012,7 @@
     "word": "Last arrow",
     "meaning_bn": "শেষ তীর",
     "example_en": "He released his last arrow — a horn signal.",
-    "example_bn": "সে ছুঁঁড়ে দেয় তার last arrow — এক horn।",
+    "example_bn": "সে ছুঁড়ে দেয় তার last arrow — এক horn।",
     "syllables": [
       "last",
       "ar",
@@ -20615,7 +20614,7 @@
   },
   {
     "word": "Filter",
-    "meaning_bn": "ছেঁঁকে ফেলা",
+    "meaning_bn": "ছেঁকে ফেলা",
     "example_en": "Outside sounds were getting filtered.",
     "example_bn": "বাইরের sound filter হয়ে যাচ্ছি ল।",
     "syllables": [
@@ -20975,7 +20974,7 @@
   },
   {
     "word": "Intentions",
-    "meaning_bn": "উদ্দে শ্য",
+    "meaning_bn": "উদ্দেশ্য",
     "example_en": "The mirror’s intentions were not clear.",
     "example_bn": "আয়নার intentions পরিষ্কার ছিল না কোনোদিন।",
     "syllables": [
@@ -21255,7 +21254,7 @@
     "word": "Embarrassed",
     "meaning_bn": "বিব্রত",
     "example_en": "He felt embarrassed in front of his brother.",
-    "example_bn": "ছোট ভাইয়ের সামনে সে embarrassed হয়ে হয়ে রইল শান্ত।",
+    "example_bn": "ছোট ভাইয়ের সামনে সে embarrassed হয়ে রইল শান্ত।",
     "syllables": [
       "em",
       "bar",
@@ -21338,7 +21337,7 @@
     "word": "Laptop",
     "meaning_bn": "ল্যাপটপ",
     "example_en": "He tilted his laptop screen.",
-    "example_bn": "সে নিজের laptop screen বেঁঁকা করে করে এগিয়ে গেল।",
+    "example_bn": "সে নিজের laptop screen বেঁকা করে এগিয়ে গেল।",
     "syllables": [
       "lap",
       "top"
@@ -21381,8 +21380,8 @@
     "example_en": "If your password is saved, reset it.",
     "example_bn": "যদি পাসওয়ার্ড save করা থাকে, reset করো।",
     "syllables": [
-      "pas",
-      "sword"
+      "pass",
+      "word"
     ],
     "level": "A2",
     "category": "Freelancing & Career",
@@ -22185,7 +22184,7 @@
     "word": "Lodge",
     "meaning_bn": "অস্থায়ী বাসস্থান",
     "example_en": "He was staying at a lodge for training.",
-    "example_bn": "সে lodge-এ ছিল ট্রেনিংংয়ের জন্য।",
+    "example_bn": "সে lodge-এ ছিল ট্রেনিংয়ের জন্য।",
     "syllables": [
       "lodge"
     ],
@@ -22222,7 +22221,7 @@
     "word": "Practical",
     "meaning_bn": "বাস্তব",
     "example_en": "He became practical with age.",
-    "example_bn": "বয়স বাড়ার সাথে সাথে সে practical হয়ে হয়ে রইল শান্ত।",
+    "example_bn": "বয়স বাড়ার সাথে সাথে সে practical হয়ে রইল শান্ত।",
     "syllables": [
       "prac",
       "ti",
@@ -22701,7 +22700,7 @@
   },
   {
     "word": "Cognitive",
-    "meaning_bn": "মানসিক প্রক্রি য়াগত",
+    "meaning_bn": "মানসিক প্রক্রিয়াগত",
     "example_en": "He showed signs of cognitive dissociation.",
     "example_bn": "Cognitive dissociation-এর।",
     "syllables": [
@@ -23935,8 +23934,8 @@
     "example_en": "Hang your wet raincoats on the rack located in hallway.",
     "example_bn": "করিডোরের হ্যাঙ্গারে আপনার ভেজা রেইনকোটগুলো ঝুলিয়ে রাখুন।",
     "syllables": [
-      "hal",
-      "lway"
+      "hall",
+      "way"
     ],
     "level": "A2",
     "category": "Living Spaces",
@@ -24050,7 +24049,7 @@
   },
   {
     "word": "Intention",
-    "meaning_bn": "উদ্দে শ্য",
+    "meaning_bn": "উদ্দেশ্য",
     "example_en": "You had the intention but didn’t act.",
     "example_bn": "তোর intention ছিল, কিন্তু কাজ করিস নি।",
     "syllables": [
@@ -24210,7 +24209,7 @@
   },
   {
     "word": "Torn",
-    "meaning_bn": "ছেঁঁড়া",
+    "meaning_bn": "ছেঁড়া",
     "example_en": "He found a torn poetry book.",
     "example_bn": "একটা torn poetry book পাওয়া যায়।",
     "syllables": [
@@ -24444,11 +24443,11 @@
     "word": "Harassment",
     "meaning_bn": "বিব্রতকর পরিস্থিতি",
     "example_en": "He said it felt like digital harassment.",
-    "example_bn": "সে বলল, “Digital harassment হয়ে হয়ে রইল শান্ত।",
+    "example_bn": "সে বলল, “Digital harassment হয়ে রইল শান্ত।",
     "syllables": [
       "ha",
-      "ras",
-      "sment"
+      "rass",
+      "ment"
     ],
     "level": "A2",
     "category": "Media & Journalism",
@@ -24468,7 +24467,7 @@
   },
   {
     "word": "Iconic",
-    "meaning_bn": "কিংংবদন্তি/ চিরস্মরণীয়",
+    "meaning_bn": "কিংবদন্তি/ চিরস্মরণীয়",
     "example_en": "The memory became iconic.",
     "example_bn": "মেমোরি টা হয়ে গেল iconic।",
     "syllables": [
@@ -25446,7 +25445,7 @@
   },
   {
     "word": "Personality",
-    "meaning_bn": "ব্যক্তি ত্ব",
+    "meaning_bn": "ব্যক্তিত্ব",
     "example_en": "There was a personality conflict.",
     "example_bn": "দুটো personality-র conflict হচ্ছিল।",
     "syllables": [
@@ -27240,7 +27239,7 @@
     "word": "Ruins",
     "meaning_bn": "ধ্বংসাবশেষ",
     "example_en": "The ruins of the kingdom surrounded him.",
-    "example_bn": "চারপাশে ছিল পুরনো রাজ্ যের ruins।",
+    "example_bn": "চারপাশে ছিল পুরনো রাজ্যের ruins।",
     "syllables": [
       "ruins"
     ],
@@ -28235,7 +28234,7 @@
   },
   {
     "word": "Leak",
-    "meaning_bn": "চুঁঁইয়ে পড়া / ছড়িয়ে পড়",
+    "meaning_bn": "চুঁইয়ে পড়া / ছড়িয়ে পড়া",
     "example_en": "The pickle leaked and ruined the box.",
     "example_bn": "Pickle leak করে বক্স নষ্ট হয়ে যায়।",
     "syllables": [
@@ -28247,7 +28246,7 @@
   },
   {
     "word": "Legendary",
-    "meaning_bn": "কিংংবদন্তির মতো",
+    "meaning_bn": "কিংবদন্তির মতো",
     "example_en": "Her mom’s dried fish was legendary.",
     "example_bn": "তার মা’র dried fish ছিল legendary।",
     "syllables": [
@@ -28451,8 +28450,8 @@
     "example_en": "It was a full-blown humiliation.",
     "example_bn": "এটা ছিল full-blown humiliation episode।",
     "syllables": [
-      "ful",
-      "lblown"
+      "full",
+      "blown"
     ],
     "level": "A2",
     "category": "Science & Discovery",
@@ -28556,7 +28555,7 @@
     "word": "Quest",
     "meaning_bn": "অনুসন্ধান",
     "example_en": "The ride felt like a spiritual quest.",
-    "example_bn": "এই ride টা যেন এক spiritual quest হয়ে হয়ে রইল শান্ত।",
+    "example_bn": "এই ride টা যেন এক spiritual quest হয়ে রইল শান্ত।",
     "syllables": [
       "quest"
     ],
@@ -28880,7 +28879,7 @@
   },
   {
     "word": "Touched",
-    "meaning_bn": "ছুঁঁয়ে দিল",
+    "meaning_bn": "ছুঁয়ে দিল",
     "example_en": "He touched the mirror.",
     "example_bn": "সে আয়নাটা touched করে এগিয়ে গেল।",
     "syllables": [
@@ -29630,7 +29629,7 @@
   },
   {
     "word": "Throne",
-    "meaning_bn": "সিংংহাসন",
+    "meaning_bn": "সিংহাসন",
     "example_en": "She created her own throne.",
     "example_bn": "“I shall make my own throne।",
     "syllables": [
@@ -29736,7 +29735,7 @@
   },
   {
     "word": "Legend",
-    "meaning_bn": "কিংংবদন্তি / লোককথা",
+    "meaning_bn": "কিংবদন্তি / লোককথা",
     "example_en": "There was an old legend in that village.",
     "example_bn": "ওই গ্রামে এক পুরনো legend চালু ছিল।",
     "syllables": [
@@ -30542,7 +30541,7 @@
     "word": "Genuine",
     "meaning_bn": "খাঁটি / আসল",
     "example_en": "His genuine smile touched her.",
-    "example_bn": "তার genuine হাসি Rini-কে ছুঁঁয়ে যেত।",
+    "example_bn": "তার genuine হাসি Rini-কে ছুঁয়ে যেত।",
     "syllables": [
       "ge",
       "nui",
@@ -31032,8 +31031,8 @@
     "example_en": "Ensure your official passport is valid for at least six months.",
     "example_bn": "আপনার পাসপোর্টের মেয়াদ অন্তত ছয় মাস আছে কি না তা দেখে নিন।",
     "syllables": [
-      "pas",
-      "sport"
+      "pass",
+      "port"
     ],
     "level": "A2",
     "category": "Travel Logistics",
@@ -31264,8 +31263,8 @@
     "example_en": "Crispy fried eggplant is an iconic Bengali festival delicacy.",
     "example_bn": "মচমচে বেগুন ভাজা যেকোনো বাঙালি উৎসবের এক জনপ্রিয় পদ।",
     "syllables": [
-      "eg",
-      "gplant"
+      "egg",
+      "plant"
     ],
     "level": "A2",
     "category": "Vegetables & Fruits",
@@ -32513,7 +32512,7 @@
   },
   {
     "word": "Branding",
-    "meaning_bn": "ব্র্যান্ডিংং / পরিচিতি তৈরির কৌশল",
+    "meaning_bn": "ব্র্যান্ডিং / পরিচিতি তৈরির কৌশল",
     "example_en": "Aloe Vera has become a part of branding.",
     "example_bn": "Aloe Vera তো এখন branding এর জিনিস।",
     "syllables": [
@@ -34459,7 +34458,7 @@
     "word": "Signal flare",
     "meaning_bn": "সংকেত পাঠানোর আলোকশিখা",
     "example_en": "He launched a signal flare.",
-    "example_bn": "সে ছুঁঁড়ে দেয় এক signal flare।",
+    "example_bn": "সে ছুঁড়ে দেয় এক signal flare।",
     "syllables": [
       "sig",
       "nal",
@@ -35377,7 +35376,7 @@
   },
   {
     "word": "Programming Basics",
-    "meaning_bn": "গ্রামিংং এর বেসিক ক্লাস",
+    "meaning_bn": "প্রোগ্রামিংয়ের মৌলিক ক্লাস",
     "example_en": "Programming Basics class was in progress.",
     "example_bn": "Programming Basics এর ক্লাস চলছিল।",
     "syllables": [
@@ -35447,7 +35446,7 @@
   },
   {
     "word": "Boarding",
-    "meaning_bn": "বোর্ডিংং / বিমানে উঠার প্রক্রি য়া",
+    "meaning_bn": "বোর্ডিং / বিমানে উঠার প্রক্রিয়া",
     "example_en": "She was waiting at the boarding gate.",
     "example_bn": "Boarding gate এ সে অপেক্ষা করছিল।",
     "syllables": [
@@ -35635,7 +35634,7 @@
   },
   {
     "word": "Checkout",
-    "meaning_bn": "রুম ছাড়ার প্রক্রি য়া",
+    "meaning_bn": "রুম ছাড়ার প্রক্রিয়া",
     "example_en": "At checkout, the receptionist said.",
     "example_bn": "checkout এর সময় receptionist কথা বলল।",
     "syllables": [
@@ -35907,7 +35906,7 @@
     "word": "Hesitation",
     "meaning_bn": "দ্বিধা",
     "example_en": "With some hesitation, she touched the mirror.",
-    "example_bn": "কিছু hesitation নিয়েও সে আয়নাটা ছুঁঁয়ে দিল।",
+    "example_bn": "কিছু hesitation নিয়েও সে আয়নাটা ছুঁয়ে দিল।",
     "syllables": [
       "he",
       "si",
@@ -36934,7 +36933,7 @@
   },
   {
     "word": "Evening tuition center",
-    "meaning_bn": "সন্ধ্যার কোচিংং সেন্টার",
+    "meaning_bn": "সন্ধ্যার কোচিং সেন্টার",
     "example_en": "He taught at an evening tuition center.",
     "example_bn": "সে evening tuition center-এ পড়াত।",
     "syllables": [
@@ -37502,7 +37501,7 @@
     "word": "Vault",
     "meaning_bn": "লকার / গুপ্ত ঘর",
     "example_en": "An old bank vault had been sealed off.",
-    "example_bn": "ব্যাংাংকের এক পুরনো vault বন্ধ হয়ে হয়ে রইল শান্ত।",
+    "example_bn": "ব্যাংাংকের এক পুরনো vault বন্ধ হয়ে রইল শান্ত।",
     "syllables": [
       "vault"
     ],
@@ -37569,7 +37568,7 @@
     "word": "Accidental",
     "meaning_bn": "ভুলবশত",
     "example_en": "The screenshot got accidentally forwarded.",
-    "example_bn": "Screenshot accidental করে করে এগিয়ে গেল।",
+    "example_bn": "Screenshot accidental করে এগিয়ে গেল।",
     "syllables": [
       "ac",
       "ci",
@@ -37657,8 +37656,8 @@
     "syllables": [
       "em",
       "bar",
-      "ras",
-      "sment"
+      "rass",
+      "ment"
     ],
     "level": "B1",
     "category": "Media & Journalism",
@@ -38896,7 +38895,7 @@
   },
   {
     "word": "Staircase",
-    "meaning_bn": "সিঁঁড়ি",
+    "meaning_bn": "সিঁড়ি",
     "example_en": "A staircase emerged from the broken mirror.",
     "example_bn": "আয়নার ভাঙা থেকে এক staircase বেরিয়ে।",
     "syllables": [
@@ -39068,7 +39067,7 @@
   },
   {
     "word": "Allergy",
-    "meaning_bn": "অ্যালার্ জি",
+    "meaning_bn": "অ্যালার্জি",
     "example_en": "They asked for allergy history.",
     "example_bn": "Allergy history জানতে চাইল।",
     "syllables": [
@@ -39113,7 +39112,7 @@
   },
   {
     "word": "Blender",
-    "meaning_bn": "ব্লেন্ডিংং মেশিন",
+    "meaning_bn": "ব্লেন্ডিং মেশিন",
     "example_en": "The blender was running nearby.",
     "example_bn": "পাশে blender চলছিল।",
     "syllables": [
@@ -40102,7 +40101,7 @@
   },
   {
     "word": "Secret staircase",
-    "meaning_bn": "গোপন সিঁঁড়ি",
+    "meaning_bn": "গোপন সিঁড়ি",
     "example_en": "He found a secret staircase.",
     "example_bn": "সে খুঁজে পেল এক secret staircase।",
     "syllables": [
@@ -40597,8 +40596,8 @@
   {
     "word": "Gig",
     "meaning_bn": "নির্দিষ্ট ছোট চাকরি",
-    "example_en": "He created his first gig on Fiverr.",
-    "example_bn": "সে Fiverr-এ প্রথম gig তৈরি করলো।",
+    "example_en": "He created his first freelance gig online.",
+    "example_bn": "সে অনলাইনে তার প্রথম ফ্রিল্যান্স গিগ তৈরি করল।",
     "syllables": [
       "gig"
     ],
@@ -41504,7 +41503,7 @@
   },
   {
     "word": "Elegant",
-    "meaning_bn": "মার্ জিত / চমৎকার",
+    "meaning_bn": "মার্জিত / চমৎকার",
     "example_en": "The outside of the city looked elegant.",
     "example_bn": "শহরের বাইরে ছিল খুব elegant চেহারা।",
     "syllables": [
@@ -42186,8 +42185,8 @@
     "example_bn": "সে fulfillment অনুভব করল।",
     "syllables": [
       "ful",
-      "fil",
-      "lment"
+      "fill",
+      "ment"
     ],
     "level": "B1",
     "category": "Social Media & Online Life",
@@ -42642,7 +42641,7 @@
     "word": "Playlist",
     "meaning_bn": "গানের তালিকা",
     "example_en": "Nayeem gave her a playlist link.",
-    "example_bn": "Nayeem একটা playlist লিংংক দিল।",
+    "example_bn": "Nayeem একটা playlist লিংক দিল।",
     "syllables": [
       "play",
       "list"
@@ -43254,7 +43253,7 @@
   },
   {
     "word": "Recorder",
-    "meaning_bn": "রেকর্ডিংং যন্ত্র",
+    "meaning_bn": "রেকর্ডিং যন্ত্র",
     "example_en": "When the recorder fell, the cave vibrated.",
     "example_bn": "recorder পড়ে গেলে cave vibrate করে এগিয়ে গেল।",
     "syllables": [
@@ -44336,7 +44335,7 @@
     "word": "Ambient",
     "meaning_bn": "পারিপার্শ্বিক",
     "example_en": "The ambient rain sound made him nostalgic.",
-    "example_bn": "বৃষ্টির ambient sound ওকে nostalgic করে করে এগিয়ে গেল।",
+    "example_bn": "বৃষ্টির ambient sound ওকে nostalgic করে এগিয়ে গেল।",
     "syllables": [
       "am",
       "bient"
@@ -45213,7 +45212,7 @@
   },
   {
     "word": "Photosynthesis",
-    "meaning_bn": "গাছের খাদ্য তৈরির প্রক্রি য়া",
+    "meaning_bn": "গাছের খাদ্য তৈরির প্রক্রিয়া",
     "example_en": "Photosynthesis is the plant’s kitchen.",
     "example_bn": "Photosynthesis হচ্ছে plant’s kitchen।",
     "syllables": [
@@ -45244,7 +45243,7 @@
   },
   {
     "word": "Retrograde",
-    "meaning_bn": "বিপরীত গতি (জ্ যোতিষ শর্ত)",
+    "meaning_bn": "বিপরীত গতি (জ্যোতিষ শর্ত)",
     "example_en": "Saturn was in retrograde.",
     "example_bn": "Saturn-এর retrograde চলছিল।",
     "syllables": [
@@ -45411,7 +45410,7 @@
     "word": "Mechanically",
     "meaning_bn": "যান্ত্রিকভাবে",
     "example_en": "He lived mechanically.",
-    "example_bn": "সে mechanically বেঁঁচে ছিল।",
+    "example_bn": "সে mechanically বেঁচে ছিল।",
     "syllables": [
       "mec",
       "ha",
@@ -45573,7 +45572,7 @@
   },
   {
     "word": "Eerie",
-    "meaning_bn": "অস্বাভাবিক ভয়ংংকর",
+    "meaning_bn": "অস্বাভাবিক ভয়ংকর",
     "example_en": "There was an eerie silence around.",
     "example_bn": "চারপাশে একটা eerie silence ছিল।",
     "syllables": [
@@ -45627,7 +45626,7 @@
   },
   {
     "word": "Tattered",
-    "meaning_bn": "ছেঁঁড়া",
+    "meaning_bn": "ছেঁড়া",
     "example_en": "She took out a tattered diary.",
     "example_bn": "মেয়েটা একটা tattered diary বের।",
     "syllables": [
@@ -46101,9 +46100,9 @@
     "example_en": "She stood helplessly.",
     "example_bn": "সে helplessly দাঁড়িয়ে ছিল।",
     "syllables": [
-      "hel",
-      "ples",
-      "sly"
+      "help",
+      "less",
+      "ly"
     ],
     "level": "B2",
     "category": "Dreams & Ambition",
@@ -46115,9 +46114,9 @@
     "example_en": "He felt helpless.",
     "example_bn": "সে helplessness ফিল করছিল।",
     "syllables": [
-      "hel",
-      "ples",
-      "sness"
+      "help",
+      "less",
+      "ness"
     ],
     "level": "B2",
     "category": "Dreams & Ambition",
@@ -46537,7 +46536,7 @@
     "word": "Incendiary arrows",
     "meaning_bn": "আগুন ধরানো তীর",
     "example_en": "They fired incendiary arrows at the gate.",
-    "example_bn": "তারা ছুঁঁড়েছিল incendiary arrows।",
+    "example_bn": "তারা ছুঁড়েছিল incendiary arrows।",
     "syllables": [
       "in",
       "cen",
@@ -46676,7 +46675,7 @@
     "word": "Scavenging",
     "meaning_bn": "পরিত্যক্ত জিনিস খুঁজে সংগ্রহ করা",
     "example_en": "They survived by scavenging old tech.",
-    "example_bn": "তারা scavenging করত বেঁঁচে থাকার জন্য।",
+    "example_bn": "তারা scavenging করত বেঁচে থাকার জন্য।",
     "syllables": [
       "sca",
       "ven",
@@ -46690,7 +46689,7 @@
     "word": "Silent volley",
     "meaning_bn": "শব্দহীন একের পর এক তীর নিক্ষেপ",
     "example_en": "He fired a silent volley by himself.",
-    "example_bn": "সে ছুঁঁড়ছিল silent volley একা একা।",
+    "example_bn": "সে ছুঁড়ছিল silent volley একা একা।",
     "syllables": [
       "si",
       "lent",
@@ -46717,7 +46716,7 @@
   },
   {
     "word": "Unfiltered oxygen",
-    "meaning_bn": "বিশুদ্ধ অক্সি জেন",
+    "meaning_bn": "বিশুদ্ধ অক্সিজেন",
     "example_en": "They breathed unfiltered oxygen for the first time.",
     "example_bn": "তারা নেয় প্রথমবারের মতো unfiltered।",
     "syllables": [
@@ -46809,7 +46808,7 @@
   },
   {
     "word": "Hotspot",
-    "meaning_bn": "ইন্টারনেট শেয়ারিংং ডিভাইস",
+    "meaning_bn": "ইন্টারনেট শেয়ারিং ডিভাইস",
     "example_en": "The woman shared her hotspot with her.",
     "example_bn": "মহিলা তাকে নিজের hotspot দেন।",
     "syllables": [
@@ -47206,7 +47205,7 @@
     "word": "Flicker",
     "meaning_bn": "ঝলক দেওয়া / হঠাৎ বন্ধ হওয়া",
     "example_en": "His laptop screen flickered and shut off.",
-    "example_bn": "তার laptop এর screen flicker করে করে এগিয়ে গেল।",
+    "example_bn": "তার laptop এর screen flicker করে এগিয়ে গেল।",
     "syllables": [
       "flic",
       "ker"
@@ -48167,7 +48166,7 @@
     "word": "Outgrown",
     "meaning_bn": "পেরিয়ে যাওয়া / ছাড়িয়ে যাওয়া",
     "example_en": "I’ve outgrown reacting.",
-    "example_bn": "আমি react করা outgrown করে করে এগিয়ে গেল।",
+    "example_bn": "আমি react করা outgrown করে এগিয়ে গেল।",
     "syllables": [
       "out",
       "grown"
@@ -48597,7 +48596,7 @@
     "word": "Photoshopped",
     "meaning_bn": "এডিট করা ছবি",
     "example_en": "His face was photoshopped into the meme.",
-    "example_bn": "তার মুখ photoshopped করে করে এগিয়ে গেল।",
+    "example_bn": "তার মুখ photoshopped করে এগিয়ে গেল।",
     "syllables": [
       "pho",
       "tos",
@@ -48910,7 +48909,7 @@
     "word": "Synchronize",
     "meaning_bn": "একত্রে সামঞ্জস্য করা",
     "example_en": "The suit synchronized with his DNA.",
-    "example_bn": "suit তার DNA অনুযায়ী synchronize হয়ে হয়ে রইল শান্ত।",
+    "example_bn": "suit তার DNA অনুযায়ী synchronize হয়ে রইল শান্ত।",
     "syllables": [
       "syn",
       "chro",
@@ -48955,7 +48954,8 @@
     "example_en": "“I’m having a déjà vu,” he thought.",
     "example_bn": "“আমার déjà vu হচ্ছে ”— সে ভাবে।",
     "syllables": [
-      "dj",
+      "dé",
+      "jà",
       "vu"
     ],
     "level": "B2",
@@ -49391,7 +49391,7 @@
   },
   {
     "word": "Leakage",
-    "meaning_bn": "পানি চুঁঁইয়ে পড়া",
+    "meaning_bn": "পানি চুঁইয়ে পড়া",
     "example_en": "There was leakage on the roof.",
     "example_bn": "ছাদে leakage হয়ে গেল।",
     "syllables": [
@@ -49424,9 +49424,8 @@
     "example_en": "He tried to enter the passcode.",
     "example_bn": "সে passcode দিতে গিয়ে ফোন ফেলল।",
     "syllables": [
-      "pas",
-      "sco",
-      "de"
+      "pass",
+      "code"
     ],
     "level": "B2",
     "category": "Politics & Society",
@@ -50936,7 +50935,7 @@
     "word": "Brittle",
     "meaning_bn": "নরম ও ভেঙে পড়ার মতো",
     "example_en": "The map was brittle and torn.",
-    "example_bn": "মানচিত্রটা ছিল brittle ও ছেঁঁড়া।",
+    "example_bn": "মানচিত্রটা ছিল brittle ও ছেঁড়া।",
     "syllables": [
       "brit",
       "tle"
@@ -51209,7 +51208,7 @@
     "word": "Erode",
     "meaning_bn": "ক্ষয়প্রাপ্ত হওয়া",
     "example_en": "Her future memories slowly began to erode.",
-    "example_bn": "তার ভবিষ্যৎ থেকে স্মৃতি আস্তে আস্তে erode হয়ে হয়ে রইল শান্ত।",
+    "example_bn": "তার ভবিষ্যৎ থেকে স্মৃতি আস্তে আস্তে erode হয়ে রইল শান্ত।",
     "syllables": [
       "e",
       "ro",
@@ -51427,7 +51426,7 @@
   },
   {
     "word": "Ringtone",
-    "meaning_bn": "ফোনের রিংং সাউন্ড",
+    "meaning_bn": "ফোনের রিং সাউন্ড",
     "example_en": "Suddenly, her ringtone played loudly.",
     "example_bn": "হঠাৎ তার ringtone বেজে ওঠে।",
     "syllables": [
@@ -51918,14 +51917,14 @@
     "id": "w3865"
   },
   {
-    "word": "Minaret",
-    "meaning_bn": "মিনার",
-    "example_en": "The minarets stood around him.",
-    "example_bn": "চারপাশে ছড়িয়ে ছিল minaret।",
+    "word": "Magnitude",
+    "meaning_bn": "বিশালতা / গুরুত্ব",
+    "example_en": "The magnitude of the flood surprised everyone in the valley.",
+    "example_bn": "বন্যার বিশালতা উপত্যকার সবাইকে অবাক করে দিয়েছিল।",
     "syllables": [
-      "mi",
-      "na",
-      "ret"
+      "mag",
+      "ni",
+      "tude"
     ],
     "level": "C1",
     "category": "Business & Entrepreneurship",
@@ -51935,23 +51934,24 @@
     "word": "Spellbound",
     "meaning_bn": "মুগ্ধ, বিস্মিত",
     "example_en": "She stood spellbound in front of the stone.",
-    "example_bn": "Rosetta Stone দেখে সে spellbound হয়ে হয়ে রইল শান্ত।",
+    "example_bn": "Rosetta Stone দেখে সে spellbound হয়ে রইল শান্ত।",
     "syllables": [
-      "spel",
-      "lbound"
+      "spell",
+      "bound"
     ],
     "level": "C1",
     "category": "Business & Entrepreneurship",
     "id": "w3867"
   },
   {
-    "word": "Thermos",
-    "meaning_bn": "পানির ফ্লাস্ক",
-    "example_en": "She had a red thermos in hand.",
-    "example_bn": "তার হাতে ছিল একটি red thermos।",
+    "word": "Scrupulous",
+    "meaning_bn": "অত্যন্ত সৎ ও নীতিবান",
+    "example_en": "She is scrupulous about checking every detail before submitting a report.",
+    "example_bn": "প্রতিবেদন জমা দেওয়ার আগে তিনি প্রতিটি খুঁটিনাটি সততার সাথে যাচাই করেন।",
     "syllables": [
-      "ther",
-      "mos"
+      "scru",
+      "pu",
+      "lous"
     ],
     "level": "C1",
     "category": "City & Urban Life",
@@ -51963,9 +51963,9 @@
     "example_en": "It was a neutralization reaction.",
     "example_bn": "এটা ছিল neutralization।",
     "syllables": [
-      "neut",
-      "ra",
-      "li",
+      "neu",
+      "tral",
+      "i",
       "za",
       "tion"
     ],
@@ -51975,7 +51975,7 @@
   },
   {
     "word": "Oxygenate",
-    "meaning_bn": "অক্সি জেন সরবরাহ করা",
+    "meaning_bn": "অক্সিজেন সরবরাহ করা",
     "example_en": "Plants will oxygenate your life.",
     "example_bn": "গাছ তোমার জীবন oxygenate করবে।",
     "syllables": [
@@ -52069,9 +52069,8 @@
     "example_en": "The timestamp was the same every day.",
     "example_bn": "প্রতিদিন একই timestamp ছিল।",
     "syllables": [
-      "ti",
-      "mes",
-      "tamp"
+      "time",
+      "stamp"
     ],
     "level": "C1",
     "category": "Conflict & Resolution",
@@ -52136,16 +52135,15 @@
     "id": "w3880"
   },
   {
-    "word": "Americano",
-    "meaning_bn": "একধরনের কফি",
-    "example_en": "He had a cold americano.",
-    "example_bn": "ওর হাতে ছিল একটা cold americano।",
+    "word": "Alleviate",
+    "meaning_bn": "লাঘব করা / উপশম করা",
+    "example_en": "Good communication can alleviate tension during a difficult meeting.",
+    "example_bn": "ভালো যোগাযোগ কঠিন বৈঠকের সময় উত্তেজনা কমাতে পারে।",
     "syllables": [
-      "a",
-      "me",
-      "ri",
-      "ca",
-      "no"
+      "al",
+      "le",
+      "vi",
+      "ate"
     ],
     "level": "C1",
     "category": "Culture & Tradition",
@@ -52168,32 +52166,29 @@
     "id": "w3882"
   },
   {
-    "word": "Arrowstorm",
-    "meaning_bn": "একটানা তীরবৃষ্টি",
-    "example_en": "He released a deadly arrowstorm.",
-    "example_bn": "তার হাতে ছিল এক deadly arrowstorm।",
+    "word": "Discernment",
+    "meaning_bn": "বিচক্ষণতা / সূক্ষ্ম বিচারবুদ্ধি",
+    "example_en": "Leaders need discernment when choosing between competing proposals.",
+    "example_bn": "ভিন্ন ভিন্ন প্রস্তাবের মধ্যে বেছে নিতে নেতাদের বিচক্ষণতা প্রয়োজন।",
     "syllables": [
-      "ar",
-      "row",
-      "storm"
+      "dis",
+      "cern",
+      "ment"
     ],
     "level": "C1",
     "category": "Ethics & Morality",
     "id": "w3883"
   },
   {
-    "word": "Atmos Core Collapse",
-    "meaning_bn": "পৃথিবীর বায়ুমণ্ডল ধ্বংস হওয়া",
-    "example_en": "Earth was ruined by the Atmos Core Collapse.",
-    "example_bn": "পৃথিবী ধ্বংস হয় Atmos Core Collapse-এ।",
+    "word": "Venerable",
+    "meaning_bn": "শ্রদ্ধেয় / অত্যন্ত সম্মানিত",
+    "example_en": "The venerable professor inspired generations of young researchers.",
+    "example_bn": "শ্রদ্ধেয় অধ্যাপক প্রজন্মের পর প্রজন্ম তরুণ গবেষকদের অনুপ্রাণিত করেছেন।",
     "syllables": [
-      "at",
-      "mos",
-      "co",
-      "re",
-      "col",
-      "lap",
-      "se"
+      "ven",
+      "er",
+      "a",
+      "ble"
     ],
     "level": "C1",
     "category": "Ethics & Morality",
@@ -52215,14 +52210,15 @@
     "id": "w3885"
   },
   {
-    "word": "Camp-Panchal",
-    "meaning_bn": "পাঁচাল সৈন্যশিবির",
-    "example_en": "He stood on the edge of Camp-Panchal.",
-    "example_bn": "সে ছিল Camp- Panchal-এর।",
+    "word": "Exemplary",
+    "meaning_bn": "অনুকরণীয় / আদর্শ",
+    "example_en": "Her exemplary conduct earned the trust of the entire team.",
+    "example_bn": "তার অনুকরণীয় আচরণ পুরো দলের আস্থা অর্জন করেছিল।",
     "syllables": [
-      "cam",
-      "ppan",
-      "chal"
+      "ex",
+      "em",
+      "pla",
+      "ry"
     ],
     "level": "C1",
     "category": "Ethics & Morality",
@@ -52277,30 +52273,27 @@
     "id": "w3889"
   },
   {
-    "word": "Neuro-flash bomb",
-    "meaning_bn": "স্নায়ু বিভ্রান্তিকর বোমা",
-    "example_en": "She activated a neuro-flash bomb.",
-    "example_bn": "সে neuro-flash bomb activate করে এগিয়ে গেল।",
+    "word": "Nuanced",
+    "meaning_bn": "সূক্ষ্ম পার্থক্যযুক্ত",
+    "example_en": "He offered a nuanced view that respected both sides of the debate.",
+    "example_bn": "তিনি একটি সূক্ষ্ম দৃষ্টিভঙ্গি দিলেন যা বিতর্কের উভয় পক্ষকে সম্মান করে।",
     "syllables": [
-      "neu",
-      "ro",
-      "flash",
-      "bomb"
+      "nu",
+      "anced"
     ],
     "level": "C1",
     "category": "Ethics & Morality",
     "id": "w3890"
   },
   {
-    "word": "Neuroverse",
-    "meaning_bn": "AI-দের নিয়ন্ত্রিত শহর/বিশ্ব",
-    "example_en": "The AI built a Neuroverse.",
-    "example_bn": "AI-রা Neuroverse গড়ে তোলে।",
+    "word": "Nonchalant",
+    "meaning_bn": "নিরুদ্বিগ্ন / নির্বিকার",
+    "example_en": "He stayed nonchalant even when the deadline moved forward.",
+    "example_bn": "সময়সীমা এগিয়ে আসার পরও তিনি নিরুদ্বিগ্ন ছিলেন।",
     "syllables": [
-      "neu",
-      "ro",
-      "ver",
-      "se"
+      "non",
+      "cha",
+      "lant"
     ],
     "level": "C1",
     "category": "Ethics & Morality",
@@ -52358,8 +52351,8 @@
     "example_en": "He hid near a mountain watchpoint.",
     "example_bn": "সে ছিল এক পাহাড়ি watchpoint-এ।",
     "syllables": [
-      "wat",
-      "chpoint"
+      "watch",
+      "point"
     ],
     "level": "C1",
     "category": "Ethics & Morality",
@@ -52379,13 +52372,15 @@
     "id": "w3896"
   },
   {
-    "word": "Fiverr",
-    "meaning_bn": "ফাইভার (ফ্রি ল্যান্সিংং প্ল্যাটফর্ম)",
-    "example_en": "He started working on Fiverr.",
-    "example_bn": "সে Fiverr এ কাজ শুরু করল।",
+    "word": "Vindicated",
+    "meaning_bn": "সত্য প্রমাণিত / দোষমুক্ত",
+    "example_en": "She felt vindicated once the final audit confirmed her report.",
+    "example_bn": "চূড়ান্ত অডিট তার প্রতিবেদন নিশ্চিত করার পর তিনি নিজেকে সঠিক প্রমাণিত বোধ করলেন।",
     "syllables": [
-      "fi",
-      "verr"
+      "vin",
+      "di",
+      "cat",
+      "ed"
     ],
     "level": "C1",
     "category": "Family & Home",
@@ -52406,13 +52401,15 @@
     "id": "w3898"
   },
   {
-    "word": "Chadar",
-    "meaning_bn": "চাদর",
-    "example_en": "The boy helped with his chadar.",
-    "example_bn": "ছেলেটা তার chadar দিয়ে help করল।",
+    "word": "Unanimous",
+    "meaning_bn": "সর্বসম্মত / একমত",
+    "example_en": "The committee reached a unanimous decision to expand the library.",
+    "example_bn": "কমিটি গ্রন্থাগারটি সম্প্রসারণের বিষয়ে সর্বসম্মত সিদ্ধান্তে পৌঁছেছে।",
     "syllables": [
-      "cha",
-      "dar"
+      "u",
+      "nan",
+      "i",
+      "mous"
     ],
     "level": "C1",
     "category": "Fashion & Style",
@@ -52424,11 +52421,10 @@
     "example_en": "His inattentiveness was suspected.",
     "example_bn": "তার inattentiveness suspect করা হয়।",
     "syllables": [
-      "i",
-      "nat",
+      "in",
+      "at",
       "ten",
-      "ti",
-      "ve",
+      "tive",
       "ness"
     ],
     "level": "C1",
@@ -52436,13 +52432,14 @@
     "id": "w3900"
   },
   {
-    "word": "Lofi",
-    "meaning_bn": "হালকা বিট সঙ্গীত",
-    "example_en": "He played some lofi beats.",
-    "example_bn": "সে lofi beat play করল।",
+    "word": "Credible",
+    "meaning_bn": "বিশ্বাসযোগ্য / নির্ভরযোগ্য",
+    "example_en": "Always verify claims using at least two credible sources.",
+    "example_bn": "অন্তত দুটি বিশ্বাসযোগ্য উৎস দিয়ে তথ্য যাচাই করুন।",
     "syllables": [
-      "lo",
-      "fi"
+      "cred",
+      "i",
+      "ble"
     ],
     "level": "C1",
     "category": "Fashion & Style",
@@ -52498,8 +52495,8 @@
     "example_bn": "গানটা autoplay হয়ে চলছিল।",
     "syllables": [
       "au",
-      "top",
-      "lay"
+      "to",
+      "play"
     ],
     "level": "C1",
     "category": "Freelancing & Career",
@@ -52594,8 +52591,8 @@
     "example_en": "The old postbox surprised him.",
     "example_bn": "পুরনো postbox দেখে সে অবাক হলো।",
     "syllables": [
-      "pos",
-      "tbox"
+      "post",
+      "box"
     ],
     "level": "C1",
     "category": "History & Heritage",
@@ -52618,7 +52615,7 @@
   },
   {
     "word": "Undertone",
-    "meaning_bn": "প্ন ভেতরের অর্থপূর্ণ শব্দ",
+    "meaning_bn": "অন্তর্নিহিত সূক্ষ্ম সুর / ভেতরের অর্থপূর্ণ ইঙ্গিত",
     "example_en": "The clock emitted a crying undertone.",
     "example_bn": "ঘড়িটা থেকে কান্নার undertone আসত।",
     "syllables": [
@@ -52696,7 +52693,7 @@
   },
   {
     "word": "Abandoned barn",
-    "meaning_bn": "র্ষ পরিত্যক্ত গুদামঘর",
+    "meaning_bn": "পরিত্যক্ত গোলাঘর / গুদামঘর",
     "example_en": "Louis sat in the shadow of an abandoned barn.",
     "example_bn": "Louis বসেছিল এক abandoned barn।",
     "syllables": [
@@ -52788,8 +52785,8 @@
     "example_en": "The lockbox held three tapes.",
     "example_bn": "Lockbox-এ ছিল তিনটা tape।",
     "syllables": [
-      "loc",
-      "kbox"
+      "lock",
+      "box"
     ],
     "level": "C1",
     "category": "Love & Romance",
@@ -52897,7 +52894,7 @@
   },
   {
     "word": "Aimless",
-    "meaning_bn": "উদ্দে শ্যহীন",
+    "meaning_bn": "উদ্দেশ্যহীন",
     "example_en": "He wandered aimlessly.",
     "example_bn": "সে aimless ঘুরে বেড়াচ্ছি ল।",
     "syllables": [
@@ -52910,12 +52907,12 @@
   },
   {
     "word": "Darkroom",
-    "meaning_bn": "ফিল্ম প্রসেসিংং রুম",
+    "meaning_bn": "ফিল্ম প্রসেসিং রুম",
     "example_en": "He developed photos in a darkroom.",
     "example_bn": "সে ছবিগুলো darkroom এ।",
     "syllables": [
-      "dar",
-      "kroom"
+      "dark",
+      "room"
     ],
     "level": "C1",
     "category": "Music & Art",
@@ -52927,7 +52924,7 @@
     "example_en": "The old woman’s fiancé appeared in the photo.",
     "example_bn": "বৃদ্ধার ছবিতে ছিল তার fiancé এর ছায়া।",
     "syllables": [
-      "Fi",
+      "fi",
       "an",
       "cé"
     ],
@@ -53044,9 +53041,9 @@
     "example_bn": "নাকটা ছিল cartoonishly বড়।",
     "syllables": [
       "car",
-      "too",
-      "nis",
-      "hly"
+      "toon",
+      "ish",
+      "ly"
     ],
     "level": "C1",
     "category": "Nature & Environment",
@@ -53165,29 +53162,30 @@
     "id": "w3951"
   },
   {
-    "word": "Instagrammable",
-    "meaning_bn": "সুন্দরভাবে ছবি তোলা যায় এমন",
-    "example_en": "It looked very Instagrammable.",
-    "example_bn": "দেখতে ছিল Instagrammable।",
+    "word": "Impeccable",
+    "meaning_bn": "ত্রুটিহীন / নিখুঁত",
+    "example_en": "Her presentation had impeccable timing and clear visuals.",
+    "example_bn": "তার উপস্থাপনায় ছিল নিখুঁত সময়জ্ঞান ও স্পষ্ট ভিজ্যুয়াল।",
     "syllables": [
-      "in",
-      "stag",
-      "ram",
-      "mab",
-      "le"
+      "im",
+      "pec",
+      "ca",
+      "ble"
     ],
     "level": "C1",
     "category": "Philosophy & Thought",
     "id": "w3952"
   },
   {
-    "word": "Mouchki",
-    "meaning_bn": "হালকা হাসি",
-    "example_en": "The boy gave a light smile.",
-    "example_bn": "ছেলেটা মুচকি হেসে বলল।",
+    "word": "Magnanimous",
+    "meaning_bn": "উদারহৃদয় / মহানুভব",
+    "example_en": "It was magnanimous of him to forgive the honest mistake.",
+    "example_bn": "সৎ ভুলটি ক্ষমা করে দেওয়া তার মহানুভবতার পরিচয়।",
     "syllables": [
-      "mouc",
-      "hki"
+      "mag",
+      "nan",
+      "i",
+      "mous"
     ],
     "level": "C1",
     "category": "Philosophy & Thought",
@@ -53233,13 +53231,15 @@
     "id": "w3956"
   },
   {
-    "word": "Brinjal",
-    "meaning_bn": "বেগুন",
-    "example_en": "Her eyes stopped at the brinjal.",
-    "example_bn": "তার চোখ আটকে গেল brinjal-এর দিকে।",
+    "word": "Benevolent",
+    "meaning_bn": "দয়ালু / কল্যাণকামী",
+    "example_en": "A benevolent mentor guides beginners without harsh criticism.",
+    "example_bn": "একজন দয়ালু পরামর্শদাতা কঠোর সমালোচনা ছাড়াই নতুনদের পথ দেখান।",
     "syllables": [
-      "brin",
-      "jal"
+      "be",
+      "nev",
+      "o",
+      "lent"
     ],
     "level": "C1",
     "category": "Politics & Society",
@@ -53293,7 +53293,7 @@
   },
   {
     "word": "Personality test",
-    "meaning_bn": "ব্যক্তি ত্বের পরীক্ষা",
+    "meaning_bn": "ব্যক্তিত্বের পরীক্ষা",
     "example_en": "It felt like a personality test!",
     "example_bn": "এটা মনে হচ্ছিল personality test।",
     "syllables": [
@@ -53352,15 +53352,15 @@
     "id": "w3964"
   },
   {
-    "word": "Silent blade oil",
-    "meaning_bn": "শব্দহীন তরবারি তেল",
-    "example_en": "He used silent blade oil for stealth.",
-    "example_bn": "সে ব্যবহার করেছিল silent blade oil।",
+    "word": "Substantiate",
+    "meaning_bn": "প্রমাণসহ প্রতিষ্ঠা করা",
+    "example_en": "You must substantiate your argument with reliable evidence.",
+    "example_bn": "নির্ভরযোগ্য প্রমাণ দিয়ে আপনার যুক্তি প্রতিষ্ঠা করতে হবে।",
     "syllables": [
-      "si",
-      "lent",
-      "blade",
-      "oil"
+      "sub",
+      "stan",
+      "ti",
+      "ate"
     ],
     "level": "C1",
     "category": "Power & Strategy",
@@ -53411,7 +53411,7 @@
   },
   {
     "word": "Microwaved",
-    "meaning_bn": "মাইক্ রোওয়েভে গরম কর",
+    "meaning_bn": "মাইক্রোওয়েভে গরম করা",
     "example_en": "Someone said, “Who microwaved the.",
     "example_bn": "রাকেউ বলল, “Who microwaved সুন্দরভাবে সম্পন্ন করল।",
     "syllables": [
@@ -53430,9 +53430,8 @@
     "example_en": "The emotion was inside each brushstroke.",
     "example_bn": "brushstroke-এর ভিতর লুকিয়ে ছিল।",
     "syllables": [
-      "brus",
-      "hstro",
-      "ke"
+      "brush",
+      "stroke"
     ],
     "level": "C1",
     "category": "Science & Discovery",
@@ -53471,10 +53470,10 @@
     "example_en": "Such a sudden reappearance after years?",
     "example_bn": "এত বছর পর এই sudden।",
     "syllables": [
-      "reap",
-      "pea",
-      "ran",
-      "ce"
+      "re",
+      "ap",
+      "pear",
+      "ance"
     ],
     "level": "C1",
     "category": "Science & Discovery",
@@ -53524,13 +53523,14 @@
     "id": "w3976"
   },
   {
-    "word": "Sigil",
-    "meaning_bn": "জাদুকরী প্রতীক",
-    "example_en": "It looked like a forgotten sigil.",
-    "example_bn": "সেটা এক forgotten sigil এর মতো।",
+    "word": "Sagacious",
+    "meaning_bn": "বিচক্ষণ / দূরদর্শী",
+    "example_en": "The sagacious advisor spotted the hidden risk early.",
+    "example_bn": "বিচক্ষণ উপদেষ্টা শুরুতেই লুকানো ঝুঁকিটি ধরে ফেললেন।",
     "syllables": [
-      "si",
-      "gil"
+      "sa",
+      "ga",
+      "cious"
     ],
     "level": "C1",
     "category": "Sports & Competition",
@@ -53557,8 +53557,8 @@
     "example_en": "There was a crispness in the air.",
     "example_bn": "বাতাসে একরকম crispness ছিল।",
     "syllables": [
-      "cris",
-      "pness"
+      "crisp",
+      "ness"
     ],
     "level": "C1",
     "category": "Survival & Resilience",
@@ -53609,43 +53609,44 @@
     "id": "w3982"
   },
   {
-    "word": "Hydaspes",
-    "meaning_bn": "যুদ্ধস্থল নদী (বর্তমানে Jhelum)",
-    "example_en": "The battle took place at the river Hydaspes.",
-    "example_bn": "যুদ্ধ হয় নদী Hydaspes এর তীরে।",
+    "word": "Hypothesis",
+    "meaning_bn": "অনুমান / বৈজ্ঞানিক অনুসিদ্ধান্ত",
+    "example_en": "The team tested their hypothesis using real classroom data.",
+    "example_bn": "দলটি বাস্তব শ্রেণিকক্ষের তথ্য দিয়ে তাদের অনুসিদ্ধান্ত পরীক্ষা করল।",
     "syllables": [
       "hy",
-      "das",
-      "pes"
+      "poth",
+      "e",
+      "sis"
     ],
     "level": "C1",
     "category": "Survival & Resilience",
     "id": "w3983"
   },
   {
-    "word": "Janissaries",
-    "meaning_bn": "Ottoman বাহিনীর এলিট সৈন্যদল",
-    "example_en": "Janissaries scaled the walls.",
-    "example_bn": "Janissaries দেয়াল বেয়ে উঠে পড়ে।",
+    "word": "Jurisdiction",
+    "meaning_bn": "আইনি এখতিয়ার / কর্তৃত্ব",
+    "example_en": "That coastal dispute falls outside the local court's jurisdiction.",
+    "example_bn": "উপকূলীয় ওই বিরোধটি স্থানীয় আদালতের এখতিয়ারের বাইরে।",
     "syllables": [
-      "ja",
-      "nis",
-      "sa",
-      "ries"
+      "ju",
+      "ris",
+      "dic",
+      "tion"
     ],
     "level": "C1",
     "category": "Survival & Resilience",
     "id": "w3984"
   },
   {
-    "word": "Matamba",
-    "meaning_bn": "এক আফ্রি কান রাজ্য",
-    "example_en": "Matamba became her new base.",
-    "example_bn": "তিনি পালিয়ে যান Matamba রাজ্ যে সবকিছু ঠিক হয়ে যাবে।",
+    "word": "Mitigate",
+    "meaning_bn": "প্রশমন করা / তীব্রতা কমানো",
+    "example_en": "Early planting can mitigate the impact of dry weather.",
+    "example_bn": "আগাম রোপণ শুষ্ক আবহাওয়ার প্রভাব কমাতে পারে।",
     "syllables": [
-      "ma",
-      "tam",
-      "ba"
+      "mit",
+      "i",
+      "gate"
     ],
     "level": "C1",
     "category": "Survival & Resilience",
@@ -53657,21 +53658,23 @@
     "example_en": "The Ghurid army was retrained.",
     "example_bn": "Ghurid বাহিনীকে retrain করা হয়।",
     "syllables": [
-      "ret",
-      "rain"
+      "re",
+      "train"
     ],
     "level": "C1",
     "category": "Survival & Resilience",
     "id": "w3986"
   },
   {
-    "word": "Tarain",
-    "meaning_bn": "একটি যুদ্ধক্ষেত্র (ভারতে)",
-    "example_en": "The battle took place in Tarain.",
-    "example_bn": "যুদ্ধ হয় Tarain প্রান্তরে।",
+    "word": "Tenacity",
+    "meaning_bn": "অদম্য অধ্যবসায়",
+    "example_en": "Her quiet tenacity helped her finish the degree on time.",
+    "example_bn": "তার নীরব অধ্যবসায় সময়মতো ডিগ্রি শেষ করতে সাহায্য করেছে।",
     "syllables": [
-      "ta",
-      "rain"
+      "te",
+      "nac",
+      "i",
+      "ty"
     ],
     "level": "C1",
     "category": "Survival & Resilience",
@@ -53698,9 +53701,8 @@
     "example_en": "She listens to a soundscape before sleep.",
     "example_bn": "সে ঘুমানোর আগে soundscape শোনে।",
     "syllables": [
-      "soun",
-      "dsca",
-      "pe"
+      "sound",
+      "scape"
     ],
     "level": "C1",
     "category": "Technology & Innovation",

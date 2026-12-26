@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import {
   Settings,
   Flame,
@@ -478,6 +478,18 @@ export function ProfilePage() {
           })}
         </div>
       </Card>
+
+      {/* Subtle About / Privacy / Terms Footer Link */}
+      <div className="pt-1 pb-2 text-center">
+        <Link
+          to="/about"
+          data-testid="profile-about-link"
+          onClick={() => sfxService.playTap()}
+          className="inline-flex items-center gap-1.5 text-xs font-bengali font-semibold text-[var(--text-muted)] hover:text-[var(--primary-text)] underline-offset-4 hover:underline transition-colors"
+        >
+          <span>আমাদের সম্পর্কে • প্রাইভেসি ও নীতিমালা</span>
+        </Link>
+      </div>
 
       {/* Global Modals */}
       <MilestonesModal

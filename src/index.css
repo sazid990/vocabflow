@@ -43,12 +43,12 @@
   --primary-hover: #963229;
   --primary-subtle: #EFE0B9;
   --primary-text: #8F2F27;
-  --secondary: #6E5D4B;
-  --secondary-light: #867460;
+  --secondary: #5C4C3C;
+  --secondary-light: #786552;
   --secondary-subtle: #EAE0C8;
   --accent: #A96A18;
   --text: #3B2F22;
-  --text-muted: #6E5D4B;
+  --text-muted: #524334;
   --border: #DDD1B5;
   --border-light: #E6DAC0;
   --error: #9B2C2C;
@@ -136,7 +136,7 @@ body {
   font-family:
     "Hind Siliguri", "Noto Sans Bengali", "Nirmala UI", "Vrinda",
     "Kohinoor Bangla", "Kalpurush", "SolaimanLipi", system-ui, sans-serif;
-  line-height: 1.55;
+  line-height: 1.6;
   letter-spacing: normal;
 }
 

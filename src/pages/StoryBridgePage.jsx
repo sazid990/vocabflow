@@ -115,7 +115,7 @@ function WordTooltip({ word, wordData, onClose }) {
               &ldquo;{wordData.example_en}&rdquo;
             </p>
             {wordData.example_bn && (
-              <p className="text-[11px] font-bengali text-[var(--text-muted)] leading-relaxed">
+              <p className="text-xs sm:text-[13px] font-bengali text-[var(--text)]/85 leading-relaxed">
                 {wordData.example_bn}
               </p>
             )}
@@ -200,7 +200,7 @@ function StoryLine({ line, targetWords, wordMap, lineIndex, activeLineIndex, isN
           </p>
 
           {showBengaliAssist && line.bn && (
-            <p className="text-xs sm:text-sm md:text-[15px] font-bengali text-[var(--text-muted)] leading-[1.85] [word-spacing:0.05em] break-words">
+            <p className="text-[14px] sm:text-[15px] md:text-[16px] font-bengali text-[var(--text)]/85 leading-[1.85] [word-spacing:0.05em] break-words">
               {line.bn}
             </p>
           )}
@@ -846,7 +846,7 @@ function ConversionExercise({
 
       {/* Bengali Prompt Card */}
       <div className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] space-y-1.5">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] block font-bengali">
+        <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] block font-bengali">
           বাংলা থেকে ইংরেজিতে অনুবাদ করুন
         </span>
         <p className="text-base sm:text-lg font-black font-bengali text-[var(--text)] leading-relaxed break-words">
@@ -948,7 +948,7 @@ function ConversionExercise({
               role={micStatus.kind === 'error' ? 'alert' : 'status'}
               data-testid="bridge-mic-status"
               data-mic-kind={micStatus.kind}
-              className={`flex items-start gap-1.5 text-[11px] font-bengali font-semibold px-3 py-2 rounded-xl border ${
+              className={`flex items-start gap-1.5 text-xs font-bengali font-semibold px-3 py-2 rounded-xl border ${
                 micStatus.kind === 'error'
                   ? 'text-[#8C2D2D] dark:text-[#F0A8A8] sepia:text-[#84261E] bg-[#FAF0F0] dark:bg-[#2E1B1B] sepia:bg-[#F3DDD6] border-[#E3BCBC] dark:border-[#5C3131] sepia:border-[#D5A79C]'
                   : micStatus.kind === 'unsupported'
@@ -1166,7 +1166,7 @@ function ConversionExercise({
                   <RotateCcw className="w-4 h-4" />
                   <span>Hide Answer &amp; Try Again</span>
                 </button>
-                <p className="text-[11px] font-bengali text-[var(--text-muted)] text-center">
+                <p className="text-xs font-bengali text-[var(--text-muted)] text-center">
                   উত্তর দেখেছেন — পরের বাক্যে যেতে আগে উত্তর লুকিয়ে নিজে সমাধান করুন।
                 </p>
               </div>

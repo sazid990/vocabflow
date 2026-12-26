@@ -608,7 +608,7 @@ export function HomePage() {
 
                     {!activeBatchUnlockInfo.unlocked && (
                       <div className="p-2.5 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] flex items-center justify-between gap-2 flex-wrap">
-                        <p className="text-[11px] font-bengali text-[var(--text-muted)] flex items-center gap-1.5">
+                        <p className="text-xs font-bengali text-[var(--text-muted)] flex items-center gap-1.5">
                           <Lock className="w-3.5 h-3.5 shrink-0" />
                           <span>
                             {!unitUnlocked
@@ -626,7 +626,7 @@ export function HomePage() {
                                 `/learn/${activeBatchUnlockInfo.nextPlayable.unitId}/${activeBatchUnlockInfo.nextPlayable.batchIndex}`
                               );
                             }}
-                            className="text-[11px] font-bold font-bengali text-[var(--primary-text)] hover:underline cursor-pointer whitespace-nowrap"
+                            className="text-xs font-bold font-bengali text-[var(--primary-text)] hover:underline cursor-pointer whitespace-nowrap"
                           >
                             Unit {activeBatchUnlockInfo.nextPlayable.unit?.unitNumber || activeBatchUnlockInfo.nextPlayable.unit?.unit_num} · Batch {activeBatchUnlockInfo.nextPlayable.batchNumber} চালু করুন →
                           </button>
@@ -638,7 +638,7 @@ export function HomePage() {
                     {unitHasStories && (
                       <div className="space-y-1.5 pt-0.5">
                         {!batchStoryUnlocked && (
-                          <p className="text-[11px] font-bengali text-[var(--text-muted)]">
+                          <p className="text-xs font-bengali text-[var(--text-muted)]">
                             আগে Batch {activeBatchIdx + 1} শেষ করুন — গল্প আনলক হবে
                           </p>
                         )}
@@ -694,7 +694,7 @@ export function HomePage() {
                               </span>
                               <CEFRBadge level={w.level} size="xs" />
                             </div>
-                            <p className="font-bengali text-[var(--text-muted)] text-[11px] sm:text-xs truncate mt-0.5">
+                            <p className="font-bengali text-[var(--text-muted)] text-xs sm:text-[13px] truncate mt-0.5">
                               {w.meaning_bn}
                             </p>
                           </div>
@@ -838,7 +838,7 @@ export function HomePage() {
                     data-testid="vocab-goal-edit-btn"
                     onClick={openGoalEditor}
                     aria-label="Edit daily vocabulary goal"
-                    className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg text-[11px] sm:text-xs font-bold font-bengali text-[var(--primary-text)] bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--primary)]/50 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg text-xs font-bold font-bengali text-[var(--primary-text)] bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--primary)]/50 transition-colors cursor-pointer"
                   >
                     <Pencil className="w-3 h-3 shrink-0" />
                     <span>লক্ষ্য বদলান</span>
@@ -939,7 +939,7 @@ export function HomePage() {
                   {goalError && (
                     <p
                       role="alert"
-                      className="text-[11px] font-bengali font-semibold text-[#8C2D2D] dark:text-[#F0A8A8] sepia:text-[#84261E]"
+                      className="text-xs font-bengali font-semibold text-[#8C2D2D] dark:text-[#F0A8A8] sepia:text-[#84261E]"
                     >
                       {goalError}
                     </p>
@@ -966,7 +966,7 @@ export function HomePage() {
                 </span>
                 <span
                   data-testid="story-track-read-link"
-                  className="text-[11px] sm:text-xs lg:text-sm font-bold font-bengali text-[var(--primary-text)] group-hover:translate-x-0.5 transition-transform whitespace-nowrap"
+                  className="text-xs lg:text-sm font-bold font-bengali text-[var(--primary-text)] group-hover:translate-x-0.5 transition-transform whitespace-nowrap"
                 >
                   পড়ুন →
                 </span>
@@ -984,7 +984,7 @@ export function HomePage() {
                   </strong>
                 </span>
                 {storiesToday > 0 && (
-                  <span className="text-[11px] font-semibold font-bengali text-[var(--primary-text)] whitespace-nowrap">
+                  <span className="text-xs font-semibold font-bengali text-[var(--primary-text)] whitespace-nowrap">
                     আজ +{storiesToday}
                   </span>
                 )}
@@ -997,7 +997,7 @@ export function HomePage() {
                 height="h-1.5 sm:h-2"
               />
 
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs font-bengali text-[var(--text-muted)] w-full">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-[13px] font-bengali text-[var(--text-muted)] w-full">
                 {storyTrack.allCompleted ? (
                   <span className="font-semibold text-[var(--primary-text)]">
                     সব {storyTrack.totalStories.toLocaleString('en-US')}টি স্টোরি সম্পন্ন 🎉

@@ -17,6 +17,7 @@ import { ReviewSessionPage } from './pages/ReviewSessionPage';
 import { ChallengeSessionPage } from './pages/ChallengeSessionPage';
 import { StoryBridgePage } from './pages/StoryBridgePage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { AboutPage } from './pages/AboutPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -50,6 +51,7 @@ export default function App() {
                 <Route path="/challenges" element={<ChallengesPage />} />
                 <Route path="/profile" element={<ProfilePage />} />
                 <Route path="/settings" element={<SettingsPage />} />
+                <Route path="/about" element={<AboutPage />} />
                 <Route path="/admin" element={<AdminPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Route>

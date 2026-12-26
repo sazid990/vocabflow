@@ -318,21 +318,21 @@ export function ExplorePage() {
                     {isWeak ? (
                       <span
                         data-testid={`badge-weak-${w.id}`}
-                        className="text-[10px] font-bengali font-bold px-2 py-0.5 rounded-full bg-[#FAF0F0] dark:bg-[#2E1B1B] sepia:bg-[#F3DDD6] border border-[#E3BCBC] dark:border-[#5C3131] sepia:border-[#D5A79C] text-[#8C2D2D] dark:text-[#F0A8A8] sepia:text-[#84261E]"
+                        className="text-xs font-bengali font-bold px-2 py-0.5 rounded-full bg-[#FAF0F0] dark:bg-[#2E1B1B] sepia:bg-[#F3DDD6] border border-[#E3BCBC] dark:border-[#5C3131] sepia:border-[#D5A79C] text-[#8C2D2D] dark:text-[#F0A8A8] sepia:text-[#84261E]"
                       >
                         দুর্বল
                       </span>
                     ) : isMastered ? (
                       <span
                         data-testid={`badge-mastered-${w.id}`}
-                        className="text-[10px] font-bengali font-bold px-2 py-0.5 rounded-full bg-[var(--primary)]/15 border border-[var(--primary)]/35 text-[var(--primary-text)]"
+                        className="text-xs font-bengali font-bold px-2 py-0.5 rounded-full bg-[var(--primary)]/15 border border-[var(--primary)]/35 text-[var(--primary-text)]"
                       >
                         আয়ত্ত
                       </span>
                     ) : isLearned ? (
                       <span
                         data-testid={`badge-learned-${w.id}`}
-                        className="text-[10px] font-bengali font-bold px-2 py-0.5 rounded-full bg-[#EDF1F7] dark:bg-[#1E2B3D] sepia:bg-[#EFE0B9] border border-[#C4D2E4] dark:border-[#384F6E] sepia:border-[#D4BE92] text-[#1B365D] dark:text-[#D6E4F5] sepia:text-[#3B2F22]"
+                        className="text-xs font-bengali font-bold px-2 py-0.5 rounded-full bg-[#EDF1F7] dark:bg-[#1E2B3D] sepia:bg-[#EFE0B9] border border-[#C4D2E4] dark:border-[#384F6E] sepia:border-[#D4BE92] text-[#1B365D] dark:text-[#D6E4F5] sepia:text-[#3B2F22]"
                       >
                         শেখা
                       </span>
@@ -343,7 +343,7 @@ export function ExplorePage() {
                       {syllablesText}
                     </p>
                   )}
-                  <p className="text-xs font-bengali text-[var(--text)] truncate mt-0.5">
+                  <p className="text-[13px] sm:text-sm font-bengali text-[var(--text)] truncate mt-0.5">
                     {w.meaning_bn}
                   </p>
                 </div>
@@ -359,7 +359,7 @@ export function ExplorePage() {
                       }}
                       title="Mark as done and remove from Weak Words"
                       aria-label={`Mark ${w.word} as done`}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[var(--primary-subtle)] border border-[var(--primary)]/30 hover:bg-[var(--primary)] hover:text-white text-[11px] font-bold font-bengali text-[var(--primary-text)] transition-colors whitespace-nowrap cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[var(--primary-subtle)] border border-[var(--primary)]/30 hover:bg-[var(--primary)] hover:text-white text-xs font-bold font-bengali text-[var(--primary-text)] transition-colors whitespace-nowrap cursor-pointer"
                     >
                       <span>✓ ডান</span>
                     </button>

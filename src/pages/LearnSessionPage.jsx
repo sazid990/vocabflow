@@ -485,7 +485,7 @@ function LearnSessionContent({ unitId, batchIndex, sessionKey }) {
                   {!isReplay && xpBreakdown.base > 0 && (
                     <span
                       data-testid="xp-breakdown"
-                      className="block text-[11px] font-bengali font-semibold text-[var(--text-muted)] pt-0.5 leading-snug"
+                      className="block text-xs font-bengali font-semibold text-[var(--text-muted)] pt-0.5 leading-snug"
                     >
                       {xpBreakdown.bonus > 0
                         ? `বেস +${xpBreakdown.base} XP • সঠিক উত্তর বোনাস +${xpBreakdown.bonus} XP (${xpBreakdown.correctCount}×10)`
@@ -500,12 +500,12 @@ function LearnSessionContent({ unitId, batchIndex, sessionKey }) {
                   <span className="block text-[11px] font-semibold text-[var(--text-muted)]">Accuracy</span>
                   <span
                     data-testid="accuracy-breakdown"
-                    className="block text-[11px] font-bengali font-semibold text-[var(--text-muted)] pt-0.5"
+                    className="block text-xs font-bengali font-semibold text-[var(--text-muted)] pt-0.5"
                   >
                     প্রথম চেষ্টায় সঠিক: {correctFirstTryCount} / {totalGradableQuestions}
                   </span>
                   {reattemptCount > 0 && (
-                    <span className="block text-[10px] font-bengali text-[var(--text-muted)]">
+                    <span className="block text-xs font-bengali text-[var(--text-muted)]">
                       পুনঃচেষ্টা: {reattemptCount}
                     </span>
                   )}

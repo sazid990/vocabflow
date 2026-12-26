@@ -143,21 +143,21 @@
   {
     "unit_id": "u194",
     "batch_index": 1,
-    "episode_title_en": "Episode 2: Spellbound Beside the Quiet Minaret",
+    "episode_title_en": "Episode 2: Spellbound Beside the Quiet Magnitude",
     "episode_title_bn": "পর্ব ২: শান্ত মিনারের পাশে মুগ্ধ মুহূর্ত",
     "target_words": [
-      "Minaret",
+      "Magnitude",
       "Spellbound",
-      "Thermos",
+      "Scrupulous",
       "Neutralization",
       "Oxygenate"
     ],
     "story_lines": [
       {
-        "en": "Seldom do visitors forget the glowing white minaret reflected on the pond.",
+        "en": "Seldom do visitors forget the glowing white magnitude reflected on the pond.",
         "bn": "দর্শনার্থীরা কদাচিৎ পুকুরে প্রতিফলিত উজ্জ্বল সাদা মিনারটি ভুলে যান।",
         "used_words": [
-          "Minaret"
+          "Magnitude"
         ]
       },
       {
@@ -168,10 +168,10 @@
         ]
       },
       {
-        "en": "A student passed around a warm thermos of spiced tea after dusk.",
+        "en": "A student passed around a warm scrupulous of spiced tea after dusk.",
         "bn": "সন্ধ্যার পর একজন শিক্ষার্থী মসলাদার চায়ের একটি উষ্ণ ফ্লাস্ক সবার মাঝে বাড়িয়ে দিল।",
         "used_words": [
-          "Thermos"
+          "Scrupulous"
         ]
       },
       {
@@ -192,12 +192,12 @@
     "conversions": [
       {
         "prompt_bn": "দর্শনার্থীরা কদাচিৎ পুকুরে প্রতিফলিত সাদা মিনারটি ভুলে যান।",
-        "expected_en": "Seldom do visitors forget the white minaret reflected on the pond.",
+        "expected_en": "Seldom do visitors forget the white magnitude reflected on the pond.",
         "accepted_variants": [],
         "required_keywords": [
           "seldom",
           "do",
-          "minaret",
+          "magnitude",
           "pond"
         ],
         "word_tiles": [
@@ -207,7 +207,7 @@
           "forget",
           "the",
           "white",
-          "minaret",
+          "magnitude",
           "reflected",
           "on",
           "the",
@@ -262,7 +262,7 @@
       "explanation_bn": "বিশেষ জোর দিতে Seldom বা Not only বাক্যের শুরুতে আনলে auxiliary verb (do/did) কর্তার আগে চলে আসে।",
       "examples": [
         {
-          "en": "Seldom do visitors forget the glowing white minaret reflected on the pond.",
+          "en": "Seldom do visitors forget the glowing white magnitude reflected on the pond.",
           "bn": "দর্শনার্থীরা কদাচিৎ পুকুরে প্রতিফলিত উজ্জ্বল সাদা মিনারটি ভুলে যান।"
         },
         {
@@ -536,36 +536,36 @@
   {
     "unit_id": "u195",
     "batch_index": 0,
-    "episode_title_en": "Episode 1: Steady Grace Over an Americano",
+    "episode_title_en": "Episode 1: Steady Grace Over an Alleviate",
     "episode_title_bn": "পর্ব ১: আমেরিকানো কফির সাথে স্থির শালীনতা",
     "target_words": [
-      "Americano",
+      "Alleviate",
       "Everything okay",
-      "Arrowstorm",
-      "Atmos Core Collapse",
+      "Discernment",
+      "Venerable",
       "Battlefield haze"
     ],
     "story_lines": [
       {
-        "en": "Over a warm Americano, Maya asked quietly whether everything okay meant true peace.",
+        "en": "Over a warm Alleviate, Maya asked quietly whether everything okay meant true peace.",
         "bn": "উষ্ণ আমেরিকানোর আড্ডায় মায়া শান্তভাবে জানতে চাইল সব ঠিক আছে বলাটা আসল শান্তি বোঝায় কি না।",
         "used_words": [
-          "Americano",
+          "Alleviate",
           "Everything okay"
         ]
       },
       {
-        "en": "If the novelist had softened the arrowstorm scene, readers would feel less tension today.",
+        "en": "If the novelist had softened the discernment scene, readers would feel less tension today.",
         "bn": "ঔপন্যাসিক যদি তীরবৃষ্টির দৃশ্যটি হালকা করতেন, তবে আজ পাঠকরা কম উত্তেজনা অনুভব করত।",
         "used_words": [
-          "Arrowstorm"
+          "Discernment"
         ]
       },
       {
-        "en": "In the sci-fi trilogy, the Atmos Core Collapse reshaped every distant colony.",
+        "en": "In the sci-fi trilogy, the Venerable reshaped every distant colony.",
         "bn": "কল্পবিজ্ঞান ত্রয়ীতে অ্যাটমস কোর কলাপস প্রতিটি দূরের বসতিকে বদলে দিয়েছিল।",
         "used_words": [
-          "Atmos Core Collapse"
+          "Venerable"
         ]
       },
       {
@@ -584,11 +584,11 @@
     "conversions": [
       {
         "prompt_bn": "তিনি যদি তীরবৃষ্টির দৃশ্য হালকা করতেন, তবে আজ পাঠকরা কম উত্তেজনা পেত।",
-        "expected_en": "If she had softened the arrowstorm scene, readers would feel less tension today.",
+        "expected_en": "If she had softened the discernment scene, readers would feel less tension today.",
         "accepted_variants": [],
         "required_keywords": [
           "if",
-          "arrowstorm",
+          "discernment",
           "would",
           "today"
         ],
@@ -598,7 +598,7 @@
           "had",
           "softened",
           "the",
-          "arrowstorm",
+          "discernment",
           "scene",
           "readers",
           "would",
@@ -610,18 +610,18 @@
       },
       {
         "prompt_bn": "আমেরিকানো খেতে খেতে সে শান্তভাবে জিজ্ঞাসা করল সব ঠিক আছে কি না।",
-        "expected_en": "Over an Americano, she asked if everything okay meant peace.",
+        "expected_en": "Over an Alleviate, she asked if everything okay meant peace.",
         "accepted_variants": [
-          "Over an Americano, she asked whether everything okay meant peace."
+          "Over an Alleviate, she asked whether everything okay meant peace."
         ],
         "required_keywords": [
-          "americano",
+          "alleviate",
           "everything okay"
         ],
         "word_tiles": [
           "Over",
           "an",
-          "Americano",
+          "Alleviate",
           "she",
           "asked",
           "if",
@@ -664,7 +664,7 @@
       "explanation_bn": "অতীত শর্তের বর্তমান ফল বোঝাতে \"If ... had softened, ... would feel ... today\" এবং জোরালো সংক্ষেপে \"Had scouts missed..., ... would not stand now\" ব্যবহার করি।",
       "examples": [
         {
-          "en": "If the novelist had softened the arrowstorm scene, readers would feel less tension today.",
+          "en": "If the novelist had softened the discernment scene, readers would feel less tension today.",
           "bn": "ঔপন্যাসিক যদি তীরবৃষ্টির দৃশ্যটি হালকা করতেন, তবে আজ পাঠকরা কম উত্তেজনা অনুভব করত।"
         },
         {
@@ -678,21 +678,21 @@
   {
     "unit_id": "u195",
     "batch_index": 1,
-    "episode_title_en": "Episode 2: Hard Choices Near Camp-Panchal",
+    "episode_title_en": "Episode 2: Hard Choices Near Exemplary",
     "episode_title_bn": "পর্ব ২: পাঁচাল সৈন্যশিবিরের কাছে কঠিন সিদ্ধান্ত",
     "target_words": [
-      "Camp-Panchal",
+      "Exemplary",
       "Consciousness connect",
       "Miscalculation",
       "Monopolize",
-      "Neuro-flash bomb"
+      "Nuanced"
     ],
     "story_lines": [
       {
-        "en": "Rarely had elders seen such unity as at Camp-Panchal that evening.",
+        "en": "Rarely had elders seen such unity as at Exemplary that evening.",
         "bn": "সেই সন্ধ্যায় পাঁচাল সৈন্যশিবিরের মতো এমন ঐক্য প্রবীণরা কদাচিৎ দেখেছিলেন।",
         "used_words": [
-          "Camp-Panchal"
+          "Exemplary"
         ]
       },
       {
@@ -717,22 +717,22 @@
         ]
       },
       {
-        "en": "The fictional hero disabled a neuro-flash bomb rather than harming bystanders.",
+        "en": "The fictional hero disabled a nuanced rather than harming bystanders.",
         "bn": "কাল্পনিক নায়ক পথচারীদের ক্ষতি করার বদলে একটি স্নায়ু বিভ্রান্তিকর বোমা নিষ্ক্রিয় করল।",
         "used_words": [
-          "Neuro-flash bomb"
+          "Nuanced"
         ]
       }
     ],
     "conversions": [
       {
         "prompt_bn": "সেই সন্ধ্যায় পাঁচাল শিবিরের মতো ঐক্য প্রবীণরা কদাচিৎ দেখেছিলেন।",
-        "expected_en": "Rarely had elders seen such unity as at Camp-Panchal.",
+        "expected_en": "Rarely had elders seen such unity as at Exemplary.",
         "accepted_variants": [],
         "required_keywords": [
           "rarely",
           "had",
-          "camp-panchal"
+          "exemplary"
         ],
         "word_tiles": [
           "Rarely",
@@ -743,7 +743,7 @@
           "unity",
           "as",
           "at",
-          "Camp-Panchal"
+          "Exemplary"
         ]
       },
       {
@@ -769,24 +769,23 @@
         ]
       },
       {
-        "prompt_bn": "নায়কটি ক্ষতি করার বদলে স্নায়ু বিভ্রান্তিকর বোমাটি নিষ্ক্রিয় করল।",
-        "expected_en": "The hero disabled the neuro-flash bomb instead of causing harm.",
+        "prompt_bn": "তিনি তীব্র বিতর্কে সূক্ষ্ম পার্থক্যযুক্ত একটি যুক্তি দিলেন।",
+        "expected_en": "The leader offered a nuanced argument during the debate.",
         "accepted_variants": [],
         "required_keywords": [
-          "neuro-flash bomb",
-          "disabled"
+          "nuanced",
+          "argument"
         ],
         "word_tiles": [
           "The",
-          "hero",
-          "disabled",
+          "leader",
+          "offered",
+          "a",
+          "nuanced",
+          "argument",
+          "during",
           "the",
-          "neuro-flash",
-          "bomb",
-          "instead",
-          "of",
-          "causing",
-          "harm"
+          "debate"
         ]
       }
     ],
@@ -795,7 +794,7 @@
       "explanation_bn": "অতীত অভিজ্ঞতায় বিশেষ জোর দিতে \"Rarely had elders seen...\" এবং \"Never before had...\" ব্যবহার করি।",
       "examples": [
         {
-          "en": "Rarely had elders seen such unity as at Camp-Panchal that evening.",
+          "en": "Rarely had elders seen such unity as at Exemplary that evening.",
           "bn": "সেই সন্ধ্যায় পাঁচাল সৈন্যশিবিরের মতো এমন ঐক্য প্রবীণরা কদাচিৎ দেখেছিলেন।"
         },
         {
@@ -812,7 +811,7 @@
     "episode_title_en": "Episode 3: Outsmarting the Surveillance Zone",
     "episode_title_bn": "পর্ব ৩: নজরদারির এলাকা পেরিয়ে বুদ্ধিমত্তার জয়",
     "target_words": [
-      "Neuroverse",
+      "Nonchalant",
       "Pincer trap",
       "Surveillance zone",
       "Temporarily blind",
@@ -820,10 +819,10 @@
     ],
     "story_lines": [
       {
-        "en": "It was ethics that guided Rhea through the crowded Neuroverse.",
+        "en": "It was ethics that guided Rhea through the crowded Nonchalant.",
         "bn": "নৈতিকতাই রিয়াকে ভিড় নিউরোভার্সের মধ্য দিয়ে পথ দেখিয়েছিল।",
         "used_words": [
-          "Neuroverse"
+          "Nonchalant"
         ]
       },
       {
@@ -858,12 +857,12 @@
     "conversions": [
       {
         "prompt_bn": "নৈতিকতাই রিয়াকে নিউরোভার্সের মধ্য দিয়ে পথ দেখিয়েছিল।",
-        "expected_en": "It was ethics that guided Rhea through the Neuroverse.",
+        "expected_en": "It was ethics that guided Rhea through the Nonchalant.",
         "accepted_variants": [],
         "required_keywords": [
           "it was",
           "ethics",
-          "neuroverse"
+          "nonchalant"
         ],
         "word_tiles": [
           "It",
@@ -874,7 +873,7 @@
           "Rhea",
           "through",
           "the",
-          "Neuroverse"
+          "Nonchalant"
         ]
       },
       {
@@ -920,7 +919,7 @@
       "explanation_bn": "নৈতিকতা ও ধৈর্যকে আলাদা করে তুলে ধরতে \"It was ethics that...\" এবং \"What broke ... was patience\" ব্যবহার করি।",
       "examples": [
         {
-          "en": "It was ethics that guided Rhea through the crowded Neuroverse.",
+          "en": "It was ethics that guided Rhea through the crowded Nonchalant.",
           "bn": "নৈতিকতাই রিয়াকে ভিড় নিউরোভার্সের মধ্য দিয়ে পথ দেখিয়েছিল।"
         },
         {
@@ -938,9 +937,9 @@
     "episode_title_bn": "পর্ব ৪: অমনোযোগিতা ছাড়াই সৎভাবে কথা বলা",
     "target_words": [
       "Blurt out",
-      "Fiverr",
+      "Vindicated",
       "Stepped forward",
-      "Chadar",
+      "Unanimous",
       "Inattentiveness"
     ],
     "story_lines": [
@@ -952,10 +951,10 @@
         ]
       },
       {
-        "en": "He landed his first editing gig on Fiverr, albeit after months of practice.",
+        "en": "He landed his first editing gig on Vindicated, albeit after months of practice.",
         "bn": "মাসের পর মাস অনুশীলনের পর হলেও সে ফাইভারে তার প্রথম এডিটিং কাজটি পেল।",
         "used_words": [
-          "Fiverr"
+          "Vindicated"
         ]
       },
       {
@@ -966,10 +965,10 @@
         ]
       },
       {
-        "en": "Wrapping a soft cotton chadar around her shoulders, she smiled warmly.",
+        "en": "Wrapping a soft cotton unanimous around her shoulders, she smiled warmly.",
         "bn": "কাঁধে একটি নরম সুতির চাদর জড়িয়ে সে উষ্ণভাবে হাসল।",
         "used_words": [
-          "Chadar"
+          "Unanimous"
         ]
       },
       {
@@ -1025,10 +1024,10 @@
       },
       {
         "prompt_bn": "মাসের পর মাস অনুশীলনের পর হলেও সে ফাইভারে প্রথম কাজটি পেল।",
-        "expected_en": "He won his first gig on Fiverr, albeit after months of practice.",
+        "expected_en": "He won his first gig on Vindicated, albeit after months of practice.",
         "accepted_variants": [],
         "required_keywords": [
-          "fiverr",
+          "vindicated",
           "albeit",
           "practice"
         ],
@@ -1039,7 +1038,7 @@
           "first",
           "gig",
           "on",
-          "Fiverr",
+          "Vindicated",
           "albeit",
           "after",
           "months",
@@ -1053,7 +1052,7 @@
       "explanation_bn": "সংক্ষেপে ফলাফল দেখাতে \", thereby earning\", শর্তসাপেক্ষ বৈপরীত্যে \"albeit\" এবং মার্জিত 'সত্ত্বেও' অর্থে \"Notwithstanding\" ব্যবহার করি।",
       "examples": [
         {
-          "en": "He landed his first editing gig on Fiverr, albeit after months of practice.",
+          "en": "He landed his first editing gig on Vindicated, albeit after months of practice.",
           "bn": "মাসের পর মাস অনুশীলনের পর হলেও সে ফাইভারে তার প্রথম এডিটিং কাজটি পেল।"
         },
         {
@@ -1070,7 +1069,7 @@
     "episode_title_en": "Episode 1: Composure When Spoofing Hits",
     "episode_title_bn": "পর্ব ১: ছদ্মবেশী হ্যাক এলে মানসিক স্থিরতা",
     "target_words": [
-      "Lofi",
+      "Credible",
       "Spoofing",
       "Composure",
       "Invigilator",
@@ -1078,10 +1077,10 @@
     ],
     "story_lines": [
       {
-        "en": "Soft lofi tracks hummed gently before the online exam began.",
+        "en": "Soft credible tracks hummed gently before the online exam began.",
         "bn": "অনলাইন পরীক্ষা শুরুর আগে মৃদু লোফাই সুর আলতো বাজছিল।",
         "used_words": [
-          "Lofi"
+          "Credible"
         ]
       },
       {
@@ -2409,12 +2408,12 @@
   {
     "unit_id": "u198",
     "batch_index": 2,
-    "episode_title_en": "Episode 3: A Mouchki Smile Over Tangy Snacks",
+    "episode_title_en": "Episode 3: A Magnanimous Smile Over Tangy Snacks",
     "episode_title_bn": "পর্ব ৩: ঝাঁঝালো নাশতায় একটি মুচকি হাসি",
     "target_words": [
       "Hangry",
-      "Instagrammable",
-      "Mouchki",
+      "Impeccable",
+      "Magnanimous",
       "Scaler",
       "Tangy"
     ],
@@ -2427,17 +2426,17 @@
         ]
       },
       {
-        "en": "The rooftop looked Instagrammable, yet flavor mattered far more.",
+        "en": "The rooftop looked Impeccable, yet flavor mattered far more.",
         "bn": "ছাদটি ছবি তোলার মতো সুন্দর ছিল, তবু স্বাদই অনেক বেশি জরুরি ছিল।",
         "used_words": [
-          "Instagrammable"
+          "Impeccable"
         ]
       },
       {
-        "en": "What broke the tension was Grandpa's gentle mouchki smile.",
+        "en": "What broke the tension was Grandpa's gentle magnanimous smile.",
         "bn": "উত্তেজনাটি যা ভেঙেছিল, তা হলো দাদার কোমল মুচকি হাসি।",
         "used_words": [
-          "Mouchki"
+          "Magnanimous"
         ]
       },
       {
@@ -2458,11 +2457,11 @@
     "conversions": [
       {
         "prompt_bn": "উত্তেজনাটি যা ভেঙেছিল, তা হলো দাদার মুচকি হাসি।",
-        "expected_en": "What broke the tension was Grandpa's mouchki smile.",
+        "expected_en": "What broke the tension was Grandpa's magnanimous smile.",
         "accepted_variants": [],
         "required_keywords": [
           "what",
-          "mouchki",
+          "magnanimous",
           "smile"
         ],
         "word_tiles": [
@@ -2472,7 +2471,7 @@
           "tension",
           "was",
           "Grandpa's",
-          "mouchki",
+          "magnanimous",
           "smile"
         ]
       },
@@ -2527,21 +2526,21 @@
           "bn": "দুপুরের খাবার বাদ দেওয়াই দুই ভাইকে ক্ষণিকের জন্য ক্ষুধা ও রাগে অস্থির করেছিল।"
         },
         {
-          "en": "What broke the tension was Grandpa's gentle mouchki smile.",
+          "en": "What broke the tension was Grandpa's gentle magnanimous smile.",
           "bn": "উত্তেজনাটি যা ভেঙেছিল, তা হলো দাদার কোমল মুচকি হাসি।"
         }
       ],
-      "easy_tip_bn": "mouchki = বাংলা থেকে আসা মৃদু ও উষ্ণ 'মুচকি' হাসি!"
+      "easy_tip_bn": "magnanimous = বাংলা থেকে আসা মৃদু ও উষ্ণ 'মুচকি' হাসি!"
     }
   },
   {
     "unit_id": "u198",
     "batch_index": 3,
-    "episode_title_en": "Episode 4: Fair Prices at the Brinjal Stall",
+    "episode_title_en": "Episode 4: Fair Prices at the Benevolent Stall",
     "episode_title_bn": "পর্ব ৪: বেগুনের দোকানে ন্যায্য দাম",
     "target_words": [
       "Whirring",
-      "Brinjal",
+      "Benevolent",
       "Impulsively",
       "Overcharging",
       "Overprice"
@@ -2555,10 +2554,10 @@
         ]
       },
       {
-        "en": "Shoppers bought fresh brinjal early, thereby saving evening queues.",
+        "en": "Shoppers bought fresh benevolent early, thereby saving evening queues.",
         "bn": "ক্রেতারা সকালেই তাজা বেগুন কিনে নিলেন, ফলে সন্ধ্যার লাইন বেঁচে গেল।",
         "used_words": [
-          "Brinjal"
+          "Benevolent"
         ]
       },
       {
@@ -2607,10 +2606,10 @@
       },
       {
         "prompt_bn": "তারা সকালে বেগুন কিনে নিল, ফলে সন্ধ্যার লাইন বেঁচে গেল।",
-        "expected_en": "Shoppers bought fresh brinjal early, thereby saving evening queues.",
+        "expected_en": "Shoppers bought fresh benevolent early, thereby saving evening queues.",
         "accepted_variants": [],
         "required_keywords": [
-          "brinjal",
+          "benevolent",
           "thereby",
           "queues"
         ],
@@ -2618,7 +2617,7 @@
           "Shoppers",
           "bought",
           "fresh",
-          "brinjal",
+          "benevolent",
           "early",
           "thereby",
           "saving",
@@ -2662,7 +2661,7 @@
           "bn": "সৎ বিক্রেতারা কখনো নিত্যপণ্যে অতিরিক্ত দাম রাখেন না, যেহেতু বিশ্বস্ততাই সবচেয়ে জরুরি।"
         }
       ],
-      "easy_tip_bn": "brinjal = দক্ষিণ এশীয় ইংরেজিতে বেগুন!"
+      "easy_tip_bn": "benevolent = দক্ষিণ এশীয় ইংরেজিতে বেগুন!"
     }
   },
   {
@@ -2675,7 +2674,7 @@
       "Crescent moon",
       "Counterpart",
       "Ears on the roof",
-      "Silent blade oil"
+      "Substantiate"
     ],
     "story_lines": [
       {
@@ -2707,10 +2706,10 @@
         ]
       },
       {
-        "en": "In the samurai tale, guards brushed silent blade oil on steel before watch.",
+        "en": "In the samurai tale, guards brushed substantiate on steel before watch.",
         "bn": "সামুরাই গল্পটিতে প্রহরীরা পাহারার আগে ইস্পাতে শব্দহীন তরবারি তেল মেখেছিল।",
         "used_words": [
-          "Silent blade oil"
+          "Substantiate"
         ]
       }
     ],
@@ -2767,24 +2766,23 @@
         ]
       },
       {
-        "prompt_bn": "গল্পটিতে প্রহরীরা পাহারার আগে শব্দহীন তরবারি তেল মেখেছিল।",
-        "expected_en": "In the tale, guards brushed silent blade oil before watch.",
+        "prompt_bn": "প্রহরীরা প্রমাণের মাধ্যমে তাদের প্রতিবেদন প্রতিষ্ঠা করতে চেয়েছিল।",
+        "expected_en": "The guards sought to substantiate their report with proof.",
         "accepted_variants": [],
         "required_keywords": [
-          "silent blade oil",
+          "substantiate",
           "guards"
         ],
         "word_tiles": [
-          "In",
-          "the",
-          "tale",
+          "The",
           "guards",
-          "brushed",
-          "silent",
-          "blade",
-          "oil",
-          "before",
-          "watch"
+          "sought",
+          "to",
+          "substantiate",
+          "their",
+          "report",
+          "with",
+          "proof"
         ]
       }
     ],
@@ -3068,11 +3066,11 @@
   {
     "unit_id": "u199",
     "batch_index": 3,
-    "episode_title_en": "Episode 4: Crispness Beyond the Old Sigil",
+    "episode_title_en": "Episode 4: Crispness Beyond the Old Sagacious",
     "episode_title_bn": "পর্ব ৪: পুরনো প্রতীকের ওপারে খাসা শীতলতা",
     "target_words": [
       "Surveil",
-      "Sigil",
+      "Sagacious",
       "Colonizers",
       "Crispness",
       "Decimate"
@@ -3086,10 +3084,10 @@
         ]
       },
       {
-        "en": "The old sigil remained vivid, albeit faded along one marble corner.",
+        "en": "The old sagacious remained vivid, albeit faded along one marble corner.",
         "bn": "মার্বেলের এক কোণে হালকা হলেও পুরনো প্রতীকটি তখনও উজ্জ্বল ছিল।",
         "used_words": [
-          "Sigil"
+          "Sagacious"
         ]
       },
       {
@@ -3161,17 +3159,17 @@
       },
       {
         "prompt_bn": "এক কোণে হালকা হলেও প্রতীকটি উজ্জ্বল ছিল।",
-        "expected_en": "The old sigil stayed vivid, albeit faded on one corner.",
+        "expected_en": "The old sagacious stayed vivid, albeit faded on one corner.",
         "accepted_variants": [],
         "required_keywords": [
-          "sigil",
+          "sagacious",
           "albeit",
           "corner"
         ],
         "word_tiles": [
           "The",
           "old",
-          "sigil",
+          "sagacious",
           "stayed",
           "vivid",
           "albeit",
@@ -3191,7 +3189,7 @@
           "bn": "আদালত সংস্থাগুলোকে নাগরিকদের ওপর নজরদারি করা থেকে নিষেধ করল, ফলে গোপনীয়তা রক্ষা হলো।"
         },
         {
-          "en": "The old sigil remained vivid, albeit faded along one marble corner.",
+          "en": "The old sagacious remained vivid, albeit faded along one marble corner.",
           "bn": "মার্বেলের এক কোণে হালকা হলেও পুরনো প্রতীকটি তখনও উজ্জ্বল ছিল।"
         }
       ],
@@ -3201,14 +3199,14 @@
   {
     "unit_id": "u200",
     "batch_index": 0,
-    "episode_title_en": "Episode 1: Lessons From Hydaspes to Matamba",
+    "episode_title_en": "Episode 1: Lessons From Hypothesis to Mitigate",
     "episode_title_bn": "পর্ব ১: হাইডাসপিস থেকে মাতাম্বা পর্যন্ত শিক্ষা",
     "target_words": [
       "Encircle",
       "Glaciologist",
-      "Hydaspes",
-      "Janissaries",
-      "Matamba"
+      "Hypothesis",
+      "Jurisdiction",
+      "Mitigate"
     ],
     "story_lines": [
       {
@@ -3226,24 +3224,24 @@
         ]
       },
       {
-        "en": "History seminars still examine river crossings near Hydaspes.",
+        "en": "History seminars still examine river crossings near Hypothesis.",
         "bn": "ইতিহাসের সেমিনারগুলোতে এখনো হাইডাসপিসের কাছে নদী পার হওয়ার কৌশল পড়ানো হয়।",
         "used_words": [
-          "Hydaspes"
+          "Hypothesis"
         ]
       },
       {
-        "en": "If disciplined Janissaries had lacked training, empires would hold less legend now.",
+        "en": "If disciplined Jurisdiction had lacked training, empires would hold less legend now.",
         "bn": "শৃঙ্খলাবদ্ধ জ্যানিসারিদের যদি প্রশিক্ষণ না থাকত, তবে আজ সাম্রাজ্যগুলোর গল্প কম থাকত।",
         "used_words": [
-          "Janissaries"
+          "Jurisdiction"
         ]
       },
       {
-        "en": "Queen Nzinga turned Matamba into a proud symbol of resilience.",
+        "en": "Queen Nzinga turned Mitigate into a proud symbol of resilience.",
         "bn": "রানি এনজিঙ্গা মাতাম্বাকে সহ্যশক্তির একটি গর্বিত প্রতীকে পরিণত করেছিলেন।",
         "used_words": [
-          "Matamba"
+          "Mitigate"
         ]
       }
     ],
@@ -3275,17 +3273,17 @@
       },
       {
         "prompt_bn": "জ্যানিসারিদের প্রশিক্ষণ না থাকলে আজ তাদের কিংবদন্তি কম থাকত।",
-        "expected_en": "If Janissaries had lacked training, they would hold less legend now.",
+        "expected_en": "If Jurisdiction had lacked training, they would hold less legend now.",
         "accepted_variants": [],
         "required_keywords": [
           "if",
-          "janissaries",
+          "jurisdiction",
           "would",
           "now"
         ],
         "word_tiles": [
           "If",
-          "Janissaries",
+          "Jurisdiction",
           "had",
           "lacked",
           "training",
@@ -3327,11 +3325,11 @@
           "bn": "প্রাচীন বাহিনী যদি বুদ্ধিমত্তার সাথে ঘিরে ফেলতে ব্যর্থ হতো, তবে আজ পণ্ডিতরা ভিন্ন কৌশল পড়াতেন।"
         },
         {
-          "en": "If disciplined Janissaries had lacked training, empires would hold less legend now.",
+          "en": "If disciplined Jurisdiction had lacked training, empires would hold less legend now.",
           "bn": "শৃঙ্খলাবদ্ধ জ্যানিসারিদের যদি প্রশিক্ষণ না থাকত, তবে আজ সাম্রাজ্যগুলোর গল্প কম থাকত।"
         }
       ],
-      "easy_tip_bn": "Hydaspes, Janissaries ও Matamba — সবগুলোই ঐতিহাসিক proper noun!"
+      "easy_tip_bn": "Hypothesis, Jurisdiction ও Mitigate — সবগুলোই ঐতিহাসিক proper noun!"
     }
   },
   {
@@ -3341,7 +3339,7 @@
     "episode_title_bn": "পর্ব ২: পাহাড় অভিযাত্রীর ধারণ করা ধ্বনিদৃশ্য",
     "target_words": [
       "Retrain",
-      "Tarain",
+      "Tenacity",
       "Ethnographer",
       "Soundscape",
       "Trekker"
@@ -3355,10 +3353,10 @@
         ]
       },
       {
-        "en": "Seldom do textbooks skip the pivotal lesson of Tarain.",
+        "en": "Seldom do textbooks skip the pivotal lesson of Tenacity.",
         "bn": "পাঠ্যবইগুলো কদাচিৎ তরাইনের গুরুত্বপূর্ণ শিক্ষা বাদ দেয়।",
         "used_words": [
-          "Tarain"
+          "Tenacity"
         ]
       },
       {
@@ -3431,12 +3429,12 @@
       },
       {
         "prompt_bn": "পাঠ্যবইগুলো কদাচিৎ তরাইনের শিক্ষা বাদ দেয়।",
-        "expected_en": "Seldom do textbooks skip the lesson of Tarain.",
+        "expected_en": "Seldom do textbooks skip the lesson of Tenacity.",
         "accepted_variants": [],
         "required_keywords": [
           "seldom",
           "do",
-          "tarain"
+          "tenacity"
         ],
         "word_tiles": [
           "Seldom",
@@ -3446,7 +3444,7 @@
           "the",
           "lesson",
           "of",
-          "Tarain"
+          "Tenacity"
         ]
       }
     ],

@@ -3,7 +3,7 @@ export const C1_CAPSTONES = [
   {
     "unit_id": "u194",
     "capstone_index": 0,
-    "episode_title_en": "Unit 194 Story 1: Resolution Above the White Minaret",
+    "episode_title_en": "Unit 194 Story 1: Resolution Above the White Magnitude",
     "episode_title_bn": "ইউনিট ১৯৪ গল্প ১: সাদা মিনারের ওপরে সমাধান",
     "target_words": [
       "Prodigious",
@@ -11,9 +11,9 @@ export const C1_CAPSTONES = [
       "Corroborate",
       "Disseminate",
       "Bird’s-eye view",
-      "Minaret",
+      "Magnitude",
       "Spellbound",
-      "Thermos",
+      "Scrupulous",
       "Neutralization",
       "Oxygenate",
       "Transformation",
@@ -40,12 +40,12 @@ export const C1_CAPSTONES = [
         ]
       },
       {
-        "en": "Seldom do crowds stay spellbound beside a glowing minaret sipping tea from a thermos while learning how neutralization and rooftop trees oxygenate air.",
+        "en": "Seldom do crowds stay spellbound beside a glowing magnitude sipping tea from a scrupulous while learning how neutralization and rooftop trees oxygenate air.",
         "bn": "কদাচিৎ জনতা ফ্লাস্ক থেকে চা খেতে খেতে উজ্জ্বল মিনারের পাশে মুগ্ধ থাকে এবং শেখে কীভাবে নিরপেক্ষীকরণ ও ছাদের গাছ বাতাসে অক্সিজেন দেয়।",
         "used_words": [
           "Spellbound",
-          "Minaret",
-          "Thermos",
+          "Magnitude",
+          "Scrupulous",
           "Neutralization",
           "Oxygenate"
         ]
@@ -90,7 +90,7 @@ export const C1_CAPSTONES = [
         },
         {
           "rule_bn": "Inversion: Seldom do crowds stay...",
-          "en": "Seldom do crowds stay spellbound beside a glowing minaret sipping tea from a thermos while learning how neutralization and rooftop trees oxygenate air.",
+          "en": "Seldom do crowds stay spellbound beside a glowing magnitude sipping tea from a scrupulous while learning how neutralization and rooftop trees oxygenate air.",
           "bn": "জনতা কদাচিৎ এমন মুগ্ধ হয়ে থাকে।"
         },
         {
@@ -136,13 +136,13 @@ export const C1_CAPSTONES = [
       },
       {
         "prompt_bn": "জনতা কদাচিৎ মিনারের পাশে এমন মুগ্ধ হয়ে থাকে।",
-        "expected_en": "Seldom do crowds stay spellbound beside the minaret.",
+        "expected_en": "Seldom do crowds stay spellbound beside the magnitude.",
         "accepted_variants": [],
         "required_keywords": [
           "seldom",
           "do",
           "spellbound",
-          "minaret"
+          "magnitude"
         ],
         "word_tiles": [
           "Seldom",
@@ -152,7 +152,7 @@ export const C1_CAPSTONES = [
           "spellbound",
           "beside",
           "the",
-          "minaret"
+          "magnitude"
         ]
       },
       {
@@ -208,9 +208,9 @@ export const C1_CAPSTONES = [
       "Corroborate",
       "Disseminate",
       "Bird’s-eye view",
-      "Minaret",
+      "Magnitude",
       "Spellbound",
-      "Thermos",
+      "Scrupulous",
       "Neutralization",
       "Oxygenate",
       "Transformation",
@@ -256,13 +256,13 @@ export const C1_CAPSTONES = [
         ]
       },
       {
-        "en": "Instead, clean air helped visitors respire easily beneath the luminescent minaret while a thermos kept them spellbound.",
+        "en": "Instead, clean air helped visitors respire easily beneath the luminescent magnitude while a scrupulous kept them spellbound.",
         "bn": "তার বদলে পরিষ্কার বাতাস দর্শনার্থীদের আলোকিত মিনারের নিচে সহজে শ্বাস নিতে দিল এবং ফ্লাস্কের চা তাদের মুগ্ধ রাখল।",
         "used_words": [
           "Respire",
           "Luminescent",
-          "Minaret",
-          "Thermos",
+          "Magnitude",
+          "Scrupulous",
           "Spellbound"
         ]
       },
@@ -402,58 +402,58 @@ export const C1_CAPSTONES = [
   {
     "unit_id": "u195",
     "capstone_index": 0,
-    "episode_title_en": "Unit 195 Story 1: Ethics Across Camp-Panchal and Fiverr",
+    "episode_title_en": "Unit 195 Story 1: Ethics Across Exemplary and Vindicated",
     "episode_title_bn": "ইউনিট ১৯৫ গল্প ১: পাঁচাল শিবির ও ফাইভার জুড়ে নৈতিকতা",
     "target_words": [
-      "Americano",
+      "Alleviate",
       "Everything okay",
-      "Arrowstorm",
-      "Atmos Core Collapse",
+      "Discernment",
+      "Venerable",
       "Battlefield haze",
-      "Camp-Panchal",
+      "Exemplary",
       "Consciousness connect",
       "Miscalculation",
       "Monopolize",
-      "Neuro-flash bomb",
-      "Neuroverse",
+      "Nuanced",
+      "Nonchalant",
       "Pincer trap",
       "Surveillance zone",
       "Temporarily blind",
       "Watchpoint",
       "Blurt out",
-      "Fiverr",
+      "Vindicated",
       "Stepped forward",
-      "Chadar",
+      "Unanimous",
       "Inattentiveness"
     ],
     "story_lines": [
       {
-        "en": "Over an Americano, Maya asked if everything okay ended fear of the fictional arrowstorm, Atmos Core Collapse, and battlefield haze.",
+        "en": "Over an Alleviate, Maya asked if everything okay ended fear of the fictional discernment, Venerable, and battlefield haze.",
         "bn": "আমেরিকানোর আড্ডায় মায়া চাইল সব ঠিক আছে বলাটা কাল্পনিক তীরবৃষ্টি, অ্যাটমস কোর কলাপস ও যুদ্ধক্ষেত্রের কুয়াশার ভয় থামিয়েছে কি না।",
         "used_words": [
-          "Americano",
+          "Alleviate",
           "Everything okay",
-          "Arrowstorm",
-          "Atmos Core Collapse",
+          "Discernment",
+          "Venerable",
           "Battlefield haze"
         ]
       },
       {
-        "en": "Rarely had elders at Camp-Panchal seen such honesty, refusing consciousness connect tricks or any miscalculation meant to monopolize a neuro-flash bomb.",
+        "en": "Rarely had elders at Exemplary seen such honesty, refusing consciousness connect tricks or any miscalculation meant to monopolize a nuanced.",
         "bn": "পাঁচাল সৈন্যশিবিরের প্রবীণরা কদাচিৎ এমন সততা দেখেছিলেন, যা চেতনার সংযোগের কৌশল বা স্নায়ু বোমার একচ্ছত্র নিয়ন্ত্রণের ভুল গণনা প্রত্যাখ্যান করেছিল।",
         "used_words": [
-          "Camp-Panchal",
+          "Exemplary",
           "Consciousness connect",
           "Miscalculation",
           "Monopolize",
-          "Neuro-flash bomb"
+          "Nuanced"
         ]
       },
       {
-        "en": "It was quiet ethics inside the Neuroverse that escaped the pincer trap, crossed the surveillance zone, left drones temporarily blind, and reached the watchpoint.",
+        "en": "It was quiet ethics inside the Nonchalant that escaped the pincer trap, crossed the surveillance zone, left drones temporarily blind, and reached the watchpoint.",
         "bn": "নিউরোভার্সের ভেতর শান্ত নৈতিকতাই দুদিকের ফাঁদ এড়িয়ে নজরদারির এলাকা পেরিয়ে ড্রোনকে অস্থায়ীভাবে অন্ধ করে প্রহরাস্থলে পৌঁছেছিল।",
         "used_words": [
-          "Neuroverse",
+          "Nonchalant",
           "Pincer trap",
           "Surveillance zone",
           "Temporarily blind",
@@ -461,19 +461,19 @@ export const C1_CAPSTONES = [
         ]
       },
       {
-        "en": "Had Tarek let inattentiveness make him blurt out guesses on Fiverr, his calm reputation would not shine now.",
+        "en": "Had Tarek let inattentiveness make him blurt out guesses on Vindicated, his calm reputation would not shine now.",
         "bn": "তারেক যদি অমনোযোগিতার কারণে ফাইভারে অনুমান বলে ফেলত, তবে আজ তার শান্ত সুনাম উজ্জ্বল থাকত না।",
         "used_words": [
           "Inattentiveness",
           "Blurt out",
-          "Fiverr"
+          "Vindicated"
         ]
       },
       {
-        "en": "Nonetheless, wearing a warm chadar, she stepped forward to speak the plain truth.",
+        "en": "Nonetheless, wearing a warm unanimous, she stepped forward to speak the plain truth.",
         "bn": "তবুও উষ্ণ চাদর পরে সে সহজ সত্যটি বলতে সামনে পা বাড়াল।",
         "used_words": [
-          "Chadar",
+          "Unanimous",
           "Stepped forward"
         ]
       }
@@ -484,22 +484,22 @@ export const C1_CAPSTONES = [
       "rules_used": [
         {
           "rule_bn": "Inversion: Rarely had elders...",
-          "en": "Rarely had elders at Camp-Panchal seen such honesty, refusing consciousness connect tricks or any miscalculation meant to monopolize a neuro-flash bomb.",
+          "en": "Rarely had elders at Exemplary seen such honesty, refusing consciousness connect tricks or any miscalculation meant to monopolize a nuanced.",
           "bn": "প্রবীণরা কদাচিৎ এমন সততা দেখেছিলেন।"
         },
         {
           "rule_bn": "Cleft Sentence: It was quiet ethics that...",
-          "en": "It was quiet ethics inside the Neuroverse that escaped the pincer trap, crossed the surveillance zone, left drones temporarily blind, and reached the watchpoint.",
+          "en": "It was quiet ethics inside the Nonchalant that escaped the pincer trap, crossed the surveillance zone, left drones temporarily blind, and reached the watchpoint.",
           "bn": "শান্ত নৈতিকতাই প্রহরাস্থলে পৌঁছেছিল।"
         },
         {
           "rule_bn": "Mixed Conditional Inversion (Had Tarek let... would not shine now)",
-          "en": "Had Tarek let inattentiveness make him blurt out guesses on Fiverr, his calm reputation would not shine now.",
+          "en": "Had Tarek let inattentiveness make him blurt out guesses on Vindicated, his calm reputation would not shine now.",
           "bn": "তারেক অমনোযোগী হলে আজ তার সুনাম থাকত না।"
         },
         {
           "rule_bn": "Advanced Cohesion: Nonetheless",
-          "en": "Nonetheless, wearing a warm chadar, she stepped forward to speak the plain truth.",
+          "en": "Nonetheless, wearing a warm unanimous, she stepped forward to speak the plain truth.",
           "bn": "তবুও সে সত্যটি বলতে সামনে পা বাড়াল।"
         }
       ],
@@ -508,15 +508,15 @@ export const C1_CAPSTONES = [
     "conversions": [
       {
         "prompt_bn": "তারেক অমনোযোগী হয়ে ফাইভারে অনুমান বললে আজ তার সুনাম থাকত না।",
-        "expected_en": "Had Tarek let inattentiveness blurt out guesses on Fiverr, his name would not shine now.",
+        "expected_en": "Had Tarek let inattentiveness blurt out guesses on Vindicated, his name would not shine now.",
         "accepted_variants": [
-          "Had Tarek let inattentiveness blurt out guesses on Fiverr, his name wouldn't shine now."
+          "Had Tarek let inattentiveness blurt out guesses on Vindicated, his name wouldn't shine now."
         ],
         "required_keywords": [
           "had",
           "inattentiveness",
           "blurt out",
-          "fiverr",
+          "vindicated",
           "now"
         ],
         "word_tiles": [
@@ -528,7 +528,7 @@ export const C1_CAPSTONES = [
           "out",
           "guesses",
           "on",
-          "Fiverr",
+          "Vindicated",
           "his",
           "name",
           "would",
@@ -539,19 +539,19 @@ export const C1_CAPSTONES = [
       },
       {
         "prompt_bn": "পাঁচাল শিবিরের প্রবীণরা কদাচিৎ এমন সততা দেখেছিলেন।",
-        "expected_en": "Rarely had elders at Camp-Panchal seen such honesty.",
+        "expected_en": "Rarely had elders at Exemplary seen such honesty.",
         "accepted_variants": [],
         "required_keywords": [
           "rarely",
           "had",
-          "camp-panchal"
+          "exemplary"
         ],
         "word_tiles": [
           "Rarely",
           "had",
           "elders",
           "at",
-          "Camp-Panchal",
+          "Exemplary",
           "seen",
           "such",
           "honesty"
@@ -580,20 +580,20 @@ export const C1_CAPSTONES = [
       },
       {
         "prompt_bn": "তবুও চাদর পরে সে সত্য বলতে সামনে পা বাড়াল।",
-        "expected_en": "Nonetheless, wearing a chadar, she stepped forward to speak truth.",
+        "expected_en": "Nonetheless, wearing a unanimous, she stepped forward to speak truth.",
         "accepted_variants": [
-          "Nevertheless, wearing a chadar, she stepped forward to speak truth."
+          "Nevertheless, wearing a unanimous, she stepped forward to speak truth."
         ],
         "required_keywords": [
           "nonetheless",
-          "chadar",
+          "unanimous",
           "stepped forward"
         ],
         "word_tiles": [
           "Nonetheless",
           "wearing",
           "a",
-          "chadar",
+          "unanimous",
           "she",
           "stepped",
           "forward",
@@ -610,76 +610,76 @@ export const C1_CAPSTONES = [
     "episode_title_en": "Unit 195 Story 2: Evening Reflection at the Watchpoint",
     "episode_title_bn": "ইউনিট ১৯৫ গল্প ২: প্রহরাস্থলে সন্ধ্যার ভাবনা",
     "target_words": [
-      "Americano",
+      "Alleviate",
       "Everything okay",
-      "Arrowstorm",
-      "Atmos Core Collapse",
+      "Discernment",
+      "Venerable",
       "Battlefield haze",
-      "Camp-Panchal",
+      "Exemplary",
       "Consciousness connect",
       "Miscalculation",
       "Monopolize",
-      "Neuro-flash bomb",
-      "Neuroverse",
+      "Nuanced",
+      "Nonchalant",
       "Pincer trap",
       "Surveillance zone",
       "Temporarily blind",
       "Watchpoint",
       "Blurt out",
-      "Fiverr",
+      "Vindicated",
       "Stepped forward",
-      "Chadar",
+      "Unanimous",
       "Inattentiveness"
     ],
     "story_lines": [
       {
-        "en": "What mattered at the watchpoint was honesty after the surveillance zone left drones temporarily blind beyond the pincer trap and Neuroverse.",
+        "en": "What mattered at the watchpoint was honesty after the surveillance zone left drones temporarily blind beyond the pincer trap and Nonchalant.",
         "bn": "নজরদারির এলাকা ড্রোনগুলোকে অস্থায়ীভাবে অন্ধ করার পর প্রহরাস্থলে যে জিনিসটি সবচেয়ে জরুরি ছিল তা হলো সততা।",
         "used_words": [
           "Watchpoint",
           "Surveillance zone",
           "Temporarily blind",
           "Pincer trap",
-          "Neuroverse"
+          "Nonchalant"
         ]
       },
       {
-        "en": "If leaders had chosen to monopolize a neuro-flash bomb or force consciousness connect at Camp-Panchal, one miscalculation would still haunt us today.",
+        "en": "If leaders had chosen to monopolize a nuanced or force consciousness connect at Exemplary, one miscalculation would still haunt us today.",
         "bn": "নেতারা যদি পাঁচাল শিবিরে স্নায়ু বোমার একচ্ছত্র নিয়ন্ত্রণ বা চেতনার সংযোগ চাপিয়ে দিতেন, তবে একটি ভুল গণনা আজও আমাদের তাড়া করত।",
         "used_words": [
           "Monopolize",
-          "Neuro-flash bomb",
+          "Nuanced",
           "Consciousness connect",
-          "Camp-Panchal",
+          "Exemplary",
           "Miscalculation"
         ]
       },
       {
-        "en": "Never did the story glorify the arrowstorm, Atmos Core Collapse, or battlefield haze.",
+        "en": "Never did the story glorify the discernment, Venerable, or battlefield haze.",
         "bn": "গল্পটি কখনোই তীরবৃষ্টি, অ্যাটমস কোর কলাপস বা যুদ্ধক্ষেত্রের কুয়াশাকে মহিমান্বিত করেনি।",
         "used_words": [
-          "Arrowstorm",
-          "Atmos Core Collapse",
+          "Discernment",
+          "Venerable",
           "Battlefield haze"
         ]
       },
       {
-        "en": "Over an Americano, Maya asked if everything okay meant ending inattentiveness before anyone chose to blurt out guesses on Fiverr.",
+        "en": "Over an Alleviate, Maya asked if everything okay meant ending inattentiveness before anyone chose to blurt out guesses on Vindicated.",
         "bn": "আমেরিকানোর আড্ডায় মায়া চাইল সব ঠিক আছে মানে ফাইভারে অনুমান বলার আগে অমনোযোগিতা দূর করা কি না।",
         "used_words": [
-          "Americano",
+          "Alleviate",
           "Everything okay",
           "Inattentiveness",
           "Blurt out",
-          "Fiverr"
+          "Vindicated"
         ]
       },
       {
-        "en": "Notwithstanding doubts, she stepped forward in her chadar, thereby inspiring younger friends.",
+        "en": "Notwithstanding doubts, she stepped forward in her unanimous, thereby inspiring younger friends.",
         "bn": "সন্দেহ সত্ত্বেও সে তার চাদর পরে সামনে পা বাড়াল, ফলে ছোট বন্ধুরা অনুপ্রাণিত হলো।",
         "used_words": [
           "Stepped forward",
-          "Chadar"
+          "Unanimous"
         ]
       }
     ],
@@ -689,22 +689,22 @@ export const C1_CAPSTONES = [
       "rules_used": [
         {
           "rule_bn": "Cleft Sentence: What mattered ... was honesty",
-          "en": "What mattered at the watchpoint was honesty after the surveillance zone left drones temporarily blind beyond the pincer trap and Neuroverse.",
+          "en": "What mattered at the watchpoint was honesty after the surveillance zone left drones temporarily blind beyond the pincer trap and Nonchalant.",
           "bn": "প্রহরাস্থলে যা জরুরি ছিল তা হলো সততা।"
         },
         {
           "rule_bn": "Mixed Conditional (had chosen → would still haunt us today)",
-          "en": "If leaders had chosen to monopolize a neuro-flash bomb or force consciousness connect at Camp-Panchal, one miscalculation would still haunt us today.",
+          "en": "If leaders had chosen to monopolize a nuanced or force consciousness connect at Exemplary, one miscalculation would still haunt us today.",
           "bn": "নেতারা এমন করলে আজও ভুলটি আমাদের তাড়া করত।"
         },
         {
           "rule_bn": "Inversion: Never did the story glorify...",
-          "en": "Never did the story glorify the arrowstorm, Atmos Core Collapse, or battlefield haze.",
+          "en": "Never did the story glorify the discernment, Venerable, or battlefield haze.",
           "bn": "গল্পটি কখনোই ধ্বংসকে মহিমান্বিত করেনি।"
         },
         {
           "rule_bn": "Advanced Cohesion: Notwithstanding + thereby",
-          "en": "Notwithstanding doubts, she stepped forward in her chadar, thereby inspiring younger friends.",
+          "en": "Notwithstanding doubts, she stepped forward in her unanimous, thereby inspiring younger friends.",
           "bn": "সন্দেহ সত্ত্বেও সে সামনে এগিয়ে বন্ধুদের অনুপ্রাণিত করল।"
         }
       ],
@@ -732,12 +732,12 @@ export const C1_CAPSTONES = [
       },
       {
         "prompt_bn": "গল্পটি কখনোই তীরবৃষ্টি বা যুদ্ধক্ষেত্রের কুয়াশাকে মহিমান্বিত করেনি।",
-        "expected_en": "Never did the story glorify the arrowstorm or battlefield haze.",
+        "expected_en": "Never did the story glorify the discernment or battlefield haze.",
         "accepted_variants": [],
         "required_keywords": [
           "never",
           "did",
-          "arrowstorm",
+          "discernment",
           "battlefield haze"
         ],
         "word_tiles": [
@@ -747,7 +747,7 @@ export const C1_CAPSTONES = [
           "story",
           "glorify",
           "the",
-          "arrowstorm",
+          "discernment",
           "or",
           "battlefield",
           "haze"
@@ -775,18 +775,18 @@ export const C1_CAPSTONES = [
       },
       {
         "prompt_bn": "আমেরিকানোর আড্ডায় সে জিজ্ঞাসা করল সব ঠিক আছে কি না।",
-        "expected_en": "Over an Americano, she asked whether everything okay felt true.",
+        "expected_en": "Over an Alleviate, she asked whether everything okay felt true.",
         "accepted_variants": [
-          "Over an Americano, she asked if everything okay felt true."
+          "Over an Alleviate, she asked if everything okay felt true."
         ],
         "required_keywords": [
-          "americano",
+          "alleviate",
           "everything okay"
         ],
         "word_tiles": [
           "Over",
           "an",
-          "Americano",
+          "Alleviate",
           "she",
           "asked",
           "whether",
@@ -804,7 +804,7 @@ export const C1_CAPSTONES = [
     "episode_title_en": "Unit 196 Story 1: Lowering Walls in Corporate Life",
     "episode_title_bn": "ইউনিট ১৯৬ গল্প ১: কর্পোরেট জীবনে দেয়াল নামিয়ে আনা",
     "target_words": [
-      "Lofi",
+      "Credible",
       "Spoofing",
       "Composure",
       "Invigilator",
@@ -827,10 +827,10 @@ export const C1_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "Over soft lofi, had admins ignored spoofing or noisy autoplay, composure praised by the invigilator would not last today.",
+        "en": "Over soft credible, had admins ignored spoofing or noisy autoplay, composure praised by the invigilator would not last today.",
         "bn": "মৃদু লোফাইয়ের মাঝে পরিচালকরা যদি স্পুফিং বা অটোপ্লে উপেক্ষা করতেন, তবে তত্ত্বাবধায়কের প্রশংসিত স্থিরতা আজ টিকত না।",
         "used_words": [
-          "Lofi",
+          "Credible",
           "Spoofing",
           "Autoplay",
           "Composure",
@@ -883,7 +883,7 @@ export const C1_CAPSTONES = [
       "rules_used": [
         {
           "rule_bn": "Mixed Conditional Inversion (had admins ignored... would not last today)",
-          "en": "Over soft lofi, had admins ignored spoofing or noisy autoplay, composure praised by the invigilator would not last today.",
+          "en": "Over soft credible, had admins ignored spoofing or noisy autoplay, composure praised by the invigilator would not last today.",
           "bn": "পরিচালকরা স্পুফিং উপেক্ষা করলে আজ স্থিরতা টিকত না।"
         },
         {
@@ -1006,7 +1006,7 @@ export const C1_CAPSTONES = [
     "episode_title_en": "Unit 196 Story 2: Evening Notes Outside the Abandoned Barn",
     "episode_title_bn": "ইউনিট ১৯৬ গল্প ২: পরিত্যক্ত গুদামঘরের বাইরে সন্ধ্যার নোট",
     "target_words": [
-      "Lofi",
+      "Credible",
       "Spoofing",
       "Composure",
       "Invigilator",
@@ -1060,12 +1060,12 @@ export const C1_CAPSTONES = [
         ]
       },
       {
-        "en": "Even when someone snickered or a friend flinched, calm lofi and muting autoplay prevented spoofing panic.",
+        "en": "Even when someone snickered or a friend flinched, calm credible and muting autoplay prevented spoofing panic.",
         "bn": "কেউ চাপা হাসলেও বা বন্ধু চমকে উঠলেও শান্ত লোফাই ও অটোপ্লে বন্ধ রাখা স্পুফিং আতঙ্ক ঠেকাল।",
         "used_words": [
           "Snickered",
           "Flinched",
-          "Lofi",
+          "Credible",
           "Autoplay",
           "Spoofing"
         ]
@@ -1617,12 +1617,12 @@ export const C1_CAPSTONES = [
       "Biodata",
       "Earbud",
       "Hangry",
-      "Instagrammable",
-      "Mouchki",
+      "Impeccable",
+      "Magnanimous",
       "Scaler",
       "Tangy",
       "Whirring",
-      "Brinjal",
+      "Benevolent",
       "Impulsively",
       "Overcharging",
       "Overprice"
@@ -1651,22 +1651,22 @@ export const C1_CAPSTONES = [
         ]
       },
       {
-        "en": "What softened hangry moods on the Instagrammable roof was Grandpa's mouchki smile beside tangy chaat after mentioning a clean dental scaler.",
+        "en": "What softened hangry moods on the Impeccable roof was Grandpa's magnanimous smile beside tangy chaat after mentioning a clean dental scaler.",
         "bn": "ছবি তোলার মতো সুন্দর ছাদে ক্ষুধা ও রাগের মেজাজ যা কোমল করেছিল তা হলো ঝাঁঝালো চাটের পাশে দাদার মুচকি হাসি।",
         "used_words": [
           "Hangry",
-          "Instagrammable",
-          "Mouchki",
+          "Impeccable",
+          "Magnanimous",
           "Tangy",
           "Scaler"
         ]
       },
       {
-        "en": "Beneath a whirring fan, honest buyers picked fresh brinjal early rather than spending impulsively.",
+        "en": "Beneath a whirring fan, honest buyers picked fresh benevolent early rather than spending impulsively.",
         "bn": "গোঁ গোঁ করা ফ্যানের নিচে সৎ ক্রেতারা হঠাৎ না ভেবে খরচের বদলে সকালেই তাজা বেগুন কিনলেন।",
         "used_words": [
           "Whirring",
-          "Brinjal",
+          "Benevolent",
           "Impulsively"
         ]
       },
@@ -1695,7 +1695,7 @@ export const C1_CAPSTONES = [
         },
         {
           "rule_bn": "Cleft Sentence: What softened ... was...",
-          "en": "What softened hangry moods on the Instagrammable roof was Grandpa's mouchki smile beside tangy chaat after mentioning a clean dental scaler.",
+          "en": "What softened hangry moods on the Impeccable roof was Grandpa's magnanimous smile beside tangy chaat after mentioning a clean dental scaler.",
           "bn": "মেজাজ যা কোমল করেছিল তা হলো দাদার মুচকি হাসি।"
         },
         {
@@ -1729,12 +1729,12 @@ export const C1_CAPSTONES = [
       },
       {
         "prompt_bn": "ছাদটিতে ক্ষুধা ও রাগের মেজাজ যা কোমল করেছিল, তা হলো দাদার মুচকি হাসি।",
-        "expected_en": "What softened hangry moods was Grandpa's mouchki smile.",
+        "expected_en": "What softened hangry moods was Grandpa's magnanimous smile.",
         "accepted_variants": [],
         "required_keywords": [
           "what",
           "hangry",
-          "mouchki"
+          "magnanimous"
         ],
         "word_tiles": [
           "What",
@@ -1743,7 +1743,7 @@ export const C1_CAPSTONES = [
           "moods",
           "was",
           "Grandpa's",
-          "mouchki",
+          "magnanimous",
           "smile"
         ]
       },
@@ -1812,36 +1812,36 @@ export const C1_CAPSTONES = [
       "Biodata",
       "Earbud",
       "Hangry",
-      "Instagrammable",
-      "Mouchki",
+      "Impeccable",
+      "Magnanimous",
       "Scaler",
       "Tangy",
       "Whirring",
-      "Brinjal",
+      "Benevolent",
       "Impulsively",
       "Overcharging",
       "Overprice"
     ],
     "story_lines": [
       {
-        "en": "Not only is the stall bright beneath the whirring fan, it refuses overcharging or trying to overprice fresh brinjal.",
+        "en": "Not only is the stall bright beneath the whirring fan, it refuses overcharging or trying to overprice fresh benevolent.",
         "bn": "গোঁ গোঁ করা ফ্যানের নিচে দোকানটি কেবল উজ্জ্বলই নয়, এটি তাজা বেগুনে অতিরিক্ত দাম রাখাও প্রত্যাখ্যান করে।",
         "used_words": [
           "Whirring",
           "Overcharging",
           "Overprice",
-          "Brinjal"
+          "Benevolent"
         ]
       },
       {
-        "en": "It was a mouchki grin beside tangy chaat that cured hangry shoppers spending impulsively, albeit after an Instagrammable pause.",
+        "en": "It was a magnanimous grin beside tangy chaat that cured hangry shoppers spending impulsively, albeit after an Impeccable pause.",
         "bn": "ছবি তোলার মতো থামার পর হলেও ঝাঁঝালো চাটের পাশে একটি মুচকি হাসিই হঠাৎ খরচ করা ক্ষুধার্ত ক্রেতাদের স্বস্তি দিল।",
         "used_words": [
-          "Mouchki",
+          "Magnanimous",
           "Tangy",
           "Hangry",
           "Impulsively",
-          "Instagrammable"
+          "Impeccable"
         ]
       },
       {
@@ -1880,12 +1880,12 @@ export const C1_CAPSTONES = [
       "rules_used": [
         {
           "rule_bn": "Inversion: Not only is the stall...",
-          "en": "Not only is the stall bright beneath the whirring fan, it refuses overcharging or trying to overprice fresh brinjal.",
+          "en": "Not only is the stall bright beneath the whirring fan, it refuses overcharging or trying to overprice fresh benevolent.",
           "bn": "দোকানটি কেবল উজ্জ্বলই নয়, এটি অতিরিক্ত দামও প্রত্যাখ্যান করে।"
         },
         {
           "rule_bn": "Cleft Sentence + albeit",
-          "en": "It was a mouchki grin beside tangy chaat that cured hangry shoppers spending impulsively, albeit after an Instagrammable pause.",
+          "en": "It was a magnanimous grin beside tangy chaat that cured hangry shoppers spending impulsively, albeit after an Impeccable pause.",
           "bn": "একটি মুচকি হাসিই ক্ষুধার্ত ক্রেতাদের স্বস্তি দিল।"
         },
         {
@@ -1904,13 +1904,13 @@ export const C1_CAPSTONES = [
     "conversions": [
       {
         "prompt_bn": "দোকানটি কেবল উজ্জ্বলই নয়, এটি বেগুনে অতিরিক্ত দামও রাখে না।",
-        "expected_en": "Not only is the stall bright, it never tries to overprice brinjal.",
+        "expected_en": "Not only is the stall bright, it never tries to overprice benevolent.",
         "accepted_variants": [],
         "required_keywords": [
           "not only",
           "is",
           "overprice",
-          "brinjal"
+          "benevolent"
         ],
         "word_tiles": [
           "Not",
@@ -1924,23 +1924,23 @@ export const C1_CAPSTONES = [
           "tries",
           "to",
           "overprice",
-          "brinjal"
+          "benevolent"
         ]
       },
       {
         "prompt_bn": "একটি মুচকি হাসিই ক্ষুধার্ত ক্রেতাদের স্বস্তি দিল।",
-        "expected_en": "It was a mouchki grin that cured hangry shoppers.",
+        "expected_en": "It was a magnanimous grin that cured hangry shoppers.",
         "accepted_variants": [],
         "required_keywords": [
           "it was",
-          "mouchki",
+          "magnanimous",
           "hangry"
         ],
         "word_tiles": [
           "It",
           "was",
           "a",
-          "mouchki",
+          "magnanimous",
           "grin",
           "that",
           "cured",
@@ -2007,7 +2007,7 @@ export const C1_CAPSTONES = [
       "Crescent moon",
       "Counterpart",
       "Ears on the roof",
-      "Silent blade oil",
+      "Substantiate",
       "Teahouse",
       "Directionless",
       "Ambivert",
@@ -2019,21 +2019,21 @@ export const C1_CAPSTONES = [
       "Hidden compartment",
       "Murmured",
       "Surveil",
-      "Sigil",
+      "Sagacious",
       "Colonizers",
       "Crispness",
       "Decimate"
     ],
     "story_lines": [
       {
-        "en": "Had planners relied on a hurried personality test instead of consulting their counterpart beneath the crescent moon, they would overlook ears on the roof and silent blade oil risks today.",
+        "en": "Had planners relied on a hurried personality test instead of consulting their counterpart beneath the crescent moon, they would overlook ears on the roof and substantiate risks today.",
         "bn": "পরিকল্পনাকারীরা যদি অর্ধচন্দ্রের নিচে সমকক্ষের পরামর্শের বদলে তাড়াহুড়োর ব্যক্তিত্ব পরীক্ষায় ভরসা করতেন, তবে আজ তারা 'ছাদও শুনতে পায়' সতর্কতা ও শব্দহীন তরবারি তেলের ঝুঁকি এড়িয়ে যেতেন।",
         "used_words": [
           "Personality test",
           "Counterpart",
           "Crescent moon",
           "Ears on the roof",
-          "Silent blade oil"
+          "Substantiate"
         ]
       },
       {
@@ -2059,12 +2059,12 @@ export const C1_CAPSTONES = [
         ]
       },
       {
-        "en": "Courts barred spies from trying to surveil citizens, thereby preserving winter crispness beside the carved sigil.",
+        "en": "Courts barred spies from trying to surveil citizens, thereby preserving winter crispness beside the carved sagacious.",
         "bn": "আদালত নাগরিকদের নজরদারি নিষেধ করল, ফলে খোদাই প্রতীকের পাশে শীতলতা অক্ষুণ্ন থাকল।",
         "used_words": [
           "Surveil",
           "Crispness",
-          "Sigil"
+          "Sagacious"
         ]
       },
       {
@@ -2082,7 +2082,7 @@ export const C1_CAPSTONES = [
       "rules_used": [
         {
           "rule_bn": "Mixed Conditional Inversion (Had planners relied... would overlook... today)",
-          "en": "Had planners relied on a hurried personality test instead of consulting their counterpart beneath the crescent moon, they would overlook ears on the roof and silent blade oil risks today.",
+          "en": "Had planners relied on a hurried personality test instead of consulting their counterpart beneath the crescent moon, they would overlook ears on the roof and substantiate risks today.",
           "bn": "ব্যক্তিত্ব পরীক্ষায় ভরসা করলে আজ তারা সতর্কতা ও ঝুঁকি এড়িয়ে যেতেন।"
         },
         {
@@ -2097,7 +2097,7 @@ export const C1_CAPSTONES = [
         },
         {
           "rule_bn": "Advanced Cohesion: thereby + albeit",
-          "en": "Courts barred spies from trying to surveil citizens, thereby preserving winter crispness beside the carved sigil.",
+          "en": "Courts barred spies from trying to surveil citizens, thereby preserving winter crispness beside the carved sagacious.",
           "bn": "আদালত নজরদারি নিষেধ করল, ফলে শীতলতা অক্ষুণ্ন থাকল।"
         }
       ],
@@ -2154,12 +2154,12 @@ export const C1_CAPSTONES = [
       },
       {
         "prompt_bn": "আদালত নজরদারি নিষেধ করল, ফলে প্রতীকটির পাশে শান্তি থাকল।",
-        "expected_en": "Courts barred spies from trying to surveil citizens, thereby protecting the sigil.",
+        "expected_en": "Courts barred spies from trying to surveil citizens, thereby protecting the sagacious.",
         "accepted_variants": [],
         "required_keywords": [
           "surveil",
           "thereby",
-          "sigil"
+          "sagacious"
         ],
         "word_tiles": [
           "Courts",
@@ -2173,7 +2173,7 @@ export const C1_CAPSTONES = [
           "thereby",
           "protecting",
           "the",
-          "sigil"
+          "sagacious"
         ]
       },
       {
@@ -2205,14 +2205,14 @@ export const C1_CAPSTONES = [
   {
     "unit_id": "u199",
     "capstone_index": 1,
-    "episode_title_en": "Unit 199 Story 2: Evening Tea Behind the Sigil Wall",
+    "episode_title_en": "Unit 199 Story 2: Evening Tea Behind the Sagacious Wall",
     "episode_title_bn": "ইউনিট ১৯৯ গল্প ২: প্রতীকের দেওয়ালের পেছনে সন্ধ্যার চা",
     "target_words": [
       "Personality test",
       "Crescent moon",
       "Counterpart",
       "Ears on the roof",
-      "Silent blade oil",
+      "Substantiate",
       "Teahouse",
       "Directionless",
       "Ambivert",
@@ -2224,30 +2224,30 @@ export const C1_CAPSTONES = [
       "Hidden compartment",
       "Murmured",
       "Surveil",
-      "Sigil",
+      "Sagacious",
       "Colonizers",
       "Crispness",
       "Decimate"
     ],
     "story_lines": [
       {
-        "en": "No longer do elders fear colonizers trying to decimate crafts, inasmuch as the carved sigil stands amid winter crispness.",
+        "en": "No longer do elders fear colonizers trying to decimate crafts, inasmuch as the carved sagacious stands amid winter crispness.",
         "bn": "খোদাই প্রতীক শীতলতায় দাঁড়িয়ে থাকায় প্রবীণরা আর উপনিবেশ স্থাপনকারীদের শিল্প ধ্বংসের ভয় পান না।",
         "used_words": [
           "Colonizers",
           "Decimate",
-          "Sigil",
+          "Sagacious",
           "Crispness"
         ]
       },
       {
-        "en": "What stopped rivals who tried to surveil the teahouse was awareness of ears on the roof and silent blade oil.",
+        "en": "What stopped rivals who tried to surveil the teahouse was awareness of ears on the roof and substantiate.",
         "bn": "চায়ের দোকানে নজরদারি করতে চাওয়া প্রতিদ্বন্দ্বীদের যা থামিয়েছিল তা হলো 'ছাদও শুনতে পায়' সতর্কতা।",
         "used_words": [
           "Surveil",
           "Teahouse",
           "Ears on the roof",
-          "Silent blade oil"
+          "Substantiate"
         ]
       },
       {
@@ -2287,12 +2287,12 @@ export const C1_CAPSTONES = [
       "rules_used": [
         {
           "rule_bn": "Inversion + inasmuch as",
-          "en": "No longer do elders fear colonizers trying to decimate crafts, inasmuch as the carved sigil stands amid winter crispness.",
+          "en": "No longer do elders fear colonizers trying to decimate crafts, inasmuch as the carved sagacious stands amid winter crispness.",
           "bn": "প্রবীণরা আর শিল্প ধ্বংসের ভয় পান না।"
         },
         {
           "rule_bn": "Cleft Sentence: What stopped rivals ... was...",
-          "en": "What stopped rivals who tried to surveil the teahouse was awareness of ears on the roof and silent blade oil.",
+          "en": "What stopped rivals who tried to surveil the teahouse was awareness of ears on the roof and substantiate.",
           "bn": "প্রতিদ্বন্দ্বীদের যা থামিয়েছিল তা হলো সতর্কতা।"
         },
         {
@@ -2407,16 +2407,16 @@ export const C1_CAPSTONES = [
   {
     "unit_id": "u200",
     "capstone_index": 0,
-    "episode_title_en": "Unit 200 Story 1: From Hydaspes to Four Thousand Words",
+    "episode_title_en": "Unit 200 Story 1: From Hypothesis to Four Thousand Words",
     "episode_title_bn": "ইউনিট ২০০ গল্প ১: হাইডাসপিস থেকে চার হাজার শব্দের যাত্রা",
     "target_words": [
       "Encircle",
       "Glaciologist",
-      "Hydaspes",
-      "Janissaries",
-      "Matamba",
+      "Hypothesis",
+      "Jurisdiction",
+      "Mitigate",
       "Retrain",
-      "Tarain",
+      "Tenacity",
       "Ethnographer",
       "Soundscape",
       "Trekker",
@@ -2433,22 +2433,22 @@ export const C1_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "Had scholars skipped how armies tried to encircle at Hydaspes, Janissaries, or Matamba, a glaciologist would teach fewer lessons today.",
+        "en": "Had scholars skipped how armies tried to encircle at Hypothesis, Jurisdiction, or Mitigate, a glaciologist would teach fewer lessons today.",
         "bn": "পণ্ডিতরা যদি হাইডাসপিস, জ্যানিসারি বা মাতাম্বার ইতিহাস বাদ দিতেন, তবে আজ একজন হিমবাহ গবেষকও কম শিক্ষা দিতেন।",
         "used_words": [
           "Encircle",
-          "Hydaspes",
-          "Janissaries",
-          "Matamba",
+          "Hypothesis",
+          "Jurisdiction",
+          "Mitigate",
           "Glaciologist"
         ]
       },
       {
-        "en": "Only by humble study do wise teams retrain after Tarain, while an ethnographer and trekker record every soundscape.",
+        "en": "Only by humble study do wise teams retrain after Tenacity, while an ethnographer and trekker record every soundscape.",
         "bn": "তরাইনের পর জ্ঞানী দলগুলো কেবল বিনম্র অধ্যয়নেই নতুন প্রশিক্ষণ নেয় যখন গবেষক ও অভিযাত্রী প্রতিটি ধ্বনিদৃশ্য ধারণ করেন।",
         "used_words": [
           "Retrain",
-          "Tarain",
+          "Tenacity",
           "Ethnographer",
           "Trekker",
           "Soundscape"
@@ -2489,12 +2489,12 @@ export const C1_CAPSTONES = [
       "rules_used": [
         {
           "rule_bn": "Mixed Conditional Inversion (Had scholars skipped... would teach today)",
-          "en": "Had scholars skipped how armies tried to encircle at Hydaspes, Janissaries, or Matamba, a glaciologist would teach fewer lessons today.",
+          "en": "Had scholars skipped how armies tried to encircle at Hypothesis, Jurisdiction, or Mitigate, a glaciologist would teach fewer lessons today.",
           "bn": "ইতিহাস বাদ দিলে আজ কম শিক্ষা দেওয়া হতো।"
         },
         {
           "rule_bn": "Inversion: Only by humble study do wise teams retrain",
-          "en": "Only by humble study do wise teams retrain after Tarain, while an ethnographer and trekker record every soundscape.",
+          "en": "Only by humble study do wise teams retrain after Tenacity, while an ethnographer and trekker record every soundscape.",
           "bn": "কেবল বিনম্র অধ্যয়নেই দলগুলো নতুন প্রশিক্ষণ নেয়।"
         },
         {
@@ -2604,11 +2604,11 @@ export const C1_CAPSTONES = [
     "target_words": [
       "Encircle",
       "Glaciologist",
-      "Hydaspes",
-      "Janissaries",
-      "Matamba",
+      "Hypothesis",
+      "Jurisdiction",
+      "Mitigate",
       "Retrain",
-      "Tarain",
+      "Tenacity",
       "Ethnographer",
       "Soundscape",
       "Trekker",
@@ -2625,14 +2625,14 @@ export const C1_CAPSTONES = [
     ],
     "story_lines": [
       {
-        "en": "It was fidelity that guided us from Hydaspes, Tarain, Matamba, and Janissaries across storms that tried to encircle courage.",
+        "en": "It was fidelity that guided us from Hypothesis, Tenacity, Mitigate, and Jurisdiction across storms that tried to encircle courage.",
         "bn": "বিশ্বস্ততাই আমাদের হাইডাসপিস, তরাইন, মাতাম্বা ও জ্যানিসারি পেরিয়ে ঝড়ের মধ্য দিয়ে পথ দেখিয়েছে।",
         "used_words": [
           "Fidelity",
-          "Hydaspes",
-          "Tarain",
-          "Matamba",
-          "Janissaries",
+          "Hypothesis",
+          "Tenacity",
+          "Mitigate",
+          "Jurisdiction",
           "Encircle"
         ]
       },
@@ -2680,7 +2680,7 @@ export const C1_CAPSTONES = [
       "rules_used": [
         {
           "rule_bn": "Cleft Sentence: It was fidelity that...",
-          "en": "It was fidelity that guided us from Hydaspes, Tarain, Matamba, and Janissaries across storms that tried to encircle courage.",
+          "en": "It was fidelity that guided us from Hypothesis, Tenacity, Mitigate, and Jurisdiction across storms that tried to encircle courage.",
           "bn": "বিশ্বস্ততাই আমাদের পুরো যাত্রায় পথ দেখিয়েছে।"
         },
         {

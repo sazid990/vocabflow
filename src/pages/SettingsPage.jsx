@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import {
   ArrowLeft,
   User,
@@ -381,7 +381,7 @@ export function SettingsPage() {
                 {preferences.dailyGoal} / day
               </span>
             </div>
-            <span className="text-[11px] font-bengali text-[var(--text-muted)]">
+            <span className="text-xs font-bengali text-[var(--text-muted)]">
               নতুন শব্দ + রিভিউ + স্টোরি গণনা হয়
             </span>
           </div>
@@ -554,7 +554,7 @@ export function SettingsPage() {
           <div className="flex items-center justify-between p-3 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border-light)]">
             <div className="space-y-0.5 pr-2">
               <span className="text-xs font-bold text-[var(--text)]">Bengali Subtitles & Assists</span>
-              <p className="text-[11px] text-[var(--text-muted)] font-bengali">
+              <p className="text-xs text-[var(--text-muted)] font-bengali">
                 প্রতিটি শব্দের সাথে বাংলা অর্থ ও উদাহরণ বাক্য প্রদর্শন
               </p>
             </div>
@@ -598,7 +598,7 @@ export function SettingsPage() {
                       : 'In-App Active'}
                   </span>
                 </div>
-                <p className="text-[11px] text-[var(--text-muted)] font-bengali">
+                <p className="text-xs text-[var(--text-muted)] font-bengali">
                   দৈনিক লক্ষ্য অসম্পূর্ণ থাকলে পরের দিন সম্পন্ন ও বাকি সংখ্যাসহ রিমাইন্ডার দেখাবে
                 </p>
               </div>
@@ -623,7 +623,7 @@ export function SettingsPage() {
 
             {preferences.goalReminderEnabled !== false && notifPermission === 'default' && (
               <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border-light)]">
-                <span className="text-[11px] text-[var(--text-muted)] font-bengali">
+                <span className="text-xs text-[var(--text-muted)] font-bengali">
                   ব্রাউজার নোটিফিকেশন চালু করুন (ঐচ্ছিক)
                 </span>
                 <button
@@ -642,7 +642,7 @@ export function SettingsPage() {
           <div className="flex items-center justify-between p-3 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border-light)]">
             <div className="space-y-0.5 pr-2">
               <span className="text-xs font-bold text-[var(--text)]">Motivational Cheers & Animations</span>
-              <p className="text-[11px] text-[var(--text-muted)] font-bengali">
+              <p className="text-xs text-[var(--text-muted)] font-bengali">
                 মাইলফলক অর্জন ও সেশন সমাপ্তিতে উৎসাহমূলক বার্তা প্রদর্শন
               </p>
             </div>
@@ -770,7 +770,7 @@ export function SettingsPage() {
           {hasTestVoiceError && (
             <p
               role="alert"
-              className="flex items-center justify-center gap-1.5 text-[11px] font-bengali font-semibold text-[#8C2D2D] dark:text-[#F0A8A8] bg-[#FAF0F0] dark:bg-[#2E1B1B] border border-[#E3BCBC] dark:border-[#5C3131] px-3 py-1.5 rounded-xl"
+              className="flex items-center justify-center gap-1.5 text-xs font-bengali font-semibold text-[#8C2D2D] dark:text-[#F0A8A8] bg-[#FAF0F0] dark:bg-[#2E1B1B] border border-[#E3BCBC] dark:border-[#5C3131] px-3 py-1.5 rounded-xl"
             >
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
               <span>{ttsError}</span>
@@ -868,6 +868,18 @@ export function SettingsPage() {
           </button>
         </div>
       </Card>
+      </div>
+
+      {/* Subtle About / Privacy / Terms Footer Link */}
+      <div className="pt-2 text-center">
+        <Link
+          to="/about"
+          data-testid="settings-about-link"
+          onClick={() => sfxService.playTap()}
+          className="inline-flex items-center gap-1.5 text-xs font-bengali font-semibold text-[var(--text-muted)] hover:text-[var(--primary-text)] underline-offset-4 hover:underline transition-colors"
+        >
+          <span>আমাদের সম্পর্কে • প্রাইভেসি ও নীতিমালা</span>
+        </Link>
       </div>
 
       {/* ─── Confirm Reset Modal ─── */}

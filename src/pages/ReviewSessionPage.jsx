@@ -228,7 +228,7 @@ export function ReviewSessionPage() {
           {!isFinished && currentItem?.isReattempt && (
             <span
               data-testid="review-retry-badge"
-              className="text-[10px] font-bengali font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800"
+              className="text-xs font-bengali font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800"
             >
               পুনঃচেষ্টা
             </span>
@@ -329,12 +329,12 @@ export function ReviewSessionPage() {
                   <span className="block text-[11px] font-semibold text-[var(--text-muted)]">Accuracy</span>
                   <span
                     data-testid="review-accuracy-breakdown"
-                    className="block text-[11px] font-bengali font-semibold text-[var(--text-muted)] pt-0.5"
+                    className="block text-xs font-bengali font-semibold text-[var(--text-muted)] pt-0.5"
                   >
                     প্রথম চেষ্টায় সঠিক: {correctFirstTryCount} / {uniqueTotal}
                   </span>
                   {reattemptCount > 0 && (
-                    <span className="block text-[10px] font-bengali text-[var(--text-muted)]">
+                    <span className="block text-xs font-bengali text-[var(--text-muted)]">
                       পুনঃচেষ্টা: {reattemptCount}
                     </span>
                   )}
