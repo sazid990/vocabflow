@@ -13,6 +13,7 @@ class SFXService {
     this._enabled = this._readInitialPreference();
     this._bufferUnlocked = false;
     this._listenersAttached = false;
+    this._tickNoiseBuffer = null;
 
     if (typeof window !== 'undefined') {
       this._attachUnlockListeners();
@@ -245,30 +246,60 @@ class SFXService {
   }
 
   /**
-   * 1. Crisp tactile wooden/bubble click (~520Hz -> 320Hz, 45ms)
-   * Used for buttons, tabs, option cards, modal triggers
+   * Cached ultra-short white-noise impulse buffer for crisp tactile UI micro-ticks
+   */
+  _getTickNoiseBuffer(ctx) {
+    if (this._tickNoiseBuffer && this._tickNoiseBuffer.sampleRate === ctx.sampleRate) {
+      return this._tickNoiseBuffer;
+    }
+    const sampleCount = Math.max(64, Math.floor(ctx.sampleRate * 0.016));
+    const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < sampleCount; i += 1) {
+      const env = Math.pow(1 - i / sampleCount, 3.2);
+      data[i] = (Math.random() * 2 - 1) * env;
+    }
+    this._tickNoiseBuffer = buffer;
+    return buffer;
+  }
+
+  /**
+   * 1. Ultra-short crisp tactile micro-tick (~14ms, high-passed ~2000Hz impulse at low gain)
+   * Used for buttons, tabs, option cards, modal triggers (zero low-end drum thump)
    */
   playTap(options = {}) {
     this._schedule((ctx, now) => {
-      // Tactile wooden bubble click
+      // Soft damped high-pass filtered impulse (crisp micro-tick)
+      try {
+        const noise = ctx.createBufferSource();
+        noise.buffer = this._getTickNoiseBuffer(ctx);
+
+        const highpass = ctx.createBiquadFilter();
+        highpass.type = 'highpass';
+        highpass.frequency.setValueAtTime(2100, now);
+        highpass.Q.setValueAtTime(0.8, now);
+
+        const noiseGain = ctx.createGain();
+        noiseGain.gain.setValueAtTime(0.035, now);
+        noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.014);
+
+        noise.connect(highpass);
+        highpass.connect(noiseGain);
+        noiseGain.connect(ctx.destination);
+        noise.start(now);
+        noise.stop(now + 0.016);
+      } catch {
+        // Noise buffer optional fallback
+      }
+
+      // Delicate high-frequency crystalline transient (~2150Hz, 12ms, flat pitch)
       this._tone(ctx, {
         type: 'sine',
-        freq: 520,
-        endFreq: 320,
+        freq: 2150,
         startTime: now,
-        duration: 0.045,
-        attack: 0.004,
-        peak: 0.2,
-      });
-      // Soft transient crispness
-      this._tone(ctx, {
-        type: 'triangle',
-        freq: 1040,
-        endFreq: 640,
-        startTime: now,
-        duration: 0.018,
-        attack: 0.002,
-        peak: 0.06,
+        duration: 0.012,
+        attack: 0.001,
+        peak: 0.025,
       });
     }, options);
   }

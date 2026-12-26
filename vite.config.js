@@ -22,7 +22,7 @@ export default defineConfig({
         short_name: "VocabFlow",
         description:
           "Free offline English vocabulary app for Bengali speakers — A0 to C1",
-        theme_color: "#1E3A5F",
+        theme_color: "#FAF8F4",
         background_color: "#FAF8F4",
         display: "standalone",
         orientation: "any",

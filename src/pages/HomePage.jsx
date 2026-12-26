@@ -627,13 +627,13 @@ export function HomePage() {
   return (
     <div
       data-testid="zen-home-view"
-      className="flex-1 flex flex-col justify-center w-full max-w-xl lg:max-w-2xl mx-auto py-4 sm:py-8 md:py-12"
+      className="flex-1 flex flex-col justify-center w-full max-w-xl lg:max-w-2xl mx-auto py-1 sm:py-6 md:py-12"
     >
-      <div className="space-y-6 sm:space-y-7">
+      <div className="space-y-3.5 sm:space-y-6 md:space-y-7">
         {/* A. Minimal Time-Aware Bilingual Greeting */}
         <p
           data-testid="zen-greeting"
-          className="text-center text-sm sm:text-base font-medium text-[var(--text-muted)] tracking-tight"
+          className="text-center text-[13px] sm:text-base font-medium text-[var(--text-muted)] tracking-tight"
         >
           <span>{greeting.en}</span>
           <span className="mx-2 opacity-50">•</span>
@@ -644,9 +644,9 @@ export function HomePage() {
         <section
           aria-label="Next lesson focus"
           data-testid="zen-hero-card"
-          className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-[var(--card-shadow)] p-6 sm:p-8 lg:p-10 space-y-6 transition-colors"
+          className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-[var(--card-shadow)] p-5 sm:p-8 lg:p-10 space-y-4 sm:space-y-6 transition-colors"
         >
-          <div className="space-y-3 text-center">
+          <div className="space-y-2 sm:space-y-3 text-center">
             {/* Subtle Eyebrow + Level Badge */}
             <div className="inline-flex items-center justify-center gap-2">
               <span className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[var(--secondary)]">
@@ -658,12 +658,12 @@ export function HomePage() {
             </div>
 
             {/* High-Contrast Unit Title & Bangla Subtitle */}
-            <div className="space-y-1.5">
-              <h2 className="text-2xl sm:text-3xl font-black text-[var(--text)] tracking-tight leading-snug">
+            <div className="space-y-1 sm:space-y-1.5">
+              <h2 className="text-[22px] sm:text-3xl font-black text-[var(--text)] tracking-tight leading-snug">
                 {stripUnitPrefixEn(heroTarget.unit?.title)}
               </h2>
               {heroTarget.unit?.title_bn && (
-                <p className="text-sm sm:text-base font-bengali text-[var(--text-muted)] leading-relaxed">
+                <p className="text-[13px] sm:text-base font-bengali text-[var(--text-muted)] leading-relaxed">
                   {stripUnitPrefixBn(heroTarget.unit.title_bn)}
                 </p>
               )}
@@ -695,7 +695,7 @@ export function HomePage() {
           </Button>
 
           {/* Subtle Integrated Daily Goal Indicator */}
-          <div className="pt-5 border-t border-[var(--border-light)] space-y-2">
+          <div className="pt-3.5 sm:pt-5 border-t border-[var(--border-light)] space-y-1.5 sm:space-y-2">
             <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
               <span
                 data-testid="daily-goal-counter"
@@ -723,17 +723,17 @@ export function HomePage() {
         </section>
 
         {/* C. Two Clean Side-by-Side Shortcut Tiles */}
-        <div className="grid grid-cols-2 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
           {/* Left Tile: Roadmap */}
           <button
             type="button"
             data-testid="shortcut-roadmap-tile"
             onClick={openRoadmap}
-            className="group rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-[var(--card-shadow)] hover:border-[var(--primary)]/40 hover:shadow-[var(--card-shadow-hover)] p-4 sm:p-5 text-left transition-all active:scale-[0.98] cursor-pointer space-y-3"
+            className="group rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-[var(--card-shadow)] hover:border-[var(--primary)]/40 hover:shadow-[var(--card-shadow-hover)] p-3.5 sm:p-5 text-left transition-all active:scale-[0.98] cursor-pointer space-y-2 sm:space-y-3"
           >
             <div className="flex items-center justify-between gap-2">
-              <div className="w-10 h-10 rounded-xl bg-[var(--primary-subtle)] text-[var(--primary-text)] flex items-center justify-center shrink-0">
-                <MapIcon className="w-5 h-5" />
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[var(--primary-subtle)] text-[var(--primary-text)] flex items-center justify-center shrink-0">
+                <MapIcon className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
               </div>
               <ChevronRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--primary-text)] group-hover:translate-x-0.5 transition-all shrink-0" />
             </div>
@@ -755,11 +755,11 @@ export function HomePage() {
               sfxService.playTap();
               navigate('/challenges');
             }}
-            className="group rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-[var(--card-shadow)] hover:border-[var(--primary)]/40 hover:shadow-[var(--card-shadow-hover)] p-4 sm:p-5 text-left transition-all active:scale-[0.98] cursor-pointer space-y-3"
+            className="group rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-[var(--card-shadow)] hover:border-[var(--primary)]/40 hover:shadow-[var(--card-shadow-hover)] p-3.5 sm:p-5 text-left transition-all active:scale-[0.98] cursor-pointer space-y-2 sm:space-y-3"
           >
             <div className="flex items-center justify-between gap-2">
-              <div className="w-10 h-10 rounded-xl bg-[#FEF3E2] dark:bg-[#3D260D]/60 sepia:bg-[#EFE0B9] text-[#9A5B13] dark:text-[#F3BA6A] sepia:text-[#7A440E] flex items-center justify-center shrink-0">
-                <Trophy className="w-5 h-5" />
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FEF3E2] dark:bg-[#3D260D]/60 sepia:bg-[#EFE0B9] text-[#9A5B13] dark:text-[#F3BA6A] sepia:text-[#7A440E] flex items-center justify-center shrink-0">
+                <Trophy className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
               </div>
               <ChevronRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--primary-text)] group-hover:translate-x-0.5 transition-all shrink-0" />
             </div>

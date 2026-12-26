@@ -4,13 +4,16 @@ import {
   Home,
   BookOpen,
   Compass,
-  RotateCcw,
+  ArrowLeftRight,
   Gamepad2,
   User,
+  Sun,
+  Moon,
   Flame,
   Zap,
   RefreshCw,
 } from 'lucide-react';
+import { useTheme } from '../../context/useTheme';
 import { useAuth } from '../../context/useAuth';
 import { storageService } from '../../services/storageService';
 import { sfxService } from '../../services/sfxService';
@@ -23,6 +26,7 @@ import { StreakModal } from '../modals/StreakModal';
 import { PullToRefresh } from './PullToRefresh';
 
 export function AppShell() {
+  const { theme, toggleTheme } = useTheme();
   const { user, dataVersion, syncNow } = useAuth();
   const location = useLocation();
   const mainRef = useRef(null);
@@ -158,7 +162,7 @@ export function AppShell() {
     { to: '/home', label: 'Home', icon: Home },
     { to: '/stories', label: 'Stories', icon: BookOpen },
     { to: '/explore', label: 'Explore', icon: Compass },
-    { to: '/review', label: 'Review', icon: RotateCcw },
+    { to: '/review', label: 'Review', icon: ArrowLeftRight },
     { to: '/challenges', label: 'Challenges', icon: Gamepad2 },
     { to: '/profile', label: 'Profile', icon: User },
   ];
@@ -296,8 +300,11 @@ export function AppShell() {
 
       {/* ─── Main Content Workspace ─── */}
       <div className="flex-1 flex flex-col min-h-screen min-w-0">
-        {/* Ultra-Minimal Mobile Sticky Top Header (< md) */}
-        <header className="md:hidden sticky top-0 z-40 bg-[var(--surface)]/95 backdrop-blur-md border-b border-[var(--border)] px-4 py-2.5 flex items-center justify-between gap-3 transition-colors">
+        {/* Ultra-Minimal Mobile Sticky Top Header (< md) — Seamless with page canvas */}
+        <header
+          data-testid="mobile-top-header"
+          className="md:hidden sticky top-0 z-40 bg-[var(--bg)]/95 backdrop-blur-md pt-[max(0.625rem,env(safe-area-inset-top,0px))] pb-2.5 px-4 flex items-center justify-between gap-2 transition-colors"
+        >
           <Link
             to="/home"
             onClick={handleBrandClick}
@@ -317,7 +324,49 @@ export function AppShell() {
             </h1>
           </Link>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-1 shrink-0">
+            {/* 1-Tap Theme Cycle Button (Light → Sepia → Dark) */}
+            {(() => {
+              const nextThemeLabel =
+                theme === 'light'
+                  ? 'Book Paper (Sepia)'
+                  : theme === 'sepia'
+                  ? 'Crisp Dark'
+                  : 'Warm Paper (Light)';
+              const currentThemeLabel =
+                theme === 'light'
+                  ? 'Warm Paper'
+                  : theme === 'sepia'
+                  ? 'Book Paper'
+                  : 'Crisp Dark';
+              return (
+                <button
+                  type="button"
+                  onClick={() => {
+                    sfxService.playTap();
+                    toggleTheme();
+                  }}
+                  aria-label={`Theme: ${currentThemeLabel}. Switch to ${nextThemeLabel}`}
+                  title={`${currentThemeLabel} → ${nextThemeLabel}`}
+                  data-testid="mobile-theme-cycle-btn"
+                  className="shrink-0 w-9 h-9 rounded-full text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-hover)] active:scale-95 transition-all flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40"
+                >
+                  {theme === 'light' ? (
+                    <Sun className="w-[18px] h-[18px] shrink-0 text-amber-500" />
+                  ) : theme === 'dark' ? (
+                    <Moon className="w-[18px] h-[18px] shrink-0 text-blue-400" />
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className="font-serif font-bold text-[15px] leading-none text-[#8F2F27] w-5 h-5 rounded-md bg-[#EFE0B9] border border-[#D4BE92] flex items-center justify-center"
+                    >
+                      S
+                    </span>
+                  )}
+                </button>
+              );
+            })()}
+
             {/* Refresh App Button */}
             <button
               type="button"
@@ -365,7 +414,7 @@ export function AppShell() {
         {/* Tab Page Content */}
         <main
           ref={mainRef}
-          className="flex-1 flex flex-col px-4 py-4 md:py-8 md:px-6 lg:px-8 xl:px-10 max-w-md md:max-w-[1520px] w-full mx-auto pb-24 md:pb-8 overflow-y-auto"
+          className="flex-1 flex flex-col px-4 py-2.5 sm:py-4 md:py-8 md:px-6 lg:px-8 xl:px-10 max-w-md md:max-w-[1520px] w-full mx-auto pb-20 sm:pb-24 md:pb-8 overflow-y-auto"
         >
           <PullToRefresh
             onRefresh={handleAppRefresh}
@@ -382,7 +431,7 @@ export function AppShell() {
           data-testid="mobile-bottom-nav"
           className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--surface)]/95 backdrop-blur-md border-t border-[var(--border)] transition-colors"
         >
-          <div className="max-w-md mx-auto flex items-center justify-around px-3 py-1.5 pb-safe">
+          <div className="max-w-md mx-auto flex items-center justify-around px-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0.75rem))]">
             {mobileNavItems.map((item) => {
               const Icon = item.icon;
               const isActive = isNavItemActive(item.to);
@@ -392,25 +441,23 @@ export function AppShell() {
                   to={item.to}
                   onClick={() => sfxService.playTap()}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex-1 min-w-0 flex flex-col items-center justify-center py-1 px-1 rounded-2xl touch-target relative select-none transition-colors ${
+                  className={`flex-1 min-w-0 flex flex-col items-center justify-center pt-2.5 pb-1 px-1 touch-target relative select-none transition-colors ${
                     isActive
                       ? 'text-[var(--primary-text)] font-bold'
                       : 'text-[var(--text-muted)] font-medium hover:text-[var(--text)]'
                   }`}
                 >
-                  <div
-                    className={`px-3 py-1 rounded-xl shrink-0 transition-colors ${
-                      isActive ? 'bg-[var(--primary-subtle)]' : ''
-                    }`}
-                  >
-                    <Icon className="w-5 h-5 shrink-0" />
-                  </div>
-                  <span className="text-[11px] tracking-tight mt-0.5 truncate max-w-full">
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      data-testid={`mobile-nav-active-bar-${item.label.toLowerCase()}`}
+                      className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-full bg-[var(--primary)]"
+                    />
+                  )}
+                  <Icon className="w-5 h-5 shrink-0" />
+                  <span className="text-[11px] tracking-tight mt-1 truncate max-w-full">
                     {item.label}
                   </span>
-                  {isActive && (
-                    <div className="absolute -bottom-0.5 w-1.5 h-1.5 shrink-0 aspect-square rounded-full bg-[var(--primary)]" />
-                  )}
                 </Link>
               );
             })}

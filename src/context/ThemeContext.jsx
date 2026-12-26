@@ -17,24 +17,35 @@ export function ThemeProvider({ children }) {
     }
   });
 
-  // Apply class and meta theme-color to DOM
+  // Apply class, root/body background, theme-color, and iOS status bar style to DOM
   const applyThemeToDOM = (activeTheme) => {
     const root = document.documentElement;
-    const meta = document.querySelector('meta[name="theme-color"]');
+    const body = document.body;
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    const statusBarMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
     root.classList.remove('theme-light', 'theme-sepia', 'theme-dark', 'dark');
 
     if (activeTheme === 'dark') {
       root.classList.add('theme-dark', 'dark');
       root.setAttribute('data-theme', 'dark');
-      if (meta) meta.setAttribute('content', '#0F172A');
+      root.style.backgroundColor = '#0F172A';
+      if (body) body.style.backgroundColor = '#0F172A';
+      if (themeMeta) themeMeta.setAttribute('content', '#0F172A');
+      if (statusBarMeta) statusBarMeta.setAttribute('content', 'black-translucent');
     } else if (activeTheme === 'sepia') {
       root.classList.add('theme-sepia');
       root.setAttribute('data-theme', 'sepia');
-      if (meta) meta.setAttribute('content', '#F4ECD8');
+      root.style.backgroundColor = '#F4ECD8';
+      if (body) body.style.backgroundColor = '#F4ECD8';
+      if (themeMeta) themeMeta.setAttribute('content', '#F4ECD8');
+      if (statusBarMeta) statusBarMeta.setAttribute('content', 'default');
     } else {
       root.classList.add('theme-light');
       root.setAttribute('data-theme', 'light');
-      if (meta) meta.setAttribute('content', '#1E3A5F');
+      root.style.backgroundColor = '#FAF8F4';
+      if (body) body.style.backgroundColor = '#FAF8F4';
+      if (themeMeta) themeMeta.setAttribute('content', '#FAF8F4');
+      if (statusBarMeta) statusBarMeta.setAttribute('content', 'default');
     }
   };
 
