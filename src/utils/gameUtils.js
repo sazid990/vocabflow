@@ -123,8 +123,9 @@ export function formatOptionLabel(text = '', key = 'meaning_bn') {
  *  - mode = 'standard' (MeaningMatch / ListeningChoice / ReverseRecall / Review):
  *      Prefers learned words and same-category/unit peers, avoiding outliers like "Free" for body parts.
  *  - mode = 'cloze' (ContextClozeGame):
- *      Deliberately excludes same unit, same category, and same narrow semantic group so multiple
- *      options cannot plausibly fill the exact same blank (e.g., no 4 body parts in "Look at my ___.").
+ *      Prioritizes same category / semantic group peers within the same CEFR level (outside the
+ *      current 5-word batch when enough candidates exist), falling back to same CEFR level only
+ *      if the category pool is too small.
  * Guarantees 0 duplicates by ID, normalized word text, or Bengali meaning.
  * @param {Object} targetWord
  * @param {Array<Object>} [excludePool=[]] Words already in current session
@@ -172,7 +173,8 @@ export function getDistractors(targetWord, excludePool = [], options = {}) {
   const tiers = [[], [], [], [], [], []];
 
   if (mode === 'cloze') {
-    // Cloze mode: pick words from DIFFERENT units/categories/semantic groups so only 1 option fits the blank!
+    // Cloze mode: prioritize same category / semantic group peers within the same CEFR level
+    // (still outside the current 5-word batch via excludeIds), falling back to same CEFR level.
     for (const w of eligible) {
       const wMeta = metaIndex.get(w.id);
       const wCategory = w.category || wMeta?.category || '';
@@ -186,15 +188,15 @@ export function getDistractors(targetWord, excludePool = [], options = {}) {
       const isLearned = learnedSet.has(w.id);
       const isOutlier = CATEGORY_OUTLIER_IDS.has(w.id);
 
-      if (fnCompatible && sameShape && !sameUnit && !sameCategory && !sameSemanticGroup && !isOutlier && isLearned) {
+      if (fnCompatible && sameShape && !isOutlier && sameCategory && !sameUnit) {
         tiers[0].push(w);
-      } else if (fnCompatible && sameShape && !sameUnit && !sameCategory && !sameSemanticGroup && !isOutlier) {
+      } else if (fnCompatible && sameShape && !isOutlier && sameSemanticGroup && !sameUnit) {
         tiers[1].push(w);
-      } else if (fnCompatible && sameShape && !sameUnit && !sameCategory && !isOutlier) {
+      } else if (fnCompatible && sameShape && !isOutlier && (sameCategory || sameSemanticGroup)) {
         tiers[2].push(w);
-      } else if (fnCompatible && sameShape && !sameUnit) {
+      } else if (fnCompatible && sameShape && !isOutlier && isLearned) {
         tiers[3].push(w);
-      } else if (sameShape && !sameUnit) {
+      } else if (fnCompatible && sameShape && !isOutlier) {
         tiers[4].push(w);
       } else {
         tiers[5].push(w);

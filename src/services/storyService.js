@@ -382,7 +382,6 @@ export function getGlobalStoryTrack(units = [], completedStories = []) {
   let completedCount = 0;
   let firstUncompleted = null;
   let secondUncompleted = null;
-  const uncompleted = [];
 
   for (let uIdx = 0; uIdx < safeUnits.length; uIdx += 1) {
     const unit = safeUnits[uIdx];
@@ -412,22 +411,12 @@ export function getGlobalStoryTrack(units = [], completedStories = []) {
         };
         if (!firstUncompleted) firstUncompleted = entry;
         else if (!secondUncompleted) secondUncompleted = entry;
-        uncompleted.push(entry);
       }
     }
   }
 
   let runningStory = firstUncompleted;
   let nextStory = secondUncompleted;
-
-  // Avoid jumping backwards to early skipped slots (e.g. #5/#6 when 48 stories are completed)
-  if (completedCount > 0 && uncompleted.length > 0 && firstUncompleted.number <= completedCount) {
-    const forwardIdx = uncompleted.findIndex((item) => item.number >= completedCount + 1);
-    if (forwardIdx >= 0) {
-      runningStory = uncompleted[forwardIdx];
-      nextStory = uncompleted[forwardIdx + 1] || null;
-    }
-  }
 
   const allCompleted = completedCount >= totalStories;
   if (allCompleted) {

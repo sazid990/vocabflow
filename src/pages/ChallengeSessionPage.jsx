@@ -423,7 +423,10 @@ export function ChallengeSessionPage() {
                 <h2 className="text-2xl sm:text-3xl font-black text-[var(--text)] tracking-tight">
                   Speed Blitz • <span className="font-bengali">প্রস্তুত?</span>
                 </h2>
-                <p className="text-xs sm:text-sm font-bengali text-[var(--text-muted)] leading-relaxed max-w-sm mx-auto">
+                <p
+                  data-testid="speed-blitz-ready-subtitle"
+                  className="text-sm sm:text-[15px] font-bengali font-medium text-[var(--text)]/85 dark:text-[#D6E0EC] sepia:text-[#3B2F22] leading-relaxed max-w-sm mx-auto"
+                >
                   ৬০ সেকেন্ডের মধ্যে যত বেশি সম্ভব শব্দের সঠিক অর্থ বেছে নিন। প্রতিটি সঠিক উত্তরে +5 XP। টাইমার এখনো বন্ধ আছে।
                 </p>
               </div>

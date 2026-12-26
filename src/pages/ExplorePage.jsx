@@ -246,7 +246,28 @@ export function ExplorePage() {
           >
             <BookOpen className="w-10 h-10 text-[var(--text-muted)] mx-auto opacity-50" />
             {selectedFilter === 'Bookmarked' ? (
-              bookmarkIds.length === 0 ? (
+              searchQuery.trim().length > 0 ? (
+                <>
+                  <p className="text-sm font-bold font-bengali text-[var(--text)]">
+                    এই সার্চে কোনো সেভ করা শব্দ পাওয়া যায়নি
+                  </p>
+                  <p className="text-xs font-bengali text-[var(--text-muted)]">
+                    অন্য বানান দিয়ে খুঁজুন অথবা সার্চ মুছে সব সেভ করা শব্দ দেখুন।
+                  </p>
+                  <button
+                    type="button"
+                    data-testid="clear-saved-search-btn"
+                    onClick={() => {
+                      sfxService.playTap();
+                      handleSearchChange('');
+                    }}
+                    className="mt-1 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--primary-subtle)] border border-[var(--border)] text-xs font-bold font-bengali text-[var(--primary-text)] hover:border-[var(--primary)] transition-colors cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                    <span>সার্চ মুছুন</span>
+                  </button>
+                </>
+              ) : bookmarkIds.length === 0 ? (
                 <>
                   <p className="text-sm font-bold font-bengali text-[var(--text)]">
                     এখনো কোনো শব্দ সেভ করোনি
@@ -261,22 +282,8 @@ export function ExplorePage() {
                     এই সার্চে কোনো সেভ করা শব্দ পাওয়া যায়নি
                   </p>
                   <p className="text-xs font-bengali text-[var(--text-muted)]">
-                    অন্য বানান দিয়ে খুঁজুন অথবা সার্চ মুছে সব সেভ করা শব্দ দেখুন।
+                    অন্য বানান দিয়ে খুঁজুন অথবা অন্য ফিল্টার বেছে নিন।
                   </p>
-                  {searchQuery && (
-                    <button
-                      type="button"
-                      data-testid="clear-saved-search-btn"
-                      onClick={() => {
-                        sfxService.playTap();
-                        handleSearchChange('');
-                      }}
-                      className="mt-1 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--primary-subtle)] border border-[var(--border)] text-xs font-bold font-bengali text-[var(--primary-text)] hover:border-[var(--primary)] transition-colors cursor-pointer"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                      <span>সার্চ মুছুন</span>
-                    </button>
-                  )}
                 </>
               )
             ) : (
