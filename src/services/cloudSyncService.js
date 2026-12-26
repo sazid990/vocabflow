@@ -108,7 +108,7 @@ function isLocalStateEmpty(state) {
 function readCurrentTheme() {
   try {
     const t = localStorage.getItem('vocabflow_theme');
-    return t === 'dark' || t === 'light' ? t : 'light';
+    return t === 'dark' || t === 'sepia' || t === 'light' ? t : 'light';
   } catch {
     return 'light';
   }
@@ -388,7 +388,11 @@ export function mergeProgressStates(localState, cloudState, googleUser = null) {
 export async function applyProgressStateLocally(state) {
   await storageService.runWithoutSyncNotify(async () => {
     await storageService.importBackupData(state);
-    if (state?.preferences?.theme === 'dark' || state?.preferences?.theme === 'light') {
+    if (
+      state?.preferences?.theme === 'dark' ||
+      state?.preferences?.theme === 'sepia' ||
+      state?.preferences?.theme === 'light'
+    ) {
       try {
         localStorage.setItem('vocabflow_theme', state.preferences.theme);
       } catch {}

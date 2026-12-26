@@ -354,7 +354,7 @@ export function StoriesPage() {
                                 data-testid={`story-card-${storyKey}`}
                                 className={`p-3.5 rounded-2xl border flex flex-col justify-between gap-3 ${
                                   isStoryDone
-                                    ? 'bg-[#EDF1F7]/60 dark:bg-[#1E2B3D]/50 border-[#C4D2E4] dark:border-[#384F6E]'
+                                    ? 'bg-[#EDF1F7]/60 dark:bg-[#1E2B3D]/50 sepia:bg-[#EFE0B9]/75 border-[#C4D2E4] dark:border-[#384F6E] sepia:border-[#D4BE92]'
                                     : isUnlocked
                                     ? 'bg-[var(--surface-hover)] border-[var(--border-light)]'
                                     : 'bg-[var(--surface)]/70 border-[var(--border)] opacity-90'
@@ -482,7 +482,7 @@ export function StoriesPage() {
                                     data-testid={`capstone-card-${capKey}`}
                                     className={`p-3.5 rounded-2xl border flex flex-col justify-between gap-3 ${
                                       isCapDone
-                                        ? 'bg-[#EDF1F7]/60 dark:bg-[#1E2B3D]/50 border-[#C4D2E4] dark:border-[#384F6E]'
+                                        ? 'bg-[#EDF1F7]/60 dark:bg-[#1E2B3D]/50 sepia:bg-[#EFE0B9]/75 border-[#C4D2E4] dark:border-[#384F6E] sepia:border-[#D4BE92]'
                                         : isCapUnlocked
                                         ? 'bg-[var(--surface-hover)] border-[var(--primary)]/30'
                                         : 'bg-[var(--surface)]/70 border-[var(--border)] opacity-90'

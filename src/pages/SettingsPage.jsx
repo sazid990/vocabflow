@@ -6,9 +6,6 @@ import {
   Sliders,
   Volume2,
   Database,
-  Sun,
-  Moon,
-  Check,
   Download,
   Upload,
   RotateCcw,
@@ -18,7 +15,7 @@ import {
 } from 'lucide-react';
 import { Card } from '../components/common/Card';
 import { CloudAccountCard } from '../components/account/CloudAccountCard';
-import { useTheme } from '../context/useTheme';
+import { ThemeSwitcher } from '../components/common/ThemeSwitcher';
 import { useAuth } from '../context/useAuth';
 import { useTTS } from '../hooks/useTTS';
 import { storageService } from '../services/storageService';
@@ -27,7 +24,6 @@ import { sfxService } from '../services/sfxService';
 
 export function SettingsPage() {
   const navigate = useNavigate();
-  const { theme, setTheme } = useTheme();
   const { dataVersion, user, resetAllLearningProgress } = useAuth();
   const { isPlaying: isTTSPlaying, activeAudioId: activeTTSId, audioError: ttsError, errorAudioId: ttsErrorId, toggleSpeak } = useTTS();
   const fileInputRef = useRef(null);
@@ -563,45 +559,7 @@ export function SettingsPage() {
           <label className="text-xs font-bold text-[var(--text)] block">
             Visual Reading Palette
           </label>
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                sfxService.playTap();
-                setTheme('light');
-              }}
-              className={`flex items-center justify-between p-3.5 rounded-2xl border text-xs font-bold transition-all touch-target select-none cursor-pointer ${
-                theme === 'light'
-                  ? 'bg-amber-50/60 border-[var(--primary)] text-[var(--primary-text)] ring-2 ring-[var(--primary-subtle)] shadow-xs'
-                  : 'bg-[var(--surface-hover)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'
-              }`}
-            >
-              <div className="flex items-center gap-2">
-                <Sun className="w-4 h-4 text-amber-500" />
-                <span>Warm Paper</span>
-              </div>
-              {theme === 'light' && <Check className="w-4 h-4 text-[var(--primary-text)]" />}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                sfxService.playTap();
-                setTheme('dark');
-              }}
-              className={`flex items-center justify-between p-3.5 rounded-2xl border text-xs font-bold transition-all touch-target select-none cursor-pointer ${
-                theme === 'dark'
-                  ? 'bg-slate-800 border-[var(--primary)] text-white ring-2 ring-[var(--primary-subtle)] shadow-xs'
-                  : 'bg-[var(--surface-hover)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'
-              }`}
-            >
-              <div className="flex items-center gap-2">
-                <Moon className="w-4 h-4 text-blue-400" />
-                <span>Crisp Dark</span>
-              </div>
-              {theme === 'dark' && <Check className="w-4 h-4 text-blue-400" />}
-            </button>
-          </div>
+          <ThemeSwitcher variant="cards" testIdPrefix="settings-theme" />
         </div>
 
         {/* Voice Accent & Gender (Stable 4 options across sessions) */}
@@ -791,7 +749,7 @@ export function SettingsPage() {
               sfxService.playTap();
               setShowResetModal(true);
             }}
-            className="w-full py-3 px-4 rounded-2xl bg-[#FAF0F0] dark:bg-[#2E1B1B] border border-[#E3BCBC] dark:border-[#5C3131] text-[#8C2D2D] dark:text-[#F0A8A8] text-xs font-bold flex items-center justify-center gap-2 hover:bg-[#F5E1E1] transition-all cursor-pointer disabled:opacity-60"
+            className="w-full py-3 px-4 rounded-2xl bg-[#FAF0F0] dark:bg-[#2E1B1B] sepia:bg-[#F3DDD6] border border-[#E3BCBC] dark:border-[#5C3131] sepia:border-[#D5A79C] text-[#8C2D2D] dark:text-[#F0A8A8] sepia:text-[#84261E] text-xs font-bold flex items-center justify-center gap-2 hover:bg-[#F5E1E1] sepia:hover:bg-[#EBD0C7] transition-all cursor-pointer disabled:opacity-60"
           >
             <RotateCcw className="w-4 h-4" />
             <span>Reset All Learning Progress</span>
@@ -803,7 +761,7 @@ export function SettingsPage() {
       {showResetModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="w-full max-w-sm rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 space-y-4 shadow-xl text-center">
-            <div className="w-12 h-12 rounded-2xl bg-[#FAF0F0] dark:bg-[#2E1B1B] text-[#8C2D2D] dark:text-[#F0A8A8] flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-2xl bg-[#FAF0F0] dark:bg-[#2E1B1B] sepia:bg-[#F3DDD6] text-[#8C2D2D] dark:text-[#F0A8A8] sepia:text-[#84261E] flex items-center justify-center mx-auto">
               <RotateCcw className="w-6 h-6" />
             </div>
             <div className="space-y-1">

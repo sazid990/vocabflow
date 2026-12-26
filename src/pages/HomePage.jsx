@@ -394,7 +394,7 @@ export function HomePage() {
                               isBatchSelected
                                 ? 'bg-[var(--primary)] text-white border-[var(--primary)] shadow-xs'
                                 : isDone
-                                ? 'bg-[#EDF1F7] dark:bg-[#1E2B3D] border-[#C4D2E4] dark:border-[#384F6E] text-[#1B365D] dark:text-[#D6E4F5] hover:border-[#1B365D]'
+                                ? 'bg-[#EDF1F7] dark:bg-[#1E2B3D] sepia:bg-[#EFE0B9] border-[#C4D2E4] dark:border-[#384F6E] sepia:border-[#D4BE92] text-[#1B365D] dark:text-[#D6E4F5] sepia:text-[#3B2F22] hover:border-[#1B365D] sepia:hover:border-[#B23F35]'
                                 : unlocked
                                 ? 'bg-[var(--surface)] border-[var(--primary)]/40 text-[var(--primary-text)] hover:border-[var(--primary)]'
                                 : 'bg-[var(--surface-hover)] border-[var(--border)] text-[var(--text-muted)] opacity-75 hover:opacity-100'
@@ -405,7 +405,7 @@ export function HomePage() {
                                 className={`w-3 h-3 shrink-0 ${
                                   isBatchSelected
                                     ? 'text-white'
-                                    : 'text-[#1B365D] dark:text-[#9CB3CC]'
+                                    : 'text-[#1B365D] dark:text-[#9CB3CC] sepia:text-[#8F2F27]'
                                 }`}
                               />
                             ) : !unlocked ? (
@@ -758,7 +758,7 @@ export function HomePage() {
             className="group rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-[var(--card-shadow)] hover:border-[var(--primary)]/40 hover:shadow-[var(--card-shadow-hover)] p-4 sm:p-5 text-left transition-all active:scale-[0.98] cursor-pointer space-y-3"
           >
             <div className="flex items-center justify-between gap-2">
-              <div className="w-10 h-10 rounded-xl bg-[#FEF3E2] dark:bg-[#3D260D]/60 text-[#9A5B13] dark:text-[#F3BA6A] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#FEF3E2] dark:bg-[#3D260D]/60 sepia:bg-[#EFE0B9] text-[#9A5B13] dark:text-[#F3BA6A] sepia:text-[#7A440E] flex items-center justify-center shrink-0">
                 <Trophy className="w-5 h-5" />
               </div>
               <ChevronRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--primary-text)] group-hover:translate-x-0.5 transition-all shrink-0" />

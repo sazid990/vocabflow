@@ -39,7 +39,7 @@ export function InlineHighlightedSegments({
           if (stopPropagation) e.stopPropagation();
           onWordTap?.(seg.text, wordData);
         }}
-        className={`inline py-0.5 rounded-md font-semibold bg-[var(--primary-subtle)] text-[var(--primary-text)] border-b-2 border-[var(--primary)]/40 hover:bg-[var(--primary)] hover:text-white active:scale-[0.98] transition-colors cursor-pointer ${paddingClass}`}
+        className={`inline py-0.5 rounded-md font-semibold bg-[var(--highlight-bg)] text-[var(--highlight-text)] border-b-2 border-[var(--highlight-border)] hover:bg-[var(--highlight-bg-hover)] hover:text-white sepia:hover:text-[#3B2F22] active:scale-[0.98] transition-colors cursor-pointer ${paddingClass}`}
       >
         {seg.text}
       </button>

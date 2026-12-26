@@ -145,9 +145,9 @@ export function QuickPairMatchGame({ batchWords = [], onComplete }) {
             let style = 'bg-[var(--surface)] border-[var(--border)] text-[var(--text)] hover:border-[var(--primary)]';
 
             if (isMatched) {
-              style = 'bg-[#EDF1F7] dark:bg-[#1E2B3D] border-[#C4D2E4] dark:border-[#384F6E] text-[#1B365D] dark:text-[#D6E4F5] opacity-75';
+              style = 'bg-[#EDF1F7] dark:bg-[#1E2B3D] sepia:bg-[#EFE0B9] border-[#C4D2E4] dark:border-[#384F6E] sepia:border-[#D4BE92] text-[#1B365D] dark:text-[#D6E4F5] sepia:text-[#3B2F22] opacity-75';
             } else if (isWrong) {
-              style = 'bg-[#FAF0F0] dark:bg-[#2E1B1B] border-[#E3BCBC] dark:border-[#5C3131] text-[#8C2D2D] dark:text-[#F0A8A8] ring-2 ring-[#8C2D2D]/20';
+              style = 'bg-[#FAF0F0] dark:bg-[#2E1B1B] sepia:bg-[#F3DDD6] border-[#E3BCBC] dark:border-[#5C3131] sepia:border-[#D5A79C] text-[#8C2D2D] dark:text-[#F0A8A8] sepia:text-[#84261E] ring-2 ring-[#8C2D2D]/20 sepia:ring-[#B23F35]/25';
             } else if (isSelected) {
               style = 'bg-[var(--primary-subtle)] border-[var(--primary)] text-[var(--primary-text)] ring-2 ring-[var(--primary)]/40 font-extrabold';
             }
@@ -161,7 +161,7 @@ export function QuickPairMatchGame({ batchWords = [], onComplete }) {
                 className={`w-full p-3 rounded-2xl border text-sm font-bold transition-all touch-target flex items-center justify-between cursor-pointer ${style}`}
               >
                 <span className="truncate">{tile.text}</span>
-                {isMatched && <Check className="w-4 h-4 text-[#1B365D] dark:text-[#9CB3CC] shrink-0" />}
+                {isMatched && <Check className="w-4 h-4 text-[#1B365D] dark:text-[#9CB3CC] sepia:text-[#8F2F27] shrink-0" />}
               </button>
             );
           })}
@@ -180,9 +180,9 @@ export function QuickPairMatchGame({ batchWords = [], onComplete }) {
             let style = 'bg-[var(--surface)] border-[var(--border)] text-[var(--text)] hover:border-[var(--primary)]';
 
             if (isMatched) {
-              style = 'bg-[#EDF1F7] dark:bg-[#1E2B3D] border-[#C4D2E4] dark:border-[#384F6E] text-[#1B365D] dark:text-[#D6E4F5] opacity-75';
+              style = 'bg-[#EDF1F7] dark:bg-[#1E2B3D] sepia:bg-[#EFE0B9] border-[#C4D2E4] dark:border-[#384F6E] sepia:border-[#D4BE92] text-[#1B365D] dark:text-[#D6E4F5] sepia:text-[#3B2F22] opacity-75';
             } else if (isWrong) {
-              style = 'bg-[#FAF0F0] dark:bg-[#2E1B1B] border-[#E3BCBC] dark:border-[#5C3131] text-[#8C2D2D] dark:text-[#F0A8A8] ring-2 ring-[#8C2D2D]/20';
+              style = 'bg-[#FAF0F0] dark:bg-[#2E1B1B] sepia:bg-[#F3DDD6] border-[#E3BCBC] dark:border-[#5C3131] sepia:border-[#D5A79C] text-[#8C2D2D] dark:text-[#F0A8A8] sepia:text-[#84261E] ring-2 ring-[#8C2D2D]/20 sepia:ring-[#B23F35]/25';
             } else if (isSelected) {
               style = 'bg-[var(--primary-subtle)] border-[var(--primary)] text-[var(--primary-text)] ring-2 ring-[var(--primary)]/40 font-extrabold';
             }
@@ -196,7 +196,7 @@ export function QuickPairMatchGame({ batchWords = [], onComplete }) {
                 className={`w-full p-3 rounded-2xl border text-xs lg:text-sm font-bengali font-bold transition-all touch-target flex items-center justify-between cursor-pointer ${style}`}
               >
                 <span className="truncate">{tile.text}</span>
-                {isMatched && <Check className="w-4 h-4 text-[#1B365D] dark:text-[#9CB3CC] shrink-0" />}
+                {isMatched && <Check className="w-4 h-4 text-[#1B365D] dark:text-[#9CB3CC] sepia:text-[#8F2F27] shrink-0" />}
               </button>
             );
           })}
@@ -208,7 +208,7 @@ export function QuickPairMatchGame({ batchWords = [], onComplete }) {
         {wrongPairMsg && (
           <div
             role="alert"
-            className="p-2.5 rounded-xl bg-[#FAF0F0] dark:bg-[#2E1B1B] border border-[#E3BCBC] dark:border-[#5C3131] text-xs font-bengali font-bold text-[#8C2D2D] dark:text-[#F0A8A8] text-center"
+            className="p-2.5 rounded-xl bg-[#FAF0F0] dark:bg-[#2E1B1B] sepia:bg-[#F3DDD6] border border-[#E3BCBC] dark:border-[#5C3131] sepia:border-[#D5A79C] text-xs font-bengali font-bold text-[#8C2D2D] dark:text-[#F0A8A8] sepia:text-[#84261E] text-center"
           >
             {wrongPairMsg}
           </div>

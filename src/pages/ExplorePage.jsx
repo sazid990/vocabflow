@@ -236,14 +236,14 @@ export function ExplorePage() {
                     {isWeak ? (
                       <span
                         data-testid={`badge-weak-${w.id}`}
-                        className="text-[10px] font-bengali font-bold px-2 py-0.5 rounded-full bg-[#FAF0F0] dark:bg-[#2E1B1B] border border-[#E3BCBC] dark:border-[#5C3131] text-[#8C2D2D] dark:text-[#F0A8A8]"
+                        className="text-[10px] font-bengali font-bold px-2 py-0.5 rounded-full bg-[#FAF0F0] dark:bg-[#2E1B1B] sepia:bg-[#F3DDD6] border border-[#E3BCBC] dark:border-[#5C3131] sepia:border-[#D5A79C] text-[#8C2D2D] dark:text-[#F0A8A8] sepia:text-[#84261E]"
                       >
                         দুর্বল
                       </span>
                     ) : isLearned ? (
                       <span
                         data-testid={`badge-learned-${w.id}`}
-                        className="text-[10px] font-bengali font-bold px-2 py-0.5 rounded-full bg-[#EDF1F7] dark:bg-[#1E2B3D] border border-[#C4D2E4] dark:border-[#384F6E] text-[#1B365D] dark:text-[#D6E4F5]"
+                        className="text-[10px] font-bengali font-bold px-2 py-0.5 rounded-full bg-[#EDF1F7] dark:bg-[#1E2B3D] sepia:bg-[#EFE0B9] border border-[#C4D2E4] dark:border-[#384F6E] sepia:border-[#D4BE92] text-[#1B365D] dark:text-[#D6E4F5] sepia:text-[#3B2F22]"
                       >
                         শেখা
                       </span>

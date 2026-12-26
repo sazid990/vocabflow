@@ -47,6 +47,7 @@ import {
   MicroGrammarCard,
 } from '../components/story/StoryGrammarCards';
 import { CEFRBadge } from '../components/common/CEFRBadge';
+import { ThemeSwitcher } from '../components/common/ThemeSwitcher';
 import { getDisplaySyllables } from '../utils/gameUtils';
 import {
   validateConversionAnswer,
@@ -416,7 +417,7 @@ function StoryReaderStage({ story, unit, unitWords, isCapstone, capstoneIndex, s
       {audioError && errorAudioId === 'full_story' && (
         <p
           role="alert"
-          className="flex items-center justify-center gap-1.5 text-xs font-bengali font-semibold text-[#8C2D2D] dark:text-[#F0A8A8] bg-[#FAF0F0] dark:bg-[#2E1B1B] border border-[#E3BCBC] dark:border-[#5C3131] px-3 py-2 rounded-xl"
+          className="flex items-center justify-center gap-1.5 text-xs font-bengali font-semibold text-[#8C2D2D] dark:text-[#F0A8A8] sepia:text-[#84261E] bg-[#FAF0F0] dark:bg-[#2E1B1B] sepia:bg-[#F3DDD6] border border-[#E3BCBC] dark:border-[#5C3131] sepia:border-[#D5A79C] px-3 py-2 rounded-xl"
         >
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{audioError}</span>
@@ -838,8 +839,8 @@ function ConversionExercise({
               validation.revealed
                 ? 'bg-[var(--surface-hover)] border-[var(--border)] text-[var(--text)]'
                 : validation.passed
-                ? 'bg-[#EDF1F7] dark:bg-[#1E2B3D] border-[#C4D2E4] dark:border-[#384F6E] text-[#1B365D] dark:text-[#D6E4F5]'
-                : 'bg-[#FAF0F0] dark:bg-[#2E1B1B] border-[#E3BCBC] dark:border-[#5C3131] text-[#8C2D2D] dark:text-[#F0A8A8]'
+                ? 'bg-[#EDF1F7] dark:bg-[#1E2B3D] sepia:bg-[#EFE0B9] border-[#C4D2E4] dark:border-[#384F6E] sepia:border-[#D4BE92] text-[#1B365D] dark:text-[#D6E4F5] sepia:text-[#3B2F22]'
+                : 'bg-[#FAF0F0] dark:bg-[#2E1B1B] sepia:bg-[#F3DDD6] border-[#E3BCBC] dark:border-[#5C3131] sepia:border-[#D5A79C] text-[#8C2D2D] dark:text-[#F0A8A8] sepia:text-[#84261E]'
             }`}
           >
             <div className="flex items-start gap-2.5">
@@ -867,7 +868,7 @@ function ConversionExercise({
                           sfxService.playTap();
                           ttsService.toggleSpeak(conversion.expected_en, `bridge_model_${index}`, { userInitiated: true });
                         }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/75 dark:bg-black/25 hover:opacity-85 text-xs font-bold cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/75 dark:bg-black/25 sepia:bg-[#FBF6E9]/85 hover:opacity-85 text-xs font-bold cursor-pointer"
                         title="Listen to model answer"
                       >
                         <Volume2 className="w-3.5 h-3.5" />
@@ -1343,7 +1344,10 @@ function LockedStoryGuard({
           <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--secondary)]">
             {isCapstone ? `Unit Story ${capstoneIndex + 1} Locked` : `Batch ${batchIndex + 1} Story Locked`}
           </span>
+          <div className="flex items-center gap-2 shrink-0">
+          <ThemeSwitcher variant="reader" testIdPrefix="reader-theme" />
           <CEFRBadge level={unit.level} size="xs" />
+        </div>
         </div>
         <h2 className="text-xl sm:text-2xl font-black font-bengali text-[var(--text)]">
           এই গল্পটি এখনো লক করা আছে
@@ -1562,7 +1566,10 @@ function StoryBridgeContent({ unitId, batchIndex, isCapstone, capstoneIndex }) {
           })}
         </div>
 
-        <CEFRBadge level={unit.level} size="xs" />
+        <div className="flex items-center gap-2 shrink-0">
+          <ThemeSwitcher variant="reader" testIdPrefix="reader-theme" />
+          <CEFRBadge level={unit.level} size="xs" />
+        </div>
       </div>
 
       {/* Main Content */}

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .theme-dark, [data-theme="dark"], :where(.dark, .theme-dark, [data-theme="dark"]) *));
+@custom-variant sepia (&:where(.theme-sepia, [data-theme="sepia"], :where(.theme-sepia, [data-theme="sepia"]) *));
 
 /* ─── Theme: Classic Off-White (Warm Paper Edition - Default) ─── */
 :root,
@@ -23,8 +24,41 @@
   --border-light: #F0EDE6;
   --error: #8C2D2D;
   --success: #1E3A5F;
+  --highlight-bg: #E8EEF5;
+  --highlight-bg-hover: #1E3A5F;
+  --highlight-text: #1E3A5F;
+  --highlight-border: rgba(30, 58, 95, 0.4);
   --card-shadow: 0 2px 8px -2px rgba(30, 58, 95, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03);
   --card-shadow-hover: 0 6px 16px -4px rgba(30, 58, 95, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* ─── Theme: Book Paper (Sepia Edition) ─── */
+.theme-sepia,
+[data-theme="sepia"] {
+  --bg: #F4ECD8;
+  --surface: #FBF6E9;
+  --surface-hover: #EAE0C8;
+  --primary: #B23F35;
+  --primary-light: #C65349;
+  --primary-hover: #963229;
+  --primary-subtle: #EFE0B9;
+  --primary-text: #8F2F27;
+  --secondary: #6E5D4B;
+  --secondary-light: #867460;
+  --secondary-subtle: #EAE0C8;
+  --accent: #A96A18;
+  --text: #3B2F22;
+  --text-muted: #6E5D4B;
+  --border: #DDD1B5;
+  --border-light: #E6DAC0;
+  --error: #9B2C2C;
+  --success: #B23F35;
+  --highlight-bg: #EFE0B9;
+  --highlight-bg-hover: #EBD6A7;
+  --highlight-text: #3B2F22;
+  --highlight-border: #B23F35;
+  --card-shadow: 0 2px 10px -2px rgba(59, 47, 34, 0.08), 0 1px 3px rgba(59, 47, 34, 0.05);
+  --card-shadow-hover: 0 6px 18px -4px rgba(59, 47, 34, 0.12), 0 2px 6px rgba(59, 47, 34, 0.06);
 }
 
 /* ─── Theme: Crisp Dark Mode ─── */
@@ -49,6 +83,10 @@
   --border-light: #243042;
   --error: #F0A8A8;
   --success: #255BB5;
+  --highlight-bg: #162A4A;
+  --highlight-bg-hover: #255BB5;
+  --highlight-text: #BFD7FF;
+  --highlight-border: rgba(37, 91, 181, 0.5);
   --card-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.4);
   --card-shadow-hover: 0 6px 16px -4px rgba(0, 0, 0, 0.6);
 }

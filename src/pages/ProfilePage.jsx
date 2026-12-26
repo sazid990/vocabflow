@@ -24,6 +24,7 @@ import { MilestonesModal } from '../components/modals/MilestonesModal';
 import { StreakModal } from '../components/modals/StreakModal';
 import { CloudAccountCard } from '../components/account/CloudAccountCard';
 import { ProfileAvatar } from '../components/account/ProfileAvatar';
+import { ThemeSwitcher } from '../components/common/ThemeSwitcher';
 import { useAuth } from '../context/useAuth';
 import { resolveLearnerDisplayName, isPlaceholderName } from '../utils/profileUtils';
 
@@ -243,17 +244,17 @@ export function ProfilePage() {
             sfxService.playTap();
             setIsStreakOpen(true);
           }}
-          className="p-4 lg:p-5 bg-[var(--surface)] border-[var(--border)] space-y-1 hover:border-[#F0D4A8] dark:hover:border-[#6B4416] cursor-pointer transition-all group"
+          className="p-4 lg:p-5 bg-[var(--surface)] border-[var(--border)] space-y-1 hover:border-[#F0D4A8] dark:hover:border-[#6B4416] sepia:hover:border-[#D9C495] cursor-pointer transition-all group"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider">
               Streak
             </span>
-            <div className="w-7 h-7 rounded-xl bg-[#FEF3E2] dark:bg-[#3D260D]/60 text-[#D97706] flex items-center justify-center">
+            <div className="w-7 h-7 rounded-xl bg-[#FEF3E2] dark:bg-[#3D260D]/60 sepia:bg-[#EFE0B9] text-[#D97706] sepia:text-[#7A440E] flex items-center justify-center">
               <Flame className="w-4 h-4 fill-current" />
             </div>
           </div>
-          <span className="text-2xl lg:text-3xl font-black text-[#D97706] font-mono block">
+          <span className="text-2xl lg:text-3xl font-black text-[#D97706] sepia:text-[#8A4E10] font-mono block">
             {stats.streak} {stats.streak === 1 ? 'Day' : 'Days'}
           </span>
           <p className="text-[11px] text-[var(--text-muted)] group-hover:text-[var(--primary-text)] transition-colors">
@@ -267,7 +268,7 @@ export function ProfilePage() {
             sfxService.playTap();
             setIsMilestonesOpen(true);
           }}
-          className="p-4 lg:p-5 bg-[var(--surface)] border-[var(--border)] space-y-1 hover:border-[#C4D2E4] dark:hover:border-[#384F6E] cursor-pointer transition-all group"
+          className="p-4 lg:p-5 bg-[var(--surface)] border-[var(--border)] space-y-1 hover:border-[#C4D2E4] dark:hover:border-[#384F6E] sepia:hover:border-[#D4BE92] cursor-pointer transition-all group"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider">
@@ -275,7 +276,7 @@ export function ProfilePage() {
             </span>
             <MilestoneMedal number={milestoneProgress.current.number} unlocked size="sm" />
           </div>
-          <span className="text-2xl lg:text-3xl font-black text-[#1B365D] dark:text-[#D6E4F5] font-mono block">
+          <span className="text-2xl lg:text-3xl font-black text-[#1B365D] dark:text-[#D6E4F5] sepia:text-[#3B2F22] font-mono block">
             M{milestoneProgress.current.number}
           </span>
           <p className="text-[11px] text-[var(--text-muted)] truncate group-hover:text-[var(--primary-text)] transition-colors">
@@ -302,11 +303,26 @@ export function ProfilePage() {
         </Card>
       </div>
 
+      {/* ─── Appearance (3-Mode Reading Theme Switcher) ─── */}
+      <Card className="p-5 lg:p-6 space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm lg:text-base font-bold text-[var(--text)]">
+              Appearance
+            </h3>
+            <p className="text-xs text-[var(--text-muted)]">
+              Choose your preferred reading paper mode
+            </p>
+          </div>
+        </div>
+        <ThemeSwitcher variant="cards" testIdPrefix="profile-theme" />
+      </Card>
+
       {/* ─── Weak Words Review Hub Quick Card ─── */}
       <Card className="p-5 lg:p-6 bg-gradient-to-br from-[var(--surface)] to-[var(--surface-hover)] border-[var(--border)] space-y-3">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#FAF0F0] dark:bg-[#2E1B1B] text-[#8C2D2D] dark:text-[#F0A8A8] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-[#FAF0F0] dark:bg-[#2E1B1B] sepia:bg-[#F3DDD6] text-[#8C2D2D] dark:text-[#F0A8A8] sepia:text-[#84261E] flex items-center justify-center shrink-0">
               <AlertTriangle className="w-5 h-5" />
             </div>
             <div>

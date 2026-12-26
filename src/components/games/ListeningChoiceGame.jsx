@@ -101,7 +101,7 @@ export function ListeningChoiceGame({ targetWord, batchWords = [], streak = 0, o
           {hasThisError && (
             <p
               role="alert"
-              className="inline-flex items-center gap-1.5 text-[11px] font-bengali font-semibold text-[#8C2D2D] dark:text-[#F0A8A8] bg-[#FAF0F0] dark:bg-[#2E1B1B] border border-[#E3BCBC] dark:border-[#5C3131] px-3 py-1.5 rounded-xl"
+              className="inline-flex items-center gap-1.5 text-[11px] font-bengali font-semibold text-[#8C2D2D] dark:text-[#F0A8A8] sepia:text-[#84261E] bg-[#FAF0F0] dark:bg-[#2E1B1B] sepia:bg-[#F3DDD6] border border-[#E3BCBC] dark:border-[#5C3131] sepia:border-[#D5A79C] px-3 py-1.5 rounded-xl"
             >
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
               <span>{audioError}</span>
@@ -132,11 +132,11 @@ export function ListeningChoiceGame({ targetWord, batchWords = [], streak = 0, o
 
           if (hasAnswered) {
             if (opt.isCorrect) {
-              stateStyle = 'bg-[#EDF1F7] dark:bg-[#1E2B3D] border-[#C4D2E4] dark:border-[#384F6E] text-[#1B365D] dark:text-[#D6E4F5] ring-2 ring-[#1B365D]/20';
+              stateStyle = 'bg-[#EDF1F7] dark:bg-[#1E2B3D] sepia:bg-[#EFE0B9] border-[#C4D2E4] dark:border-[#384F6E] sepia:border-[#D4BE92] text-[#1B365D] dark:text-[#D6E4F5] sepia:text-[#3B2F22] ring-2 ring-[#1B365D]/20 sepia:ring-[#B23F35]/20';
             } else if (opt.id === selectedId) {
-              stateStyle = 'bg-[#FAF0F0] dark:bg-[#2E1B1B] border-[#E3BCBC] dark:border-[#5C3131] text-[#8C2D2D] dark:text-[#F0A8A8] ring-2 ring-[#8C2D2D]/20';
+              stateStyle = 'bg-[#FAF0F0] dark:bg-[#2E1B1B] sepia:bg-[#F3DDD6] border-[#E3BCBC] dark:border-[#5C3131] sepia:border-[#D5A79C] text-[#8C2D2D] dark:text-[#F0A8A8] sepia:text-[#84261E] ring-2 ring-[#8C2D2D]/20 sepia:ring-[#B23F35]/25';
             } else {
-              stateStyle = 'text-[#8A857C] dark:text-[#8899A6] bg-[#FAF8F5] dark:bg-[#151D28] border-[#EAE5DC] dark:border-[#243042] opacity-75';
+              stateStyle = 'text-[#8A857C] dark:text-[#8899A6] sepia:text-[#6E5D4B] bg-[#FAF8F5] dark:bg-[#151D28] sepia:bg-[#EAE0C8] border-[#EAE5DC] dark:border-[#243042] sepia:border-[#DDD1B5] opacity-75';
             }
           }
 
@@ -155,7 +155,7 @@ export function ListeningChoiceGame({ targetWord, batchWords = [], streak = 0, o
                 </span>
               )}
               {hasAnswered && opt.isCorrect && (
-                <Check className="w-4 h-4 text-[#1B365D] dark:text-[#9CB3CC] mt-0.5" />
+                <Check className="w-4 h-4 text-[#1B365D] dark:text-[#9CB3CC] sepia:text-[#8F2F27] mt-0.5" />
               )}
               {hasAnswered && opt.id === selectedId && !opt.isCorrect && (
                 <X className="w-4 h-4 text-[#8C2D2D] dark:text-[#F0A8A8] mt-0.5" />
@@ -170,7 +170,7 @@ export function ListeningChoiceGame({ targetWord, batchWords = [], streak = 0, o
         {hasAnswered && selectedId !== targetWord.id && (
           <div
             role="alert"
-            className="p-3 rounded-xl bg-[#FAF0F0] dark:bg-[#2E1B1B] border border-[#E3BCBC] dark:border-[#5C3131] text-xs font-bengali font-bold text-[#8C2D2D] dark:text-[#F0A8A8] text-center"
+            className="p-3 rounded-xl bg-[#FAF0F0] dark:bg-[#2E1B1B] sepia:bg-[#F3DDD6] border border-[#E3BCBC] dark:border-[#5C3131] sepia:border-[#D5A79C] text-xs font-bengali font-bold text-[#8C2D2D] dark:text-[#F0A8A8] sepia:text-[#84261E] text-center"
           >
             ভুল উত্তর — সঠিক উত্তর: <span className="font-black">{targetWord.word}</span> ({targetWord.meaning_bn})
           </div>

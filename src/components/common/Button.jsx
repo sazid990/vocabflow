@@ -24,7 +24,7 @@ export function Button({
 
   const variantStyles = {
     primary:
-      'bg-[var(--primary)] text-white shadow-sm hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed',
+      'bg-[var(--primary)] text-white sepia:text-[#FFFDF7] shadow-sm hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed',
     secondary:
       'bg-[var(--secondary)] text-white shadow-sm hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed',
     outline:

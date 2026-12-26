@@ -155,7 +155,7 @@ export function ReviewSessionPage() {
     return (
       <div className="min-h-screen flex items-center justify-center p-4 bg-[var(--bg)] text-center">
         <div className="max-w-sm space-y-4 p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-md">
-          <div className="w-12 h-12 rounded-2xl bg-[#EDF1F7] dark:bg-[#1E2B3D] text-[#1B365D] dark:text-[#9CB3CC] flex items-center justify-center mx-auto">
+          <div className="w-12 h-12 rounded-2xl bg-[#EDF1F7] dark:bg-[#1E2B3D] sepia:bg-[#EFE0B9] text-[#1B365D] dark:text-[#9CB3CC] sepia:text-[#8F2F27] flex items-center justify-center mx-auto">
             <Sparkles className="w-6 h-6" />
           </div>
           <h3 className="text-base font-bold text-[var(--text)]">No Words to Review!</h3>
@@ -298,7 +298,7 @@ export function ReviewSessionPage() {
               </div>
 
               <div className="space-y-1">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#4B617A] dark:text-[#9CB3CC]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#4B617A] dark:text-[#9CB3CC] sepia:text-[#6E5D4B]">
                   {modeLabels[mode]?.title || 'Review Complete'}
                 </span>
                 <h2 className="text-2xl font-black text-[var(--text)]">

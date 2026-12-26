@@ -449,7 +449,7 @@ function LearnSessionContent({ unitId, batchIndex, sessionKey }) {
                     <span>Practice Replay • Already Mastered (+0 XP)</span>
                   </div>
                 ) : (
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#4B617A] dark:text-[#9CB3CC]">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#4B617A] dark:text-[#9CB3CC] sepia:text-[#6E5D4B]">
                     Micro-Batch {batchIndex + 1} Complete
                   </span>
                 )}
@@ -509,7 +509,7 @@ function LearnSessionContent({ unitId, batchIndex, sessionKey }) {
               </div>
 
               {unlockedMilestone && showCheers && (
-                <div className="p-3.5 rounded-2xl bg-[#EDF1F7] dark:bg-[#1E2B3D] border border-[#C4D2E4] dark:border-[#384F6E] flex items-center justify-center gap-3 text-left">
+                <div className="p-3.5 rounded-2xl bg-[#EDF1F7] dark:bg-[#1E2B3D] sepia:bg-[#EFE0B9] border border-[#C4D2E4] dark:border-[#384F6E] sepia:border-[#D4BE92] flex items-center justify-center gap-3 text-left">
                   <MilestoneMedal number={unlockedMilestone.number} unlocked size="md" />
                   <div>
                     <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--primary-text)] block">

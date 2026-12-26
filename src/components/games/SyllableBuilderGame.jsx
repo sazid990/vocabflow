@@ -123,8 +123,8 @@ export function SyllableBuilderGame({ targetWord, streak = 0, onComplete, onResu
           className={`min-h-[64px] p-3 rounded-2xl border-2 border-dashed flex flex-wrap items-center justify-center gap-2 transition-all ${
             hasChecked
               ? isCorrect
-                ? 'border-[#C4D2E4] bg-[#EDF1F7]/60 dark:border-[#384F6E] dark:bg-[#1E2B3D]/50'
-                : 'border-[#E3BCBC] bg-[#FAF0F0]/60 dark:border-[#5C3131] dark:bg-[#2E1B1B]/40'
+                ? 'border-[#C4D2E4] bg-[#EDF1F7]/60 dark:border-[#384F6E] dark:bg-[#1E2B3D]/50 sepia:border-[#D4BE92] sepia:bg-[#EFE0B9]/75'
+                : 'border-[#E3BCBC] bg-[#FAF0F0]/60 dark:border-[#5C3131] dark:bg-[#2E1B1B]/40 sepia:border-[#D5A79C] sepia:bg-[#F3DDD6]/75'
               : selectedTiles.length > 0
               ? 'border-[var(--primary)] bg-[var(--primary-subtle)]/30'
               : 'border-[var(--border)] bg-[var(--surface-hover)]'
@@ -164,7 +164,7 @@ export function SyllableBuilderGame({ targetWord, streak = 0, onComplete, onResu
           {hasChecked && (
             <div className="flex items-center gap-1.5 text-xs font-bold">
               {isCorrect ? (
-                <span className="text-[#1B365D] dark:text-[#9CB3CC] flex items-center gap-1">
+                <span className="text-[#1B365D] dark:text-[#9CB3CC] sepia:text-[#8F2F27] flex items-center gap-1">
                   <Check className="w-4 h-4" /> Perfect: {targetWord.word}
                 </span>
               ) : (
@@ -196,7 +196,7 @@ export function SyllableBuilderGame({ targetWord, streak = 0, onComplete, onResu
         {hasChecked && !isCorrect && (
           <div
             role="alert"
-            className="p-3 rounded-xl bg-[#FAF0F0] dark:bg-[#2E1B1B] border border-[#E3BCBC] dark:border-[#5C3131] text-xs font-bengali font-bold text-[#8C2D2D] dark:text-[#F0A8A8] text-center"
+            className="p-3 rounded-xl bg-[#FAF0F0] dark:bg-[#2E1B1B] sepia:bg-[#F3DDD6] border border-[#E3BCBC] dark:border-[#5C3131] sepia:border-[#D5A79C] text-xs font-bengali font-bold text-[#8C2D2D] dark:text-[#F0A8A8] sepia:text-[#84261E] text-center"
           >
             ভুল উত্তর — সঠিক উত্তর: <span className="font-mono font-black">{targetWord.word}</span> ({targetWord.meaning_bn})
           </div>

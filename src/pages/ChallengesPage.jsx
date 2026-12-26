@@ -67,7 +67,7 @@ export function ChallengesPage() {
       title_bn: 'অডিও সারভাইভাল',
       desc: 'Pure ear-training! Listen to native spoken pronunciation with NO English text displayed. 3 lives.',
       icon: Volume2,
-      color: 'bg-[#EDF1F7] dark:bg-[#1E2B3D] text-[#1B365D] dark:text-[#9CB3CC]',
+      color: 'bg-[#EDF1F7] dark:bg-[#1E2B3D] sepia:bg-[#EFE0B9] text-[#1B365D] dark:text-[#9CB3CC] sepia:text-[#8F2F27]',
       badge: 'Listening Drill',
     },
     {

@@ -7,25 +7,22 @@ import {
   RotateCcw,
   Gamepad2,
   User,
-  Sun,
-  Moon,
   Flame,
   Zap,
   RefreshCw,
 } from 'lucide-react';
-import { useTheme } from '../../context/useTheme';
 import { useAuth } from '../../context/useAuth';
 import { storageService } from '../../services/storageService';
 import { sfxService } from '../../services/sfxService';
 import { getMilestoneProgress } from '../../constants/milestones';
 import { triggerAppRefresh } from '../../utils/appRefresh';
 import { MilestoneMedal } from '../common/MilestoneMedal';
+import { ThemeSwitcher } from '../common/ThemeSwitcher';
 import { MilestonesModal } from '../modals/MilestonesModal';
 import { StreakModal } from '../modals/StreakModal';
 import { PullToRefresh } from './PullToRefresh';
 
 export function AppShell() {
-  const { isDark, toggleTheme } = useTheme();
   const { user, dataVersion, syncNow } = useAuth();
   const location = useLocation();
   const mainRef = useRef(null);
@@ -195,7 +192,7 @@ export function AppShell() {
               data-testid="desktop-brand-link"
               className="group flex items-center gap-2.5 min-w-0 flex-1 rounded-xl -m-1 p-1 cursor-pointer hover:opacity-85 active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40"
             >
-              <div className="w-9 h-9 shrink-0 aspect-square rounded-full overflow-hidden bg-[#F8F7F4] border border-black/10 dark:border-white/15 shadow-sm select-none group-hover:scale-105 transition-transform">
+              <div className="w-9 h-9 shrink-0 aspect-square rounded-full overflow-hidden bg-[#F8F7F4] sepia:bg-[#FBF6E9] border border-black/10 dark:border-white/15 sepia:border-[#DDD1B5] shadow-sm select-none group-hover:scale-105 transition-transform">
                 <img
                   src="/logo-mark.png"
                   alt="VocabFlow"
@@ -263,7 +260,7 @@ export function AppShell() {
                 sfxService.playTap();
                 setIsStreakOpen(true);
               }}
-              className="flex items-center gap-1 px-2 py-1.5 rounded-xl bg-[#FEF3E2] dark:bg-[#3D260D]/60 border border-[#F0D4A8] dark:border-[#6B4416] text-[#9A5B13] dark:text-[#F3BA6A] text-xs font-bold justify-center hover:scale-105 transition-all cursor-pointer"
+              className="flex items-center gap-1 px-2 py-1.5 rounded-xl bg-[#FEF3E2] dark:bg-[#3D260D]/60 sepia:bg-[#EFE0B9] border border-[#F0D4A8] dark:border-[#6B4416] sepia:border-[#D9C495] text-[#9A5B13] dark:text-[#F3BA6A] sepia:text-[#7A440E] text-xs font-bold justify-center hover:scale-105 transition-all cursor-pointer"
               title="View Streak Calendar"
             >
               <Flame className="w-3.5 h-3.5 fill-[#D97706] text-[#D97706]" />
@@ -276,7 +273,7 @@ export function AppShell() {
                 sfxService.playTap();
                 setIsMilestonesOpen(true);
               }}
-              className="flex items-center gap-1.5 px-2 py-1.5 rounded-xl bg-[#EDF1F7] dark:bg-[#1E2B3D] border border-[#C4D2E4] dark:border-[#384F6E] text-[#1B365D] dark:text-[#D6E4F5] text-xs font-bold justify-center hover:scale-105 transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-2 py-1.5 rounded-xl bg-[#EDF1F7] dark:bg-[#1E2B3D] sepia:bg-[#EAE0C8] border border-[#C4D2E4] dark:border-[#384F6E] sepia:border-[#D4BE92] text-[#1B365D] dark:text-[#D6E4F5] sepia:text-[#3B2F22] text-xs font-bold justify-center hover:scale-105 transition-all cursor-pointer"
               title="View Milestones"
             >
               <MilestoneMedal number={stats.milestoneNumber} unlocked size="sm" />
@@ -293,20 +290,7 @@ export function AppShell() {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              sfxService.playTap();
-              toggleTheme();
-            }}
-            className="w-full flex items-center justify-between p-2.5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] text-xs font-bold text-[var(--text)] hover:border-[var(--primary)] transition-all touch-target cursor-pointer"
-          >
-            <div className="flex items-center gap-2">
-              {isDark ? <Moon className="w-4 h-4 text-blue-400" /> : <Sun className="w-4 h-4 text-amber-500" />}
-              <span>{isDark ? 'Crisp Dark' : 'Warm Paper'}</span>
-            </div>
-            <span className="text-[10px] text-[var(--text-muted)] font-normal uppercase">Switch</span>
-          </button>
+          <ThemeSwitcher variant="sidebar" testIdPrefix="sidebar-theme" />
         </div>
       </aside>
 
@@ -321,7 +305,7 @@ export function AppShell() {
             data-testid="mobile-brand-link"
             className="group flex items-center gap-2.5 min-w-0 rounded-xl -m-1 p-1 cursor-pointer hover:opacity-85 active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40"
           >
-            <div className="w-9 h-9 shrink-0 aspect-square rounded-full overflow-hidden bg-[#F8F7F4] border border-black/10 dark:border-white/15 shadow-xs select-none group-hover:scale-105 transition-transform">
+            <div className="w-9 h-9 shrink-0 aspect-square rounded-full overflow-hidden bg-[#F8F7F4] sepia:bg-[#FBF6E9] border border-black/10 dark:border-white/15 sepia:border-[#DDD1B5] shadow-xs select-none group-hover:scale-105 transition-transform">
               <img
                 src="/logo-mark.png"
                 alt="VocabFlow"

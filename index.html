@@ -25,17 +25,24 @@
       (function () {
         try {
           var saved = localStorage.getItem('vocabflow_theme');
-          var isDark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
-          if (isDark) {
-            document.documentElement.classList.add('theme-dark', 'dark');
-            document.documentElement.classList.remove('theme-light');
-            document.documentElement.setAttribute('data-theme', 'dark');
-            var meta = document.querySelector('meta[name="theme-color"]');
+          var theme = (saved === 'dark' || saved === 'sepia' || saved === 'light')
+            ? saved
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          var root = document.documentElement;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          root.classList.remove('theme-light', 'theme-sepia', 'theme-dark', 'dark');
+          if (theme === 'dark') {
+            root.classList.add('theme-dark', 'dark');
+            root.setAttribute('data-theme', 'dark');
             if (meta) meta.setAttribute('content', '#0F172A');
+          } else if (theme === 'sepia') {
+            root.classList.add('theme-sepia');
+            root.setAttribute('data-theme', 'sepia');
+            if (meta) meta.setAttribute('content', '#F4ECD8');
           } else {
-            document.documentElement.classList.add('theme-light');
-            document.documentElement.classList.remove('theme-dark', 'dark');
-            document.documentElement.setAttribute('data-theme', 'light');
+            root.classList.add('theme-light');
+            root.setAttribute('data-theme', 'light');
+            if (meta) meta.setAttribute('content', '#1E3A5F');
           }
         } catch (e) {}
       })();
