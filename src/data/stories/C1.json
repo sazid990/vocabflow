@@ -1,0 +1,3729 @@
+[
+  {
+    "unit_id": "u194",
+    "batch_index": 0,
+    "episode_title_en": "Episode 1: A Bird’s-Eye View of Conflict Resolution",
+    "episode_title_bn": "পর্ব ১: দ্বন্দ্ব সমাধানের ওপর থেকে দেখা দৃশ্য",
+    "target_words": [
+      "Prodigious",
+      "Ubiquitous",
+      "Corroborate",
+      "Disseminate",
+      "Bird’s-eye view"
+    ],
+    "story_lines": [
+      {
+        "en": "Had the mediator skipped early notes, this prodigious calm would not exist today.",
+        "bn": "মধ্যস্থতাকারী যদি শুরুর নোটগুলো বাদ দিতেন, তবে আজকের এই বিস্ময়কর শান্তি থাকত না।",
+        "used_words": [
+          "Prodigious"
+        ]
+      },
+      {
+        "en": "Because phones are ubiquitous, rumors travel before facts settle.",
+        "bn": "ফোন সর্বব্যাপী হওয়ায় তথ্য স্থির হওয়ার আগেই গুজব ছড়িয়ে পড়ে।",
+        "used_words": [
+          "Ubiquitous"
+        ]
+      },
+      {
+        "en": "If eyewitnesses had failed to corroborate each timeline, doubt would still linger now.",
+        "bn": "প্রত্যক্ষদর্শীরা যদি প্রতিটি সময়রেখা সমর্থন করতে ব্যর্থ হতেন, তবে এখনো সন্দেহ থেকে যেত।",
+        "used_words": [
+          "Corroborate"
+        ]
+      },
+      {
+        "en": "Both clubs chose to disseminate verified updates within minutes.",
+        "bn": "দুটি ক্লাবই কয়েক মিনিটের মধ্যে যাচাই করা তথ্য ছড়িয়ে দেওয়ার সিদ্ধান্ত নিল।",
+        "used_words": [
+          "Disseminate"
+        ]
+      },
+      {
+        "en": "Stepping back gave leaders a clear bird’s-eye view of the entire dispute.",
+        "bn": "একটু পিছিয়ে দাঁড়ানো নেতাদের পুরো বিরোধটির ওপর থেকে দেখা একটি স্পষ্ট দৃশ্য দিল।",
+        "used_words": [
+          "Bird’s-eye view"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "প্রত্যক্ষদর্শীরা যদি সময়রেখা সমর্থন না করতেন, তবে এখনো সন্দেহ থেকে যেত।",
+        "expected_en": "If eyewitnesses had not corroborated the timeline, doubt would still linger now.",
+        "accepted_variants": [
+          "If eyewitnesses hadn't corroborated the timeline, doubt would still linger now."
+        ],
+        "required_keywords": [
+          "if",
+          "eyewitnesses",
+          "corroborated",
+          "would",
+          "still",
+          "linger"
+        ],
+        "word_tiles": [
+          "If",
+          "eyewitnesses",
+          "had",
+          "not",
+          "corroborated",
+          "the",
+          "timeline",
+          "doubt",
+          "would",
+          "still",
+          "linger",
+          "now"
+        ]
+      },
+      {
+        "prompt_bn": "দুটি ক্লাব যাচাই করা তথ্য ছড়িয়ে দেওয়ার সিদ্ধান্ত নিল।",
+        "expected_en": "Both clubs chose to disseminate verified updates.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "disseminate",
+          "verified",
+          "updates"
+        ],
+        "word_tiles": [
+          "Both",
+          "clubs",
+          "chose",
+          "to",
+          "disseminate",
+          "verified",
+          "updates"
+        ]
+      },
+      {
+        "prompt_bn": "একটু পিছিয়ে দাঁড়ানো তাদের পুরো বিরোধটির একটি ওপর থেকে দেখা দৃশ্য দিল।",
+        "expected_en": "Stepping back gave them a clear bird’s-eye view of the dispute.",
+        "accepted_variants": [
+          "Stepping back gave them a clear bird's-eye view of the dispute."
+        ],
+        "required_keywords": [
+          "bird",
+          "eye",
+          "view",
+          "dispute"
+        ],
+        "word_tiles": [
+          "Stepping",
+          "back",
+          "gave",
+          "them",
+          "a",
+          "clear",
+          "bird’s-eye",
+          "view",
+          "of",
+          "the",
+          "dispute"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Mixed Conditional: অতীত শর্ত → বর্তমান ফল",
+      "explanation_bn": "অতীতের ঘটনার কারণে বর্তমানে কী হতো বোঝাতে \"If eyewitnesses had failed..., doubt would still linger now\" ব্যবহার করি।",
+      "examples": [
+        {
+          "en": "If eyewitnesses had failed to corroborate each timeline, doubt would still linger now.",
+          "bn": "প্রত্যক্ষদর্শীরা যদি প্রতিটি সময়রেখা সমর্থন করতে ব্যর্থ হতেন, তবে এখনো সন্দেহ থেকে যেত।"
+        },
+        {
+          "en": "Stepping back gave leaders a clear bird’s-eye view of the entire dispute.",
+          "bn": "একটু পিছিয়ে দাঁড়ানো নেতাদের পুরো বিরোধটির ওপর থেকে দেখা একটি স্পষ্ট দৃশ্য দিল।"
+        }
+      ],
+      "easy_tip_bn": "If + had + V3 (অতীত), ... would + V1 now (বর্তমান) = Mixed Conditional!"
+    }
+  },
+  {
+    "unit_id": "u194",
+    "batch_index": 1,
+    "episode_title_en": "Episode 2: Spellbound Beside the Quiet Minaret",
+    "episode_title_bn": "পর্ব ২: শান্ত মিনারের পাশে মুগ্ধ মুহূর্ত",
+    "target_words": [
+      "Minaret",
+      "Spellbound",
+      "Thermos",
+      "Neutralization",
+      "Oxygenate"
+    ],
+    "story_lines": [
+      {
+        "en": "Seldom do visitors forget the glowing white minaret reflected on the pond.",
+        "bn": "দর্শনার্থীরা কদাচিৎ পুকুরে প্রতিফলিত উজ্জ্বল সাদা মিনারটি ভুলে যান।",
+        "used_words": [
+          "Minaret"
+        ]
+      },
+      {
+        "en": "Not only did the flute melody calm the rivals, it left them spellbound.",
+        "bn": "বাঁশির সুর কেবল প্রতিদ্বন্দ্বীদের শান্তই করেনি, তাদের মুগ্ধ করে রেখেছিল।",
+        "used_words": [
+          "Spellbound"
+        ]
+      },
+      {
+        "en": "A student passed around a warm thermos of spiced tea after dusk.",
+        "bn": "সন্ধ্যার পর একজন শিক্ষার্থী মসলাদার চায়ের একটি উষ্ণ ফ্লাস্ক সবার মাঝে বাড়িয়ে দিল।",
+        "used_words": [
+          "Thermos"
+        ]
+      },
+      {
+        "en": "In lab class, calm neutralization balanced sharp acid smoothly.",
+        "bn": "ল্যাব ক্লাসে শান্ত নিরপেক্ষীকরণ কড়া অ্যাসিডকে মসৃণভাবে ভারসাম্যপূর্ণ করল।",
+        "used_words": [
+          "Neutralization"
+        ]
+      },
+      {
+        "en": "Green rooftop plants help oxygenate air across dense city lanes.",
+        "bn": "ছাদের সবুজ গাছ ঘন শহরের গলিতে বাতাসে অক্সিজেন সরবরাহ করতে সাহায্য করে।",
+        "used_words": [
+          "Oxygenate"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "দর্শনার্থীরা কদাচিৎ পুকুরে প্রতিফলিত সাদা মিনারটি ভুলে যান।",
+        "expected_en": "Seldom do visitors forget the white minaret reflected on the pond.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "seldom",
+          "do",
+          "minaret",
+          "pond"
+        ],
+        "word_tiles": [
+          "Seldom",
+          "do",
+          "visitors",
+          "forget",
+          "the",
+          "white",
+          "minaret",
+          "reflected",
+          "on",
+          "the",
+          "pond"
+        ]
+      },
+      {
+        "prompt_bn": "বাঁশির সুর কেবল প্রতিদ্বন্দ্বীদের শান্তই করেনি, তাদের মুগ্ধ করে রেখেছিল।",
+        "expected_en": "Not only did the melody calm rivals, it left them spellbound.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "not only",
+          "did",
+          "spellbound"
+        ],
+        "word_tiles": [
+          "Not",
+          "only",
+          "did",
+          "the",
+          "melody",
+          "calm",
+          "rivals",
+          "it",
+          "left",
+          "them",
+          "spellbound"
+        ]
+      },
+      {
+        "prompt_bn": "ছাদের সবুজ গাছ শহরের বাতাসে অক্সিজেন সরবরাহ করতে সাহায্য করে।",
+        "expected_en": "Green rooftop plants help oxygenate city air.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "oxygenate",
+          "city",
+          "air"
+        ],
+        "word_tiles": [
+          "Green",
+          "rooftop",
+          "plants",
+          "help",
+          "oxygenate",
+          "city",
+          "air"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Inversion: Seldom do... ও Not only did...",
+      "explanation_bn": "বিশেষ জোর দিতে Seldom বা Not only বাক্যের শুরুতে আনলে auxiliary verb (do/did) কর্তার আগে চলে আসে।",
+      "examples": [
+        {
+          "en": "Seldom do visitors forget the glowing white minaret reflected on the pond.",
+          "bn": "দর্শনার্থীরা কদাচিৎ পুকুরে প্রতিফলিত উজ্জ্বল সাদা মিনারটি ভুলে যান।"
+        },
+        {
+          "en": "Not only did the flute melody calm the rivals, it left them spellbound.",
+          "bn": "বাঁশির সুর কেবল প্রতিদ্বন্দ্বীদের শান্তই করেনি, তাদের মুগ্ধ করে রেখেছিল।"
+        }
+      ],
+      "easy_tip_bn": "শুরুতে Seldom / Not only বসলেই প্রশ্নবাক্যের মতো do/did আগে আনো!"
+    }
+  },
+  {
+    "unit_id": "u194",
+    "batch_index": 2,
+    "episode_title_en": "Episode 3: Luminescent Calm After the Storm",
+    "episode_title_bn": "পর্ব ৩: ঝড়ের পর আলোকিত শান্তি",
+    "target_words": [
+      "Transformation",
+      "Breathing mask",
+      "Hallucinate",
+      "Luminescent",
+      "Respire"
+    ],
+    "story_lines": [
+      {
+        "en": "It was patient dialogue that sparked a remarkable transformation between both teams.",
+        "bn": "ধৈর্যশীল সংলাপই দুই দলের মধ্যে অসাধারণ রূপান্তর ঘটিয়েছিল।",
+        "used_words": [
+          "Transformation"
+        ]
+      },
+      {
+        "en": "What saved the technician from thick dust was a snug breathing mask.",
+        "bn": "ঘন ধুলো থেকে কারিগরকে যে জিনিসটি বাঁচিয়েছিল, তা ছিল একটি আঁটসাঁট শ্বাস নেওয়ার মাস্ক।",
+        "used_words": [
+          "Breathing mask"
+        ]
+      },
+      {
+        "en": "Without steady air, exhausted divers might begin to hallucinate underwater.",
+        "bn": "স্থির বাতাস ছাড়া ক্লান্ত ডুবুরিরা পানির নিচে বিভ্রম দেখা শুরু করতে পারে।",
+        "used_words": [
+          "Hallucinate"
+        ]
+      },
+      {
+        "en": "All they needed to relax was the luminescent glow beside the dock.",
+        "bn": "স্বস্তি পেতে তাদের যা দরকার ছিল, তা হলো ঘাটের পাশের আলোকিত আভা।",
+        "used_words": [
+          "Luminescent"
+        ]
+      },
+      {
+        "en": "Cool river mist makes it easier for runners to respire smoothly.",
+        "bn": "ঠান্ডা নদীর কুয়াশা দৌড়বিদদের মসৃণভাবে শ্বাস নিতে সাহায্য করে।",
+        "used_words": [
+          "Respire"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "ধৈর্যশীল সংলাপই দুই দলের মধ্যে অসাধারণ রূপান্তর ঘটিয়েছিল।",
+        "expected_en": "It was patient dialogue that sparked the transformation between both teams.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "it was",
+          "dialogue",
+          "transformation"
+        ],
+        "word_tiles": [
+          "It",
+          "was",
+          "patient",
+          "dialogue",
+          "that",
+          "sparked",
+          "the",
+          "transformation",
+          "between",
+          "both",
+          "teams"
+        ]
+      },
+      {
+        "prompt_bn": "ঘন ধুলো থেকে তাকে যা বাঁচিয়েছিল, তা ছিল একটি শ্বাস নেওয়ার মাস্ক।",
+        "expected_en": "What saved him from dust was a breathing mask.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "what",
+          "breathing mask"
+        ],
+        "word_tiles": [
+          "What",
+          "saved",
+          "him",
+          "from",
+          "dust",
+          "was",
+          "a",
+          "breathing",
+          "mask"
+        ]
+      },
+      {
+        "prompt_bn": "তাদের যা দরকার ছিল, তা হলো ঘাটের পাশের আলোকিত আভা।",
+        "expected_en": "All they needed was the luminescent glow by the dock.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "all",
+          "needed",
+          "luminescent"
+        ],
+        "word_tiles": [
+          "All",
+          "they",
+          "needed",
+          "was",
+          "the",
+          "luminescent",
+          "glow",
+          "by",
+          "the",
+          "dock"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Cleft Sentences: It was ... that / What ... was / All ... was",
+      "explanation_bn": "কোনো নির্দিষ্ট কারণ বা জিনিসে জোর দিতে \"It was patient dialogue that...\" এবং \"What saved the technician ... was...\" ব্যবহার করি।",
+      "examples": [
+        {
+          "en": "It was patient dialogue that sparked a remarkable transformation between both teams.",
+          "bn": "ধৈর্যশীল সংলাপই দুই দলের মধ্যে অসাধারণ রূপান্তর ঘটিয়েছিল।"
+        },
+        {
+          "en": "What saved the technician from thick dust was a snug breathing mask.",
+          "bn": "ঘন ধুলো থেকে কারিগরকে যে জিনিসটি বাঁচিয়েছিল, তা ছিল একটি আঁটসাঁট শ্বাস নেওয়ার মাস্ক।"
+        }
+      ],
+      "easy_tip_bn": "নির্দিষ্ট একটি অংশকে আলাদা করে হাইলাইট করতে Cleft Sentence ব্যবহার করো!"
+    }
+  },
+  {
+    "unit_id": "u194",
+    "batch_index": 3,
+    "episode_title_en": "Episode 4: Meticulous Records With the Train Conductor",
+    "episode_title_bn": "পর্ব ৪: ট্রেনের গার্ডের সাথে নিখুঁত নথি",
+    "target_words": [
+      "Timestamp",
+      "Conductor",
+      "Meticulous",
+      "Paramount",
+      "Synthesize"
+    ],
+    "story_lines": [
+      {
+        "en": "Each scanned ticket carries a clear timestamp, thereby preventing fare disputes.",
+        "bn": "প্রতিটি স্ক্যান করা টিকিটে একটি স্পষ্ট সময়চিহ্ন থাকে, ফলে ভাড়া নিয়ে বিরোধ এড়ানো যায়।",
+        "used_words": [
+          "Timestamp"
+        ]
+      },
+      {
+        "en": "The calm conductor kept smiling, albeit the late train tested everyone.",
+        "bn": "বিলম্বিত ট্রেন সবার ধৈর্য পরীক্ষা করলেও শান্ত গার্ডটি হাসিমুখে থাকলেন।",
+        "used_words": [
+          "Conductor"
+        ]
+      },
+      {
+        "en": "Nonetheless, her meticulous logs won applause from every passenger.",
+        "bn": "তবুও তার নিখুঁত নথিগুলো প্রতিটি যাত্রীর কাছ থেকে প্রশংসা পেল।",
+        "used_words": [
+          "Meticulous"
+        ]
+      },
+      {
+        "en": "Fair safety remains paramount, inasmuch as tired riders trust clear signals.",
+        "bn": "ন্যায্য নিরাপত্তা সর্বোচ্চ গুরুত্বপূর্ণ, যেহেতু ক্লান্ত যাত্রীরা স্পষ্ট সংকেতে ভরসা করেন।",
+        "used_words": [
+          "Paramount"
+        ]
+      },
+      {
+        "en": "Later, reporters tried to synthesize every note into one calm briefing.",
+        "bn": "পরে প্রতিবেদকরা প্রতিটি নোট একটি শান্ত ব্রিফিংয়ে সমন্বয় করার চেষ্টা করলেন।",
+        "used_words": [
+          "Synthesize"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "প্রতিটি টিকিটে একটি স্পষ্ট সময়চিহ্ন থাকে, ফলে বিরোধ এড়ানো যায়।",
+        "expected_en": "Each ticket carries a timestamp, thereby preventing disputes.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "timestamp",
+          "thereby",
+          "disputes"
+        ],
+        "word_tiles": [
+          "Each",
+          "ticket",
+          "carries",
+          "a",
+          "timestamp",
+          "thereby",
+          "preventing",
+          "disputes"
+        ]
+      },
+      {
+        "prompt_bn": "নিরাপত্তা সর্বোচ্চ গুরুত্বপূর্ণ, যেহেতু যাত্রীরা স্পষ্ট সংকেতে ভরসা করেন।",
+        "expected_en": "Safety remains paramount, inasmuch as riders trust clear signals.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "paramount",
+          "inasmuch",
+          "signals"
+        ],
+        "word_tiles": [
+          "Safety",
+          "remains",
+          "paramount",
+          "inasmuch",
+          "as",
+          "riders",
+          "trust",
+          "clear",
+          "signals"
+        ]
+      },
+      {
+        "prompt_bn": "তবুও তার নিখুঁত নথিগুলো সবার প্রশংসা পেল।",
+        "expected_en": "Nonetheless, her meticulous logs won praise.",
+        "accepted_variants": [
+          "Nevertheless, her meticulous logs won praise."
+        ],
+        "required_keywords": [
+          "nonetheless",
+          "meticulous",
+          "logs"
+        ],
+        "word_tiles": [
+          "Nonetheless",
+          "her",
+          "meticulous",
+          "logs",
+          "won",
+          "praise"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Advanced Cohesion: thereby, albeit ও inasmuch as",
+      "explanation_bn": "ফলাফল সংক্ষেপে জুড়তে \", thereby + -ing\", হালকা বৈপরীত্যে \"albeit\" এবং আনুষ্ঠানিক কারণ দেখাতে \"inasmuch as\" ব্যবহার করি।",
+      "examples": [
+        {
+          "en": "Each scanned ticket carries a clear timestamp, thereby preventing fare disputes.",
+          "bn": "প্রতিটি স্ক্যান করা টিকিটে একটি স্পষ্ট সময়চিহ্ন থাকে, ফলে ভাড়া নিয়ে বিরোধ এড়ানো যায়।"
+        },
+        {
+          "en": "Fair safety remains paramount, inasmuch as tired riders trust clear signals.",
+          "bn": "ন্যায্য নিরাপত্তা সর্বোচ্চ গুরুত্বপূর্ণ, যেহেতু ক্লান্ত যাত্রীরা স্পষ্ট সংকেতে ভরসা করেন।"
+        }
+      ],
+      "easy_tip_bn": "thereby + verb-ing = ফলে / যার মাধ্যমে!"
+    }
+  },
+  {
+    "unit_id": "u195",
+    "batch_index": 0,
+    "episode_title_en": "Episode 1: Steady Grace Over an Americano",
+    "episode_title_bn": "পর্ব ১: আমেরিকানো কফির সাথে স্থির শালীনতা",
+    "target_words": [
+      "Americano",
+      "Everything okay",
+      "Arrowstorm",
+      "Atmos Core Collapse",
+      "Battlefield haze"
+    ],
+    "story_lines": [
+      {
+        "en": "Over a warm Americano, Maya asked quietly whether everything okay meant true peace.",
+        "bn": "উষ্ণ আমেরিকানোর আড্ডায় মায়া শান্তভাবে জানতে চাইল সব ঠিক আছে বলাটা আসল শান্তি বোঝায় কি না।",
+        "used_words": [
+          "Americano",
+          "Everything okay"
+        ]
+      },
+      {
+        "en": "If the novelist had softened the arrowstorm scene, readers would feel less tension today.",
+        "bn": "ঔপন্যাসিক যদি তীরবৃষ্টির দৃশ্যটি হালকা করতেন, তবে আজ পাঠকরা কম উত্তেজনা অনুভব করত।",
+        "used_words": [
+          "Arrowstorm"
+        ]
+      },
+      {
+        "en": "In the sci-fi trilogy, the Atmos Core Collapse reshaped every distant colony.",
+        "bn": "কল্পবিজ্ঞান ত্রয়ীতে অ্যাটমস কোর কলাপস প্রতিটি দূরের বসতিকে বদলে দিয়েছিল।",
+        "used_words": [
+          "Atmos Core Collapse"
+        ]
+      },
+      {
+        "en": "Had scouts missed that path through the battlefield haze, their shelter would not stand now.",
+        "bn": "খোঁজকারীরা যদি যুদ্ধক্ষেত্রের কুয়াশায় ওই পথটি মিস করতেন, তবে আজ তাদের আশ্রয় থাকত না।",
+        "used_words": [
+          "Battlefield haze"
+        ]
+      },
+      {
+        "en": "Even in tough chapters, empathy remains stronger than fear.",
+        "bn": "কঠিন অধ্যায়গুলোতেও সহমর্মিতা ভয়ের চেয়ে শক্তিশালী থাকে।",
+        "used_words": []
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "তিনি যদি তীরবৃষ্টির দৃশ্য হালকা করতেন, তবে আজ পাঠকরা কম উত্তেজনা পেত।",
+        "expected_en": "If she had softened the arrowstorm scene, readers would feel less tension today.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "if",
+          "arrowstorm",
+          "would",
+          "today"
+        ],
+        "word_tiles": [
+          "If",
+          "she",
+          "had",
+          "softened",
+          "the",
+          "arrowstorm",
+          "scene",
+          "readers",
+          "would",
+          "feel",
+          "less",
+          "tension",
+          "today"
+        ]
+      },
+      {
+        "prompt_bn": "আমেরিকানো খেতে খেতে সে শান্তভাবে জিজ্ঞাসা করল সব ঠিক আছে কি না।",
+        "expected_en": "Over an Americano, she asked if everything okay meant peace.",
+        "accepted_variants": [
+          "Over an Americano, she asked whether everything okay meant peace."
+        ],
+        "required_keywords": [
+          "americano",
+          "everything okay"
+        ],
+        "word_tiles": [
+          "Over",
+          "an",
+          "Americano",
+          "she",
+          "asked",
+          "if",
+          "everything",
+          "okay",
+          "meant",
+          "peace"
+        ]
+      },
+      {
+        "prompt_bn": "খোঁজকারীরা কুয়াশায় পথটি মিস করলে আজ তাদের আশ্রয় থাকত না।",
+        "expected_en": "Had scouts missed the path in battlefield haze, shelter would not stand now.",
+        "accepted_variants": [
+          "Had scouts missed the path in battlefield haze, shelter wouldn't stand now."
+        ],
+        "required_keywords": [
+          "battlefield haze",
+          "would",
+          "now"
+        ],
+        "word_tiles": [
+          "Had",
+          "scouts",
+          "missed",
+          "the",
+          "path",
+          "in",
+          "battlefield",
+          "haze",
+          "shelter",
+          "would",
+          "not",
+          "stand",
+          "now"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Mixed Conditional ও Inverted If (Had scouts missed...)",
+      "explanation_bn": "অতীত শর্তের বর্তমান ফল বোঝাতে \"If ... had softened, ... would feel ... today\" এবং জোরালো সংক্ষেপে \"Had scouts missed..., ... would not stand now\" ব্যবহার করি।",
+      "examples": [
+        {
+          "en": "If the novelist had softened the arrowstorm scene, readers would feel less tension today.",
+          "bn": "ঔপন্যাসিক যদি তীরবৃষ্টির দৃশ্যটি হালকা করতেন, তবে আজ পাঠকরা কম উত্তেজনা অনুভব করত।"
+        },
+        {
+          "en": "Had scouts missed that path through the battlefield haze, their shelter would not stand now.",
+          "bn": "খোঁজকারীরা যদি যুদ্ধক্ষেত্রের কুয়াশায় ওই পথটি মিস করতেন, তবে আজ তাদের আশ্রয় থাকত না।"
+        }
+      ],
+      "easy_tip_bn": "Had + subject + V3 = If + subject + had + V3-এর মার্জিত C1 রূপ!"
+    }
+  },
+  {
+    "unit_id": "u195",
+    "batch_index": 1,
+    "episode_title_en": "Episode 2: Hard Choices Near Camp-Panchal",
+    "episode_title_bn": "পর্ব ২: পাঁচাল সৈন্যশিবিরের কাছে কঠিন সিদ্ধান্ত",
+    "target_words": [
+      "Camp-Panchal",
+      "Consciousness connect",
+      "Miscalculation",
+      "Monopolize",
+      "Neuro-flash bomb"
+    ],
+    "story_lines": [
+      {
+        "en": "Rarely had elders seen such unity as at Camp-Panchal that evening.",
+        "bn": "সেই সন্ধ্যায় পাঁচাল সৈন্যশিবিরের মতো এমন ঐক্য প্রবীণরা কদাচিৎ দেখেছিলেন।",
+        "used_words": [
+          "Camp-Panchal"
+        ]
+      },
+      {
+        "en": "In the script, engineers debated whether consciousness connect respected human privacy.",
+        "bn": "চিত্রনাট্যে প্রকৌশলীরা তর্ক করলেন চেতনার সংযোগ মানবিক গোপনীয়তাকে সম্মান করে কি না।",
+        "used_words": [
+          "Consciousness connect"
+        ]
+      },
+      {
+        "en": "Never before had a single miscalculation taught leaders such humility.",
+        "bn": "আগে কখনো একটি ভুল গণনা নেতাদের এমন বিনয় শেখায়নি।",
+        "used_words": [
+          "Miscalculation"
+        ]
+      },
+      {
+        "en": "Fair guilds refuse to let one firm monopolize clean power.",
+        "bn": "ন্যায্য সমিতিগুলো একটি প্রতিষ্ঠানকে পরিষ্কার শক্তির ওপর একচ্ছত্র নিয়ন্ত্রণ নিতে দেয় না।",
+        "used_words": [
+          "Monopolize"
+        ]
+      },
+      {
+        "en": "The fictional hero disabled a neuro-flash bomb rather than harming bystanders.",
+        "bn": "কাল্পনিক নায়ক পথচারীদের ক্ষতি করার বদলে একটি স্নায়ু বিভ্রান্তিকর বোমা নিষ্ক্রিয় করল।",
+        "used_words": [
+          "Neuro-flash bomb"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "সেই সন্ধ্যায় পাঁচাল শিবিরের মতো ঐক্য প্রবীণরা কদাচিৎ দেখেছিলেন।",
+        "expected_en": "Rarely had elders seen such unity as at Camp-Panchal.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "rarely",
+          "had",
+          "camp-panchal"
+        ],
+        "word_tiles": [
+          "Rarely",
+          "had",
+          "elders",
+          "seen",
+          "such",
+          "unity",
+          "as",
+          "at",
+          "Camp-Panchal"
+        ]
+      },
+      {
+        "prompt_bn": "আগে কখনো একটি ভুল গণনা নেতাদের এমন বিনয় শেখায়নি।",
+        "expected_en": "Never before had one miscalculation taught leaders such humility.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "never",
+          "had",
+          "miscalculation",
+          "humility"
+        ],
+        "word_tiles": [
+          "Never",
+          "before",
+          "had",
+          "one",
+          "miscalculation",
+          "taught",
+          "leaders",
+          "such",
+          "humility"
+        ]
+      },
+      {
+        "prompt_bn": "নায়কটি ক্ষতি করার বদলে স্নায়ু বিভ্রান্তিকর বোমাটি নিষ্ক্রিয় করল।",
+        "expected_en": "The hero disabled the neuro-flash bomb instead of causing harm.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "neuro-flash bomb",
+          "disabled"
+        ],
+        "word_tiles": [
+          "The",
+          "hero",
+          "disabled",
+          "the",
+          "neuro-flash",
+          "bomb",
+          "instead",
+          "of",
+          "causing",
+          "harm"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Inversion: Rarely had... ও Never before had...",
+      "explanation_bn": "অতীত অভিজ্ঞতায় বিশেষ জোর দিতে \"Rarely had elders seen...\" এবং \"Never before had...\" ব্যবহার করি।",
+      "examples": [
+        {
+          "en": "Rarely had elders seen such unity as at Camp-Panchal that evening.",
+          "bn": "সেই সন্ধ্যায় পাঁচাল সৈন্যশিবিরের মতো এমন ঐক্য প্রবীণরা কদাচিৎ দেখেছিলেন।"
+        },
+        {
+          "en": "Never before had a single miscalculation taught leaders such humility.",
+          "bn": "আগে কখনো একটি ভুল গণনা নেতাদের এমন বিনয় শেখায়নি।"
+        }
+      ],
+      "easy_tip_bn": "Rarely / Never before শুরুতে আনলেই had কর্তার আগে বসে!"
+    }
+  },
+  {
+    "unit_id": "u195",
+    "batch_index": 2,
+    "episode_title_en": "Episode 3: Outsmarting the Surveillance Zone",
+    "episode_title_bn": "পর্ব ৩: নজরদারির এলাকা পেরিয়ে বুদ্ধিমত্তার জয়",
+    "target_words": [
+      "Neuroverse",
+      "Pincer trap",
+      "Surveillance zone",
+      "Temporarily blind",
+      "Watchpoint"
+    ],
+    "story_lines": [
+      {
+        "en": "It was ethics that guided Rhea through the crowded Neuroverse.",
+        "bn": "নৈতিকতাই রিয়াকে ভিড় নিউরোভার্সের মধ্য দিয়ে পথ দেখিয়েছিল।",
+        "used_words": [
+          "Neuroverse"
+        ]
+      },
+      {
+        "en": "What broke the rival's pincer trap was patience rather than force.",
+        "bn": "প্রতিদ্বন্দ্বীর দুদিক থেকে ঘিরে ধরা কৌশল যা ভেঙেছিল, তা ছিল শক্তির বদলে ধৈর্য।",
+        "used_words": [
+          "Pincer trap"
+        ]
+      },
+      {
+        "en": "They carefully stepped around the bright surveillance zone at dusk.",
+        "bn": "সন্ধ্যায় তারা সতর্কভাবে উজ্জ্বল নজরদারির এলাকা এড়িয়ে গেল।",
+        "used_words": [
+          "Surveillance zone"
+        ]
+      },
+      {
+        "en": "Solar glare left two drones temporarily blind above the gate.",
+        "bn": "সূর্যের তীব্র ঝলক গেটের ওপরে দুটি ড্রোনকে অস্থায়ীভাবে অন্ধ করে দিল।",
+        "used_words": [
+          "Temporarily blind"
+        ]
+      },
+      {
+        "en": "From the quiet watchpoint, mentors spotted every safe lane below.",
+        "bn": "শান্ত নজরদারির জায়গা থেকে পরামর্শদাতারা নিচের প্রতিটি নিরাপদ পথ দেখতে পেলেন।",
+        "used_words": [
+          "Watchpoint"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "নৈতিকতাই রিয়াকে নিউরোভার্সের মধ্য দিয়ে পথ দেখিয়েছিল।",
+        "expected_en": "It was ethics that guided Rhea through the Neuroverse.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "it was",
+          "ethics",
+          "neuroverse"
+        ],
+        "word_tiles": [
+          "It",
+          "was",
+          "ethics",
+          "that",
+          "guided",
+          "Rhea",
+          "through",
+          "the",
+          "Neuroverse"
+        ]
+      },
+      {
+        "prompt_bn": "প্রতিদ্বন্দ্বীর পিনসার ফাঁদ যা ভেঙেছিল, তা ছিল ধৈর্য।",
+        "expected_en": "What broke the pincer trap was patience.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "what",
+          "pincer trap",
+          "patience"
+        ],
+        "word_tiles": [
+          "What",
+          "broke",
+          "the",
+          "pincer",
+          "trap",
+          "was",
+          "patience"
+        ]
+      },
+      {
+        "prompt_bn": "সূর্যের ঝলক ড্রোনগুলোকে অস্থায়ীভাবে অন্ধ করে দিল।",
+        "expected_en": "Solar glare left the drones temporarily blind.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "temporarily blind",
+          "drones"
+        ],
+        "word_tiles": [
+          "Solar",
+          "glare",
+          "left",
+          "the",
+          "drones",
+          "temporarily",
+          "blind"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Cleft Sentences: It was ethics that... ও What broke ... was...",
+      "explanation_bn": "নৈতিকতা ও ধৈর্যকে আলাদা করে তুলে ধরতে \"It was ethics that...\" এবং \"What broke ... was patience\" ব্যবহার করি।",
+      "examples": [
+        {
+          "en": "It was ethics that guided Rhea through the crowded Neuroverse.",
+          "bn": "নৈতিকতাই রিয়াকে ভিড় নিউরোভার্সের মধ্য দিয়ে পথ দেখিয়েছিল।"
+        },
+        {
+          "en": "What broke the rival's pincer trap was patience rather than force.",
+          "bn": "প্রতিদ্বন্দ্বীর দুদিক থেকে ঘিরে ধরা কৌশল যা ভেঙেছিল, তা ছিল শক্তির বদলে ধৈর্য।"
+        }
+      ],
+      "easy_tip_bn": "What + verb ... was + noun — কথার ওপর জোর দেওয়ার সেরা C1 কৌশল!"
+    }
+  },
+  {
+    "unit_id": "u195",
+    "batch_index": 3,
+    "episode_title_en": "Episode 4: Speaking Honestly Without Inattentiveness",
+    "episode_title_bn": "পর্ব ৪: অমনোযোগিতা ছাড়াই সৎভাবে কথা বলা",
+    "target_words": [
+      "Blurt out",
+      "Fiverr",
+      "Stepped forward",
+      "Chadar",
+      "Inattentiveness"
+    ],
+    "story_lines": [
+      {
+        "en": "Tarek tried not to blurt out guesses during client calls, thereby earning trust.",
+        "bn": "ক্লায়েন্ট কলের সময় তারেক অনুমান করে হঠাৎ কিছু বলে না ফেলার চেষ্টা করল, ফলে আস্থা অর্জন করল।",
+        "used_words": [
+          "Blurt out"
+        ]
+      },
+      {
+        "en": "He landed his first editing gig on Fiverr, albeit after months of practice.",
+        "bn": "মাসের পর মাস অনুশীলনের পর হলেও সে ফাইভারে তার প্রথম এডিটিং কাজটি পেল।",
+        "used_words": [
+          "Fiverr"
+        ]
+      },
+      {
+        "en": "Notwithstanding early nerves, she stepped forward to share the honest flaw.",
+        "bn": "শুরুর নার্ভাসনেস সত্ত্বেও সে সৎ ত্রুটিটি জানাতে সামনে পা বাড়াল।",
+        "used_words": [
+          "Stepped forward"
+        ]
+      },
+      {
+        "en": "Wrapping a soft cotton chadar around her shoulders, she smiled warmly.",
+        "bn": "কাঁধে একটি নরম সুতির চাদর জড়িয়ে সে উষ্ণভাবে হাসল।",
+        "used_words": [
+          "Chadar"
+        ]
+      },
+      {
+        "en": "Brief inattentiveness caused one typo; nonetheless, honest ownership fixed it fast.",
+        "bn": "সাময়িক অমনোযোগিতায় একটি বানান ভুল হলো; তবুও সৎ দায়িত্ব নেওয়া সেটি দ্রুত ঠিক করল।",
+        "used_words": [
+          "Inattentiveness"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "অনুমান হঠাৎ বলে না ফেলার চেষ্টায় সে আস্থা অর্জন করল।",
+        "expected_en": "He avoided trying to blurt out guesses, thereby earning trust.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "blurt out",
+          "thereby",
+          "trust"
+        ],
+        "word_tiles": [
+          "He",
+          "avoided",
+          "trying",
+          "to",
+          "blurt",
+          "out",
+          "guesses",
+          "thereby",
+          "earning",
+          "trust"
+        ]
+      },
+      {
+        "prompt_bn": "শুরুর নার্ভাসনেস সত্ত্বেও সে সত্যি বলতে সামনে পা বাড়াল।",
+        "expected_en": "Notwithstanding early nerves, she stepped forward to speak honestly.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "notwithstanding",
+          "stepped forward"
+        ],
+        "word_tiles": [
+          "Notwithstanding",
+          "early",
+          "nerves",
+          "she",
+          "stepped",
+          "forward",
+          "to",
+          "speak",
+          "honestly"
+        ]
+      },
+      {
+        "prompt_bn": "মাসের পর মাস অনুশীলনের পর হলেও সে ফাইভারে প্রথম কাজটি পেল।",
+        "expected_en": "He won his first gig on Fiverr, albeit after months of practice.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "fiverr",
+          "albeit",
+          "practice"
+        ],
+        "word_tiles": [
+          "He",
+          "won",
+          "his",
+          "first",
+          "gig",
+          "on",
+          "Fiverr",
+          "albeit",
+          "after",
+          "months",
+          "of",
+          "practice"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Advanced Cohesion: thereby, albeit ও Notwithstanding",
+      "explanation_bn": "সংক্ষেপে ফলাফল দেখাতে \", thereby earning\", শর্তসাপেক্ষ বৈপরীত্যে \"albeit\" এবং মার্জিত 'সত্ত্বেও' অর্থে \"Notwithstanding\" ব্যবহার করি।",
+      "examples": [
+        {
+          "en": "He landed his first editing gig on Fiverr, albeit after months of practice.",
+          "bn": "মাসের পর মাস অনুশীলনের পর হলেও সে ফাইভারে তার প্রথম এডিটিং কাজটি পেল।"
+        },
+        {
+          "en": "Notwithstanding early nerves, she stepped forward to share the honest flaw.",
+          "bn": "শুরুর নার্ভাসনেস সত্ত্বেও সে সৎ ত্রুটিটি জানাতে সামনে পা বাড়াল।"
+        }
+      ],
+      "easy_tip_bn": "Notwithstanding + noun = formal 'despite'!"
+    }
+  },
+  {
+    "unit_id": "u196",
+    "batch_index": 0,
+    "episode_title_en": "Episode 1: Composure When Spoofing Hits",
+    "episode_title_bn": "পর্ব ১: ছদ্মবেশী হ্যাক এলে মানসিক স্থিরতা",
+    "target_words": [
+      "Lofi",
+      "Spoofing",
+      "Composure",
+      "Invigilator",
+      "Autoplay"
+    ],
+    "story_lines": [
+      {
+        "en": "Soft lofi tracks hummed gently before the online exam began.",
+        "bn": "অনলাইন পরীক্ষা শুরুর আগে মৃদু লোফাই সুর আলতো বাজছিল।",
+        "used_words": [
+          "Lofi"
+        ]
+      },
+      {
+        "en": "If admins had ignored spoofing alerts, client accounts would still feel unsafe today.",
+        "bn": "পরিচালকরা যদি ছদ্মবেশী হ্যাকের সতর্কতা উপেক্ষা করতেন, তবে আজও ক্লায়েন্ট অ্যাকাউন্ট অনিরাপদ থাকত।",
+        "used_words": [
+          "Spoofing"
+        ]
+      },
+      {
+        "en": "Keeping calm composure helped Rafi spot the fake email fast.",
+        "bn": "মানসিক স্থিরতা বজায় রাখা রাফিকে ভুয়া ইমেইল দ্রুত চিনতে সাহায্য করল।",
+        "used_words": [
+          "Composure"
+        ]
+      },
+      {
+        "en": "The attentive invigilator thanked everyone for muting extra tabs.",
+        "bn": "মনোযোগী পরীক্ষার তত্ত্বাবধায়ক অতিরিক্ত ট্যাব নিঃশব্দ রাখার জন্য সবাইকে ধন্যবাদ দিলেন।",
+        "used_words": [
+          "Invigilator"
+        ]
+      },
+      {
+        "en": "If she were less careful with autoplay settings, noise would have interrupted the test.",
+        "bn": "সে যদি অটোপ্লে সেটিংসে কম সতর্ক হতো, তবে শব্দ পরীক্ষায় বাধা দিত।",
+        "used_words": [
+          "Autoplay"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "তারা যদি স্পুফিং সতর্কতা উপেক্ষা করত, তবে আজও অ্যাকাউন্ট অনিরাপদ থাকত।",
+        "expected_en": "If they had ignored spoofing alerts, accounts would still feel unsafe today.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "if",
+          "spoofing",
+          "would",
+          "still",
+          "today"
+        ],
+        "word_tiles": [
+          "If",
+          "they",
+          "had",
+          "ignored",
+          "spoofing",
+          "alerts",
+          "accounts",
+          "would",
+          "still",
+          "feel",
+          "unsafe",
+          "today"
+        ]
+      },
+      {
+        "prompt_bn": "সে অটোপ্লে নিয়ে কম সতর্ক হলে শব্দ পরীক্ষায় বাধা দিত।",
+        "expected_en": "If she were less careful with autoplay, noise would have interrupted the test.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "if",
+          "were",
+          "autoplay",
+          "would",
+          "have"
+        ],
+        "word_tiles": [
+          "If",
+          "she",
+          "were",
+          "less",
+          "careful",
+          "with",
+          "autoplay",
+          "noise",
+          "would",
+          "have",
+          "interrupted",
+          "the",
+          "test"
+        ]
+      },
+      {
+        "prompt_bn": "মানসিক স্থিরতা রাফিকে ভুয়া ইমেইল দ্রুত চিনতে সাহায্য করল।",
+        "expected_en": "Calm composure helped Rafi spot the fake email fast.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "composure",
+          "fake",
+          "email"
+        ],
+        "word_tiles": [
+          "Calm",
+          "composure",
+          "helped",
+          "Rafi",
+          "spot",
+          "the",
+          "fake",
+          "email",
+          "fast"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Mixed Conditionals (দুটো দিকই: অতীত→বর্তমান ও বর্তমান→অতীত)",
+      "explanation_bn": "অতীত কারণ→বর্তমান ফলে \"If admins had ignored..., accounts would still feel unsafe today\" এবং স্থায়ী স্বভাব→অতীত ফলে \"If she were less careful..., noise would have interrupted\" ব্যবহার করি।",
+      "examples": [
+        {
+          "en": "If admins had ignored spoofing alerts, client accounts would still feel unsafe today.",
+          "bn": "পরিচালকরা যদি ছদ্মবেশী হ্যাকের সতর্কতা উপেক্ষা করতেন, তবে আজও ক্লায়েন্ট অ্যাকাউন্ট অনিরাপদ থাকত।"
+        },
+        {
+          "en": "If she were less careful with autoplay settings, noise would have interrupted the test.",
+          "bn": "সে যদি অটোপ্লে সেটিংসে কম সতর্ক হতো, তবে শব্দ পরীক্ষায় বাধা দিত।"
+        }
+      ],
+      "easy_tip_bn": "Mixed Conditional-এ বর্তমান ও অতীতের সময়-সংযোগ দেখে tense মেলাও!"
+    }
+  },
+  {
+    "unit_id": "u196",
+    "batch_index": 1,
+    "episode_title_en": "Episode 2: Beyond the Logbook of Could Have Been",
+    "episode_title_bn": "পর্ব ২: 'যা হতে পারতো'-র রেকর্ডবইয়ের ওপারে",
+    "target_words": [
+      "Flinched",
+      "Snickered",
+      "Unfollow",
+      "Logbook",
+      "Could have been"
+    ],
+    "story_lines": [
+      {
+        "en": "Barely had the buzzer sounded when a nervous rookie flinched near the mic.",
+        "bn": "বাজারটি বাজতে না বাজতেই মাইকের কাছে একজন নার্ভাস নতুন কর্মী চমকে উঠল।",
+        "used_words": [
+          "Flinched"
+        ]
+      },
+      {
+        "en": "Nor did the older team mock him when someone briefly snickered.",
+        "bn": "কেউ ক্ষণিকের জন্য চাপা হাসি দিলেও জ্যেষ্ঠ দলটি তাকে উপহাস করেনি।",
+        "used_words": [
+          "Snickered"
+        ]
+      },
+      {
+        "en": "She chose to unfollow rude pages so mornings stayed peaceful.",
+        "bn": "সকাল শান্ত রাখতে সে অভদ্র পেজগুলো অনুসরণ বন্ধ করার সিদ্ধান্ত নিল।",
+        "used_words": [
+          "Unfollow"
+        ]
+      },
+      {
+        "en": "Every honest lesson went straight into her blue project logbook.",
+        "bn": "প্রতিটি সৎ শিক্ষা সরাসরি তার নীল প্রকল্প রেকর্ডবইয়ে উঠে গেল।",
+        "used_words": [
+          "Logbook"
+        ]
+      },
+      {
+        "en": "No longer does she dwell on paths labeled could have been.",
+        "bn": "সে আর কখনো 'যা হতে পারতো' লেখা পুরনো পথের পেছনে সময় নষ্ট করে না।",
+        "used_words": [
+          "Could have been"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "বাজারটি বাজতে না বাজতেই নতুন কর্মীটি চমকে উঠল।",
+        "expected_en": "Barely had the buzzer sounded when the rookie flinched.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "barely",
+          "had",
+          "flinched"
+        ],
+        "word_tiles": [
+          "Barely",
+          "had",
+          "the",
+          "buzzer",
+          "sounded",
+          "when",
+          "the",
+          "rookie",
+          "flinched"
+        ]
+      },
+      {
+        "prompt_bn": "সে আর 'যা হতে পারতো' নিয়ে পড়ে থাকে না।",
+        "expected_en": "No longer does she dwell on what could have been.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "no longer",
+          "does",
+          "could have been"
+        ],
+        "word_tiles": [
+          "No",
+          "longer",
+          "does",
+          "she",
+          "dwell",
+          "on",
+          "what",
+          "could",
+          "have",
+          "been"
+        ]
+      },
+      {
+        "prompt_bn": "সকাল শান্ত রাখতে সে অভদ্র পেজগুলো আনফলো করল।",
+        "expected_en": "She chose to unfollow rude pages so mornings stayed peaceful.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "unfollow",
+          "rude",
+          "peaceful"
+        ],
+        "word_tiles": [
+          "She",
+          "chose",
+          "to",
+          "unfollow",
+          "rude",
+          "pages",
+          "so",
+          "mornings",
+          "stayed",
+          "peaceful"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Inversion: Barely had... when ও No longer does...",
+      "explanation_bn": "একটি ঘটনা ঘটতে না ঘটতেই পরেরটি ঘটলে \"Barely had the buzzer sounded when...\" এবং 'আর কখনো নয়' জোর দিতে \"No longer does she...\" ব্যবহার করি।",
+      "examples": [
+        {
+          "en": "Barely had the buzzer sounded when a nervous rookie flinched near the mic.",
+          "bn": "বাজারটি বাজতে না বাজতেই মাইকের কাছে একজন নার্ভাস নতুন কর্মী চমকে উঠল।"
+        },
+        {
+          "en": "No longer does she dwell on paths labeled could have been.",
+          "bn": "সে আর কখনো 'যা হতে পারতো' লেখা পুরনো পথের পেছনে সময় নষ্ট করে না।"
+        }
+      ],
+      "easy_tip_bn": "No longer শুরুতে আনলে do/does/did কর্তার আগে চলে আসে!"
+    }
+  },
+  {
+    "unit_id": "u196",
+    "batch_index": 2,
+    "episode_title_en": "Episode 3: Letters That Softened Corporate Life",
+    "episode_title_bn": "পর্ব ৩: কর্পোরেট জীবনকে কোমল করা চিঠিগুলো",
+    "target_words": [
+      "Hallucination",
+      "Postbox",
+      "Melancholic",
+      "Undertone",
+      "Corporate life"
+    ],
+    "story_lines": [
+      {
+        "en": "Stress turned a flickering shadow into a brief hallucination after midnight.",
+        "bn": "মানসিক চাপ মধ্যরাতের পর ঝলমলে ছায়াকে একটি ক্ষণিকের বিভ্রমে বদলে দিয়েছিল।",
+        "used_words": [
+          "Hallucination"
+        ]
+      },
+      {
+        "en": "It was a red postbox near the bus stop that sparked hope again.",
+        "bn": "বাসস্টপের পাশের একটি লাল ডাকবাক্সই আবার আশা জাগিয়ে তুলেছিল।",
+        "used_words": [
+          "Postbox"
+        ]
+      },
+      {
+        "en": "What softened the melancholic mood was his mother's handwritten postcard.",
+        "bn": "বিষণ্ণ মেজাজটিকে যা কোমল করেছিল, তা হলো মায়ের হাতে লেখা পোস্টকার্ড।",
+        "used_words": [
+          "Melancholic"
+        ]
+      },
+      {
+        "en": "Even a gentle song carries a calm undertone of home.",
+        "bn": "একটি কোমল গানেও বাড়ির শান্ত ভেতরের সুর থাকে।",
+        "used_words": [
+          "Undertone"
+        ]
+      },
+      {
+        "en": "All Rayyan wanted from corporate life was time for loved ones.",
+        "bn": "কর্পোরেট জীবন থেকে রায়্যানের যা চাওয়া ছিল, তা হলো প্রিয়জনদের জন্য সময়।",
+        "used_words": [
+          "Corporate life"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "বাসস্টপের পাশের লাল ডাকবাক্সটিই আবার আশা জাগিয়েছিল।",
+        "expected_en": "It was the red postbox by the bus stop that sparked hope.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "it was",
+          "postbox",
+          "hope"
+        ],
+        "word_tiles": [
+          "It",
+          "was",
+          "the",
+          "red",
+          "postbox",
+          "by",
+          "the",
+          "bus",
+          "stop",
+          "that",
+          "sparked",
+          "hope"
+        ]
+      },
+      {
+        "prompt_bn": "কর্পোরেট জীবন থেকে তার যা চাওয়া ছিল, তা হলো পরিবারের সময়।",
+        "expected_en": "All he wanted from corporate life was time for family.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "all",
+          "corporate life",
+          "family"
+        ],
+        "word_tiles": [
+          "All",
+          "he",
+          "wanted",
+          "from",
+          "corporate",
+          "life",
+          "was",
+          "time",
+          "for",
+          "family"
+        ]
+      },
+      {
+        "prompt_bn": "বিষণ্ণ মেজাজটিকে যা কোমল করেছিল, তা ছিল মায়ের পোস্টকার্ড।",
+        "expected_en": "What softened the melancholic mood was his mother's postcard.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "what",
+          "melancholic",
+          "postcard"
+        ],
+        "word_tiles": [
+          "What",
+          "softened",
+          "the",
+          "melancholic",
+          "mood",
+          "was",
+          "his",
+          "mother's",
+          "postcard"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Cleft Sentences: It was..., What..., ও All...",
+      "explanation_bn": "পোস্টবাক্স, পোস্টকার্ড ও পরিবারের সময়কে আলাদা করে জোর দিতে তিনটি Cleft রূপ ব্যবহার করা হয়েছে।",
+      "examples": [
+        {
+          "en": "It was a red postbox near the bus stop that sparked hope again.",
+          "bn": "বাসস্টপের পাশের একটি লাল ডাকবাক্সই আবার আশা জাগিয়ে তুলেছিল।"
+        },
+        {
+          "en": "All Rayyan wanted from corporate life was time for loved ones.",
+          "bn": "কর্পোরেট জীবন থেকে রায়্যানের যা চাওয়া ছিল, তা হলো প্রিয়জনদের জন্য সময়।"
+        }
+      ],
+      "easy_tip_bn": "All + subject + wanted + was... = 'একমাত্র যা চেয়েছিল তা হলো...'"
+    }
+  },
+  {
+    "unit_id": "u196",
+    "batch_index": 3,
+    "episode_title_en": "Episode 4: Lowering the Emotional Wall",
+    "episode_title_bn": "পর্ব ৪: মানসিক দেয়াল নামিয়ে আনা",
+    "target_words": [
+      "Emotional care",
+      "Emotional wall",
+      "Communication",
+      "Abandoned barn",
+      "Creased school uniform"
+    ],
+    "story_lines": [
+      {
+        "en": "Workplaces thrive on emotional care, whereby tired staff feel truly heard.",
+        "bn": "কর্মক্ষেত্র মানসিক যত্নের ওপর বেড়ে ওঠে, যার মাধ্যমে ক্লান্ত কর্মীরা সত্যিই নিজেদের কথা শোনা হয় বলে অনুভব করে।",
+        "used_words": [
+          "Emotional care"
+        ]
+      },
+      {
+        "en": "Months of silence had raised an emotional wall, albeit neither side wished harm.",
+        "bn": "কোনো পক্ষই ক্ষতি চায়নি, তবুও মাসের পর মাস নীরবতা একটি মানসিক দেয়াল গড়ে তুলেছিল।",
+        "used_words": [
+          "Emotional wall"
+        ]
+      },
+      {
+        "en": "Open communication soon rebuilt trust, thereby easing old tension.",
+        "bn": "খোলামেলা যোগাযোগ শীঘ্রই আস্থা পুনর্গঠন করল, ফলে পুরনো উত্তেজনা কমে গেল।",
+        "used_words": [
+          "Communication"
+        ]
+      },
+      {
+        "en": "Outside town, they painted a cheerful mural on an abandoned barn.",
+        "bn": "শহরের বাইরে তারা একটি পরিত্যক্ত গুদামঘরে প্রাণবন্ত দেয়ালচিত্র আঁকল।",
+        "used_words": [
+          "Abandoned barn"
+        ]
+      },
+      {
+        "en": "Tanvir folded his creased school uniform gently before heading to mentor kids.",
+        "bn": "বাচ্চাদের পড়াতে যাওয়ার আগে তানভীর যত্নে তার কুঁচকানো স্কুলের পোশাকটি ভাঁজ করল।",
+        "used_words": [
+          "Creased school uniform"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "খোলামেলা যোগাযোগ আস্থা গড়ে তুলল, ফলে পুরনো উত্তেজনা কমে গেল।",
+        "expected_en": "Open communication rebuilt trust, thereby easing old tension.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "communication",
+          "thereby",
+          "tension"
+        ],
+        "word_tiles": [
+          "Open",
+          "communication",
+          "rebuilt",
+          "trust",
+          "thereby",
+          "easing",
+          "old",
+          "tension"
+        ]
+      },
+      {
+        "prompt_bn": "কর্মক্ষেত্র মানসিক যত্নের ওপর বেড়ে ওঠে, যার মাধ্যমে কর্মীরা গুরুত্ব পায়।",
+        "expected_en": "Workplaces thrive on emotional care, whereby staff feel heard.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "emotional care",
+          "whereby",
+          "heard"
+        ],
+        "word_tiles": [
+          "Workplaces",
+          "thrive",
+          "on",
+          "emotional",
+          "care",
+          "whereby",
+          "staff",
+          "feel",
+          "heard"
+        ]
+      },
+      {
+        "prompt_bn": "তানভীর তার কুঁচকানো স্কুলের পোশাকটি যত্নে ভাঁজ করল।",
+        "expected_en": "Tanvir folded his creased school uniform gently.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "creased school uniform",
+          "folded"
+        ],
+        "word_tiles": [
+          "Tanvir",
+          "folded",
+          "his",
+          "creased",
+          "school",
+          "uniform",
+          "gently"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Advanced Cohesion: whereby, albeit ও thereby",
+      "explanation_bn": "কোনো ব্যবস্থার মাধ্যমে ফল বোঝাতে \"whereby\", হালকা বৈপরীত্যে \"albeit\" এবং কাজের পরিণতি দেখাতে \", thereby easing\" ব্যবহার করি।",
+      "examples": [
+        {
+          "en": "Workplaces thrive on emotional care, whereby tired staff feel truly heard.",
+          "bn": "কর্মক্ষেত্র মানসিক যত্নের ওপর বেড়ে ওঠে, যার মাধ্যমে ক্লান্ত কর্মীরা সত্যিই নিজেদের কথা শোনা হয় বলে অনুভব করে।"
+        },
+        {
+          "en": "Open communication soon rebuilt trust, thereby easing old tension.",
+          "bn": "খোলামেলা যোগাযোগ শীঘ্রই আস্থা পুনর্গঠন করল, ফলে পুরনো উত্তেজনা কমে গেল।"
+        }
+      ],
+      "easy_tip_bn": "whereby = 'যার মাধ্যমে' (by which-এর মার্জিত রূপ)!"
+    }
+  },
+  {
+    "unit_id": "u197",
+    "batch_index": 0,
+    "episode_title_en": "Episode 1: Music Records in the Lockbox",
+    "episode_title_bn": "পর্ব ১: তালাবদ্ধ বাক্সে সংগীতের নথি",
+    "target_words": [
+      "Packed tiffin box",
+      "Spanner set",
+      "Tiffin",
+      "Digitize",
+      "Lockbox"
+    ],
+    "story_lines": [
+      {
+        "en": "If Father had not left a packed tiffin box daily, I would appreciate home less now.",
+        "bn": "বাবা যদি প্রতিদিন গুছানো খাবারের বক্স না রাখতেন, তবে আজ আমি বাড়িটিকে কম মূল্য দিতাম।",
+        "used_words": [
+          "Packed tiffin box"
+        ]
+      },
+      {
+        "en": "He repaired the studio easel neatly using his trusty spanner set.",
+        "bn": "তিনি তার নির্ভরযোগ্য যন্ত্রপাতি সারানোর যন্ত্র দিয়ে স্টুডিওর ইজেলটি সুন্দরভাবে সারলেন।",
+        "used_words": [
+          "Spanner set"
+        ]
+      },
+      {
+        "en": "Artists shared warm tiffin between violin takes on Friday.",
+        "bn": "শুক্রবারে বেহালার রেকর্ডিংয়ের ফাঁকে শিল্পীরা উষ্ণ হালকা খাবার ভাগ করে নিলেন।",
+        "used_words": [
+          "Tiffin"
+        ]
+      },
+      {
+        "en": "Were we slower to digitize old tapes, those songs would have vanished.",
+        "bn": "আমরা যদি পুরনো টেপ ডিজিটালে রূপান্তর করতে ধীর হতাম, তবে ওই গানগুলো হারিয়ে যেত।",
+        "used_words": [
+          "Digitize"
+        ]
+      },
+      {
+        "en": "Grandfather kept three master reels safe inside a steel lockbox.",
+        "bn": "দাদা একটি স্টিলের তালা লাগানো ছোট বাক্সে তিনটি মূল রিল নিরাপদে রাখতেন।",
+        "used_words": [
+          "Lockbox"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "বাবা প্রতিদিন খাবারের বক্স না রাখলে আজ আমি বাড়িটিকে কম মূল্য দিতাম।",
+        "expected_en": "If Father had not left a packed tiffin box, I would appreciate home less now.",
+        "accepted_variants": [
+          "If Father hadn't left a packed tiffin box, I would appreciate home less now."
+        ],
+        "required_keywords": [
+          "if",
+          "packed tiffin box",
+          "would",
+          "now"
+        ],
+        "word_tiles": [
+          "If",
+          "Father",
+          "had",
+          "not",
+          "left",
+          "a",
+          "packed",
+          "tiffin",
+          "box",
+          "I",
+          "would",
+          "appreciate",
+          "home",
+          "less",
+          "now"
+        ]
+      },
+      {
+        "prompt_bn": "আমরা টেপগুলো ডিজিটালে রূপান্তর করতে ধীর হলে গানগুলো হারিয়ে যেত।",
+        "expected_en": "Were we slower to digitize the tapes, the songs would have vanished.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "were",
+          "digitize",
+          "would",
+          "have",
+          "vanished"
+        ],
+        "word_tiles": [
+          "Were",
+          "we",
+          "slower",
+          "to",
+          "digitize",
+          "the",
+          "tapes",
+          "the",
+          "songs",
+          "would",
+          "have",
+          "vanished"
+        ]
+      },
+      {
+        "prompt_bn": "দাদা তিনটি মূল রিল তালাবদ্ধ ছোট বাক্সে রাখতেন।",
+        "expected_en": "Grandfather kept three master reels inside a lockbox.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "reels",
+          "lockbox"
+        ],
+        "word_tiles": [
+          "Grandfather",
+          "kept",
+          "three",
+          "master",
+          "reels",
+          "inside",
+          "a",
+          "lockbox"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Mixed Conditionals ও Inverted 'Were we...'",
+      "explanation_bn": "অতীত যত্ন→বর্তমান অনুভূতিতে \"If Father had not left..., I would appreciate ... now\" এবং বর্তমান ধীরতা→অতীত ক্ষতির কল্পনায় \"Were we slower..., ... would have vanished\" ব্যবহার করি।",
+      "examples": [
+        {
+          "en": "If Father had not left a packed tiffin box daily, I would appreciate home less now.",
+          "bn": "বাবা যদি প্রতিদিন গুছানো খাবারের বক্স না রাখতেন, তবে আজ আমি বাড়িটিকে কম মূল্য দিতাম।"
+        },
+        {
+          "en": "Were we slower to digitize old tapes, those songs would have vanished.",
+          "bn": "আমরা যদি পুরনো টেপ ডিজিটালে রূপান্তর করতে ধীর হতাম, তবে ওই গানগুলো হারিয়ে যেত।"
+        }
+      ],
+      "easy_tip_bn": "Were we + adjective = If we were + adjective-এর সংক্ষিপ্ত C1 রূপ!"
+    }
+  },
+  {
+    "unit_id": "u197",
+    "batch_index": 1,
+    "episode_title_en": "Episode 2: Warm Ambiance and Teriyaki Nights",
+    "episode_title_bn": "পর্ব ২: উষ্ণ পরিবেশ ও তেরিয়াকি রাত",
+    "target_words": [
+      "Take your time",
+      "Ambiance",
+      "Caramelized",
+      "Sleepwalking",
+      "Teriyaki"
+    ],
+    "story_lines": [
+      {
+        "en": "Little did students expect the note reading take your time before auditions.",
+        "bn": "অডিশনের আগে 'সময় নিয়ে করো' লেখা চিরকুটটি শিক্ষার্থীরা মোটেও আশা করেনি।",
+        "used_words": [
+          "Take your time"
+        ]
+      },
+      {
+        "en": "Not only did soft lamps improve the ambiance, they eased anxious nerves.",
+        "bn": "নরম বাতিগুলো কেবল পরিবেশই সুন্দর করেনি, উদ্বিগ্ন স্নায়ুও শান্ত করেছিল।",
+        "used_words": [
+          "Ambiance"
+        ]
+      },
+      {
+        "en": "The aroma of caramelized onions drifted lazily from the side kitchen.",
+        "bn": "পাশের রান্নাঘর থেকে ঘন করে ভাজা পেঁয়াজের সুবাস ধীরে ভেসে এলো।",
+        "used_words": [
+          "Caramelized"
+        ]
+      },
+      {
+        "en": "Everyone chuckled when he admitted he had been sleepwalking as a kid.",
+        "bn": "ছোটবেলায় ঘুমিয়ে হাঁটার কথা সে স্বীকার করতেই সবাই হালকা হাসল।",
+        "used_words": [
+          "Sleepwalking"
+        ]
+      },
+      {
+        "en": "Afterward, the band shared hot bowls of sweet soy teriyaki rice.",
+        "bn": "পরে ব্যান্ডদলটি মিষ্টি সয় সসে রান্না করা গরম তেরিয়াকি ভাত ভাগ করে খেল।",
+        "used_words": [
+          "Teriyaki"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "শিক্ষার্থীরা 'সময় নিয়ে করো' লেখা চিরকুটটি মোটেও আশা করেনি।",
+        "expected_en": "Little did students expect the note saying take your time.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "little",
+          "did",
+          "take your time"
+        ],
+        "word_tiles": [
+          "Little",
+          "did",
+          "students",
+          "expect",
+          "the",
+          "note",
+          "saying",
+          "take",
+          "your",
+          "time"
+        ]
+      },
+      {
+        "prompt_bn": "নরম বাতিগুলো কেবল পরিবেশই সুন্দর করেনি, স্নায়ুও শান্ত করেছে।",
+        "expected_en": "Not only did soft lamps improve the ambiance, they eased nerves.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "not only",
+          "did",
+          "ambiance",
+          "nerves"
+        ],
+        "word_tiles": [
+          "Not",
+          "only",
+          "did",
+          "soft",
+          "lamps",
+          "improve",
+          "the",
+          "ambiance",
+          "they",
+          "eased",
+          "nerves"
+        ]
+      },
+      {
+        "prompt_bn": "পরে ব্যান্ডদলটি গরম তেরিয়াকি ভাত ভাগ করে খেল।",
+        "expected_en": "Afterward, the band shared hot bowls of teriyaki rice.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "teriyaki",
+          "rice"
+        ],
+        "word_tiles": [
+          "Afterward",
+          "the",
+          "band",
+          "shared",
+          "hot",
+          "bowls",
+          "of",
+          "teriyaki",
+          "rice"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Inversion: Little did... ও Not only did...",
+      "explanation_bn": "'মোটেও আশা করেনি' জোর দিয়ে বলতে \"Little did students expect...\" এবং দুটি ভালো ফল দেখাতে \"Not only did...\" ব্যবহার করি।",
+      "examples": [
+        {
+          "en": "Little did students expect the note reading take your time before auditions.",
+          "bn": "শিক্ষার্থীরা মোটেও আশা করেনি যে অডিশনের আগে 'সময় নিয়ে করো' লেখা চিরকুট থাকবে।"
+        },
+        {
+          "en": "Not only did soft lamps improve the ambiance, they eased anxious nerves.",
+          "bn": "নরম বাতিগুলো কেবল পরিবেশই সুন্দর করেনি, উদ্বিগ্ন স্নায়ুও শান্ত করেছিল।"
+        }
+      ],
+      "easy_tip_bn": "Little did + subject + verb = মোটেও বুঝতে/আশা করতে পারেনি!"
+    }
+  },
+  {
+    "unit_id": "u197",
+    "batch_index": 2,
+    "episode_title_en": "Episode 3: Prints From the Darkroom With My Fiancé",
+    "episode_title_bn": "পর্ব ৩: বাগদত্তের সাথে ডার্করুমের ছবি",
+    "target_words": [
+      "Clothesline",
+      "Earcups",
+      "Aimless",
+      "Darkroom",
+      "Fiancé"
+    ],
+    "story_lines": [
+      {
+        "en": "It was a breeze shaking the clothesline that framed the opening shot.",
+        "bn": "শুরুর শটটিকে সাজিয়ে তুলেছিল জামা শুকানোর দড়ি নাড়ানো একটি বাতাসই।",
+        "used_words": [
+          "Clothesline"
+        ]
+      },
+      {
+        "en": "She adjusted soft padded earcups so city horns stayed faint.",
+        "bn": "শহরের হর্ন হালকা রাখতে সে নরম ইয়ারকাপগুলো ঠিক করে নিল।",
+        "used_words": [
+          "Earcups"
+        ]
+      },
+      {
+        "en": "What replaced aimless wandering was a joyful weekend photo walk.",
+        "bn": "উদ্দেশ্যহীন ঘোরাফেরার জায়গা যা নিয়েছিল, তা হলো আনন্দময় সাপ্তাহিক ফটো ওয়াক।",
+        "used_words": [
+          "Aimless"
+        ]
+      },
+      {
+        "en": "Inside the red-lit darkroom, silver prints emerged slowly from trays.",
+        "bn": "লাল আলোর ডার্করুমের ভেতরে ট্রে থেকে রুপালি ছবিগুলো ধীরে ফুটে উঠল।",
+        "used_words": [
+          "Darkroom"
+        ]
+      },
+      {
+        "en": "It was her fiancé who hung the final portrait beside the door.",
+        "bn": "দরজার পাশে শেষ প্রতিকৃতিটি তার বাগদত্তই ঝুলিয়েছিলেন।",
+        "used_words": [
+          "Fiancé"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "দরজার পাশে শেষ প্রতিকৃতিটি তার বাগদত্তই ঝুলিয়েছিলেন।",
+        "expected_en": "It was her fiancé who hung the final portrait beside the door.",
+        "accepted_variants": [
+          "It was her fiancé that hung the final portrait beside the door."
+        ],
+        "required_keywords": [
+          "it was",
+          "fiancé",
+          "portrait"
+        ],
+        "word_tiles": [
+          "It",
+          "was",
+          "her",
+          "fiancé",
+          "who",
+          "hung",
+          "the",
+          "final",
+          "portrait",
+          "beside",
+          "the",
+          "door"
+        ]
+      },
+      {
+        "prompt_bn": "উদ্দেশ্যহীন ঘোরাফেরার জায়গা যা নিল, তা হলো ফটো ওয়াক।",
+        "expected_en": "What replaced aimless wandering was a photo walk.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "what",
+          "aimless",
+          "photo"
+        ],
+        "word_tiles": [
+          "What",
+          "replaced",
+          "aimless",
+          "wandering",
+          "was",
+          "a",
+          "photo",
+          "walk"
+        ]
+      },
+      {
+        "prompt_bn": "লাল আলোর ডার্করুমে ছবিগুলো ট্রে থেকে ধীরে ফুটে উঠল।",
+        "expected_en": "Prints emerged slowly inside the red-lit darkroom.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "darkroom",
+          "emerged"
+        ],
+        "word_tiles": [
+          "Prints",
+          "emerged",
+          "slowly",
+          "inside",
+          "the",
+          "red-lit",
+          "darkroom"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Cleft Sentences: It was her fiancé who... ও What replaced...",
+      "explanation_bn": "ব্যক্তির ওপর জোর দিতে \"It was her fiancé who...\" এবং পরিবর্তিত বিষয় বোঝাতে \"What replaced aimless wandering was...\" ব্যবহার করি।",
+      "examples": [
+        {
+          "en": "It was her fiancé who hung the final portrait beside the door.",
+          "bn": "দরজার পাশে শেষ প্রতিকৃতিটি তার বাগদত্তই ঝুলিয়েছিলেন।"
+        },
+        {
+          "en": "What replaced aimless wandering was a joyful weekend photo walk.",
+          "bn": "উদ্দেশ্যহীন ঘোরাফেরার জায়গা যা নিয়েছিল, তা হলো আনন্দময় সাপ্তাহিক ফটো ওয়াক।"
+        }
+      ],
+      "easy_tip_bn": "Fiancé শব্দটি accent চিহ্ন é-সহ লেখলে সঠিক highlight মেলে!"
+    }
+  },
+  {
+    "unit_id": "u197",
+    "batch_index": 3,
+    "episode_title_en": "Episode 4: Through the Cartographer’s Viewfinder",
+    "episode_title_bn": "পর্ব ৪: মানচিত্র বিশেষজ্ঞের ভিউফাইন্ডার দিয়ে",
+    "target_words": [
+      "Hyperventilating",
+      "Insomniac",
+      "Viewfinder",
+      "Cartographer",
+      "Eerily"
+    ],
+    "story_lines": [
+      {
+        "en": "When panic hit, calm friends slowed him from hyperventilating, thereby steadying his pulse.",
+        "bn": "আতঙ্ক আসতেই শান্ত বন্ধুরা তাকে দ্রুত নিঃশ্বাস নেওয়া থেকে থামাল, ফলে তার হৃদস্পন্দন স্থির হলো।",
+        "used_words": [
+          "Hyperventilating"
+        ]
+      },
+      {
+        "en": "Even an insomniac writer slept peacefully after rain cooled the roof.",
+        "bn": "বৃষ্টি ছাদ ঠান্ডা করতেই একজন ঘুমহীন লেখকও শান্তিতে ঘুমালেন।",
+        "used_words": [
+          "Insomniac"
+        ]
+      },
+      {
+        "en": "Looking through the viewfinder, she framed calm clouds, albeit briefly.",
+        "bn": "ভিউফাইন্ডার দিয়ে তাকিয়ে সংক্ষেপে হলেও সে শান্ত মেঘগুলো ফ্রেমে ধরল।",
+        "used_words": [
+          "Viewfinder"
+        ]
+      },
+      {
+        "en": "The cartographer drew clear rivers; nonetheless, she left room for updates.",
+        "bn": "মানচিত্র বিশেষজ্ঞ পরিষ্কার নদী আঁকলেন; তবুও তিনি হালনাগাদের জায়গা রাখলেন।",
+        "used_words": [
+          "Cartographer"
+        ]
+      },
+      {
+        "en": "The hall stayed eerily still, inasmuch as everyone admired the map.",
+        "bn": "হলঘরটি অদ্ভুতভাবে নীরব ছিল, যেহেতু সবাই মানচিত্রটির প্রশংসা করছিল।",
+        "used_words": [
+          "Eerily"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "বন্ধুরা তাকে দ্রুত নিঃশ্বাস নেওয়া থেকে থামাল, ফলে তার হৃদস্পন্দন স্থির হলো।",
+        "expected_en": "Friends slowed him from hyperventilating, thereby steadying his pulse.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "hyperventilating",
+          "thereby",
+          "pulse"
+        ],
+        "word_tiles": [
+          "Friends",
+          "slowed",
+          "him",
+          "from",
+          "hyperventilating",
+          "thereby",
+          "steadying",
+          "his",
+          "pulse"
+        ]
+      },
+      {
+        "prompt_bn": "মানচিত্র বিশেষজ্ঞ নদী আঁকলেন; তবুও তিনি হালনাগাদের জায়গা রাখলেন।",
+        "expected_en": "The cartographer drew rivers; nonetheless, she left room for updates.",
+        "accepted_variants": [
+          "The cartographer drew rivers; nevertheless, she left room for updates."
+        ],
+        "required_keywords": [
+          "cartographer",
+          "nonetheless",
+          "updates"
+        ],
+        "word_tiles": [
+          "The",
+          "cartographer",
+          "drew",
+          "rivers",
+          "nonetheless",
+          "she",
+          "left",
+          "room",
+          "for",
+          "updates"
+        ]
+      },
+      {
+        "prompt_bn": "হলঘরটি অদ্ভুতভাবে নীরব ছিল, যেহেতু সবাই মানচিত্রটি দেখছিল।",
+        "expected_en": "The hall stayed eerily still, inasmuch as everyone admired the map.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "eerily",
+          "inasmuch",
+          "map"
+        ],
+        "word_tiles": [
+          "The",
+          "hall",
+          "stayed",
+          "eerily",
+          "still",
+          "inasmuch",
+          "as",
+          "everyone",
+          "admired",
+          "the",
+          "map"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Advanced Cohesion: thereby, nonetheless ও albeit",
+      "explanation_bn": "ফলাফল সংক্ষেপে জুড়তে \"thereby steadying\", বৈপরীত্যে \"nonetheless\" এবং হালকা সীমাবদ্ধতায় \"albeit briefly\" ব্যবহার করি।",
+      "examples": [
+        {
+          "en": "When panic hit, calm friends slowed him from hyperventilating, thereby steadying his pulse.",
+          "bn": "আতঙ্ক আসতেই শান্ত বন্ধুরা তাকে দ্রুত নিঃশ্বাস নেওয়া থেকে থামাল, ফলে তার হৃদস্পন্দন স্থির হলো।"
+        },
+        {
+          "en": "Looking through the viewfinder, she framed calm clouds, albeit briefly.",
+          "bn": "ভিউফাইন্ডার দিয়ে তাকিয়ে সংক্ষেপে হলেও সে শান্ত মেঘগুলো ফ্রেমে ধরল।"
+        }
+      ],
+      "easy_tip_bn": "albeit = যদিও / তবে কেবল (খুব সংক্ষিপ্ত ও মার্জিত)!"
+    }
+  },
+  {
+    "unit_id": "u198",
+    "batch_index": 0,
+    "episode_title_en": "Episode 1: Moonrise Filmed From a Semicircle",
+    "episode_title_bn": "পর্ব ১: অর্ধবৃত্ত থেকে ধারণ করা চাঁদের উদয়",
+    "target_words": [
+      "Semicircle",
+      "Stopwatch",
+      "Cartoonishly",
+      "Moonrise",
+      "Videographer"
+    ],
+    "story_lines": [
+      {
+        "en": "Had chairs stayed out of a semicircle, everyone would miss the clear sightline now.",
+        "bn": "চেয়ারগুলো যদি অর্ধবৃত্তে না থাকত, তবে আজ সবাই স্পষ্ট দৃষ্টিরেখাটি মিস করত।",
+        "used_words": [
+          "Semicircle"
+        ]
+      },
+      {
+        "en": "A student clicked the stopwatch to pace short open-mic reflections.",
+        "bn": "ছোট উন্মুক্ত মঞ্চের ভাবনার সময় মাপতে একজন শিক্ষার্থী সময়মাপক ঘড়ি চাপল।",
+        "used_words": [
+          "Stopwatch"
+        ]
+      },
+      {
+        "en": "His puppet jumped cartoonishly, easing serious talk into laughter.",
+        "bn": "তার পুতুলটি কার্টুনের মতো লাফিয়ে গম্ভীর আলাপকে হাসিতে বদলে দিল।",
+        "used_words": [
+          "Cartoonishly"
+        ]
+      },
+      {
+        "en": "If the sky had clouded over before moonrise, our archive would feel incomplete today.",
+        "bn": "চাঁদের উদয়ের আগে আকাশ মেঘলা হলে আজ আমাদের সংগ্রহশালা অসম্পূর্ণ মনে হতো।",
+        "used_words": [
+          "Moonrise"
+        ]
+      },
+      {
+        "en": "The patient videographer captured every smile without rushing once.",
+        "bn": "ধৈর্যশীল ভিডিও ধারণকারী একবারও তাড়াহুড়ো না করে প্রতিটি হাসি ধারণ করলেন।",
+        "used_words": [
+          "Videographer"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "চাঁদের উদয়ের আগে আকাশ মেঘলা হলে আজ সংগ্রহশালা অসম্পূর্ণ লাগত।",
+        "expected_en": "If the sky had clouded before moonrise, our archive would feel incomplete today.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "if",
+          "moonrise",
+          "would",
+          "today"
+        ],
+        "word_tiles": [
+          "If",
+          "the",
+          "sky",
+          "had",
+          "clouded",
+          "before",
+          "moonrise",
+          "our",
+          "archive",
+          "would",
+          "feel",
+          "incomplete",
+          "today"
+        ]
+      },
+      {
+        "prompt_bn": "চেয়ারগুলো অর্ধবৃত্তে না থাকলে আজ সবাই স্পষ্ট দৃশ্যটি মিস করত।",
+        "expected_en": "Had chairs stayed out of a semicircle, everyone would miss the view now.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "had",
+          "semicircle",
+          "would",
+          "now"
+        ],
+        "word_tiles": [
+          "Had",
+          "chairs",
+          "stayed",
+          "out",
+          "of",
+          "a",
+          "semicircle",
+          "everyone",
+          "would",
+          "miss",
+          "the",
+          "view",
+          "now"
+        ]
+      },
+      {
+        "prompt_bn": "ভিডিও ধারণকারী তাড়াহুড়ো না করে প্রতিটি হাসি ধারণ করলেন।",
+        "expected_en": "The videographer captured every smile without rushing.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "videographer",
+          "smile"
+        ],
+        "word_tiles": [
+          "The",
+          "videographer",
+          "captured",
+          "every",
+          "smile",
+          "without",
+          "rushing"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Mixed Conditionals: অতীত মেঘ → আজকের সংগ্রহশালা",
+      "explanation_bn": "অতীতের আবহাওয়া/বিন্যাসের কারণে বর্তমানে কী হতো বোঝাতে \"If the sky had clouded..., our archive would feel incomplete today\" ব্যবহার করি।",
+      "examples": [
+        {
+          "en": "If the sky had clouded over before moonrise, our archive would feel incomplete today.",
+          "bn": "চাঁদের উদয়ের আগে আকাশ মেঘলা হলে আজ আমাদের সংগ্রহশালা অসম্পূর্ণ মনে হতো।"
+        },
+        {
+          "en": "Had chairs stayed out of a semicircle, everyone would miss the clear sightline now.",
+          "bn": "চেয়ারগুলো যদি অর্ধবৃত্তে না থাকত, তবে আজ সবাই স্পষ্ট দৃষ্টিরেখাটি মিস করত।"
+        }
+      ],
+      "easy_tip_bn": "would + base verb + now/today = বর্তমানের কাল্পনিক ফল!"
+    }
+  },
+  {
+    "unit_id": "u198",
+    "batch_index": 1,
+    "episode_title_en": "Episode 2: Altruistic Care and a Fastidious Ear",
+    "episode_title_bn": "পর্ব ২: নিঃস্বার্থ যত্ন ও পরিপাটি কান",
+    "target_words": [
+      "Altruistic",
+      "Fastidious",
+      "Aftertaste",
+      "Biodata",
+      "Earbud"
+    ],
+    "story_lines": [
+      {
+        "en": "Never have neighbors seen a more altruistic mentoring circle.",
+        "bn": "প্রতিবেশীরা কখনোই এর চেয়ে বেশি নিঃস্বার্থ পরামর্শচক্র দেখেননি।",
+        "used_words": [
+          "Altruistic"
+        ]
+      },
+      {
+        "en": "Not only is the editor fastidious with facts, she stays endlessly kind.",
+        "bn": "সম্পাদক কেবল তথ্যেই পরিপাটি নন, তিনি অসীমভাবে সদয়ও।",
+        "used_words": [
+          "Fastidious"
+        ]
+      },
+      {
+        "en": "Her cardamom tea leaves a warm herbal aftertaste for minutes.",
+        "bn": "তার এলাচ চা কয়েক মিনিটের জন্য মুখে উষ্ণ ভেষজ স্বাদ রেখে যায়।",
+        "used_words": [
+          "Aftertaste"
+        ]
+      },
+      {
+        "en": "Applicants tucked a clean one-page biodata inside the folder.",
+        "bn": "আবেদনকারীরা ফোল্ডারের ভেতরে একটি পরিষ্কার এক পাতার জীবনবৃত্তান্ত রাখলেন।",
+        "used_words": [
+          "Biodata"
+        ]
+      },
+      {
+        "en": "She slipped in one earbud to check pronunciation softly.",
+        "bn": "উচ্চারণ ধীরে যাচাই করতে সে একটি ইয়ারবাড কানে দিল।",
+        "used_words": [
+          "Earbud"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "প্রতিবেশীরা কখনোই এর চেয়ে বেশি নিঃস্বার্থ পরামর্শচক্র দেখেননি।",
+        "expected_en": "Never have neighbors seen a more altruistic mentoring circle.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "never",
+          "have",
+          "altruistic"
+        ],
+        "word_tiles": [
+          "Never",
+          "have",
+          "neighbors",
+          "seen",
+          "a",
+          "more",
+          "altruistic",
+          "mentoring",
+          "circle"
+        ]
+      },
+      {
+        "prompt_bn": "সম্পাদক কেবল তথ্যেই পরিপাটি নন, তিনি অত্যন্ত সদয়ও।",
+        "expected_en": "Not only is the editor fastidious with facts, she stays kind.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "not only",
+          "is",
+          "fastidious",
+          "kind"
+        ],
+        "word_tiles": [
+          "Not",
+          "only",
+          "is",
+          "the",
+          "editor",
+          "fastidious",
+          "with",
+          "facts",
+          "she",
+          "stays",
+          "kind"
+        ]
+      },
+      {
+        "prompt_bn": "আবেদনকারীরা ফোল্ডারে একটি পরিষ্কার জীবনবৃত্তান্ত রাখলেন।",
+        "expected_en": "Applicants tucked a clean biodata inside the folder.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "biodata",
+          "folder"
+        ],
+        "word_tiles": [
+          "Applicants",
+          "tucked",
+          "a",
+          "clean",
+          "biodata",
+          "inside",
+          "the",
+          "folder"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Inversion: Never have... ও Not only is...",
+      "explanation_bn": "সর্বোচ্চ প্রশংসা দিতে \"Never have neighbors seen...\" এবং দুটি গুণ জোর দিতে \"Not only is the editor...\" ব্যবহার করি।",
+      "examples": [
+        {
+          "en": "Never have neighbors seen a more altruistic mentoring circle.",
+          "bn": "প্রতিবেশীরা কখনোই এর চেয়ে বেশি নিঃস্বার্থ পরামর্শচক্র দেখেননি।"
+        },
+        {
+          "en": "Not only is the editor fastidious with facts, she stays endlessly kind.",
+          "bn": "সম্পাদক কেবল তথ্যেই পরিপাটি নন, তিনি অসীমভাবে সদয়ও।"
+        }
+      ],
+      "easy_tip_bn": "Not only-এর পর is/are/do/did সরাসরি কর্তার আগে বসে!"
+    }
+  },
+  {
+    "unit_id": "u198",
+    "batch_index": 2,
+    "episode_title_en": "Episode 3: A Mouchki Smile Over Tangy Snacks",
+    "episode_title_bn": "পর্ব ৩: ঝাঁঝালো নাশতায় একটি মুচকি হাসি",
+    "target_words": [
+      "Hangry",
+      "Instagrammable",
+      "Mouchki",
+      "Scaler",
+      "Tangy"
+    ],
+    "story_lines": [
+      {
+        "en": "It was skipped lunch that made both brothers feel briefly hangry.",
+        "bn": "দুপুরের খাবার বাদ দেওয়াই দুই ভাইকে ক্ষণিকের জন্য ক্ষুধা ও রাগে অস্থির করেছিল।",
+        "used_words": [
+          "Hangry"
+        ]
+      },
+      {
+        "en": "The rooftop looked Instagrammable, yet flavor mattered far more.",
+        "bn": "ছাদটি ছবি তোলার মতো সুন্দর ছিল, তবু স্বাদই অনেক বেশি জরুরি ছিল।",
+        "used_words": [
+          "Instagrammable"
+        ]
+      },
+      {
+        "en": "What broke the tension was Grandpa's gentle mouchki smile.",
+        "bn": "উত্তেজনাটি যা ভেঙেছিল, তা হলো দাদার কোমল মুচকি হাসি।",
+        "used_words": [
+          "Mouchki"
+        ]
+      },
+      {
+        "en": "Before tea, the dentist spoke calmly about using a clean scaler.",
+        "bn": "চায়ের আগে দন্তচিকিৎসক পরিষ্কার স্কেলার ব্যবহার করা নিয়ে শান্তভাবে বললেন।",
+        "used_words": [
+          "Scaler"
+        ]
+      },
+      {
+        "en": "All they needed to smile again was a plate of tangy chaat.",
+        "bn": "আবার হাসতে তাদের যা দরকার ছিল, তা হলো এক প্লেট ঝাঁঝালো চাট।",
+        "used_words": [
+          "Tangy"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "উত্তেজনাটি যা ভেঙেছিল, তা হলো দাদার মুচকি হাসি।",
+        "expected_en": "What broke the tension was Grandpa's mouchki smile.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "what",
+          "mouchki",
+          "smile"
+        ],
+        "word_tiles": [
+          "What",
+          "broke",
+          "the",
+          "tension",
+          "was",
+          "Grandpa's",
+          "mouchki",
+          "smile"
+        ]
+      },
+      {
+        "prompt_bn": "দুপুরের খাবার বাদ দেওয়াই তাদের ক্ষুধা ও রাগে অস্থির করেছিল।",
+        "expected_en": "It was skipped lunch that made them feel hangry.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "it was",
+          "hangry"
+        ],
+        "word_tiles": [
+          "It",
+          "was",
+          "skipped",
+          "lunch",
+          "that",
+          "made",
+          "them",
+          "feel",
+          "hangry"
+        ]
+      },
+      {
+        "prompt_bn": "আবার হাসতে তাদের যা দরকার ছিল, তা হলো ঝাঁঝালো চাট।",
+        "expected_en": "All they needed to smile again was tangy chaat.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "all",
+          "tangy",
+          "chaat"
+        ],
+        "word_tiles": [
+          "All",
+          "they",
+          "needed",
+          "to",
+          "smile",
+          "again",
+          "was",
+          "tangy",
+          "chaat"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Cleft Sentences: It was..., What..., ও All...",
+      "explanation_bn": "ক্ষুধা, মুচকি হাসি ও চাটের ওপর জোর দিতে তিনটি স্বাভাবিক Cleft বাক্য ব্যবহার করা হয়েছে।",
+      "examples": [
+        {
+          "en": "It was skipped lunch that made both brothers feel briefly hangry.",
+          "bn": "দুপুরের খাবার বাদ দেওয়াই দুই ভাইকে ক্ষণিকের জন্য ক্ষুধা ও রাগে অস্থির করেছিল।"
+        },
+        {
+          "en": "What broke the tension was Grandpa's gentle mouchki smile.",
+          "bn": "উত্তেজনাটি যা ভেঙেছিল, তা হলো দাদার কোমল মুচকি হাসি।"
+        }
+      ],
+      "easy_tip_bn": "mouchki = বাংলা থেকে আসা মৃদু ও উষ্ণ 'মুচকি' হাসি!"
+    }
+  },
+  {
+    "unit_id": "u198",
+    "batch_index": 3,
+    "episode_title_en": "Episode 4: Fair Prices at the Brinjal Stall",
+    "episode_title_bn": "পর্ব ৪: বেগুনের দোকানে ন্যায্য দাম",
+    "target_words": [
+      "Whirring",
+      "Brinjal",
+      "Impulsively",
+      "Overcharging",
+      "Overprice"
+    ],
+    "story_lines": [
+      {
+        "en": "A whirring ceiling fan cooled the stall, albeit softly in July heat.",
+        "bn": "জুলাইয়ের গরমে মৃদুভাবে হলেও গোঁ গোঁ করা সিলিং ফ্যান দোকানটি ঠান্ডা রাখছিল।",
+        "used_words": [
+          "Whirring"
+        ]
+      },
+      {
+        "en": "Shoppers bought fresh brinjal early, thereby saving evening queues.",
+        "bn": "ক্রেতারা সকালেই তাজা বেগুন কিনে নিলেন, ফলে সন্ধ্যার লাইন বেঁচে গেল।",
+        "used_words": [
+          "Brinjal"
+        ]
+      },
+      {
+        "en": "She avoided buying impulsively; nonetheless, she treated her niece kindly.",
+        "bn": "সে হঠাৎ না ভেবে কেনা এড়াল; তবুও সে তার ভাগ্নিকে সদয়ভাবে খাওয়াল।",
+        "used_words": [
+          "Impulsively"
+        ]
+      },
+      {
+        "en": "Clear signs halted overcharging, whereby every buyer trusted the scale.",
+        "bn": "স্পষ্ট চিহ্ন অতিরিক্ত দাম চাওয়া বন্ধ করল, যার মাধ্যমে প্রতিটি ক্রেতা দাঁড়িপাল্লায় ভরসা করল।",
+        "used_words": [
+          "Overcharging"
+        ]
+      },
+      {
+        "en": "Honest sellers never overprice staples, inasmuch as loyalty matters most.",
+        "bn": "সৎ বিক্রেতারা কখনো নিত্যপণ্যে অতিরিক্ত দাম রাখেন না, যেহেতু বিশ্বস্ততাই সবচেয়ে জরুরি।",
+        "used_words": [
+          "Overprice"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "স্পষ্ট চিহ্ন অতিরিক্ত দাম চাওয়া বন্ধ করল, যার মাধ্যমে ক্রেতারা ভরসা পেল।",
+        "expected_en": "Clear signs halted overcharging, whereby buyers trusted the scale.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "overcharging",
+          "whereby",
+          "scale"
+        ],
+        "word_tiles": [
+          "Clear",
+          "signs",
+          "halted",
+          "overcharging",
+          "whereby",
+          "buyers",
+          "trusted",
+          "the",
+          "scale"
+        ]
+      },
+      {
+        "prompt_bn": "তারা সকালে বেগুন কিনে নিল, ফলে সন্ধ্যার লাইন বেঁচে গেল।",
+        "expected_en": "Shoppers bought fresh brinjal early, thereby saving evening queues.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "brinjal",
+          "thereby",
+          "queues"
+        ],
+        "word_tiles": [
+          "Shoppers",
+          "bought",
+          "fresh",
+          "brinjal",
+          "early",
+          "thereby",
+          "saving",
+          "evening",
+          "queues"
+        ]
+      },
+      {
+        "prompt_bn": "সৎ বিক্রেতারা কখনো অতিরিক্ত দাম রাখেন না, যেহেতু বিশ্বস্ততাই বড়।",
+        "expected_en": "Honest sellers never overprice goods, inasmuch as loyalty matters most.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "overprice",
+          "inasmuch",
+          "loyalty"
+        ],
+        "word_tiles": [
+          "Honest",
+          "sellers",
+          "never",
+          "overprice",
+          "goods",
+          "inasmuch",
+          "as",
+          "loyalty",
+          "matters",
+          "most"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Advanced Cohesion: whereby, thereby ও inasmuch as",
+      "explanation_bn": "ব্যবস্থার ফল দেখাতে \"whereby\", সংক্ষিপ্ত পরিণতিতে \"thereby\" এবং আনুষ্ঠানিক কারণে \"inasmuch as\" ব্যবহার করি।",
+      "examples": [
+        {
+          "en": "Clear signs halted overcharging, whereby every buyer trusted the scale.",
+          "bn": "স্পষ্ট চিহ্ন অতিরিক্ত দাম চাওয়া বন্ধ করল, যার মাধ্যমে প্রতিটি ক্রেতা দাঁড়িপাল্লায় ভরসা করল।"
+        },
+        {
+          "en": "Honest sellers never overprice staples, inasmuch as loyalty matters most.",
+          "bn": "সৎ বিক্রেতারা কখনো নিত্যপণ্যে অতিরিক্ত দাম রাখেন না, যেহেতু বিশ্বস্ততাই সবচেয়ে জরুরি।"
+        }
+      ],
+      "easy_tip_bn": "brinjal = দক্ষিণ এশীয় ইংরেজিতে বেগুন!"
+    }
+  },
+  {
+    "unit_id": "u199",
+    "batch_index": 0,
+    "episode_title_en": "Episode 1: Ears on the Roof Under a Crescent Moon",
+    "episode_title_bn": "পর্ব ১: অর্ধচন্দ্রের নিচে 'ছাদও শুনতে পায়' সতর্কতা",
+    "target_words": [
+      "Personality test",
+      "Crescent moon",
+      "Counterpart",
+      "Ears on the roof",
+      "Silent blade oil"
+    ],
+    "story_lines": [
+      {
+        "en": "If planners had trusted a hurried personality test, this team would feel divided today.",
+        "bn": "পরিকল্পনাকারীরা যদি তাড়াহুড়োর ব্যক্তিত্ব পরীক্ষায় ভরসা করতেন, তবে আজ এই দল বিভক্ত লাগত।",
+        "used_words": [
+          "Personality test"
+        ]
+      },
+      {
+        "en": "A pale crescent moon drifted over the quiet garden gate.",
+        "bn": "শান্ত বাগানের গেটের ওপরে একটি হালকা অর্ধচন্দ্র ভেসে উঠল।",
+        "used_words": [
+          "Crescent moon"
+        ]
+      },
+      {
+        "en": "Had she ignored her counterpart's warning, talks would remain stuck now.",
+        "bn": "সে যদি তার সমকক্ষের সতর্কতা উপেক্ষা করত, তবে আলোচনা এখনো আটকে থাকত।",
+        "used_words": [
+          "Counterpart"
+        ]
+      },
+      {
+        "en": "He whispered jokingly that whispers invite ears on the roof.",
+        "bn": "সে মজা করে ফিসফিসিয়ে বলল যে ফিসফিস কথা বললে ছাদও শুনতে পায়।",
+        "used_words": [
+          "Ears on the roof"
+        ]
+      },
+      {
+        "en": "In the samurai tale, guards brushed silent blade oil on steel before watch.",
+        "bn": "সামুরাই গল্পটিতে প্রহরীরা পাহারার আগে ইস্পাতে শব্দহীন তরবারি তেল মেখেছিল।",
+        "used_words": [
+          "Silent blade oil"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "পরিকল্পনাকারীরা তাড়াহুড়োর ব্যক্তিত্ব পরীক্ষায় ভরসা করলে আজ দল বিভক্ত লাগত।",
+        "expected_en": "If planners had trusted a hurried personality test, the team would feel divided today.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "if",
+          "personality test",
+          "would",
+          "today"
+        ],
+        "word_tiles": [
+          "If",
+          "planners",
+          "had",
+          "trusted",
+          "a",
+          "hurried",
+          "personality",
+          "test",
+          "the",
+          "team",
+          "would",
+          "feel",
+          "divided",
+          "today"
+        ]
+      },
+      {
+        "prompt_bn": "সে সমকক্ষের সতর্কতা উপেক্ষা করলে আলোচনা এখনো আটকে থাকত।",
+        "expected_en": "Had she ignored her counterpart's warning, talks would remain stuck now.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "had",
+          "counterpart",
+          "would",
+          "now"
+        ],
+        "word_tiles": [
+          "Had",
+          "she",
+          "ignored",
+          "her",
+          "counterpart's",
+          "warning",
+          "talks",
+          "would",
+          "remain",
+          "stuck",
+          "now"
+        ]
+      },
+      {
+        "prompt_bn": "গল্পটিতে প্রহরীরা পাহারার আগে শব্দহীন তরবারি তেল মেখেছিল।",
+        "expected_en": "In the tale, guards brushed silent blade oil before watch.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "silent blade oil",
+          "guards"
+        ],
+        "word_tiles": [
+          "In",
+          "the",
+          "tale",
+          "guards",
+          "brushed",
+          "silent",
+          "blade",
+          "oil",
+          "before",
+          "watch"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Mixed Conditional ও Inverted 'Had she ignored...'",
+      "explanation_bn": "অতীত ভুলের বর্তমান ফল বোঝাতে \"If planners had trusted..., the team would feel divided today\" এবং সংক্ষিপ্ত C1 রূপে \"Had she ignored..., talks would remain stuck now\" ব্যবহার করি।",
+      "examples": [
+        {
+          "en": "If planners had trusted a hurried personality test, this team would feel divided today.",
+          "bn": "পরিকল্পনাকারীরা যদি তাড়াহুড়োর ব্যক্তিত্ব পরীক্ষায় ভরসা করতেন, তবে আজ এই দল বিভক্ত লাগত।"
+        },
+        {
+          "en": "Had she ignored her counterpart's warning, talks would remain stuck now.",
+          "bn": "সে যদি তার সমকক্ষের সতর্কতা উপেক্ষা করত, তবে আলোচনা এখনো আটকে থাকত।"
+        }
+      ],
+      "easy_tip_bn": "ears on the roof = দেয়াল বা ছাদেরও কান আছে (গোপন কথা সাবধানে বলার সতর্কতা)!"
+    }
+  },
+  {
+    "unit_id": "u199",
+    "batch_index": 1,
+    "episode_title_en": "Episode 2: A Brushstroke at the Wooden Teahouse",
+    "episode_title_bn": "পর্ব ২: কাঠের চায়ের দোকানে একটি তুলির টান",
+    "target_words": [
+      "Teahouse",
+      "Directionless",
+      "Ambivert",
+      "Microwaved",
+      "Brushstroke"
+    ],
+    "story_lines": [
+      {
+        "en": "Scarcely had we entered the teahouse when rain began tapping cedar tiles.",
+        "bn": "আমরা চায়ের দোকানে ঢুকতে না ঢুকতেই বৃষ্টি কাঠের ছাদে টোকা দিতে লাগল।",
+        "used_words": [
+          "Teahouse"
+        ]
+      },
+      {
+        "en": "No longer do young interns feel directionless after joining mentors.",
+        "bn": "পরামর্শদাতাদের সাথে যোগ দেওয়ার পর তরুণ ইন্টার্নরা আর দিকহীন বোধ করেন না।",
+        "used_words": [
+          "Directionless"
+        ]
+      },
+      {
+        "en": "An ambivert blends quiet reflection with warm social ease.",
+        "bn": "একজন অ্যাম্বিভার্ট শান্ত ভাবনার সাথে উষ্ণ সামাজিক সহজতা মিলিয়ে চলে।",
+        "used_words": [
+          "Ambivert"
+        ]
+      },
+      {
+        "en": "They laughed over microwaved dumplings beside a charcoal stove.",
+        "bn": "কাঠকয়লার চুলার পাশে মাইক্রোওয়েভে গরম করা ডাম্পলিং নিয়ে তারা হাসল।",
+        "used_words": [
+          "Microwaved"
+        ]
+      },
+      {
+        "en": "Each confident brushstroke completed the ink mountain smoothly.",
+        "bn": "প্রতিটি আত্মবিশ্বাসী তুলির টান কালির পাহাড়টি মসৃণভাবে পূর্ণ করল।",
+        "used_words": [
+          "Brushstroke"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "আমরা চায়ের দোকানে ঢুকতে না ঢুকতেই বৃষ্টি পড়তে লাগল।",
+        "expected_en": "Scarcely had we entered the teahouse when rain began.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "scarcely",
+          "had",
+          "teahouse"
+        ],
+        "word_tiles": [
+          "Scarcely",
+          "had",
+          "we",
+          "entered",
+          "the",
+          "teahouse",
+          "when",
+          "rain",
+          "began"
+        ]
+      },
+      {
+        "prompt_bn": "পরামর্শদাতাদের সাথে যোগ দিয়ে তারা আর দিকহীন বোধ করে না।",
+        "expected_en": "No longer do they feel directionless after joining mentors.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "no longer",
+          "do",
+          "directionless"
+        ],
+        "word_tiles": [
+          "No",
+          "longer",
+          "do",
+          "they",
+          "feel",
+          "directionless",
+          "after",
+          "joining",
+          "mentors"
+        ]
+      },
+      {
+        "prompt_bn": "প্রতিটি তুলির টান কালির পাহাড়টি মসৃণভাবে পূর্ণ করল।",
+        "expected_en": "Each confident brushstroke completed the ink mountain smoothly.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "brushstroke",
+          "mountain"
+        ],
+        "word_tiles": [
+          "Each",
+          "confident",
+          "brushstroke",
+          "completed",
+          "the",
+          "ink",
+          "mountain",
+          "smoothly"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Inversion: Scarcely had... when ও No longer do...",
+      "explanation_bn": "ঘটনার সাথে সাথেই পরের কাজ বোঝাতে \"Scarcely had we entered... when...\" এবং বর্তমান বদল জোর দিতে \"No longer do...\" ব্যবহার করি।",
+      "examples": [
+        {
+          "en": "Scarcely had we entered the teahouse when rain began tapping cedar tiles.",
+          "bn": "আমরা চায়ের দোকানে ঢুকতে না ঢুকতেই বৃষ্টি কাঠের ছাদে টোকা দিতে লাগল।"
+        },
+        {
+          "en": "No longer do young interns feel directionless after joining mentors.",
+          "bn": "পরামর্শদাতাদের সাথে যোগ দেওয়ার পর তরুণ ইন্টার্নরা আর দিকহীন বোধ করেন না।"
+        }
+      ],
+      "easy_tip_bn": "Scarcely had... when = Hardly had... when = ঢুকতে না ঢুকতেই!"
+    }
+  },
+  {
+    "unit_id": "u199",
+    "batch_index": 2,
+    "episode_title_en": "Episode 3: The Hidden Compartment Reappearance",
+    "episode_title_bn": "পর্ব ৩: লুকানো জায়গার হঠাৎ ফিরে আসা",
+    "target_words": [
+      "Misplace",
+      "Portly",
+      "Reappearance",
+      "Hidden compartment",
+      "Murmured"
+    ],
+    "story_lines": [
+      {
+        "en": "Students sometimes misplace keys; thankfully, spare tags stay on file.",
+        "bn": "শিক্ষার্থীরা মাঝে মাঝে চাবি ভুল জায়গায় রাখে; ভাগ্যক্রমে অতিরিক্ত ট্যাগ ফাইলে থাকে।",
+        "used_words": [
+          "Misplace"
+        ]
+      },
+      {
+        "en": "It was a cheerful portly librarian who solved the puzzle first.",
+        "bn": "একজন হাসিখুশি মোটাসোটা গ্রন্থাগারিকই প্রথমে ধাঁধাটি সমাধান করেছিলেন।",
+        "used_words": [
+          "Portly"
+        ]
+      },
+      {
+        "en": "His sudden reappearance brought warm applause across the hall.",
+        "bn": "তার হঠাৎ ফিরে আসা পুরো হলে উষ্ণ হাততালি এনে দিল।",
+        "used_words": [
+          "Reappearance"
+        ]
+      },
+      {
+        "en": "What held the missing scroll was a neat hidden compartment.",
+        "bn": "হারানো পুঁথিটি যা ধরে রেখেছিল, তা হলো একটি পরিপাটি লুকানো জায়গা।",
+        "used_words": [
+          "Hidden compartment"
+        ]
+      },
+      {
+        "en": "He murmured softly that patience unlocks stubborn drawers.",
+        "bn": "তিনি ফিসফিস করে বললেন যে ধৈর্যই জেদি ড্রয়ার খুলে দেয়।",
+        "used_words": [
+          "Murmured"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "একজন হাসিখুশি গ্রন্থাগারিকই প্রথমে ধাঁধাটি সমাধান করেছিলেন।",
+        "expected_en": "It was a cheerful portly librarian who solved the puzzle first.",
+        "accepted_variants": [
+          "It was a cheerful portly librarian that solved the puzzle first."
+        ],
+        "required_keywords": [
+          "it was",
+          "portly",
+          "librarian"
+        ],
+        "word_tiles": [
+          "It",
+          "was",
+          "a",
+          "cheerful",
+          "portly",
+          "librarian",
+          "who",
+          "solved",
+          "the",
+          "puzzle",
+          "first"
+        ]
+      },
+      {
+        "prompt_bn": "হারানো পুঁথিটি যা ধরে রেখেছিল, তা ছিল একটি লুকানো জায়গা।",
+        "expected_en": "What held the missing scroll was a hidden compartment.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "what",
+          "hidden compartment",
+          "scroll"
+        ],
+        "word_tiles": [
+          "What",
+          "held",
+          "the",
+          "missing",
+          "scroll",
+          "was",
+          "a",
+          "hidden",
+          "compartment"
+        ]
+      },
+      {
+        "prompt_bn": "তার হঠাৎ ফিরে আসা হলে উষ্ণ হাততালি এনে দিল।",
+        "expected_en": "His sudden reappearance brought warm applause across the hall.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "reappearance",
+          "applause"
+        ],
+        "word_tiles": [
+          "His",
+          "sudden",
+          "reappearance",
+          "brought",
+          "warm",
+          "applause",
+          "across",
+          "the",
+          "hall"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Cleft Sentences: It was ... who ও What held ... was...",
+      "explanation_bn": "গ্রন্থাগারিক এবং লুকানো জায়গার ওপর জোর দিতে \"It was a cheerful portly librarian who...\" এবং \"What held ... was a neat hidden compartment\" ব্যবহার করি।",
+      "examples": [
+        {
+          "en": "It was a cheerful portly librarian who solved the puzzle first.",
+          "bn": "একজন হাসিখুশি মোটাসোটা গ্রন্থাগারিকই প্রথমে ধাঁধাটি সমাধান করেছিলেন।"
+        },
+        {
+          "en": "What held the missing scroll was a neat hidden compartment.",
+          "bn": "হারানো পুঁথিটি যা ধরে রেখেছিল, তা হলো একটি পরিপাটি লুকানো জায়গা।"
+        }
+      ],
+      "easy_tip_bn": "murmured = খুব নিচু ও কোমল গলায় ফিসফিস করে বলা!"
+    }
+  },
+  {
+    "unit_id": "u199",
+    "batch_index": 3,
+    "episode_title_en": "Episode 4: Crispness Beyond the Old Sigil",
+    "episode_title_bn": "পর্ব ৪: পুরনো প্রতীকের ওপারে খাসা শীতলতা",
+    "target_words": [
+      "Surveil",
+      "Sigil",
+      "Colonizers",
+      "Crispness",
+      "Decimate"
+    ],
+    "story_lines": [
+      {
+        "en": "Courts barred agencies from trying to surveil citizens, thereby protecting privacy.",
+        "bn": "আদালত সংস্থাগুলোকে নাগরিকদের ওপর নজরদারি করা থেকে নিষেধ করল, ফলে গোপনীয়তা রক্ষা হলো।",
+        "used_words": [
+          "Surveil"
+        ]
+      },
+      {
+        "en": "The old sigil remained vivid, albeit faded along one marble corner.",
+        "bn": "মার্বেলের এক কোণে হালকা হলেও পুরনো প্রতীকটি তখনও উজ্জ্বল ছিল।",
+        "used_words": [
+          "Sigil"
+        ]
+      },
+      {
+        "en": "Local towns resisted colonizers peacefully; nonetheless, history remembers their courage.",
+        "bn": "স্থানীয় শহরগুলো শান্তিপূর্ণভাবে উপনিবেশ স্থাপনকারীদের প্রতিরোধ করল; তবুও ইতিহাস তাদের সাহস মনে রাখে।",
+        "used_words": [
+          "Colonizers"
+        ]
+      },
+      {
+        "en": "Morning crispness greeted hikers early, inasmuch as winter had arrived.",
+        "bn": "সকালের খাসা শীতলতা ভ্রমণকারীদের আগেই স্বাগত জানাল, যেহেতু শীত চলে এসেছিল।",
+        "used_words": [
+          "Crispness"
+        ]
+      },
+      {
+        "en": "Strict fishing limits stop storms and greed from combining to decimate reefs.",
+        "bn": "কঠোর মাছ ধরার সীমা ঝড় ও লোভকে একত্র হয়ে প্রবাল প্রাচীর ধ্বংস করা থেকে থামায়।",
+        "used_words": [
+          "Decimate"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "আদালত নজরদারি নিষেধ করল, ফলে গোপনীয়তা রক্ষা পেল।",
+        "expected_en": "Courts barred agencies from trying to surveil citizens, thereby protecting privacy.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "surveil",
+          "thereby",
+          "privacy"
+        ],
+        "word_tiles": [
+          "Courts",
+          "barred",
+          "agencies",
+          "from",
+          "trying",
+          "to",
+          "surveil",
+          "citizens",
+          "thereby",
+          "protecting",
+          "privacy"
+        ]
+      },
+      {
+        "prompt_bn": "সকালের খাসা শীতলতা তাদের স্বাগত জানাল, যেহেতু শীত এসেছিল।",
+        "expected_en": "Morning crispness greeted them, inasmuch as winter had arrived.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "crispness",
+          "inasmuch",
+          "winter"
+        ],
+        "word_tiles": [
+          "Morning",
+          "crispness",
+          "greeted",
+          "them",
+          "inasmuch",
+          "as",
+          "winter",
+          "had",
+          "arrived"
+        ]
+      },
+      {
+        "prompt_bn": "এক কোণে হালকা হলেও প্রতীকটি উজ্জ্বল ছিল।",
+        "expected_en": "The old sigil stayed vivid, albeit faded on one corner.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "sigil",
+          "albeit",
+          "corner"
+        ],
+        "word_tiles": [
+          "The",
+          "old",
+          "sigil",
+          "stayed",
+          "vivid",
+          "albeit",
+          "faded",
+          "on",
+          "one",
+          "corner"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Advanced Cohesion: thereby, albeit ও inasmuch as",
+      "explanation_bn": "সংক্ষেপে ফলাফল দেখাতে \"thereby protecting\", হালকা বৈপরীত্যে \"albeit\" এবং আনুষ্ঠানিক কারণে \"inasmuch as\" ব্যবহার করি।",
+      "examples": [
+        {
+          "en": "Courts barred agencies from trying to surveil citizens, thereby protecting privacy.",
+          "bn": "আদালত সংস্থাগুলোকে নাগরিকদের ওপর নজরদারি করা থেকে নিষেধ করল, ফলে গোপনীয়তা রক্ষা হলো।"
+        },
+        {
+          "en": "The old sigil remained vivid, albeit faded along one marble corner.",
+          "bn": "মার্বেলের এক কোণে হালকা হলেও পুরনো প্রতীকটি তখনও উজ্জ্বল ছিল।"
+        }
+      ],
+      "easy_tip_bn": "decimate = কোনো প্রাকৃতিক সম্পদ বা দলকে ব্যাপকভাবে ধ্বংস করা!"
+    }
+  },
+  {
+    "unit_id": "u200",
+    "batch_index": 0,
+    "episode_title_en": "Episode 1: Lessons From Hydaspes to Matamba",
+    "episode_title_bn": "পর্ব ১: হাইডাসপিস থেকে মাতাম্বা পর্যন্ত শিক্ষা",
+    "target_words": [
+      "Encircle",
+      "Glaciologist",
+      "Hydaspes",
+      "Janissaries",
+      "Matamba"
+    ],
+    "story_lines": [
+      {
+        "en": "Had ancient armies failed to encircle wisely, scholars would teach different tactics today.",
+        "bn": "প্রাচীন বাহিনী যদি বুদ্ধিমত্তার সাথে ঘিরে ফেলতে ব্যর্থ হতো, তবে আজ পণ্ডিতরা ভিন্ন কৌশল পড়াতেন।",
+        "used_words": [
+          "Encircle"
+        ]
+      },
+      {
+        "en": "A young glaciologist tracked ice loss beside high mountain streams.",
+        "bn": "একজন তরুণ হিমবাহ গবেষক উঁচু পাহাড়ি ঝরনার পাশে বরফ গলা পর্যবেক্ষণ করলেন।",
+        "used_words": [
+          "Glaciologist"
+        ]
+      },
+      {
+        "en": "History seminars still examine river crossings near Hydaspes.",
+        "bn": "ইতিহাসের সেমিনারগুলোতে এখনো হাইডাসপিসের কাছে নদী পার হওয়ার কৌশল পড়ানো হয়।",
+        "used_words": [
+          "Hydaspes"
+        ]
+      },
+      {
+        "en": "If disciplined Janissaries had lacked training, empires would hold less legend now.",
+        "bn": "শৃঙ্খলাবদ্ধ জ্যানিসারিদের যদি প্রশিক্ষণ না থাকত, তবে আজ সাম্রাজ্যগুলোর গল্প কম থাকত।",
+        "used_words": [
+          "Janissaries"
+        ]
+      },
+      {
+        "en": "Queen Nzinga turned Matamba into a proud symbol of resilience.",
+        "bn": "রানি এনজিঙ্গা মাতাম্বাকে সহ্যশক্তির একটি গর্বিত প্রতীকে পরিণত করেছিলেন।",
+        "used_words": [
+          "Matamba"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "প্রাচীন বাহিনী বুদ্ধিমত্তার সাথে ঘিরে না ফেললে আজ ভিন্ন কৌশল পড়ানো হতো।",
+        "expected_en": "Had armies failed to encircle wisely, scholars would teach different tactics today.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "had",
+          "encircle",
+          "would",
+          "today"
+        ],
+        "word_tiles": [
+          "Had",
+          "armies",
+          "failed",
+          "to",
+          "encircle",
+          "wisely",
+          "scholars",
+          "would",
+          "teach",
+          "different",
+          "tactics",
+          "today"
+        ]
+      },
+      {
+        "prompt_bn": "জ্যানিসারিদের প্রশিক্ষণ না থাকলে আজ তাদের কিংবদন্তি কম থাকত।",
+        "expected_en": "If Janissaries had lacked training, they would hold less legend now.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "if",
+          "janissaries",
+          "would",
+          "now"
+        ],
+        "word_tiles": [
+          "If",
+          "Janissaries",
+          "had",
+          "lacked",
+          "training",
+          "they",
+          "would",
+          "hold",
+          "less",
+          "legend",
+          "now"
+        ]
+      },
+      {
+        "prompt_bn": "একজন তরুণ হিমবাহ গবেষক বরফ গলা পর্যবেক্ষণ করলেন।",
+        "expected_en": "A young glaciologist tracked ice loss near mountain streams.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "glaciologist",
+          "ice"
+        ],
+        "word_tiles": [
+          "A",
+          "young",
+          "glaciologist",
+          "tracked",
+          "ice",
+          "loss",
+          "near",
+          "mountain",
+          "streams"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Mixed Conditionals: ঐতিহাসিক ঘটনা → বর্তমান শিক্ষা",
+      "explanation_bn": "অতীতের ঐতিহাসিক কৌশল আজকের পাঠ্যে কী প্রভাব ফেলে তা বলতে \"Had armies failed..., scholars would teach ... today\" ব্যবহার করি।",
+      "examples": [
+        {
+          "en": "Had ancient armies failed to encircle wisely, scholars would teach different tactics today.",
+          "bn": "প্রাচীন বাহিনী যদি বুদ্ধিমত্তার সাথে ঘিরে ফেলতে ব্যর্থ হতো, তবে আজ পণ্ডিতরা ভিন্ন কৌশল পড়াতেন।"
+        },
+        {
+          "en": "If disciplined Janissaries had lacked training, empires would hold less legend now.",
+          "bn": "শৃঙ্খলাবদ্ধ জ্যানিসারিদের যদি প্রশিক্ষণ না থাকত, তবে আজ সাম্রাজ্যগুলোর গল্প কম থাকত।"
+        }
+      ],
+      "easy_tip_bn": "Hydaspes, Janissaries ও Matamba — সবগুলোই ঐতিহাসিক proper noun!"
+    }
+  },
+  {
+    "unit_id": "u200",
+    "batch_index": 1,
+    "episode_title_en": "Episode 2: Soundscape Recorded by the Trekker",
+    "episode_title_bn": "পর্ব ২: পাহাড় অভিযাত্রীর ধারণ করা ধ্বনিদৃশ্য",
+    "target_words": [
+      "Retrain",
+      "Tarain",
+      "Ethnographer",
+      "Soundscape",
+      "Trekker"
+    ],
+    "story_lines": [
+      {
+        "en": "Only by humble study do wise teams retrain after tough setbacks.",
+        "bn": "কঠিন বাধার পর জ্ঞানী দলগুলো কেবল বিনম্র অধ্যয়নের মাধ্যমেই নতুনভাবে প্রশিক্ষণ নেয়।",
+        "used_words": [
+          "Retrain"
+        ]
+      },
+      {
+        "en": "Seldom do textbooks skip the pivotal lesson of Tarain.",
+        "bn": "পাঠ্যবইগুলো কদাচিৎ তরাইনের গুরুত্বপূর্ণ শিক্ষা বাদ দেয়।",
+        "used_words": [
+          "Tarain"
+        ]
+      },
+      {
+        "en": "An ethnographer recorded village boat songs before monsoon rains peaked.",
+        "bn": "বর্ষা জমে ওঠার আগেই একজন লোকসংস্কৃতি গবেষক গ্রামের নৌকার গান ধারণ করলেন।",
+        "used_words": [
+          "Ethnographer"
+        ]
+      },
+      {
+        "en": "That gentle soundscape blended bamboo flutes, oars, and distant rain.",
+        "bn": "সেই কোমল ধ্বনিদৃশ্যে বাঁশের বাঁশি, দাঁড় ও দূরের বৃষ্টি মিশে গিয়েছিল।",
+        "used_words": [
+          "Soundscape"
+        ]
+      },
+      {
+        "en": "Not only did the trekker climb high, he left zero trash behind.",
+        "bn": "পাহাড় অভিযাত্রী কেবল উঁচুতেই ওঠেননি, তিনি কোনো আবর্জনাও রেখে আসেননি।",
+        "used_words": [
+          "Trekker"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "কেবল বিনম্র অধ্যয়নের মাধ্যমেই দলগুলো নতুনভাবে প্রশিক্ষণ নেয়।",
+        "expected_en": "Only by humble study do wise teams retrain.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "only",
+          "do",
+          "retrain"
+        ],
+        "word_tiles": [
+          "Only",
+          "by",
+          "humble",
+          "study",
+          "do",
+          "wise",
+          "teams",
+          "retrain"
+        ]
+      },
+      {
+        "prompt_bn": "পাহাড় অভিযাত্রী কেবল উঁচুতেই ওঠেননি, কোনো আবর্জনাও রেখে আসেননি।",
+        "expected_en": "Not only did the trekker climb high, he left zero trash behind.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "not only",
+          "did",
+          "trekker",
+          "trash"
+        ],
+        "word_tiles": [
+          "Not",
+          "only",
+          "did",
+          "the",
+          "trekker",
+          "climb",
+          "high",
+          "he",
+          "left",
+          "zero",
+          "trash",
+          "behind"
+        ]
+      },
+      {
+        "prompt_bn": "পাঠ্যবইগুলো কদাচিৎ তরাইনের শিক্ষা বাদ দেয়।",
+        "expected_en": "Seldom do textbooks skip the lesson of Tarain.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "seldom",
+          "do",
+          "tarain"
+        ],
+        "word_tiles": [
+          "Seldom",
+          "do",
+          "textbooks",
+          "skip",
+          "the",
+          "lesson",
+          "of",
+          "Tarain"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Inversion: Only by..., Seldom do..., ও Not only did...",
+      "explanation_bn": "\"Only by + noun\" শুরুতে আনলে \"do\" কর্তার আগে চলে আসে (\"Only by humble study do wise teams retrain\")।",
+      "examples": [
+        {
+          "en": "Only by humble study do wise teams retrain after tough setbacks.",
+          "bn": "কঠিন বাধার পর জ্ঞানী দলগুলো কেবল বিনম্র অধ্যয়নের মাধ্যমেই নতুনভাবে প্রশিক্ষণ নেয়।"
+        },
+        {
+          "en": "Not only did the trekker climb high, he left zero trash behind.",
+          "bn": "পাহাড় অভিযাত্রী কেবল উঁচুতেই ওঠেননি, তিনি কোনো আবর্জনাও রেখে আসেননি।"
+        }
+      ],
+      "easy_tip_bn": "Only by / Only after শুরুতে বসলে main clause-এ Inversion হয়!"
+    }
+  },
+  {
+    "unit_id": "u200",
+    "batch_index": 2,
+    "episode_title_en": "Episode 3: Glittery Rain and an Automatic Update",
+    "episode_title_bn": "পর্ব ৩: ঝকঝকে বৃষ্টি ও অটো আপডেট",
+    "target_words": [
+      "Attentively",
+      "Drizzling",
+      "Glittery",
+      "Automatic update",
+      "Oblivion"
+    ],
+    "story_lines": [
+      {
+        "en": "It was listening attentively that turned hard lessons into lasting fluency.",
+        "bn": "মনোযোগ সহকারে শোনাই কঠিন পাঠগুলোকে দীর্ঘস্থায়ী সাবলীলতায় বদলে দিয়েছিল।",
+        "used_words": [
+          "Attentively"
+        ]
+      },
+      {
+        "en": "Soft drizzling rain turned the courtyard brick wonderfully bright.",
+        "bn": "মৃদু টিপটিপ বৃষ্টি উঠোনের ইটগুলোকে চমৎকার উজ্জ্বল করে তুলল।",
+        "used_words": [
+          "Drizzling"
+        ]
+      },
+      {
+        "en": "All the street lamps needed was a glittery splash of rain.",
+        "bn": "রাস্তার বাতিগুলোর যা দরকার ছিল, তা হলো বৃষ্টির ঝকঝকে ছোঁয়া।",
+        "used_words": [
+          "Glittery"
+        ]
+      },
+      {
+        "en": "What saved her final draft was a timely automatic update.",
+        "bn": "তার শেষ খসড়াটি যা বাঁচিয়েছিল, তা হলো সময়মতো একটি অটো আপডেট।",
+        "used_words": [
+          "Automatic update"
+        ]
+      },
+      {
+        "en": "It was shared stories that rescued old songs from oblivion.",
+        "bn": "ভাগ করে নেওয়া গল্পগুলোই পুরনো গানগুলোকে বিস্মৃতি থেকে বাঁচিয়েছিল।",
+        "used_words": [
+          "Oblivion"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "তার শেষ খসড়াটি যা বাঁচিয়েছিল, তা হলো একটি অটো আপডেট।",
+        "expected_en": "What saved her final draft was an automatic update.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "what",
+          "automatic update"
+        ],
+        "word_tiles": [
+          "What",
+          "saved",
+          "her",
+          "final",
+          "draft",
+          "was",
+          "an",
+          "automatic",
+          "update"
+        ]
+      },
+      {
+        "prompt_bn": "ভাগ করে নেওয়া গল্পগুলোই গানগুলোকে বিস্মৃতি থেকে বাঁচিয়েছিল।",
+        "expected_en": "It was shared stories that rescued old songs from oblivion.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "it was",
+          "oblivion"
+        ],
+        "word_tiles": [
+          "It",
+          "was",
+          "shared",
+          "stories",
+          "that",
+          "rescued",
+          "old",
+          "songs",
+          "from",
+          "oblivion"
+        ]
+      },
+      {
+        "prompt_bn": "মনোযোগ সহকারে শোনাই পাঠগুলোকে সাবলীলতায় বদলে দিয়েছিল।",
+        "expected_en": "It was listening attentively that turned lessons into fluency.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "it was",
+          "attentively",
+          "fluency"
+        ],
+        "word_tiles": [
+          "It",
+          "was",
+          "listening",
+          "attentively",
+          "that",
+          "turned",
+          "lessons",
+          "into",
+          "fluency"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Cleft Sentences: It was ... that / What ... was / All ... was",
+      "explanation_bn": "মনোযোগ, অটো আপডেট ও ভাগ করা গল্পের ওপর জোর দিতে তিনটি Cleft রূপ একসাথে অনুশীলন করা হয়েছে।",
+      "examples": [
+        {
+          "en": "What saved her final draft was a timely automatic update.",
+          "bn": "তার শেষ খসড়াটি যা বাঁচিয়েছিল, তা হলো সময়মতো একটি অটো আপডেট।"
+        },
+        {
+          "en": "It was shared stories that rescued old songs from oblivion.",
+          "bn": "ভাগ করে নেওয়া গল্পগুলোই পুরনো গানগুলোকে বিস্মৃতি থেকে বাঁচিয়েছিল।"
+        }
+      ],
+      "easy_tip_bn": "It was + X + that + rest — যে কোনো noun বা gerund হাইলাইট করো!"
+    }
+  },
+  {
+    "unit_id": "u200",
+    "batch_index": 3,
+    "episode_title_en": "Episode 4: Fidelity and Grace at Journey’s End",
+    "episode_title_bn": "পর্ব ৪: যাত্রার শেষে বিশ্বস্ততা ও সৌজন্য",
+    "target_words": [
+      "Chivalrous",
+      "Stoic",
+      "Vivacious",
+      "Fidelity",
+      "Hypnotize"
+    ],
+    "story_lines": [
+      {
+        "en": "Chivalrous manners lift any team, albeit quiet deeds speak loudest.",
+        "bn": "ভদ্র ও সদাচারী আচরণ যেকোনো দলকে এগিয়ে নেয়, যদিও নীরব কাজই সবচেয়ে জোরালো কথা বলে।",
+        "used_words": [
+          "Chivalrous"
+        ]
+      },
+      {
+        "en": "She remained stoic through hard seasons, thereby steadying nervous peers.",
+        "bn": "কঠিন সময়ে তিনি অটল রইলেন, ফলে নার্ভাস সহপাঠীরা স্থির থাকল।",
+        "used_words": [
+          "Stoic"
+        ]
+      },
+      {
+        "en": "Nonetheless, her vivacious warmth keeps every class lively and kind.",
+        "bn": "তবুও তার প্রাণবন্ত উষ্ণতা প্রতিটি ক্লাসকে সজীব ও সদয় রাখে।",
+        "used_words": [
+          "Vivacious"
+        ]
+      },
+      {
+        "en": "Lasting fidelity builds trust, whereby learners finish all two hundred units.",
+        "bn": "দীর্ঘস্থায়ী বিশ্বস্ততা আস্থা গড়ে, যার মাধ্যমে শিক্ষার্থীরা দুইশটি ইউনিটই শেষ করে।",
+        "used_words": [
+          "Fidelity"
+        ]
+      },
+      {
+        "en": "Stories told with heart truly hypnotize listeners, inasmuch as truth feels timeless.",
+        "bn": "মন থেকে বলা গল্প সত্যিই শ্রোতাদের মন্ত্রমুগ্ধ করে, যেহেতু সত্য চিরন্তন।",
+        "used_words": [
+          "Hypnotize"
+        ]
+      }
+    ],
+    "conversions": [
+      {
+        "prompt_bn": "দীর্ঘস্থায়ী বিশ্বস্ততা আস্থা গড়ে, যার মাধ্যমে শিক্ষার্থীরা সব ইউনিট শেষ করে।",
+        "expected_en": "Lasting fidelity builds trust, whereby learners finish all units.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "fidelity",
+          "whereby",
+          "units"
+        ],
+        "word_tiles": [
+          "Lasting",
+          "fidelity",
+          "builds",
+          "trust",
+          "whereby",
+          "learners",
+          "finish",
+          "all",
+          "units"
+        ]
+      },
+      {
+        "prompt_bn": "কঠিন সময়ে তিনি অটল রইলেন, ফলে সহপাঠীরা স্থির থাকল।",
+        "expected_en": "She remained stoic through hard seasons, thereby steadying nervous peers.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "stoic",
+          "thereby",
+          "peers"
+        ],
+        "word_tiles": [
+          "She",
+          "remained",
+          "stoic",
+          "through",
+          "hard",
+          "seasons",
+          "thereby",
+          "steadying",
+          "nervous",
+          "peers"
+        ]
+      },
+      {
+        "prompt_bn": "মন থেকে বলা গল্প শ্রোতাদের মন্ত্রমুগ্ধ করে, যেহেতু সত্য চিরন্তন।",
+        "expected_en": "Heartfelt stories hypnotize listeners, inasmuch as truth feels timeless.",
+        "accepted_variants": [],
+        "required_keywords": [
+          "hypnotize",
+          "inasmuch",
+          "timeless"
+        ],
+        "word_tiles": [
+          "Heartfelt",
+          "stories",
+          "hypnotize",
+          "listeners",
+          "inasmuch",
+          "as",
+          "truth",
+          "feels",
+          "timeless"
+        ]
+      }
+    ],
+    "grammarNote": {
+      "rule_title_bn": "Advanced Cohesion: albeit, thereby, nonetheless, whereby ও inasmuch as",
+      "explanation_bn": "আমাদের শেষ পাঠে পাঁচটি C1 cohesion সংযোগ — albeit, thereby, nonetheless, whereby, এবং inasmuch as — একসাথে ব্যবহার করা হয়েছে।",
+      "examples": [
+        {
+          "en": "Lasting fidelity builds trust, whereby learners finish all two hundred units.",
+          "bn": "দীর্ঘস্থায়ী বিশ্বস্ততা আস্থা গড়ে, যার মাধ্যমে শিক্ষার্থীরা দুইশটি ইউনিটই শেষ করে।"
+        },
+        {
+          "en": "Stories told with heart truly hypnotize listeners, inasmuch as truth feels timeless.",
+          "bn": "মন থেকে বলা গল্প সত্যিই শ্রোতাদের মন্ত্রমুগ্ধ করে, যেহেতু সত্য চিরন্তন।"
+        }
+      ],
+      "easy_tip_bn": "অভিনন্দন! A0 থেকে C1 পর্যন্ত ৪,০০০ শব্দের পুরো যাত্রা তুমি শেষ করেছ!"
+    }
+  }
+]

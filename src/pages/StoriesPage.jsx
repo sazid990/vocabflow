@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import {
   BookOpen,
   Search,
@@ -9,7 +9,6 @@ import {
   ChevronRight,
   Sparkles,
   Lock,
-  Play,
 } from 'lucide-react';
 import { Card } from '../components/common/Card';
 import { CEFRBadge } from '../components/common/CEFRBadge';
@@ -21,7 +20,6 @@ import {
   getCapstonesForLevel,
   getUnitBatchProgress,
   isBatchStoryUnlocked,
-  isStoryLevelAvailable,
 } from '../services/storyService';
 
 const CEFR_LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1'];
@@ -42,12 +40,7 @@ export function StoriesPage() {
     [selectedLevel]
   );
 
-  const selectedLevelHasStories = isStoryLevelAvailable(selectedLevel);
-
   useEffect(() => {
-    if (!selectedLevelHasStories) {
-      return;
-    }
     let active = true;
     Promise.all([
       vocabService.getStoriesForLevel(selectedLevel),
@@ -70,17 +63,15 @@ export function StoriesPage() {
     return () => {
       active = false;
     };
-  }, [selectedLevel, selectedLevelHasStories]);
+  }, [selectedLevel]);
 
   const handleSelectLevel = (lvl) => {
     sfxService.playTap();
     setSelectedLevel(lvl);
     setSearchQuery('');
-    if (isStoryLevelAvailable(lvl)) {
-      setIsLoading(true);
-      const nextUnits = vocabService.getUnitsByLevel(lvl);
-      setExpandedUnitId(nextUnits[0]?.id || null);
-    }
+    setIsLoading(true);
+    const nextUnits = vocabService.getUnitsByLevel(lvl);
+    setExpandedUnitId(nextUnits[0]?.id || null);
   };
 
   const completedBatchesSet = useMemo(
@@ -151,7 +142,18 @@ export function StoriesPage() {
     });
     return count;
   }, [stories, capstones, completedStories]);
-  const fallbackTotal = selectedLevel === 'B2' ? 156 : selectedLevel === 'B1' ? 282 : selectedLevel === 'A2' ? 330 : selectedLevel === 'A1' ? 228 : 162;
+  const fallbackTotal =
+    selectedLevel === 'C1'
+      ? 42
+      : selectedLevel === 'B2'
+      ? 156
+      : selectedLevel === 'B1'
+      ? 282
+      : selectedLevel === 'A2'
+      ? 330
+      : selectedLevel === 'A1'
+      ? 228
+      : 162;
 
   return (
     <div className="space-y-5">
@@ -201,82 +203,7 @@ export function StoriesPage() {
         })}
       </div>
 
-      {!selectedLevelHasStories ? (
-        /* ─── C1 Coming Soon State Card ─── */
-        <Card
-          data-testid="level-coming-soon-card"
-          className="p-6 sm:p-8 text-center space-y-5 bg-[var(--surface)] border border-[var(--border)]"
-        >
-          <div className="w-14 h-14 rounded-2xl bg-[var(--primary-subtle)] text-[var(--primary-text)] flex items-center justify-center mx-auto">
-            <Sparkles className="w-7 h-7" />
-          </div>
-
-          <div className="space-y-2 max-w-lg mx-auto">
-            <div className="flex justify-center">
-              <CEFRBadge level={selectedLevel} fullLabel size="sm" />
-            </div>
-            <h3 className="text-lg sm:text-xl font-black text-[var(--text)]">
-              Level {selectedLevel} Stories Coming Soon
-            </h3>
-            <p className="text-xs sm:text-sm text-[var(--text-muted)] font-bengali leading-relaxed">
-              বর্তমানে <strong className="text-[var(--primary-text)]">Level A0</strong> (১৬২টি গল্প), <strong className="text-[var(--primary-text)]">Level A1</strong> (২২৮টি গল্প), <strong className="text-[var(--primary-text)]">Level A2</strong> (৩৩০টি গল্প), <strong className="text-[var(--primary-text)]">Level B1</strong> (২৮২টি গল্প) এবং <strong className="text-[var(--primary-text)]">Level B2</strong> (১৫৬টি গল্প) চালু রয়েছে। ধাপে ধাপে <strong className="text-[var(--text)]">{selectedLevel}</strong> স্তরের গল্প ও স্পিকিং অনুশীলন যুক্ত হবে।
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-2.5 max-w-xl mx-auto pt-1">
-            <button
-              type="button"
-              onClick={() => handleSelectLevel('A0')}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 touch-target cursor-pointer transition-all"
-            >
-              <BookOpen className="w-4 h-4" />
-              <span>Explore A0 Stories</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleSelectLevel('A1')}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[var(--primary-subtle)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--primary-text)] text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 touch-target cursor-pointer transition-all"
-            >
-              <BookOpen className="w-4 h-4" />
-              <span>Explore A1 Stories</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleSelectLevel('A2')}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[var(--primary-subtle)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--primary-text)] text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 touch-target cursor-pointer transition-all"
-            >
-              <BookOpen className="w-4 h-4" />
-              <span>Explore A2 Stories</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleSelectLevel('B1')}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[var(--primary-subtle)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--primary-text)] text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 touch-target cursor-pointer transition-all"
-            >
-              <BookOpen className="w-4 h-4" />
-              <span>Explore B1 Stories</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleSelectLevel('B2')}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[var(--primary-subtle)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--primary-text)] text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 touch-target cursor-pointer transition-all"
-            >
-              <BookOpen className="w-4 h-4" />
-              <span>Explore B2 Stories</span>
-            </button>
-            <Link
-              to="/"
-              onClick={() => sfxService.playTap()}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--text)] text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 touch-target transition-all"
-            >
-              <Play className="w-3.5 h-3.5 text-[var(--primary-text)]" />
-              <span>Practice {selectedLevel} Vocabulary</span>
-            </Link>
-          </div>
-        </Card>
-      ) : (
-        <>
-          {/* ─── Progress Banner Card ─── */}
+      {/* ─── Progress Banner Card ─── */}
           <Card className="p-4 lg:p-5 bg-gradient-to-br from-[var(--surface)] to-[var(--surface-hover)] space-y-2.5">
             <div className="flex items-center justify-between gap-2 text-xs lg:text-sm">
               <span className="font-bold text-[var(--text)] flex items-center gap-1.5">
@@ -670,17 +597,16 @@ export function StoriesPage() {
             </div>
           )}
 
-          {/* ─── Future Levels Notice ─── */}
-          <div className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-dashed border-[var(--border)] text-center space-y-1">
-            <span className="text-xs font-bold text-[var(--primary-text)] block">
-              Level C1 Stories Coming Soon
-            </span>
-            <p className="text-[11px] text-[var(--text-muted)] font-bengali">
-              বর্তমানে লেভেল A0 (১৬২টি গল্প: ১০৮টি ব্যাচ + ৫৪টি পূর্ণ ইউনিট), লেভেল A1 (২২৮টি গল্প: ১৫২টি ব্যাচ + ৭৬টি পূর্ণ ইউনিট), লেভেল A2 (৩৩০টি গল্প: ২২০টি ব্যাচ + ১১০টি পূর্ণ ইউনিট), লেভেল B1 (২৮২টি গল্প: ১৮৮টি ব্যাচ + ৯৪টি পূর্ণ ইউনিট) এবং লেভেল B2 (১৫৬টি গল্প: ১০৪টি ব্যাচ + ৫২টি পূর্ণ ইউনিট) চালু রয়েছে। পরবর্তী ধাপে C1 যুক্ত হবে।
+          {/* ─── All CEFR Levels Live Banner ─── */}
+          <div className="p-4 sm:p-5 rounded-2xl bg-[var(--primary-subtle)] border border-[var(--border)] text-center space-y-1.5">
+            <div className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-[var(--primary-text)]">
+              <Sparkles className="w-4 h-4" />
+              <span>All CEFR Levels Live (A0–C1)</span>
+            </div>
+            <p className="text-[11px] sm:text-xs text-[var(--text-muted)] font-bengali leading-relaxed">
+              সকল ২০০টি ইউনিট, ৪,০০০টি শব্দ এবং ১,২০০টি গল্প চালু রয়েছে — A0 (১৬২), A1 (২২৮), A2 (৩৩০), B1 (২৮২), B2 (১৫৬) ও C1 (৪২) = ১,২০০টি গল্প (৮০০টি ব্যাচ + ৪০০টি পূর্ণ ইউনিট)।
             </p>
           </div>
-        </>
-      )}
     </div>
   );
 }

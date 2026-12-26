@@ -2,14 +2,14 @@
  * storyService.js — Offline-first Story & Conversion Bridge utilities for Phase 3.
  *
  * Helpers for:
- *   - Lazy-loading Full-Unit 20-word Capstone Stories (A0_capstones.js, A1_capstones.js, A2_capstones.js, B1_capstones.js, B2_capstones.js).
+ *   - Lazy-loading Full-Unit 20-word Capstone Stories (A0–C1: A0_capstones.js through C1_capstones.js).
  *   - Normalizing text & computing normalized Levenshtein / fuzzy string similarity.
  *   - Validating BN→EN Conversion Bridge answers (Word Tiles, Typing, or Voice) offline.
  *   - Highlighting target words inline in story sentences safely with word boundaries.
  *   - Shuffling word-tile arrays with unique IDs.
  */
 
-export const STORY_ENABLED_LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2'];
+export const STORY_ENABLED_LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1'];
 
 export function isStoryLevelAvailable(level) {
   return STORY_ENABLED_LEVELS.includes(level);
@@ -21,6 +21,7 @@ const CAPSTONE_LOADERS = {
   A2: () => import('../data/stories/A2_capstones.js').then((m) => m?.A2_CAPSTONES || m?.default || []),
   B1: () => import('../data/stories/B1_capstones.js').then((m) => m?.B1_CAPSTONES || m?.default || []),
   B2: () => import('../data/stories/B2_capstones.js').then((m) => m?.B2_CAPSTONES || m?.default || []),
+  C1: () => import('../data/stories/C1_capstones.js').then((m) => m?.C1_CAPSTONES || m?.default || []),
 };
 
 const _capstonesArrayCache = new Map();
@@ -34,6 +35,7 @@ function inferLevelFromUnitId(unitId) {
   if (num >= 66 && num <= 120) return 'A2';
   if (num >= 121 && num <= 167) return 'B1';
   if (num >= 168 && num <= 193) return 'B2';
+  if (num >= 194 && num <= 200) return 'C1';
   return null;
 }
 
@@ -77,8 +79,8 @@ async function loadCapstonesForLevelInternal(level) {
 }
 
 /**
- * Lazy-load all Full-Unit Capstone Stories for a CEFR level (e.g. "A0", "A1", "A2", "B1", "B2").
- * Returns [] cleanly for levels without capstones yet.
+ * Lazy-load all Full-Unit Capstone Stories for a CEFR level (A0–C1).
+ * Returns [] cleanly for unknown levels.
  */
 export async function getCapstonesForLevel(level) {
   const { list } = await loadCapstonesForLevelInternal(level);
@@ -86,8 +88,8 @@ export async function getCapstonesForLevel(level) {
 }
 
 /**
- * Lazy-load all Full-Unit Capstone Stories for a given unitId (e.g. "u001", "u028", "u066", "u121", "u168").
- * Returns [] cleanly for levels/units without capstones yet.
+ * Lazy-load all Full-Unit Capstone Stories for a given unitId (e.g. "u001", "u028", "u066", "u121", "u168", "u194").
+ * Returns [] cleanly for unknown levels/units.
  */
 export async function getUnitCapstoneStories(unitId, level = null) {
   if (!unitId) return [];
